@@ -9,7 +9,7 @@
   <meta property="og:type" content="book">
   <meta property="og:title" content="السيجارة الأخيرة">
   <meta property="og:description" content="دخِّن وأنت تقرأ. كيف يستعبدك النيكوتين، وكيف تتحرر منه إلى الأبد.">
-  <meta property="og:image" content="assets/trailer-ar-poster.jpg">
+  <meta property="og:image" content="assets/share-ar.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" hreflang="ar" href="ar.html">
   <link rel="alternate" hreflang="en" href="index.html">
@@ -55,9 +55,9 @@
         <p class="subtitle fade-in" style="--d:1.5s">دخِّن وأنت تقرأ</p>
         <p class="sub2 fade-in" style="--d:1.7s">كيف يستعبدك النيكوتين… وكيف تتحرر منه إلى الأبد.</p>
         <div class="hero-cta fade-in" style="--d:2s">
-          <a href="#trailer" class="btn btn-red" data-play-trailer>
+          <a href="#journey" class="btn btn-red" data-play-video="journeyPlayer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-            شاهد الإعلان
+            شاهد الفيديو
           </a>
           <a href="#get" class="btn btn-line">احصل على الكتاب</a>
         </div>
@@ -78,26 +78,6 @@
 
   <main id="main">
 
-    <!-- ============ الإعلان ============ -->
-    <section class="band trailer" id="trailer" aria-labelledby="trailer-title">
-      <div class="wrap">
-        <header class="sec-head center reveal">
-          <p class="kicker">الإعلان</p>
-          <h2 id="trailer-title">من يمسك <span class="red">بالسلسلة</span> حقًا؟</h2>
-          <p class="sec-lead">ثلاثون ثانية. فعّل الصوت.</p>
-        </header>
-        <figure class="player reveal" id="player">
-          <video id="trailerVideo" playsinline preload="none" poster="assets/trailer-ar-poster.jpg"
-                 data-src-wide="assets/trailer-ar.mp4" data-src-tall="assets/trailer-ar-vertical.mp4"
-                 data-poster-wide="assets/trailer-ar-poster.jpg" data-poster-tall="assets/trailer-ar-poster-vertical.jpg"></video>
-          <button class="play" id="playBtn" type="button" aria-label="شغّل الإعلان">
-            <span class="play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-            <span class="play-label">شغّل الإعلان <span class="dur">0:32</span></span>
-          </button>
-        </figure>
-      </div>
-    </section>
-
     <!-- ============ اتبع الدخان ============ -->
     <section class="band journey" id="journey" aria-labelledby="journey-title">
       <div class="wrap">
@@ -106,7 +86,7 @@
           <h2 id="journey-title">إلى أين يذهب <span class="red">الدخان؟</span></h2>
           <p class="sec-lead">رحلة قصيرة داخل رئتي مدخّن. فعّل الصوت.</p>
         </header>
-        <figure class="player tall reveal">
+        <figure class="player tall reveal" id="journeyPlayer">
           <video playsinline preload="none" poster="assets/journey-poster.jpg" data-src="assets/journey-ar.mp4"></video>
           <button class="play" type="button" aria-label="شغّل الفيديو: اتبع الدخان">
             <span class="play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>

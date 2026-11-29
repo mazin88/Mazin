@@ -89,11 +89,13 @@
     const uTime = gl.getUniformLocation(prog, "uTime");
     const uDensity = gl.getUniformLocation(prog, "uDensity");
     const SCALE = 0.5; // smoke is soft, so half resolution looks the same and is much lighter
+    const MAX_W = 640; // and on big screens it stays soft at this width too
 
     return {
       resize() {
-        canvas.width = Math.max(1, Math.round(canvas.clientWidth * SCALE));
-        canvas.height = Math.max(1, Math.round(canvas.clientHeight * SCALE));
+        const k = SCALE * Math.min(1, MAX_W / Math.max(1, canvas.clientWidth * SCALE));
+        canvas.width = Math.max(1, Math.round(canvas.clientWidth * k));
+        canvas.height = Math.max(1, Math.round(canvas.clientHeight * k));
         gl.viewport(0, 0, canvas.width, canvas.height);
       },
       draw(t, density) {
@@ -194,7 +196,7 @@
     }
     return {
       resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5); // soft glitter: sharper pixels would not show
         const nw = canvas.clientWidth, nh = canvas.clientHeight;
         const reseed = Math.abs(nw - W) > 2 || Math.abs(nh - H) > 140 || !parts.length;
         W = nw; H = nh;
@@ -261,17 +263,31 @@
     grad.appendChild(el("stop", { offset: ".5", "stop-color": "#b8773a", "stop-opacity": ".10" }));
     grad.appendChild(el("stop", { offset: "1", "stop-color": "#c98f52", "stop-opacity": ".04" }));
     defs.append(blur, grad);
-    svg.appendChild(defs);
+    // Three stacked <svg> layers, so the moving parts never make the browser redraw the rest:
+    //   glow (under): the blurred glow; it flickers by changing the opacity of the whole layer
+    //   svg (middle): the singed area and the dark crack; never changes
+    //   fx (top):     the crawling embers and the sparks; the only part redrawn every frame
+    const layer = (cls) => {
+      const s = svg.cloneNode(false);
+      s.removeAttribute("id");
+      s.classList.add(cls);
+      return s;
+    };
+    const glowSvg = layer("burn-glow");
+    const fxSvg = layer("burn-fx");
+    glowSvg.appendChild(defs);
+    glowSvg.appendChild(el("path", { d: line, fill: "none", stroke: "#ef6a1c", "stroke-width": "14", "stroke-opacity": ".6", filter: "url(#bc-blur)" }));
     svg.appendChild(el("path", { d: area, fill: "url(#bc-singe)" }));
-    svg.appendChild(el("path", { d: line, class: "glow", fill: "none", stroke: "#ef6a1c", "stroke-width": "14", "stroke-opacity": ".6", filter: "url(#bc-blur)" }));
     svg.appendChild(el("path", { d: line, fill: "none", stroke: "#2a170d", "stroke-width": "5", "stroke-linejoin": "round", "stroke-linecap": "round" }));
-    svg.appendChild(el("path", { d: line, class: "embers", fill: "none", stroke: "#ffb347", "stroke-width": "2.2", "stroke-linecap": "round", "stroke-dasharray": "7 11 2 16 10 7 3 12" }));
+    fxSvg.appendChild(el("path", { d: line, class: "embers", fill: "none", stroke: "#ffb347", "stroke-width": "2.2", "stroke-linecap": "round", "stroke-dasharray": "7 11 2 16 10 7 3 12" }));
     [0.14, 0.3, 0.47, 0.62, 0.78, 0.9].forEach((t, i) => {
       const p = pts[Math.round(t * N)];
       const c = el("circle", { cx: p[0].toFixed(1), cy: p[1].toFixed(1), r: (1.4 + (i % 3) * 0.6).toFixed(1), fill: "#ffc861", class: "spark" });
       c.style.animationDelay = (i * 0.7).toFixed(1) + "s";
-      svg.appendChild(c);
+      fxSvg.appendChild(c);
     });
+    svg.before(glowSvg);
+    svg.after(fxSvg);
   }
 
   /* =========================================================
@@ -331,29 +347,34 @@
     startLoop();
   }
 
-  // Split the "ready" lines into words that appear one by one while scrolling
-  const words = [];
+  // "Your journey starts now. Are you ready?": once the message is on screen, its words come in
+  // one after another by themselves (CSS transitions, see .ready-line .w). Only opacity and position
+  // change, which the browser animates without repainting, so scrolling stays smooth.
+  let wordIndex = 0;
   $$("[data-words]").forEach((line, lineIndex) => {
     const parts = line.textContent.trim().split(/\s+/);
     line.textContent = "";
+    if (lineIndex > 0) wordIndex += 2; // a short pause before the question
     parts.forEach((w, i) => {
       const span = document.createElement("span");
       span.className = "w";
       span.textContent = w;
+      span.style.setProperty("--i", wordIndex++);
       line.appendChild(span);
       if (i < parts.length - 1) line.appendChild(document.createTextNode(" "));
-      words.push({ el: span, line: lineIndex });
     });
   });
-  words.forEach((w, i) => {
-    w.start = (i / Math.max(1, words.length - 1)) * 0.6 + w.line * 0.08;
-  });
-
-  function setWord(w, o) {
-    const e = smooth(clamp(o, 0, 1));
-    w.el.style.opacity = e.toFixed(3);
-    w.el.style.transform = e >= 1 ? "none" : `translateY(${((1 - e) * 30).toFixed(1)}px)`;
-    w.el.style.filter = e >= 1 ? "none" : `blur(${((1 - e) * 10).toFixed(1)}px)`;
+  const firstLine = ready && $(".ready-line", ready);
+  if (ready && firstLine) {
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      ready.classList.add("show");
+    } else {
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting) ready.classList.add("show");
+        // hide again only after scrolling back up above it, so it plays again next time
+        else if (e.boundingClientRect.top > 0) ready.classList.remove("show");
+      }, { threshold: 1, rootMargin: "0px 0px -12% 0px" }).observe(firstLine);
+    }
   }
 
   function onScroll() {
@@ -366,19 +387,6 @@
       heroContent.style.opacity = (1 - k).toFixed(3);
       heroContent.style.transform = `translateY(${(y * 0.3).toFixed(1)}px)`;
       heroContent.style.visibility = k >= 1 ? "hidden" : "visible";
-    }
-
-    // Words appear slowly while the message is pinned
-    if (ready && words.length) {
-      if (reduceMotion) {
-        words.forEach((w) => setWord(w, 1));
-      } else {
-        const r = ready.getBoundingClientRect();
-        const begin = vh * 0.45;
-        const span = begin + (r.height - vh) * 0.75;
-        const p = clamp((begin - r.top) / span, 0, 1);
-        words.forEach((w) => setWord(w, (p - w.start) / 0.24));
-      }
     }
 
     // Smoke slowly clears as the journey starts
@@ -421,41 +429,24 @@
   }
 
   /* =========================================================
-     6. VIDEO PLAYERS  (the trailer and "Follow the smoke")
-        Each .player has a <video> and a .play button.
-        - data-src-wide + data-src-tall: wide on computers, vertical on phones (the trailer)
-        - data-src: one vertical video, always shown tall
-        Starting one video pauses the others.
+     6. VIDEO PLAYER  ("Follow the smoke")
+        Each .player has a <video> with data-src (loaded only when someone presses play)
+        and a .play button. A link with data-play-video="<player id>", like the hero's
+        "Watch the video", scrolls to that player and starts it.
+        Starting one video pauses any other.
      ========================================================= */
   const players = $$(".player").filter((p) => $("video", p) && $(".play", p));
   const pauseOthers = (current) => players.forEach((p) => {
     const v = $("video", p);
     if (p !== current && !v.paused) v.pause();
   });
-  const tallQuery = window.matchMedia("(max-width: 640px) and (orientation: portrait)");
 
   players.forEach((player) => {
     const video = $("video", player);
     const playBtn = $(".play", player);
-    const twoSizes = Boolean(video.dataset.srcWide && video.dataset.srcTall);
-
-    if (twoSizes) {
-      const layout = () => {
-        if (video.getAttribute("src")) return; // don't swap once it has started
-        const tall = tallQuery.matches;
-        player.classList.toggle("tall", tall);
-        video.poster = tall ? video.dataset.posterTall : video.dataset.posterWide;
-      };
-      layout();
-      if (tallQuery.addEventListener) tallQuery.addEventListener("change", layout);
-    }
 
     const start = () => {
-      if (!video.getAttribute("src")) {
-        video.src = twoSizes
-          ? (player.classList.contains("tall") ? video.dataset.srcTall : video.dataset.srcWide)
-          : video.dataset.src;
-      }
+      if (!video.getAttribute("src")) video.src = video.dataset.src;
       pauseOthers(player);
       video.controls = true;
       player.classList.add("playing");
@@ -470,11 +461,11 @@
       video.load(); // back to the poster
     });
 
-    // the hero's "Watch the trailer" button
-    if (player.id === "player") {
-      $$("[data-play-trailer]").forEach((a) => a.addEventListener("click", (e) => {
+    // links elsewhere on the page that play this video (the hero's "Watch the video")
+    if (player.id) {
+      $$(`[data-play-video="${player.id}"]`).forEach((a) => a.addEventListener("click", (e) => {
         e.preventDefault();
-        $("#trailer").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+        player.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
         start();
       }));
     }

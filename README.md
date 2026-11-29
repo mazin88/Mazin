@@ -17,12 +17,9 @@ The site is in two languages. It is a plain static site (HTML, CSS and JavaScrip
 | `ar.css` | Arabic font and right-to-left changes (loaded only on `ar.html`) |
 | `script.js` | Smoke and gold-dust animation, scroll effects, video players, cover clue spots, cost calculator, sign-up form. Works for both languages |
 | `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The book cover in each language. Replace these files when the final covers are ready |
-| `assets/trailer.mp4`, `assets/trailer-vertical.mp4` | English trailer: wide for computers, vertical for phones and for Instagram Reels, TikTok and YouTube Shorts |
-| `assets/trailer-ar.mp4`, `assets/trailer-ar-vertical.mp4` | Arabic trailer, in the same two formats |
-| `assets/trailer-*poster*.jpg` | Still images shown before each trailer plays |
-| `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, in the section after the trailer (English on `index.html`, Arabic on `ar.html`) |
+| `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, the first section after the opening (English on `index.html`, Arabic on `ar.html`). The hero's "Watch the video" button plays it |
 | `assets/journey-poster.jpg` | Still image shown before "Follow the smoke" plays (the same for both languages) |
-| `trailer/` | Source used to make the trailers (see below) |
+| `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -45,37 +42,27 @@ The page tells people to check their inbox for a 29% discount code. The email th
 - **Formspree:** turn on the form's automatic reply and paste in the discount email.
 - **An email service** (MailerLite or Mailchimp): create a welcome email that goes to each new subscriber.
 
-## Remaking the trailers
-
-The trailers are drawn from `trailer/trailer.html` and rendered with Playwright and ffmpeg. The English and Arabic versions are chosen with `TRAILER_LANG`. To change the words or the end card, edit the `S` text table in `trailer/trailer.html`.
-
-```bash
-python3 trailer/make_audio.py trailer/build/trailer-audio.wav
-TRAILER_LANG=en node trailer/render.js video 1280 720 assets/trailer.mp4 trailer/build/trailer-audio.wav
-TRAILER_LANG=en node trailer/render.js video 1080 1920 assets/trailer-vertical.mp4 trailer/build/trailer-audio.wav
-TRAILER_LANG=ar node trailer/render.js video 1280 720 assets/trailer-ar.mp4 trailer/build/trailer-audio.wav
-TRAILER_LANG=ar node trailer/render.js video 1080 1920 assets/trailer-ar-vertical.mp4 trailer/build/trailer-audio.wav
-```
-
-Each video takes a few minutes. The poster images are single frames from the end card (`stills` mode, time `31.5`). To preview a trailer live in a browser, open `trailer/trailer.html?w=1280&h=720&preview=1`, adding `&lang=ar` for the Arabic version.
-
-The trailers end with a **29% OFF** label (Arabic: **خصم 29%**). To change it, edit `END_PILL` in `trailer/trailer.html`, then render again.
-
-This needs Node.js with Playwright, Python 3 with NumPy, and ffmpeg.
-
 ## The "Follow the smoke" video
 
 The man from the cover smokes, the camera follows the smoke into his lungs (a dark tar cave where the Master waits), a ball of light becomes a book, and the cave turns into a sunny forest. It ends on the real cover with "Order the book now. Change your life forever." and a short voice line.
 
 - The story part (15 seconds, no words) was made with Higgsfield (Seedance 2.5), from the cover's characters.
-- The end card, the voice line (ElevenLabs, through Higgsfield) and the sound mix were added afterwards for each language. The music under the end card comes from our own trailer soundtrack.
+- The end card, the voice line (ElevenLabs, through Higgsfield) and the sound mix were added afterwards for each language. The music under the end card comes from the soundtrack of an earlier trailer, which has since been removed from the site.
 - The files in `assets/` are smaller copies for the website. The full-quality versions for social media are kept outside this repository.
 
-To add another video like this, copy the `journey` section in both pages and change `data-src` and `poster`. Any `.player` with a `data-src` works without changes to `script.js`.
+To add another video like this, copy the `journey` section in both pages, give its `figure` a new `id`, and change `data-src` and `poster`. Any `.player` with a `data-src` works without changes to `script.js`. A link with `data-play-video="<that id>"` scrolls to it and plays it.
+
+## Smooth scrolling
+
+The opening is built to scroll smoothly on phones. Keep it that way when changing it:
+
+- Animate only `opacity` and `transform` while the page scrolls. A `filter: blur()` that changes on every scroll step, or a `backdrop-filter`, makes scrolling stutter, especially on iPhones.
+- The words "Your journey starts now. Are you ready?" come in by themselves once the message is on screen (CSS transitions in `styles.css`, started by `script.js`); scrolling only decides when, not how fast.
+- The blurred glow of the burnt corner is its own layer, so its flicker never redraws the blur.
 
 ## Before release
 
-- Have a native Arabic speaker proofread `ar.html` and the Arabic trailer text.
+- Have a native Arabic speaker proofread `ar.html`.
 - Replace the "Get the book" buttons with the real sales links.
 - Switch on the automatic email that sends the 29% discount code (see above).
 - Check the FAQ and "Inside the book" questions against the final book.
