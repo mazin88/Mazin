@@ -265,9 +265,9 @@ h3 { font-family: var(--font-display); }
 .prose .aside { font-style: italic; color: var(--ink); padding-left: 18px; border-left: 3px solid var(--red); }
 
 /* ================= ONE BOOK, ONE DAY ================= */
-.timeline { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; position: relative; }
+.timeline { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; position: relative; }
 .timeline::before {
-  content: ""; position: absolute; top: 34px; left: 12.5%; right: 12.5%; height: 3px;
+  content: ""; position: absolute; top: 34px; left: 10%; right: 10%; height: 3px;
   background: linear-gradient(90deg, var(--gold), var(--red)); border-radius: 3px;
 }
 .step { text-align: center; position: relative; }
@@ -282,6 +282,8 @@ h3 { font-family: var(--font-display); }
 .step h3 { font-size: 1.28rem; font-weight: 800; margin: 10px 0 8px; color: var(--ink); }
 .step p:last-child { color: var(--ink-2); }
 .step-final h3 { color: var(--red); }
+.source-note { margin-top: clamp(30px, 4vw, 48px); text-align: center; font-size: .95rem; color: var(--muted); }
+.source-note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ================= LAST CIGARETTE ================= */
 .cig { position: relative; width: min(340px, 78%); height: 26px; margin: 40px auto 64px; }

@@ -44,8 +44,11 @@ html[dir="rtl"] .range-row output { text-align: left; }
 html[dir="rtl"] .res-val { text-align: left; }
 html[dir="rtl"] .notify input { text-align: left; }
 
+/* The timeline reads right to left, so its gold-to-red line runs that way too */
+html[dir="rtl"] .timeline::before { background: linear-gradient(270deg, var(--gold), var(--red)); }
+
 @media (max-width: 760px) {
-  html[dir="rtl"] .timeline::before { left: auto; right: 33px; }
+  html[dir="rtl"] .timeline::before { left: auto; right: 33px; background: linear-gradient(var(--gold), var(--red)); }
   html[dir="rtl"] .step { text-align: right; }
 }
 @media (max-width: 520px) {
