@@ -472,35 +472,7 @@
   });
 
   /* =========================================================
-     7. COVER CLUES
-     ========================================================= */
-  const frame = $("#coverFrame");
-  const clueList = $("#clues");
-  if (frame && clueList) {
-    const activate = (n) => {
-      $$(".hotspot", frame).forEach((h) => h.classList.toggle("active", h.dataset.clue === n));
-      $$("li", clueList).forEach((li) => li.classList.toggle("active", li.dataset.clue === n));
-    };
-    $$(".hotspot", frame).forEach((h) => {
-      h.addEventListener("mouseenter", () => activate(h.dataset.clue));
-      h.addEventListener("focus", () => activate(h.dataset.clue));
-      h.addEventListener("click", () => {
-        activate(h.dataset.clue);
-        if (window.matchMedia("(max-width: 900px)").matches) {
-          const li = clueList.querySelector(`[data-clue="${h.dataset.clue}"]`);
-          if (li) li.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
-        }
-      });
-    });
-    $$("li", clueList).forEach((li) => {
-      li.addEventListener("mouseenter", () => activate(li.dataset.clue));
-      li.addEventListener("click", () => activate(li.dataset.clue));
-    });
-    activate("1");
-  }
-
-  /* =========================================================
-     8. COST CALCULATOR
+     7. COST CALCULATOR
      ========================================================= */
   const perDay = $("#perDay");
   const perDayOut = $("#perDayOut");
@@ -547,7 +519,7 @@
   }
 
   /* =========================================================
-     9. 29% DISCOUNT SIGN-UP
+     8. 29% DISCOUNT SIGN-UP
      Sent to Formspree form mbgozngw by the @formspree/ajax library
      (loaded in the HTML). Each page's own text is shown for success
      and errors. The language is sent with every sign-up. The discount

@@ -15,7 +15,7 @@ The site is in two languages. It is a plain static site (HTML, CSS and JavaScrip
 | `ar.html` | Arabic page |
 | `styles.css` | Colours, fonts and layout, shared by both pages |
 | `ar.css` | Arabic font and right-to-left changes (loaded only on `ar.html`) |
-| `script.js` | Smoke and gold-dust animation, scroll effects, video players, cover clue spots, cost calculator, sign-up form. Works for both languages |
+| `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form. Works for both languages |
 | `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The book cover in each language. Replace these files when the final covers are ready |
 | `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, the first section after the opening (English on `index.html`, Arabic on `ar.html`). The hero's "Watch the video" button plays it |
 | `assets/journey-poster.jpg` | Still image shown before "Follow the smoke" plays (the same for both languages) |
@@ -65,4 +65,4 @@ The opening is built to scroll smoothly on phones. Keep it that way when changin
 - Have a native Arabic speaker proofread `ar.html`.
 - Replace the "Get the book" buttons with the real sales links.
 - Switch on the automatic email that sends the 29% discount code (see above).
-- Check the FAQ and "Inside the book" questions against the final book.
+- Check the FAQ, the "Inside the book" questions and the four stories ("Four smokers. Four stories.") against the final book. The stories are plain text in both pages, in the `stories` section.
