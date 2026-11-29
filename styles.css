@@ -353,13 +353,13 @@ h3 { font-family: var(--font-display); }
 .story-who { margin-top: 18px; font: 700 .78rem/1.3 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .story h3 { margin-top: 6px; font: italic 900 clamp(1.3rem, 2.6vw, 1.65rem)/1.2 var(--font-display); color: var(--ink); }
 .story h3 + p { margin-top: 10px; color: var(--ink-2); }
-/* the twist: one cigarette after almost a year free */
-.story-twist { background: var(--ink); border-color: var(--ink); }
-.story-twist .story-num strong { color: var(--red-on-dark); }
-.story-twist .story-num span { color: var(--gold-light); }
-.story-twist .story-who { color: rgba(251, 244, 234, .6); }
-.story-twist h3 { color: var(--paper); }
-.story-twist h3 + p { color: rgba(251, 244, 234, .82); }
+/* the last card stands out: thirty years, then never again */
+.story-final { background: var(--ink); border-color: var(--ink); }
+.story-final .story-num strong { color: var(--red-on-dark); }
+.story-final .story-num span { color: var(--gold-light); }
+.story-final .story-who { color: rgba(251, 244, 234, .6); }
+.story-final h3 { color: var(--paper); }
+.story-final h3 + p { color: rgba(251, 244, 234, .82); }
 
 /* ================= COST CALCULATOR ================= */
 .calc {
