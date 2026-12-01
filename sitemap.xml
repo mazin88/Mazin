@@ -2,17 +2,17 @@
 <!-- The two pages of the site, each with its other-language version, for search engines -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://mazin88.github.io/Mazin/</loc>
+    <loc>https://thelastcigarettebook.com/</loc>
     <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mazin88.github.io/Mazin/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mazin88.github.io/Mazin/ar.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mazin88.github.io/Mazin/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thelastcigarettebook.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thelastcigarettebook.com/ar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thelastcigarettebook.com/"/>
   </url>
   <url>
-    <loc>https://mazin88.github.io/Mazin/ar.html</loc>
+    <loc>https://thelastcigarettebook.com/ar.html</loc>
     <lastmod>2026-12-01</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://mazin88.github.io/Mazin/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://mazin88.github.io/Mazin/ar.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://mazin88.github.io/Mazin/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thelastcigarettebook.com/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://thelastcigarettebook.com/ar.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thelastcigarettebook.com/"/>
   </url>
 </urlset>
