@@ -54,6 +54,11 @@ The man from the cover smokes, the camera follows the smoke into his lungs (a da
 
 To add another video like this, copy the `journey` section in both pages, give its `figure` a new `id`, and change `data-src` and `poster`. Any `.player` with a `data-src` works without changes to `script.js`. A link with `data-play-video="<that id>"` scrolls to it and plays it.
 
+## "Read the first page" and "About the author"
+
+- **Read the first page** shows the opening of the book's introduction, set like a printed page (the Arabic page uses the Amiri book font). It ends with the start of the next paragraph fading out and a "keep reading" button that leads to the sign-up. If the opening of the book changes, update the text in both pages (section `first-page`).
+- **About the author** is told in the author's own words, from chapter 1. The last number, years smoke-free, is worked out by `script.js` from the date in `data-years-since` (the end of March 2020), so it goes up by itself every year.
+
 ## "Know someone who smokes?"
 
 The section after the stories has two buttons. **Send on WhatsApp** opens WhatsApp with a short ready-made message and the page's address. **Share the link** opens the phone's share menu; on a computer without one it copies the link.
@@ -106,3 +111,4 @@ The site can have its own address (for example `thelastcigarettebook.com`) and s
 - Replace the "Get the book" buttons with the real sales links.
 - Switch on the automatic email that sends the 29% discount code (see above).
 - Check the FAQ, the "Inside the book" questions and the four stories ("Four smokers. Four stories.") against the final book. The stories are plain text in both pages, in the `stories` section.
+- Check "Read the first page" and "About the author" against the final book too (the English first page is a translation of the Arabic opening).

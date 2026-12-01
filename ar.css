@@ -65,3 +65,10 @@ html[dir="rtl"] h2 .red { background-position: 100% 100%; }
 }
 
 html[dir="rtl"] .sub2 { max-width: 42ch; }
+
+/* "Read the first page": set in Amiri, a book face (Naskh), like a printed Arabic page */
+html[dir="rtl"] .page-text p, html[dir="rtl"] .page-title { font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif; }
+html[dir="rtl"] .page-text p { font-size: clamp(1.18rem, 2.4vw, 1.34rem); line-height: 2.05; }
+html[dir="rtl"] .page-title { font-weight: 700; }
+html[dir="rtl"] .page-stack::before { transform: rotate(2.2deg) translate(6px, 8px); }
+html[dir="rtl"] .page-stack::after { transform: rotate(-1.4deg) translate(-5px, 4px); }

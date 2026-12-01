@@ -454,10 +454,19 @@
   let calcIntro = () => {}; // set by the calculator (section 7)
 
   // list items come in one after another: each gets its place in the list as --i
-  $$(".q-list, .faq-list").forEach((list) => Array.from(list.children).forEach((item, i) => item.style.setProperty("--i", i)));
+  $$(".q-list, .faq-list, .author-facts").forEach((list) => Array.from(list.children).forEach((item, i) => item.style.setProperty("--i", i)));
+
+  // "Years smoke-free": whole years since the last cigarette (data-years-since), so it goes up by itself each year
+  $$("[data-years-since]").forEach((el) => {
+    const since = new Date(el.dataset.yearsSince + "T00:00:00");
+    const now = new Date();
+    let years = now.getFullYear() - since.getFullYear();
+    if (now < new Date(now.getFullYear(), since.getMonth(), since.getDate())) years -= 1;
+    if (years > 0) el.textContent = String(years);
+  });
 
   const easeOut = (k) => 1 - Math.pow(1 - k, 3);
-  const counters = $$(".story-num strong").filter((el) => /^\d+$/.test(el.textContent.trim()));
+  const counters = $$(".story-num strong, .author-facts strong").filter((el) => /^\d+$/.test(el.textContent.trim()));
   if (animate) counters.forEach((el) => {
     el.dataset.to = el.textContent.trim();
     el.style.minWidth = el.dataset.to.length + "ch"; // keep the final width, so nothing shifts while it counts

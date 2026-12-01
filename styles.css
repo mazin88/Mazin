@@ -490,6 +490,56 @@ h3 { font-family: var(--font-display); }
 .share-btns .btn-line svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .share-msg { margin-top: 14px; min-height: 1.5em; font: 700 .95rem/1.4 var(--font-display); color: var(--gold-deep); overflow-wrap: anywhere; }
 
+/* ================= READ THE FIRST PAGE ================= */
+/* The opening of the book, set like a printed page lying on two more pages */
+.page-stack { position: relative; max-width: 660px; margin-inline: auto; }
+.page-stack::before, .page-stack::after {
+  content: ""; position: absolute; inset: 0; border-radius: 6px;
+  background: #f6eddf; border: 1px solid var(--line);
+}
+.page-stack::before { transform: rotate(-2.2deg) translate(-6px, 8px); }
+.page-stack::after { transform: rotate(1.4deg) translate(5px, 4px); }
+.book-page {
+  position: relative; z-index: 1;
+  padding: clamp(32px, 6vw, 64px) clamp(22px, 6vw, 64px) clamp(26px, 4vw, 40px);
+  background: #fffcf6; border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 40px 70px -40px rgba(30, 22, 18, .55), inset 0 0 70px rgba(201, 147, 40, .08);
+}
+.page-head { text-align: center; margin-bottom: 26px; }
+.page-chapter { font: 800 .72rem/1 var(--font-display); letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
+.page-title { margin-top: 12px; font: italic 500 clamp(1.5rem, 3.4vw, 2rem)/1.2 var(--font-body); color: var(--ink); }
+.page-text p { font: 400 clamp(1.04rem, 2vw, 1.15rem)/1.8 var(--font-body); color: var(--ink); text-align: justify; hyphens: auto; }
+.page-text p + p { text-indent: 1.6em; }
+html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English only (Arabic letters must stay joined) */
+  float: left; font: 500 3.5em/.82 var(--font-body); color: var(--red); padding: .08em .1em 0 0;
+}
+.page-text .page-more { /* the next paragraph, fading out */
+  max-height: 3.6em; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 15%, transparent); mask-image: linear-gradient(#000 15%, transparent);
+}
+.page-num { margin-top: 14px; text-align: center; font: 500 .9rem/1 var(--font-body); color: var(--muted); }
+.excerpt-cta { margin-top: clamp(32px, 4vw, 46px); text-align: center; }
+.js .page-stack.reveal { transform: perspective(1400px) translateY(46px) rotateX(9deg); transform-origin: 50% 100%; transition-duration: 1.2s; }
+.js .page-stack.reveal.in { transform: none; }
+
+/* ================= ABOUT THE AUTHOR ================= */
+.author-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(28px, 6vw, 84px); align-items: center; }
+.author-text .prose { margin-top: 22px; }
+.author-facts { list-style: none; display: grid; gap: 14px; }
+.author-facts li {
+  display: flex; align-items: center; gap: 18px; padding: 18px 22px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 24px 50px -40px rgba(30, 22, 18, .55);
+}
+.author-facts strong { /* the same width on every card, so the words beside the numbers line up */
+  flex: 0 0 auto; width: 2.3ch; text-align: center;
+  font: italic 900 clamp(2.4rem, 5vw, 3.2rem)/1 var(--font-display); color: var(--red); font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.author-facts span { font: 800 .76rem/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); }
+.author-facts .fact-free { background: var(--ink); border-color: var(--ink); }
+.author-facts .fact-free strong { color: var(--red-on-dark); }
+.author-facts .fact-free span { color: var(--gold-light); }
+
 /* ================= MOTION =================
    Everything here moves only opacity and transform, which the browser animates without repainting,
    so scrolling stays smooth. Each effect plays once when it comes on screen (script.js adds .in),
@@ -535,15 +585,15 @@ h2 .red {
 .step-final.in .step-icon::after { animation: ring 2.4s ease-out 1.8s 3; }
 @keyframes ring { from { opacity: .75; transform: scale(1); } to { opacity: 0; transform: scale(1.75); } }
 
-/* Lists: questions and FAQ come in one after another (script.js gives each item its --i) */
-.js .q-list.reveal, .js .faq-list.reveal { transform: none; }
-.js .q-list.reveal li, .js .faq-list.reveal details {
+/* Lists: questions, FAQ and the author's numbers come in one after another (script.js gives each item its --i) */
+.js .q-list.reveal, .js .faq-list.reveal, .js .author-facts.reveal { transform: none; }
+.js .q-list.reveal li, .js .faq-list.reveal details, .js .author-facts.reveal li {
   opacity: 0; transform: translateX(var(--from-x, -24px));
   transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
   transition-delay: calc(var(--i, 0) * 110ms + 150ms);
 }
 .js .faq-list.reveal details { transform: translateY(18px); }
-.js .q-list.reveal.in li, .js .faq-list.reveal.in details { opacity: 1; transform: none; }
+.js .q-list.reveal.in li, .js .faq-list.reveal.in details, .js .author-facts.reveal.in li { opacity: 1; transform: none; }
 .js .q-list.reveal li::before { transform: translateY(-50%) rotate(-110deg) scale(.6); transition: transform 1s cubic-bezier(.2, 1.5, .4, 1); transition-delay: inherit; }
 .js .q-list.reveal.in li::before { transform: translateY(-50%) rotate(-24deg); }
 
@@ -569,6 +619,7 @@ h2 .red {
 @media (max-width: 900px) {
   .two-col { grid-template-columns: minmax(0, 1fr); }
   .calc { grid-template-columns: minmax(0, 1fr); }
+  .author-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
   .timeline { grid-template-columns: minmax(0, 1fr); gap: 34px; }
@@ -600,7 +651,7 @@ h2 .red {
   .fade-in, .js .reveal, .ready-line .w { opacity: 1 !important; transform: none !important; filter: none !important; }
   .ready { height: auto; }
   .ready-pin { position: relative; height: auto; padding-block: 18vh; }
-  .js .timeline::before, .js .step.reveal .step-icon, .js .q-list.reveal li, .js .faq-list.reveal details,
+  .js .timeline::before, .js .step.reveal .step-icon, .js .q-list.reveal li, .js .faq-list.reveal details, .js .author-facts.reveal li, .js .page-stack.reveal,
   .js .reveal .kicker::before, .js .reveal .kicker::after { opacity: 1 !important; transform: none !important; }
   .js .q-list.reveal li::before { transform: translateY(-50%) rotate(-24deg) !important; }
   .js .reveal h2 .red { background-size: 100% .28em !important; }
