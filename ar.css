@@ -44,11 +44,19 @@ html[dir="rtl"] .range-row output { text-align: left; }
 html[dir="rtl"] .res-val { text-align: left; }
 html[dir="rtl"] .notify input { text-align: left; }
 
-/* The timeline reads right to left, so its gold-to-red line runs that way too */
-html[dir="rtl"] .timeline::before { background: linear-gradient(270deg, var(--gold), var(--red)); }
+/* The timeline reads right to left, so its gold-to-red line runs (and draws itself) that way too */
+html[dir="rtl"] .timeline::before { background: linear-gradient(270deg, var(--gold), var(--red)); transform-origin: 100% 50%; }
+
+/* Motion runs right to left as well: the reading line burns from the right, list items slide in from the right,
+   the gold lines of the section labels draw out from the word, and the brush stroke under red words starts on the right */
+html[dir="rtl"] { --from-x: 24px; }
+html[dir="rtl"] .burnline { transform: scaleX(-1); }
+html[dir="rtl"] .reveal .kicker::before { transform-origin: 0 50%; }
+html[dir="rtl"] .reveal .kicker::after { transform-origin: 100% 50%; }
+html[dir="rtl"] h2 .red { background-position: 100% 100%; }
 
 @media (max-width: 760px) {
-  html[dir="rtl"] .timeline::before { left: auto; right: 33px; background: linear-gradient(var(--gold), var(--red)); }
+  html[dir="rtl"] .timeline::before { left: auto; right: 33px; background: linear-gradient(var(--gold), var(--red)); transform-origin: 50% 0; }
   html[dir="rtl"] .step { text-align: right; }
 }
 @media (max-width: 520px) {

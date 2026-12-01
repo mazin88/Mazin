@@ -8,6 +8,25 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* =========================================================
+     0. VISITOR STATS  (Umami Cloud, no cookies)
+        Paste the site's "Website ID" from Umami between the quotes
+        to switch the stats on. Left empty, nothing is loaded or counted.
+        Besides visits, these moments are counted (by name):
+        video-play, share-whatsapp, share-link, signup, get-book-click, switch-language.
+     ========================================================= */
+  const STATS_WEBSITE_ID = "";
+  if (STATS_WEBSITE_ID && /^https?:$/.test(location.protocol)) {
+    const s = document.createElement("script");
+    s.defer = true;
+    s.src = "https://cloud.umami.is/script.js";
+    s.dataset.websiteId = STATS_WEBSITE_ID;
+    document.head.appendChild(s);
+  }
+  function track(name) {
+    try { if (window.umami && typeof window.umami.track === "function") window.umami.track(name); } catch (e) { /* stats must never break the page */ }
+  }
+
+  /* =========================================================
      1. SLOW-MOTION SMOKE  (WebGL shader, with a 2D fallback)
      ========================================================= */
   const SMOKE_FRAG = `
@@ -299,6 +318,9 @@
   const heroContent = $("#heroContent");
   const ready = $("#ready");
   const topbar = $("#topbar");
+  const main = $("#main");
+  const burnLine = $(".burnline");
+  const burnFill = burnLine && $("i", burnLine);
 
   buildBurnCorner($("#burnCorner"));
   const smoke = (smokeCanvas && (createGLSmoke(smokeCanvas) || create2DSmoke(smokeCanvas))) || { resize() {}, draw() {} };
@@ -380,6 +402,11 @@
   function onScroll() {
     const vh = window.innerHeight;
     const y = window.scrollY || window.pageYOffset;
+    // Measure everything first, then change styles, so the browser never has to lay out the page twice
+    const sr = stage ? stage.getBoundingClientRect() : null;
+    const stageH = stage ? stage.offsetHeight : 0;
+    const mainTop = main ? main.getBoundingClientRect().top + y : 0;
+    const pageH = document.documentElement.scrollHeight;
 
     // Title drifts up and fades as you scroll
     if (heroContent && !reduceMotion) {
@@ -390,12 +417,18 @@
     }
 
     // Smoke slowly clears as the journey starts
-    if (stage) {
-      const sr = stage.getBoundingClientRect();
-      const s = clamp(-sr.top / Math.max(1, stage.offsetHeight - vh), 0, 1);
+    if (sr) {
+      const s = clamp(-sr.top / Math.max(1, stageH - vh), 0, 1);
       density = s < 0.5 ? 1 : 1 - smooth((s - 0.5) / 0.5) * 0.82;
       if (!running) render(performance.now());
       if (topbar) topbar.classList.toggle("show", sr.bottom < 80);
+    }
+
+    // The line under the top bar burns down as you read, and goes out at the end
+    if (burnFill) {
+      const p = clamp((y - mainTop) / Math.max(1, pageH - vh - mainTop), 0, 1);
+      burnFill.style.transform = `translateX(${((p - 1) * 100).toFixed(2)}%)`;
+      burnLine.classList.toggle("out", p > 0.995);
     }
   }
 
@@ -408,24 +441,60 @@
   onScroll();
 
   /* =========================================================
-     5. REVEAL ON SCROLL + THE LAST CIGARETTE
+     5. REVEAL ON SCROLL + THE LAST CIGARETTE + NUMBERS THAT COUNT UP
+        Each .reveal block gets .in once it is on screen (the CSS does the rest).
+        The recovery timeline gets .drawn, so its line draws itself.
+        The big numbers in the stories count up from zero, and the cost
+        calculator counts up to its totals the first time it appears.
      ========================================================= */
+  const animate = "IntersectionObserver" in window && !reduceMotion;
   const revealEls = $$(".reveal");
   const cig = $("#cig");
-  if ("IntersectionObserver" in window && !reduceMotion) {
+  const timeline = $(".timeline");
+  let calcIntro = () => {}; // set by the calculator (section 7)
+
+  // list items come in one after another: each gets its place in the list as --i
+  $$(".q-list, .faq-list").forEach((list) => Array.from(list.children).forEach((item, i) => item.style.setProperty("--i", i)));
+
+  const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+  const counters = $$(".story-num strong").filter((el) => /^\d+$/.test(el.textContent.trim()));
+  if (animate) counters.forEach((el) => {
+    el.dataset.to = el.textContent.trim();
+    el.style.minWidth = el.dataset.to.length + "ch"; // keep the final width, so nothing shifts while it counts
+    el.textContent = "0";
+  });
+  const countUp = (el) => {
+    const to = Number(el.dataset.to);
+    const start = performance.now();
+    const ms = 900 + Math.min(700, to * 25);
+    const tick = (now) => {
+      const k = clamp((now - start) / ms, 0, 1);
+      el.textContent = String(Math.round(to * easeOut(k)));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+
+  if (animate) {
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (!e.isIntersecting) return;
-        e.target.classList.add("in");
-        if (e.target === cig) setTimeout(() => cig.classList.add("done"), 7000);
-        io.unobserve(e.target);
+        const el = e.target;
+        io.unobserve(el);
+        if (el === timeline) { el.classList.add("drawn"); return; }
+        el.classList.add("in");
+        $$("[data-to]", el).forEach(countUp);
+        if (el.classList.contains("calc")) calcIntro();
+        if (el === cig) setTimeout(() => cig.classList.add("done"), 7000);
       });
     }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
     revealEls.forEach((el) => io.observe(el));
     if (cig) io.observe(cig);
+    if (timeline) io.observe(timeline);
   } else {
     revealEls.forEach((el) => el.classList.add("in"));
     if (cig) cig.classList.add("in", "done");
+    if (timeline) timeline.classList.add("drawn");
   }
 
   /* =========================================================
@@ -447,6 +516,7 @@
 
     const start = () => {
       if (!video.getAttribute("src")) video.src = video.dataset.src;
+      track("video-play");
       pauseOthers(player);
       video.controls = true;
       player.classList.add("playing");
@@ -499,22 +569,45 @@
         return currency.value + " " + Math.round(v).toLocaleString("en");
       }
     };
+    let shown = 1; // share of the totals on screen: below 1 only while they count up the first time
+    let introRaf = 0;
+    const results = $(".calc-results");
     const update = () => {
       const n = Number(perDay.value) || 0;
       const price = Math.max(0, Number(packPrice.value) || 0);
       const pack = Math.max(1, Number(perPack.value) || 20);
-      const daily = (n / pack) * price;
+      const daily = (n / pack) * price * shown;
       perDayOut.textContent = n;
       $("#rMonth").textContent = fmt(daily * 30.44);
       $("#rYear").textContent = fmt(daily * 365);
       $("#rTen").textContent = fmt(daily * 3652.5);
-      $("#rCigs").textContent = (n * 365).toLocaleString("en");
+      $("#rCigs").textContent = Math.round(n * 365 * shown).toLocaleString("en");
+    };
+    const endIntro = () => {
+      cancelAnimationFrame(introRaf);
+      shown = 1;
+      if (results) results.removeAttribute("aria-busy");
+    };
+    // The first time the calculator comes on screen, its totals count up from zero.
+    // aria-busy keeps screen readers from reading every step; they hear the final totals.
+    calcIntro = () => {
+      if (results) results.setAttribute("aria-busy", "true");
+      const start = performance.now();
+      const step = (now) => {
+        const k = clamp((now - start) / 1400, 0, 1);
+        shown = easeOut(k);
+        update();
+        if (k < 1) introRaf = requestAnimationFrame(step);
+        else endIntro();
+      };
+      introRaf = requestAnimationFrame(step);
     };
     currency.addEventListener("change", () => {
+      endIntro();
       packPrice.value = typicalPrice[currency.value] || packPrice.value;
       update();
     });
-    [perDay, packPrice, perPack].forEach((el) => el.addEventListener("input", update));
+    [perDay, packPrice, perPack].forEach((el) => el.addEventListener("input", () => { endIntro(); update(); }));
     update();
   }
 
@@ -528,8 +621,79 @@
   window.formspree("initForm", {
     formElement: "#notifyForm",
     formId: "mbgozngw",
-    data: { language: document.documentElement.lang }
+    data: { language: document.documentElement.lang },
+    // Formspree still shows the page's own thank-you message; with this callback the form is
+    // emptied here (Formspree only does that itself when there is no callback) and the sign-up is counted.
+    onSuccess: (context) => {
+      track("signup");
+      if (context && context.form) context.form.reset();
+    }
   });
+
+  /* =========================================================
+     9. SEND IT TO A SMOKER
+        WhatsApp opens with the message from data-share-text and this page's address.
+        The other button opens the phone's share menu, or copies the link on computers without one.
+     ========================================================= */
+  const share = $("#share");
+  if (share) {
+    const canonical = $('link[rel="canonical"]');
+    const pageUrl = /^https?:$/.test(location.protocol)
+      ? location.origin + location.pathname.replace(/index\.html$/, "")
+      : (canonical ? canonical.href : location.href);
+    const text = share.dataset.shareText || document.title;
+    const wa = $("#shareWa");
+    const more = $("#shareMore");
+    const msg = $("#shareMsg");
+    if (wa) {
+      wa.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + pageUrl);
+      wa.addEventListener("click", () => track("share-whatsapp"));
+    }
+    if (more) {
+      const label = $("span", more);
+      if (!navigator.share && label && share.dataset.copyLabel) label.textContent = share.dataset.copyLabel;
+      more.addEventListener("click", async () => {
+        track("share-link");
+        if (navigator.share) {
+          try { await navigator.share({ title: document.title, text, url: pageUrl }); } catch (e) { /* closed the menu */ }
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(pageUrl);
+          if (msg) msg.textContent = share.dataset.copied || pageUrl;
+        } catch (e) {
+          if (msg) msg.textContent = pageUrl; // copying not allowed: show the link to copy by hand
+        }
+      });
+    }
+  }
+
+  /* =========================================================
+     10. THE COVER LEANS TOWARD THE MOUSE  (computers only)
+     ========================================================= */
+  const cover3d = $(".cover-3d");
+  if (cover3d && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const area = cover3d.closest("section") || cover3d;
+    let rx = 0, ry = 0, pending = 0;
+    const apply = () => {
+      pending = 0;
+      cover3d.style.transform = `rotate(-4deg) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    };
+    area.addEventListener("pointermove", (e) => {
+      const r = cover3d.getBoundingClientRect();
+      ry = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * 1.5), -1, 1) * 10;
+      rx = -clamp((e.clientY - (r.top + r.height / 2)) / (r.height * 1.5), -1, 1) * 8;
+      if (!pending) pending = requestAnimationFrame(apply);
+    });
+    area.addEventListener("pointerleave", () => {
+      rx = ry = 0;
+      if (!pending) pending = requestAnimationFrame(apply);
+    });
+  }
+
+  // counted when stats are on: buttons that lead to the book, and switching language
+  $$('a[href="#get"]').forEach((a) => a.addEventListener("click", () => track("get-book-click")));
+  $$(".lang-link").forEach((a) => a.addEventListener("click", () => track("switch-language")));
 
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();

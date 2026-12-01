@@ -15,11 +15,13 @@ The site is in two languages. It is a plain static site (HTML, CSS and JavaScrip
 | `ar.html` | Arabic page |
 | `styles.css` | Colours, fonts and layout, shared by both pages |
 | `ar.css` | Arabic font and right-to-left changes (loaded only on `ar.html`) |
-| `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form. Works for both languages |
+| `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form, share buttons, visitor stats (off until set up). Works for both languages |
 | `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The book cover in each language. Replace these files when the final covers are ready |
 | `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, the first section after the opening (English on `index.html`, Arabic on `ar.html`). The hero's "Watch the video" button plays it |
 | `assets/journey-poster.jpg` | Still image shown before "Follow the smoke" plays (the same for both languages) |
 | `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
+| `sitemap.xml` | The list of pages for search engines, with each page's other-language version |
+| `robots.txt` | Tells search engines they may read the site (it only counts once the site has its own web address) |
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -52,13 +54,51 @@ The man from the cover smokes, the camera follows the smoke into his lungs (a da
 
 To add another video like this, copy the `journey` section in both pages, give its `figure` a new `id`, and change `data-src` and `poster`. Any `.player` with a `data-src` works without changes to `script.js`. A link with `data-play-video="<that id>"` scrolls to it and plays it.
 
-## Smooth scrolling
+## "Know someone who smokes?"
 
-The opening is built to scroll smoothly on phones. Keep it that way when changing it:
+The section after the stories has two buttons. **Send on WhatsApp** opens WhatsApp with a short ready-made message and the page's address. **Share the link** opens the phone's share menu; on a computer without one it copies the link.
+
+- The message is in the section's `data-share-text` (one per language). The page address is added by `script.js` from the address the visitor is on, so it keeps working if the site moves to its own web address.
+- The `href` written in the HTML is only a fallback for browsers without JavaScript.
+
+## Smooth scrolling and animation
+
+The site is built to scroll smoothly on phones. Keep it that way when changing it:
 
 - Animate only `opacity` and `transform` while the page scrolls. A `filter: blur()` that changes on every scroll step, or a `backdrop-filter`, makes scrolling stutter, especially on iPhones.
 - The words "Your journey starts now. Are you ready?" come in by themselves once the message is on screen (CSS transitions in `styles.css`, started by `script.js`); scrolling only decides when, not how fast.
 - The blurred glow of the burnt corner is its own layer, so its flicker never redraws the blur.
+- The other effects play once, when their part of the page comes on screen (`script.js` adds `.in`; the CSS is in the "MOTION" part of `styles.css`):
+  - the line under the top bar burns down like a cigarette as you read, and goes out at the end;
+  - the recovery timeline draws itself, step by step;
+  - the numbers in the stories and the calculator's totals count up;
+  - questions and FAQ items come in one after another;
+  - a gold brush stroke sweeps under the red words of each heading;
+  - the cover floats, a light passes over it, and on a computer it leans toward the mouse.
+- People who turn on "reduce motion" on their phone or computer see everything in place, without the movement.
+
+## Visitor stats
+
+The site can count visits, countries and a few moments (video plays, WhatsApp and link shares, sign-ups, clicks on "Get the book", language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. It is off until a Website ID is added:
+
+1. Create a free account at <https://cloud.umami.is> and add a website with the site's address.
+2. Copy its **Website ID** (it looks like `a1b2c3d4-...`; it is not a secret, it is visible in the page).
+3. In `script.js`, paste it between the quotes of `STATS_WEBSITE_ID` at the top. Nothing else changes.
+
+## Search engines
+
+Both pages tell Google about each other (`hreflang`), give the book's details in a form Google reads (`application/ld+json`), and point to their own address (`canonical`). These addresses are written in full (`https://mazin88.github.io/Mazin/...`) in `index.html`, `ar.html`, `sitemap.xml` and `robots.txt`. If the site moves to its own web address, replace that start of the address in those four files.
+
+To get the site into Google faster, add it to [Google Search Console](https://search.google.com/search-console) as a "URL prefix" property with the site's address, verify it with the "HTML tag" method (the tag goes in the `<head>` of both pages), then submit `sitemap.xml` under **Sitemaps**.
+
+## Own web address
+
+The site can have its own address (for example `thelastcigarettebook.com`) and still be hosted free on GitHub Pages:
+
+1. Buy the address from any domain seller.
+2. In the seller's DNS settings, add four `A` records for the bare address (`@`) pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and a `CNAME` record for `www` pointing to `mazin88.github.io`.
+3. In the repository's **Settings → Pages**, type the address under **Custom domain**, save, and turn on **Enforce HTTPS** once it is offered (it can take up to a day).
+4. Replace `https://mazin88.github.io/Mazin/` with the new address in the four files listed under "Search engines". The old address then forwards to the new one by itself.
 
 ## Before release
 
