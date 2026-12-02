@@ -64,10 +64,14 @@ To add another video like this, copy the `journey` section in both pages, give i
 
 ## "Know someone who smokes?"
 
-The section after the stories has two buttons. **Send on WhatsApp** opens WhatsApp with a short ready-made message and the page's address. **Share the link** opens the phone's share menu; on a computer without one it copies the link.
+The section after "About the author" (just before the FAQ) has two buttons. **Send on WhatsApp** opens WhatsApp with a short ready-made message and the page's address. **Share the link** opens the phone's share menu; on a computer without one it copies the link.
 
 - The message is in the section's `data-share-text` (one per language). The page address is added by `script.js` from the address the visitor is on, so it keeps working if the site moves to its own web address.
 - The `href` written in the HTML is only a fallback for browsers without JavaScript.
+
+## Telegram community
+
+The "Join the community" card (just before the FAQ) and a link in the footer lead to the book's Telegram channel, through its invite link `https://t.me/+oAhWxCDWjJo4YzA0`. The link appears twice in each page. If the invite link is reset in Telegram, or the channel gets a public `t.me/name` address, replace it in both places in `index.html` and `ar.html`.
 
 ## Smooth scrolling and animation
 
@@ -87,7 +91,7 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
 
 ## Visitor stats
 
-The site can count visits, countries and a few moments (video plays, WhatsApp and link shares, sign-ups, clicks on "Get the book", language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. It is off until a Website ID is added:
+The site can count visits, countries and a few moments (video plays, WhatsApp and link shares, taps on the Telegram link, sign-ups, clicks on "Get the book", language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. It is off until a Website ID is added:
 
 1. Create a free account at <https://cloud.umami.is> and add a website with the site's address.
 2. Copy its **Website ID** (it looks like `a1b2c3d4-...`; it is not a secret, it is visible in the page).

@@ -12,7 +12,7 @@
         Paste the site's "Website ID" from Umami between the quotes
         to switch the stats on. Left empty, nothing is loaded or counted.
         Besides visits, these moments are counted (by name):
-        video-play, share-whatsapp, share-link, signup, get-book-click, switch-language.
+        video-play, share-whatsapp, share-link, join-telegram, signup, get-book-click, switch-language.
      ========================================================= */
   const STATS_WEBSITE_ID = "";
   if (STATS_WEBSITE_ID && /^https?:$/.test(location.protocol)) {
@@ -700,8 +700,9 @@
     });
   }
 
-  // counted when stats are on: buttons that lead to the book, and switching language
+  // counted when stats are on: buttons that lead to the book, the Telegram community, and switching language
   $$('a[href="#get"]').forEach((a) => a.addEventListener("click", () => track("get-book-click")));
+  $$('a[href^="https://t.me/"]').forEach((a) => a.addEventListener("click", () => track("join-telegram")));
   $$(".lang-link").forEach((a) => a.addEventListener("click", () => track("switch-language")));
 
   const year = $("#year");

@@ -490,6 +490,25 @@ h3 { font-family: var(--font-display); }
 .share-btns .btn-line svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .share-msg { margin-top: 14px; min-height: 1.5em; font: 700 .95rem/1.4 var(--font-display); color: var(--gold-deep); overflow-wrap: anywhere; }
 
+/* ================= JOIN THE COMMUNITY (Telegram) ================= */
+.community-card {
+  max-width: 760px; margin-inline: auto;
+  padding: clamp(30px, 5vw, 56px) clamp(20px, 5vw, 56px);
+  background: var(--ink); color: var(--paper); border-radius: 28px;
+  box-shadow: 0 40px 70px -40px rgba(30, 22, 18, .7);
+}
+.community-card .kicker { color: var(--gold-light); }
+.community-card h2 { color: var(--paper); }
+.community-card h2 .red { color: var(--red-on-dark); }
+.community-card .sec-lead { max-width: 46ch; margin-inline: auto; color: rgba(251, 244, 234, .82); }
+.btn-tg { margin-top: 28px; background: #15719c; color: #fff; box-shadow: 0 12px 26px -10px rgba(34, 158, 217, .55); } /* Telegram blue, dark enough for white text */
+.btn-tg:hover { background: #105a7c; }
+.btn-tg svg { width: 1.25em; height: 1.25em; }
+.community-note { margin-top: 14px; font: 700 .85rem/1.4 var(--font-display); color: rgba(251, 244, 234, .55); }
+.footer-tg a { display: inline-flex; align-items: center; gap: .45em; color: rgba(251, 244, 234, .9); font: 700 .95rem/1.4 var(--font-display); text-decoration: underline; text-underline-offset: 4px; }
+.footer-tg a:hover { color: #fff; }
+.footer-tg svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+
 /* ================= READ THE FIRST PAGE ================= */
 /* The opening of the book, set like a printed page lying on two more pages */
 .page-stack { position: relative; max-width: 660px; margin-inline: auto; }
@@ -499,6 +518,13 @@ h3 { font-family: var(--font-display); }
 }
 .page-stack::before { transform: rotate(-2.2deg) translate(-6px, 8px); }
 .page-stack::after { transform: rotate(1.4deg) translate(5px, 4px); }
+/* The page is tall, so even a small tilt pushes the corners of the pages under it sideways:
+   on phones they tilt less, and the section trims anything that would still poke past the screen edge */
+.excerpt { overflow-x: clip; }
+@media (max-width: 760px) {
+  .page-stack::before { transform: rotate(-.7deg) translate(-3px, 7px); }
+  .page-stack::after { transform: rotate(.5deg) translate(3px, 4px); }
+}
 .book-page {
   position: relative; z-index: 1;
   padding: clamp(32px, 6vw, 64px) clamp(22px, 6vw, 64px) clamp(26px, 4vw, 40px);
@@ -640,6 +666,7 @@ h2 .red {
   .field-row { grid-template-columns: minmax(0, 1fr); }
   .notify { flex-direction: column; }
   .share-btns { flex-direction: column; align-items: stretch; width: min(340px, 100%); margin-inline: auto; }
+  .btn-tg { width: min(340px, 100%); }
   .brand { font-size: .9rem; }
   .faq-list details p { padding-right: 0; }
   .burn-hole { left: 4%; top: 70%; }
