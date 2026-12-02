@@ -14,7 +14,7 @@
         Besides visits, these moments are counted (by name):
         video-play, share-whatsapp, share-link, join-telegram, signup, get-book-click, switch-language.
      ========================================================= */
-  const STATS_WEBSITE_ID = "";
+  const STATS_WEBSITE_ID = "a7cb5ea3-334a-40bd-b715-496cd27fce0c";
   if (STATS_WEBSITE_ID && /^https?:$/.test(location.protocol)) {
     const s = document.createElement("script");
     s.defer = true;
@@ -581,12 +581,23 @@
     let shown = 1; // share of the totals on screen: below 1 only while they count up the first time
     let introRaf = 0;
     const results = $(".calc-results");
+    // The slider's wrapper gets --p (0 to 1): the track fills up to the handle and the pulsing ring follows it.
+    // The ring stops once the visitor has moved the slider (.moved).
+    const rangeWrap = perDay.closest(".range-wrap");
+    const lo = Number(perDay.min) || 0;
+    const hi = Number(perDay.max) || 100;
+    if (rangeWrap) {
+      const moved = () => rangeWrap.classList.add("moved");
+      perDay.addEventListener("input", moved);
+      perDay.addEventListener("pointerdown", moved);
+    }
     const update = () => {
       const n = Number(perDay.value) || 0;
       const price = Math.max(0, Number(packPrice.value) || 0);
       const pack = Math.max(1, Number(perPack.value) || 20);
       const daily = (n / pack) * price * shown;
       perDayOut.textContent = n;
+      if (rangeWrap) rangeWrap.style.setProperty("--p", clamp((n - lo) / Math.max(1, hi - lo), 0, 1).toFixed(4));
       $("#rMonth").textContent = fmt(daily * 30.44);
       $("#rYear").textContent = fmt(daily * 365);
       $("#rTen").textContent = fmt(daily * 3652.5);

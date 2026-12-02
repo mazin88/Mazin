@@ -75,6 +75,7 @@
     </div>
 
     <header class="hero">
+      <a class="lang-link lang-corner fade-in" style="--d:2.2s" href="index.html" lang="en" hreflang="en">English</a>
       <div class="hero-content" id="heroContent">
         <p class="eyebrow fade-in" style="--d:.3s">كتاب عن التحرر من الإدمان</p>
         <h1 class="title fade-in" style="--d:.7s">
@@ -94,11 +95,7 @@
           </a>
           <a href="#get" class="btn btn-line">احصل على الكتاب</a>
         </div>
-        <a class="lang-link fade-in" style="--d:2.2s" href="index.html" lang="en" hreflang="en">English</a>
       </div>
-      <a href="#ready" class="scroll-cue fade-in" style="--d:2.6s" aria-label="مرّر للأسفل">
-        <span>مرّر</span><i></i>
-      </a>
     </header>
 
     <section class="ready" id="ready" aria-label="رحلتك تبدأ الآن">
@@ -234,7 +231,7 @@
             <p class="story-num"><strong>13</strong><span>عامًا من التدخين</span></p>
             <p class="story-who">الكاتب</p>
             <h3>ثم سيجارة أخيرة.</h3>
-            <p>بدأت في التاسعة عشرة، وحاولت الإقلاع مرات كثيرة. في مارس 2020 دخّنت آخر سيجارة، ولم أشعل سيجارة أخرى منذ ذلك اليوم.</p>
+            <p>بدأت في التاسعة عشرة، وحاولت الإقلاع مرات كثيرة، إلى أن دخّنت آخر سيجارة، ولم أشعل سيجارة أخرى منذ ذلك اليوم.</p>
           </li>
           <li class="story reveal">
             <p class="story-num"><strong>17</strong><span>عامًا من التدخين</span></p>
@@ -272,7 +269,7 @@
             <div class="field">
               <label for="perDay">عدد السجائر يوميًا</label>
               <div class="range-row">
-                <input type="range" id="perDay" min="1" max="60" value="20">
+                <span class="range-wrap"><input type="range" id="perDay" min="1" max="60" value="20"></span>
                 <output id="perDayOut" for="perDay">20</output>
               </div>
             </div>
@@ -364,16 +361,16 @@
     </section>
 
     <!-- ============ عن الكاتب ============
-         الرقم الأخير يحسب السنوات منذ آخر سيجارة (مارس 2020) تلقائيًا (script.js). -->
+         بلا اسم وبلا سنة عن قصد. الرقم الأخير يحسب السنوات منذ آخر سيجارة تلقائيًا،
+         من التاريخ الموجود في data-years-since (script.js). -->
     <section class="band author" id="author" aria-labelledby="author-title">
       <div class="wrap author-grid">
         <div class="author-text reveal">
-          <p class="kicker">عن الكاتب</p>
-          <h2 id="author-title"><span class="red">مازن</span></h2>
+          <h2 id="author-title">عن <span class="red">الكاتب</span></h2>
           <div class="prose">
             <p>كنت في التاسعة عشرة عندما عرض عليّ صديق سيجارة لأول مرة. رفضت، ثم رفضت، حتى جاء يوم قلت فيه «نعم». وتحولت تلك «النعم» إلى ما يقارب علبة كاملة يوميًا، طوال ثلاثة عشر عامًا.</p>
             <p>حاولت الإقلاع مرات عديدة، وفي كل مرة كان الخوف من الأعراض الانسحابية يعيدني: سيجارة واحدة فقط، ثم أحاول مرة أخرى.</p>
-            <p>في مارس 2020 دخّنت آخر سيجارة في حياتي. وكتبت هذا الكتاب لأشاركك ما غيّر كل شيء بالنسبة لي: أن أفهم ذلك الصوت الذي يهمس في أذني «حان وقت التدخين»، وأن أعرف ماذا أفعل عندما أسمعه.</p>
+            <p>إلى أن جاء يوم دخّنت فيه آخر سيجارة في حياتي. وكتبت هذا الكتاب لأشاركك ما غيّر كل شيء بالنسبة لي: أن أفهم ذلك الصوت الذي يهمس في أذني «حان وقت التدخين»، وأن أعرف ماذا أفعل عندما أسمعه.</p>
           </div>
         </div>
         <ul class="author-facts reveal">
@@ -381,6 +378,23 @@
           <li><strong>13</strong><span>عامًا من التدخين، نحو علبة يوميًا</span></li>
           <li class="fact-free"><strong data-years-since="2020-03-31">6</strong><span>سنوات بلا تدخين، والعدّ مستمر</span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ انضم إلى المجتمع (تيليجرام) ============
+         رابط الدعوة موجود أيضًا في أسفل الصفحة. إذا تغيّر في تيليجرام، غيّره في المكانين. -->
+    <section class="band community" id="community" aria-labelledby="community-title">
+      <div class="wrap">
+        <div class="community-card center reveal">
+          <p class="kicker">انضم إلى المجتمع</p>
+          <h2 id="community-title">لست <span class="red">وحدك</span> في هذه الرحلة</h2>
+          <p class="sec-lead">انضم إلى عائلة السيجارة الأخيرة، وشارك تجربتك مع الآخرين.</p>
+          <a class="btn btn-tg" href="https://t.me/+oAhWxCDWjJo4YzA0" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>
+            انضم عبر تيليجرام
+          </a>
+          <p class="community-note">الانضمام مجاني.</p>
+        </div>
       </div>
     </section>
 
@@ -406,23 +420,6 @@
             </button>
           </div>
           <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ انضم إلى المجتمع (تيليجرام) ============
-         رابط الدعوة موجود أيضًا في أسفل الصفحة. إذا تغيّر في تيليجرام، غيّره في المكانين. -->
-    <section class="band community" id="community" aria-labelledby="community-title">
-      <div class="wrap">
-        <div class="community-card center reveal">
-          <p class="kicker">انضم إلى المجتمع</p>
-          <h2 id="community-title">لست <span class="red">وحدك</span> في هذه الرحلة</h2>
-          <p class="sec-lead">انضم إلى عائلة السيجارة الأخيرة، وشارك تجربتك مع الآخرين.</p>
-          <a class="btn btn-tg" href="https://t.me/+oAhWxCDWjJo4YzA0" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>
-            انضم عبر تيليجرام
-          </a>
-          <p class="community-note">الانضمام مجاني.</p>
         </div>
       </div>
     </section>
