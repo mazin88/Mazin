@@ -74,6 +74,7 @@
     </div>
 
     <header class="hero">
+      <a class="lang-link lang-corner fade-in" style="--d:2.2s" href="ar.html" lang="ar" hreflang="ar">العربية</a>
       <div class="hero-content" id="heroContent">
         <p class="eyebrow fade-in" style="--d:.3s">A book about breaking free</p>
         <h1 class="title fade-in" style="--d:.7s">
@@ -93,11 +94,7 @@
           </a>
           <a href="#get" class="btn btn-line">Get the book</a>
         </div>
-        <a class="lang-link fade-in" style="--d:2.2s" href="ar.html" lang="ar" hreflang="ar">العربية</a>
       </div>
-      <a href="#ready" class="scroll-cue fade-in" style="--d:2.6s" aria-label="Scroll down">
-        <span>Scroll</span><i></i>
-      </a>
     </header>
 
     <section class="ready" id="ready" aria-label="Your journey starts now">
@@ -227,7 +224,7 @@
             <p class="story-num"><strong>13</strong><span>years of smoking</span></p>
             <p class="story-who">The author</p>
             <h3>Then one last cigarette.</h3>
-            <p>I started at nineteen and tried to quit many times. In March 2020 I smoked my last cigarette, and I have not lit another one since.</p>
+            <p>I started at nineteen and tried to quit many times. Then one day I smoked my last cigarette, and I have not lit another one since.</p>
           </li>
           <li class="story reveal">
             <p class="story-num"><strong>17</strong><span>years a smoker</span></p>
@@ -265,7 +262,7 @@
             <div class="field">
               <label for="perDay">Cigarettes a day</label>
               <div class="range-row">
-                <input type="range" id="perDay" min="1" max="60" value="20">
+                <span class="range-wrap"><input type="range" id="perDay" min="1" max="60" value="20"></span>
                 <output id="perDayOut" for="perDay">20</output>
               </div>
             </div>
@@ -357,16 +354,16 @@
     </section>
 
     <!-- ============ ABOUT THE AUTHOR ============
-         The last number counts the years since the last cigarette (March 2020) by itself (script.js). -->
+         No name and no year on purpose. The last number counts the years since the last cigarette
+         by itself, from the date in data-years-since (script.js). -->
     <section class="band author" id="author" aria-labelledby="author-title">
       <div class="wrap author-grid">
         <div class="author-text reveal">
-          <p class="kicker">About the author</p>
-          <h2 id="author-title"><span class="red">Mazin</span></h2>
+          <h2 id="author-title">About <span class="red">the author</span></h2>
           <div class="prose">
             <p>I was nineteen when a friend first offered me a cigarette. I said no, and no again, until one day I said yes. That yes became about a pack a day, for thirteen years.</p>
             <p>I tried to quit many times. Each time, the fear of withdrawal brought me back: just one more cigarette, and I would try again.</p>
-            <p>In March 2020 I smoked my last cigarette. I wrote this book to share what changed everything for me: understanding the voice that whispers “time for a cigarette”, and knowing what to do when I hear it.</p>
+            <p>Then one day I smoked my last cigarette. I wrote this book to share what changed everything for me: understanding the voice that whispers “time for a cigarette”, and knowing what to do when I hear it.</p>
           </div>
         </div>
         <ul class="author-facts reveal">
@@ -374,6 +371,23 @@
           <li><strong>13</strong><span>Years of smoking, about a pack a day</span></li>
           <li class="fact-free"><strong data-years-since="2020-03-31">6</strong><span>Years smoke-free, and counting</span></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ JOIN THE COMMUNITY (Telegram) ============
+         The invite link is also in the footer. If it changes in Telegram, replace it in both places. -->
+    <section class="band community" id="community" aria-labelledby="community-title">
+      <div class="wrap">
+        <div class="community-card center reveal">
+          <p class="kicker">Join the community</p>
+          <h2 id="community-title">You're not <span class="red">alone in this</span></h2>
+          <p class="sec-lead">Join The Last Cigarette family, and share your experience with others.</p>
+          <a class="btn btn-tg" href="https://t.me/+oAhWxCDWjJo4YzA0" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>
+            Join on Telegram
+          </a>
+          <p class="community-note">Free to join.</p>
+        </div>
       </div>
     </section>
 
@@ -399,23 +413,6 @@
             </button>
           </div>
           <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ JOIN THE COMMUNITY (Telegram) ============
-         The invite link is also in the footer. If it changes in Telegram, replace it in both places. -->
-    <section class="band community" id="community" aria-labelledby="community-title">
-      <div class="wrap">
-        <div class="community-card center reveal">
-          <p class="kicker">Join the community</p>
-          <h2 id="community-title">You're not <span class="red">alone in this</span></h2>
-          <p class="sec-lead">Join The Last Cigarette family, and share your experience with others.</p>
-          <a class="btn btn-tg" href="https://t.me/+oAhWxCDWjJo4YzA0" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>
-            Join on Telegram
-          </a>
-          <p class="community-note">Free to join.</p>
         </div>
       </div>
     </section>

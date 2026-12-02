@@ -7,6 +7,8 @@ The site is in two languages. It is a plain static site (HTML, CSS and JavaScrip
 - **English:** `index.html`
 - **Arabic (right to left):** `ar.html`
 
+Each page links to the other from a small button in the top corner of the opening screen (top right in English, top left in Arabic) and from the footer.
+
 ## Files
 
 | File | What it is |
@@ -60,18 +62,18 @@ To add another video like this, copy the `journey` section in both pages, give i
 ## "Read the first page" and "About the author"
 
 - **Read the first page** shows the opening of the book's introduction, set like a printed page (the Arabic page uses the Amiri book font). It ends with the start of the next paragraph fading out and a "keep reading" button that leads to the sign-up. If the opening of the book changes, update the text in both pages (section `first-page`).
-- **About the author** is told in the author's own words, from chapter 1. The last number, years smoke-free, is worked out by `script.js` from the date in `data-years-since` (the end of March 2020), so it goes up by itself every year.
+- **About the author** is told in the author's own words, from chapter 1. On purpose, it shows no name (the heading is just "About the author") and gives no year for the last cigarette. The last number, years smoke-free, is worked out by `script.js` from the date in `data-years-since`, so it goes up by itself every year.
 
 ## "Know someone who smokes?"
 
-The section after "About the author" (just before the FAQ) has two buttons. **Send on WhatsApp** opens WhatsApp with a short ready-made message and the page's address. **Share the link** opens the phone's share menu; on a computer without one it copies the link.
+The section after the Telegram card (just before the FAQ) has two buttons. **Send on WhatsApp** opens WhatsApp with a short ready-made message and the page's address. **Share the link** opens the phone's share menu; on a computer without one it copies the link.
 
 - The message is in the section's `data-share-text` (one per language). The page address is added by `script.js` from the address the visitor is on, so it keeps working if the site moves to its own web address.
 - The `href` written in the HTML is only a fallback for browsers without JavaScript.
 
 ## Telegram community
 
-The "Join the community" card (just before the FAQ) and a link in the footer lead to the book's Telegram channel, through its invite link `https://t.me/+oAhWxCDWjJo4YzA0`. The link appears twice in each page. If the invite link is reset in Telegram, or the channel gets a public `t.me/name` address, replace it in both places in `index.html` and `ar.html`.
+The "Join the community" card (right after "About the author", before "Know someone who smokes?") and a link in the footer lead to the book's Telegram channel, through its invite link `https://t.me/+oAhWxCDWjJo4YzA0`. The link appears twice in each page. If the invite link is reset in Telegram, or the channel gets a public `t.me/name` address, replace it in both places in `index.html` and `ar.html`.
 
 ## Smooth scrolling and animation
 
@@ -84,6 +86,7 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - the line under the top bar burns down like a cigarette as you read, and goes out at the end;
   - the recovery timeline draws itself, step by step;
   - the numbers in the stories and the calculator's totals count up;
+  - the calculator's slider has a big round red handle, and a red ring pulses out from it until the visitor first moves it;
   - questions and FAQ items come in one after another;
   - a gold brush stroke sweeps under the red words of each heading;
   - the cover floats, a light passes over it, and on a computer it leans toward the mouse.

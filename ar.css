@@ -41,6 +41,10 @@ html[dir="rtl"] .faq-list details p { padding: 0 0 24px 52px; }
 html[dir="rtl"] .money select { border-radius: 0 12px 12px 0; border-right-width: 1px; border-left-width: 2px; }
 html[dir="rtl"] .money input { border-radius: 12px 0 0 12px !important; border-left-width: 1px !important; border-right-width: 2px !important; }
 html[dir="rtl"] .range-row output { text-align: left; }
+/* The slider runs right to left, so its red fill starts on the right */
+html[dir="rtl"] .range-wrap input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--red) calc(22px + (100% - 44px) * var(--p)), rgba(30, 22, 18, .14) 0);
+}
 html[dir="rtl"] .res-val { text-align: left; }
 html[dir="rtl"] .notify input { text-align: left; }
 
