@@ -258,6 +258,22 @@ h3 { font-family: var(--font-display); }
 .player.playing .play { opacity: 0; pointer-events: none; }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(215, 20, 27, .55); } 70%, 100% { box-shadow: 0 0 0 22px rgba(215, 20, 27, 0); } }
 
+/* A hand-drawn arrow pointing at the video: beside it on wider screens, above it on phones.
+   It draws itself once when the video comes on screen, then nudges calmly toward it (transform only),
+   and fades away once the video plays. --pw is the video's width, the same formula as .player.tall. */
+.player-wrap { position: relative; --pw: min(440px, 100%, calc(80svh * 9 / 16)); }
+.video-arrow {
+  position: absolute; top: 34%; inset-inline-end: calc(50% + var(--pw) / 2 + 14px);
+  width: clamp(104px, 11vw, 150px); pointer-events: none; transition: opacity .5s ease;
+}
+.video-arrow svg { display: block; width: 100%; height: auto; overflow: visible; animation: nudge 2.8s ease-in-out infinite; }
+.video-arrow path { fill: none; stroke: var(--red); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes nudge { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(7px, 8px); } }
+.js .player-wrap.reveal .video-arrow path { stroke-dasharray: 220; stroke-dashoffset: 220; transition: stroke-dashoffset 1.3s cubic-bezier(.6, 0, .2, 1) .6s; }
+.js .player-wrap.reveal .video-arrow .va-head { transition-duration: .5s; transition-delay: 1.8s; }
+.js .player-wrap.reveal.in .video-arrow path { stroke-dashoffset: 0; }
+.player-wrap:has(.player.playing) .video-arrow { opacity: 0; }
+
 /* ================= NOT ANOTHER QUIT PLAN ================= */
 .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 84px); align-items: start; }
 .prose { display: grid; gap: 1.1rem; }
@@ -648,6 +664,7 @@ h2 .red {
   .author-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
+  .video-arrow { position: relative; inset: auto; display: block; width: 96px; margin: -16px auto 12px; transform: rotate(37deg); }
   .timeline { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .story-list { grid-template-columns: minmax(0, 1fr); }
   .timeline::before { top: 12px; bottom: 12px; left: 33px; right: auto; width: 3px; height: auto; background: linear-gradient(var(--gold), var(--red)); }
@@ -683,6 +700,8 @@ h2 .red {
   .js .q-list.reveal li::before { transform: translateY(-50%) rotate(-24deg) !important; }
   .js .reveal h2 .red { background-size: 100% .28em !important; }
   .btn-shine::after, .sheen, .step-final .step-icon::after, .burnline i::after { display: none; }
+  .video-arrow svg { animation: none; }
+  .js .player-wrap.reveal .video-arrow path { stroke-dashoffset: 0 !important; }
   .js .get-cover-wrap.reveal.in { animation: none; }
 }
 

@@ -87,6 +87,7 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - questions and FAQ items come in one after another;
   - a gold brush stroke sweeps under the red words of each heading;
   - the cover floats, a light passes over it, and on a computer it leans toward the mouse.
+  - a hand-drawn red arrow points at the video ("20 seconds that could change your life"): it draws itself once, nudges gently toward the video, and fades away when the video plays. It sits beside the video on wider screens and above it on phones.
 - People who turn on "reduce motion" on their phone or computer see everything in place, without the movement.
 
 ## Visitor stats

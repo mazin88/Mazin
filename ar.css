@@ -54,6 +54,10 @@ html[dir="rtl"] .burnline { transform: scaleX(-1); }
 html[dir="rtl"] .reveal .kicker::before { transform-origin: 0 50%; }
 html[dir="rtl"] .reveal .kicker::after { transform-origin: 100% 50%; }
 html[dir="rtl"] h2 .red { background-position: 100% 100%; }
+html[dir="rtl"] .video-arrow { transform: scaleX(-1); } /* the arrow sits on the video's right and points left */
+@media (max-width: 760px) {
+  html[dir="rtl"] .video-arrow { transform: scaleX(-1) rotate(37deg); }
+}
 
 @media (max-width: 760px) {
   html[dir="rtl"] .timeline::before { left: auto; right: 33px; background: linear-gradient(var(--gold), var(--red)); transform-origin: 50% 0; }
