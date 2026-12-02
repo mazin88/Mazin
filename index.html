@@ -115,7 +115,7 @@
           <h2 id="journey-title">20 seconds that could <span class="red">change your life</span></h2>
           <p class="sec-lead">A short journey inside a smoker's lungs. Turn the sound on.</p>
         </header>
-        <!-- A hand-drawn arrow points at the video: it draws itself once, then nudges gently toward it -->
+        <!-- A hand-drawn arrow points at the video: it fades in, then nudges gently toward it -->
         <div class="player-wrap reveal">
           <span class="video-arrow" aria-hidden="true">
             <svg viewBox="0 0 160 90"><path class="va-line" d="M8 14C48 6 98 18 128 58"/><path class="va-head" d="M110 55 130 61 127 41"/></svg>
@@ -201,19 +201,21 @@
       </div>
     </section>
 
-    <!-- ============ THE LAST CIGARETTE ============ -->
-    <section class="band last" aria-label="The last cigarette">
-      <div class="wrap center">
-        <div class="cig" id="cig" aria-hidden="true">
-          <div class="cig-body">
-            <div class="cig-filter"></div>
-            <div class="cig-ember"></div>
-            <div class="cig-wisp"><i></i><i></i><i></i></div>
-          </div>
+    <!-- ============ THE LAST CIGARETTE SNAPS ============
+         This part holds still while you scroll, and the scrolling breaks the cigarette (script.js, "snap"). -->
+    <section class="band last snap-scene" id="snapScene" aria-labelledby="snap-title">
+      <div class="snap-pin">
+        <div class="snap" aria-hidden="true">
+          <span class="snap-shadow"></span>
+          <div class="snap-half snap-l"><div class="snap-paper"></div><div class="cig-filter"></div></div>
+          <div class="snap-half snap-r"><div class="snap-paper"></div><div class="cig-ash"></div><div class="cig-ember"></div></div>
+          <div class="cig-wisp"><i></i><i></i><i></i></div>
+          <div class="snap-crumbs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
-        <blockquote class="quote reveal">
-          <p>Many have tried it. The <span class="red">last cigarette</span> was put out, and never lit again.</p>
-        </blockquote>
+        <h2 class="snap-lines" id="snap-title">
+          <span class="snap-line">A cigarette feels good for a moment.</span>
+          <span class="snap-line red">Quitting feels good for a lifetime.</span>
+        </h2>
       </div>
     </section>
 

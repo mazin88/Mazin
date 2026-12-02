@@ -90,7 +90,8 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - questions and FAQ items come in one after another;
   - a gold brush stroke sweeps under the red words of each heading;
   - the cover floats, a light passes over it, and on a computer it leans toward the mouse.
-  - a hand-drawn red arrow points at the video ("20 seconds that could change your life"): it draws itself once, nudges gently toward the video, and fades away when the video plays. It sits beside the video on wider screens and above it on phones.
+  - a hand-drawn red arrow points at the video ("20 seconds that could change your life"): it fades in, nudges gently toward the video, and fades away when the video plays. It sits beside the video on wider screens and above it on phones.
+  - the last cigarette snaps as you scroll: its section holds still while the cigarette bends, breaks in two, drops its tobacco crumbs and goes out, as "A cigarette feels good for a moment." and then "Quitting feels good for a lifetime." come in (Arabic: «السيجارة تريحك لحظة.» / «وتركها يريحك العمر كله.»). The scroll position drives it (`drawSnap` in `script.js`), writing only transform and opacity.
 - People who turn on "reduce motion" on their phone or computer see everything in place, without the movement.
 
 ## Visitor stats

@@ -399,6 +399,43 @@
     }
   }
 
+  // THE LAST CIGARETTE SNAPS: the scroll position inside its section (0 to 1) decides how far the break has gone.
+  // The section is tall and its middle holds still (CSS), so the cigarette breaks while you scroll past it.
+  const snapScene = $("#snapScene");
+  const snap = snapScene && {
+    l: $(".snap-l", snapScene), r: $(".snap-r", snapScene),
+    ember: $(".cig-ember", snapScene), wisp: $(".cig-wisp", snapScene), shadow: $(".snap-shadow", snapScene),
+    crumbs: $$(".snap-crumbs i", snapScene), lines: $$(".snap-line", snapScene)
+  };
+  const part = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+  function drawSnap(p) {
+    const bend = smooth(part(p, 0.26, 0.44));   // the cigarette bends...
+    const crack = part(p, 0.44, 0.48);          // ...snaps...
+    const fall = smooth(part(p, 0.48, 0.86));   // ...and the two halves fall apart
+    const rot = bend * 4 + crack * 8 + fall * 12;  // the ends rise into a V, away from the sentences below
+    const gap = crack * 12 + fall * 24;
+    const drop = fall * 12;
+    snap.l.style.transform = `translate(${(-gap / 2).toFixed(1)}px, ${drop.toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
+    snap.r.style.transform = `translate(${(gap / 2).toFixed(1)}px, ${drop.toFixed(1)}px) rotate(${(-rot).toFixed(2)}deg)`;
+    const out = smooth(part(p, 0.44, 0.62));    // the ember goes out and the smoke stops
+    snap.ember.style.opacity = (1 - out).toFixed(3);
+    snap.wisp.style.opacity = (1 - out).toFixed(3);
+    snap.shadow.style.opacity = (1 - fall * 0.7).toFixed(3);
+    const n = snap.crumbs.length;
+    snap.crumbs.forEach((c, i) => {             // tobacco crumbs drop from the break
+      const k = part(p, 0.45 + i * 0.012, 0.9);
+      c.style.opacity = k > 0 && k < 1 ? (1 - k * k).toFixed(3) : "0";
+      c.style.transform = `translate(${((i - (n - 1) / 2) * 8 * k).toFixed(1)}px, ${(k * (40 + i * 7)).toFixed(1)}px)`;
+    });
+    [smooth(part(p, 0.02, 0.18)), smooth(part(p, 0.5, 0.68))].forEach((v, i) => {
+      const line = snap.lines[i];
+      if (!line) return;
+      line.style.opacity = v.toFixed(3);
+      line.style.transform = `translateY(${((1 - v) * 24).toFixed(1)}px)`;
+    });
+  }
+  if (snap && reduceMotion) drawSnap(0.95); // "reduce motion": already broken, both sentences shown
+
   function onScroll() {
     const vh = window.innerHeight;
     const y = window.scrollY || window.pageYOffset;
@@ -407,6 +444,7 @@
     const stageH = stage ? stage.offsetHeight : 0;
     const mainTop = main ? main.getBoundingClientRect().top + y : 0;
     const pageH = document.documentElement.scrollHeight;
+    const snapRect = snap && !reduceMotion ? snapScene.getBoundingClientRect() : null;
 
     // Title drifts up and fades as you scroll
     if (heroContent && !reduceMotion) {
@@ -422,6 +460,11 @@
       density = s < 0.5 ? 1 : 1 - smooth((s - 0.5) / 0.5) * 0.82;
       if (!running) render(performance.now());
       if (topbar) topbar.classList.toggle("show", sr.bottom < 80);
+    }
+
+    // The last cigarette breaks while its section scrolls by (from when its top is a third of the way up the screen)
+    if (snapRect && snapRect.top < vh && snapRect.bottom > 0) {
+      drawSnap(clamp((vh * 0.35 - snapRect.top) / Math.max(1, snapRect.height - vh * 0.65), 0, 1));
     }
 
     // The line under the top bar burns down as you read, and goes out at the end
@@ -441,7 +484,7 @@
   onScroll();
 
   /* =========================================================
-     5. REVEAL ON SCROLL + THE LAST CIGARETTE + NUMBERS THAT COUNT UP
+     5. REVEAL ON SCROLL + NUMBERS THAT COUNT UP
         Each .reveal block gets .in once it is on screen (the CSS does the rest).
         The recovery timeline gets .drawn, so its line draws itself.
         The big numbers in the stories count up from zero, and the cost
@@ -449,7 +492,6 @@
      ========================================================= */
   const animate = "IntersectionObserver" in window && !reduceMotion;
   const revealEls = $$(".reveal");
-  const cig = $("#cig");
   const timeline = $(".timeline");
   let calcIntro = () => {}; // set by the calculator (section 7)
 
@@ -494,15 +536,12 @@
         el.classList.add("in");
         $$("[data-to]", el).forEach(countUp);
         if (el.classList.contains("calc")) calcIntro();
-        if (el === cig) setTimeout(() => cig.classList.add("done"), 7000);
       });
     }, { threshold: 0.18, rootMargin: "0px 0px -6% 0px" });
     revealEls.forEach((el) => io.observe(el));
-    if (cig) io.observe(cig);
     if (timeline) io.observe(timeline);
   } else {
     revealEls.forEach((el) => el.classList.add("in"));
-    if (cig) cig.classList.add("in", "done");
     if (timeline) timeline.classList.add("drawn");
   }
 

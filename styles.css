@@ -256,7 +256,7 @@ h3 { font-family: var(--font-display); }
 @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(215, 20, 27, .55); } 70%, 100% { box-shadow: 0 0 0 22px rgba(215, 20, 27, 0); } }
 
 /* A hand-drawn arrow pointing at the video: beside it on wider screens, above it on phones.
-   It draws itself once when the video comes on screen, then nudges calmly toward it (transform only),
+   It fades in when the video comes on screen, then nudges calmly toward it (transform only),
    and fades away once the video plays. --pw is the video's width, the same formula as .player.tall. */
 .player-wrap { position: relative; --pw: min(440px, 100%, calc(80svh * 9 / 16)); }
 .video-arrow {
@@ -266,10 +266,9 @@ h3 { font-family: var(--font-display); }
 .video-arrow svg { display: block; width: 100%; height: auto; overflow: visible; animation: nudge 2.8s ease-in-out infinite; }
 .video-arrow path { fill: none; stroke: var(--red); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
 @keyframes nudge { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(7px, 8px); } }
-.js .player-wrap.reveal .video-arrow path { stroke-dasharray: 220; stroke-dashoffset: 220; transition: stroke-dashoffset 1.3s cubic-bezier(.6, 0, .2, 1) .6s; }
-.js .player-wrap.reveal .video-arrow .va-head { transition-duration: .5s; transition-delay: 1.8s; }
-.js .player-wrap.reveal.in .video-arrow path { stroke-dashoffset: 0; }
-.player-wrap:has(.player.playing) .video-arrow { opacity: 0; }
+.js .player-wrap.reveal .video-arrow { opacity: 0; transition: opacity 1s ease .7s; } /* fades in (no redrawing while you scroll) */
+.js .player-wrap.reveal.in .video-arrow { opacity: 1; }
+.js .player-wrap.reveal:has(.player.playing) .video-arrow, .player-wrap:has(.player.playing) .video-arrow { opacity: 0; transition: opacity .5s ease; }
 
 /* ================= NOT ANOTHER QUIT PLAN ================= */
 .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 84px); align-items: start; }
@@ -298,53 +297,64 @@ h3 { font-family: var(--font-display); }
 .source-note { margin-top: clamp(30px, 4vw, 48px); text-align: center; font-size: .95rem; color: var(--muted); }
 .source-note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ================= LAST CIGARETTE ================= */
-.cig { position: relative; width: min(340px, 78%); height: 26px; margin: 40px auto 64px; }
-.cig-body {
-  position: absolute; left: 0; top: 0; bottom: 0; width: calc(100% - 18px);
-  background: linear-gradient(#ffffff, #ece5da);
-  border-radius: 4px 1px 1px 4px;
-  box-shadow: 0 12px 20px -10px rgba(30, 22, 18, .45), inset 0 -2px 0 rgba(0, 0, 0, .05);
+/* ================= THE LAST CIGARETTE SNAPS =================
+   The section is taller than the screen, and its middle (.snap-pin) holds still while you scroll through it.
+   script.js turns how far you have scrolled into the break, writing only transform and opacity:
+   the cigarette bends, snaps in two, the halves fall apart, tobacco crumbs drop and the ember goes out,
+   while the two sentences come in. Without JavaScript, or with "reduce motion", it is a normal section. */
+.js .snap-scene { height: 190vh; height: 190svh; padding-block: 0; }
+.snap-pin {
+  display: grid; justify-items: center; align-content: center; gap: clamp(44px, 8vh, 80px);
+  text-align: center; padding-left: var(--gutter-l); padding-right: var(--gutter-r); overflow: hidden;
 }
+.js .snap-pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.snap { position: relative; width: min(360px, 76vw); height: 26px; margin-top: 40px; }
+.snap-shadow {
+  position: absolute; left: 6%; right: 6%; top: 28px; height: 16px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30, 22, 18, .3), rgba(30, 22, 18, 0));
+}
+/* two halves that overlap a little in the middle, so the cigarette looks whole until it breaks */
+.snap-half { position: absolute; top: 0; bottom: 0; width: 52%; will-change: transform; }
+.snap-l { left: 0; transform-origin: 100% 50%; }
+.snap-r { right: 0; transform-origin: 0 50%; }
+.snap-paper { position: absolute; top: 0; bottom: 0; left: 0; right: 0; background: linear-gradient(#ffffff, #ece5da); }
+.snap-l .snap-paper { border-radius: 4px 0 0 4px; clip-path: polygon(0 0, 97% 0, 100% 22%, 95% 48%, 100% 74%, 96% 100%, 0 100%); }
+.snap-r .snap-paper { right: 18px; clip-path: polygon(4% 0, 100% 0, 100% 100%, 5% 100%, 0 76%, 5% 50%, 1% 24%); }
 .cig-filter {
-  position: absolute; left: 0; top: 0; bottom: 0; width: 30%; border-radius: 4px 0 0 4px;
+  position: absolute; left: 0; top: 0; bottom: 0; width: 58%; border-radius: 4px 0 0 4px;
   background: #d98b3a radial-gradient(rgba(110, 55, 10, .38) 1px, transparent 1.6px) 0 0 / 6px 6px;
 }
-.cig-ember {
-  position: absolute; top: 0; bottom: 0; right: -18px; width: 18px; border-radius: 0 7px 7px 0;
-  background: radial-gradient(circle at 35% 50%, #ffd36a, #ff5a1a 45%, #7a1d08 92%);
+.cig-ash, .cig-ember { position: absolute; top: 0; bottom: 0; right: 0; width: 18px; border-radius: 0 7px 7px 0; }
+.cig-ash { background: radial-gradient(circle at 35% 50%, #b9b2aa, #8a837c 50%, #5b554f 92%); }
+.cig-ember { background: radial-gradient(circle at 35% 50%, #ffd36a, #ff5a1a 45%, #7a1d08 92%); }
+.cig-ember::after { /* the glow breathes (opacity only); script.js fades the whole ember out when it breaks */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
   box-shadow: 0 0 18px #ff6a22, 0 0 42px rgba(255, 106, 34, .5);
+  animation: flicker 1.6s ease-in-out infinite alternate;
 }
-.cig-wisp { position: absolute; right: -14px; bottom: 100%; width: 16px; height: 140px; }
+.cig-wisp { position: absolute; right: 1px; bottom: 100%; width: 16px; height: 140px; }
 .cig-wisp i {
   position: absolute; left: 0; bottom: 0; width: 16px; height: 16px; border-radius: 50%;
   background: radial-gradient(circle, rgba(110, 100, 94, .38), rgba(110, 100, 94, 0) 70%);
-  filter: blur(3px); opacity: 0;
+  filter: blur(3px); opacity: 0; animation: puff 3.2s ease-out infinite;
 }
-.cig.in .cig-body { animation: burn 5.5s cubic-bezier(.4, 0, .6, 1) forwards; }
-.cig.in .cig-ember { animation: glow 1.4s ease-in-out infinite alternate, out 1.2s ease-in 5.4s forwards; }
-.cig.in .cig-wisp i { animation: puff 3.2s ease-out infinite; }
-.cig.in .cig-wisp i:nth-child(2) { animation-delay: 1.05s; }
-.cig.in .cig-wisp i:nth-child(3) { animation-delay: 2.1s; }
-.cig.in .cig-wisp { animation: wispStop .8s ease 5.6s forwards; }
-.cig.done .cig-wisp i { animation: none; opacity: 0; }
-@keyframes burn { to { width: calc(64% - 18px); } }
-@keyframes glow { to { box-shadow: 0 0 26px #ff7a2a, 0 0 60px rgba(255, 106, 34, .6); } }
-@keyframes out {
-  to { background: radial-gradient(circle at 35% 50%, #b9b2aa, #8a837c 50%, #5b554f 92%); box-shadow: none; }
-}
+.cig-wisp i:nth-child(2) { animation-delay: 1.05s; }
+.cig-wisp i:nth-child(3) { animation-delay: 2.1s; }
 @keyframes puff {
   0% { opacity: 0; transform: translate(0, 0) scale(.6); }
   15% { opacity: 1; }
   100% { opacity: 0; transform: translate(10px, -130px) scale(4.5); }
 }
-@keyframes wispStop { to { opacity: 0; } }
-
-.quote p {
-  max-width: 30ch; margin-inline: auto;
-  font: italic 500 clamp(1.4rem, 3.6vw, 2.25rem)/1.4 var(--font-body);
-  color: var(--ink); text-wrap: balance;
+.snap-crumbs { position: absolute; left: 50%; top: 9px; }
+.snap-crumbs i { position: absolute; left: -2px; top: 0; width: 4px; height: 4px; border-radius: 50%; background: #8a5a2b; opacity: 0; will-change: transform, opacity; }
+.snap-crumbs i:nth-child(even) { width: 3px; height: 3px; background: #5f3a1a; }
+.snap-lines {
+  margin: 0; max-width: 22ch;
+  font: italic 900 clamp(1.7rem, 5.2vw, 3.4rem)/1.12 var(--font-display); letter-spacing: -.02em; color: var(--ink);
 }
+.snap-line { display: block; text-wrap: balance; }
+.snap-line + .snap-line { margin-top: .35em; }
+.js .snap-line { opacity: 0; transform: translateY(24px); will-change: transform, opacity; }
 
 /* ================= STORIES FROM THE BOOK ================= */
 .story-list {
@@ -735,13 +745,16 @@ h2 .red {
   .fade-in, .js .reveal, .ready-line .w { opacity: 1 !important; transform: none !important; filter: none !important; }
   .ready { height: auto; }
   .ready-pin { position: relative; height: auto; padding-block: 18vh; }
+  .js .snap-scene { height: auto; padding-block: 12vh; }
+  .js .snap-pin { position: relative; height: auto; }
+  .js .snap-line { opacity: 1; transform: none; }
   .js .timeline::before, .js .step.reveal .step-icon, .js .q-list.reveal li, .js .faq-list.reveal details, .js .author-facts.reveal li, .js .page-stack.reveal,
   .js .reveal .kicker::before, .js .reveal .kicker::after { opacity: 1 !important; transform: none !important; }
   .js .q-list.reveal li::before { transform: translateY(-50%) rotate(-24deg) !important; }
   .js .reveal h2 .red { background-size: 100% .28em !important; }
   .btn-shine::after, .sheen, .step-final .step-icon::after, .burnline i::after, .js .range-wrap::after { display: none; }
   .video-arrow svg { animation: none; }
-  .js .player-wrap.reveal .video-arrow path { stroke-dashoffset: 0 !important; }
+  .js .player-wrap.reveal .video-arrow { opacity: 1; }
   .js .get-cover-wrap.reveal.in { animation: none; }
 }
 

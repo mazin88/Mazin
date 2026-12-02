@@ -59,6 +59,7 @@ html[dir="rtl"] .reveal .kicker::before { transform-origin: 0 50%; }
 html[dir="rtl"] .reveal .kicker::after { transform-origin: 100% 50%; }
 html[dir="rtl"] h2 .red { background-position: 100% 100%; }
 html[dir="rtl"] .video-arrow { transform: scaleX(-1); } /* the arrow sits on the video's right and points left */
+html[dir="rtl"] .snap-lines { font-size: clamp(2rem, 7vw, 3.6rem); line-height: 1.45; } /* Arabic letters need a little more size and room */
 @media (max-width: 760px) {
   html[dir="rtl"] .video-arrow { transform: scaleX(-1) rotate(37deg); }
 }
