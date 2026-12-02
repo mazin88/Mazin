@@ -732,9 +732,12 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
   display: grid; justify-items: center; align-content: center; gap: clamp(20px, 3.6vh, 40px);
   padding: clamp(70px, 10vw, 120px) var(--gutter-r) 0 var(--gutter-l);
 }
-.chain-kicker { margin: 0; color: var(--gold); }
+.chain-scene .chain-kicker { /* the question, big */
+  margin: 0; color: var(--gold); font-size: clamp(1.3rem, 3.4vw, 2.5rem); letter-spacing: .07em; line-height: 1.15; gap: .55em; text-wrap: balance;
+}
+.chain-scene .chain-pin .chain-kicker::before, .chain-scene .chain-pin .chain-kicker::after { width: 1.1em; height: 3px; }
 .chain-photo { /* the photo melts into the dark at its edges */
-  position: relative; width: min(100%, 960px, calc((100svh - 330px) * 16 / 9)); aspect-ratio: 16 / 9;
+  position: relative; width: min(100%, 960px, calc((100svh - 370px) * 16 / 9)); aspect-ratio: 16 / 9;
   -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 58%, transparent 100%);
   mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 58%, transparent 100%);
 }
@@ -771,7 +774,7 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
     padding-right: calc(max(0px, (100% - 1320px) / 2) + var(--gutter-r));
   }
   .chain-kicker { grid-area: kicker; justify-self: center; }
-  .chain-photo { grid-area: photo; width: 100%; }
+  .chain-photo { grid-area: photo; width: min(100%, calc((100svh - 240px) * 16 / 9)); justify-self: end; }
   .chain-lines { grid-area: lines; justify-self: start; }
   .chain-line { font-size: clamp(1.3rem, 2vw, 1.85rem); }
 }

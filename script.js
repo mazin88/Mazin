@@ -485,13 +485,16 @@
   }
   if (book && reduceMotion) drawBook(1, 1, 0); // "reduce motion": the book is simply shown closed
 
-  // CAN YOU BREAK THE CHAIN?: frames of a real chain cracking (assets/chain/f00.webp ...) are drawn on a canvas as
-  // you scroll while the first two sentences come and go; then a link snaps and the picture freezes on the sparks.
-  // Only with motion allowed (otherwise the still version shows). The frames load once the section gets near.
+  // CAN YOU BREAK THE CHAIN?: every frame of a short clip of a real chain cracking (assets/chain/f00.webp ...) is
+  // drawn on a canvas as you scroll, while the first two sentences come and go; then a link snaps and the picture
+  // freezes on the sparks. The chain glides after the scroll (so the steps of a mouse wheel become smooth motion) and
+  // neighbouring frames are blended, so it moves like a video. Only with motion allowed (otherwise the still version
+  // shows). The frames load, and are decoded ahead of time, once the section gets near.
   const chainScene = $("#chainScene");
   const chain = chainScene && !reduceMotion && window.HTMLCanvasElement && {
     track: $(".chain-track", chainScene), canvas: $(".chain-canvas", chainScene), lines: $$(".chain-pin .chain-line", chainScene),
-    frames: [], shown: -1, count: Number(chainScene.dataset.frames) || 0
+    frames: [], shown: "", count: Number(chainScene.dataset.frames) || 0,
+    target: 0, q: -1, raf: 0, last: 0, on: false
   };
   if (chain) {
     chainScene.classList.add("chain-live");
@@ -500,7 +503,11 @@
       for (let i = 0; i < chain.count; i++) {
         const img = new Image();
         img.decoding = "async";
-        img.onload = () => { if (i === 0 && chain.shown < 0) drawFrame(0); };
+        img.onload = () => {
+          // decode now (off the main thread), so drawing it later never stalls the scrolling
+          const ready = () => { img.ok = true; if (chain.q >= 0) drawChain(chain.q); };
+          if (img.decode) img.decode().then(ready, ready); else ready();
+        };
         img.src = `assets/chain/f${String(i).padStart(2, "0")}.webp`;
         chain.frames[i] = img;
       }
@@ -512,29 +519,53 @@
       loadFrames();
     }
   }
-  function drawFrame(i) {
-    // the nearest frame that has loaded (so a slow connection still shows something sensible)
-    for (let k = i; k >= 0; k--) {
-      const img = chain.frames[k];
-      if (img && img.complete && img.naturalWidth) {
-        if (k !== chain.shown) { chain.ctx.drawImage(img, 0, 0, chain.canvas.width, chain.canvas.height); chain.shown = k; }
-        return;
-      }
-    }
-  }
   const lineTimes = [[-1, 0, 0.26, 0.34], [0.34, 0.42, 0.63, 0.71]]; // in, fully in, going, gone
-  const CRACKED = 42, LAST = 45; // the last frame before the link breaks, and the frame it freezes on (sparks in the air)
+  const CRACKED = 84, LAST = 87; // the last frame before the link breaks, and the frame it freezes on (sparks in the air)
+  function frameAt(k) {
+    // the nearest ready frame at or before k (so a slow connection still shows something sensible)
+    for (; k >= 0; k--) if (chain.frames[k] && chain.frames[k].ok) return k;
+    return -1;
+  }
+  function drawFrame(f) {
+    // between two frames, the next one is blended in (in twelfths: smooth, and few redraws); the break is a clean cut
+    const i = Math.floor(f);
+    const mix = i >= CRACKED ? 0 : Math.round((f - i) * 12) / 12;
+    const a = frameAt(i), b = mix > 0 ? frameAt(i + 1) : -1;
+    if (a < 0) return;
+    const key = b > a ? a + ":" + mix : String(a);
+    if (key === chain.shown) return;
+    const { ctx, canvas } = chain;
+    ctx.globalAlpha = 1;
+    ctx.drawImage(chain.frames[a], 0, 0, canvas.width, canvas.height);
+    if (b > a) { ctx.globalAlpha = mix; ctx.drawImage(chain.frames[b], 0, 0, canvas.width, canvas.height); ctx.globalAlpha = 1; }
+    chain.shown = key;
+  }
   function drawChain(q) {
     // the cracks grow steadily through the two sentences, then the link snaps and the picture freezes on the sparks;
     // at the end the middle stops holding still and the page scrolls on to the last two sentences
-    const f = q < 0.75 ? part(q, 0, 0.75) * CRACKED : CRACKED + part(q, 0.75, 0.81) * (LAST - CRACKED);
-    drawFrame(Math.max(0, Math.min(LAST, Math.round(f))));
+    drawFrame(q < 0.75 ? part(q, 0, 0.75) * CRACKED : CRACKED + Math.round(part(q, 0.75, 0.81) * (LAST - CRACKED)));
     chain.lines.forEach((el, i) => {
       const t = lineTimes[i];
       const v = Math.min(smooth(part(q, t[0], t[1])), 1 - smooth(part(q, t[2], t[3])));
       el.style.opacity = v.toFixed(3);
       el.style.transform = `translateY(${((1 - v) * 18).toFixed(1)}px)`;
     });
+  }
+  function chainTick(now) {
+    // glide towards where the scroll is (about a seventh of a second behind it)
+    const dt = chain.last ? Math.min(0.1, (now - chain.last) / 1000) : 1 / 60;
+    chain.last = now;
+    chain.q += (chain.target - chain.q) * (1 - Math.exp(-dt / 0.14));
+    if (Math.abs(chain.target - chain.q) < 0.0005) chain.q = chain.target;
+    drawChain(chain.q);
+    if (chain.q !== chain.target) chain.raf = requestAnimationFrame(chainTick);
+    else { chain.raf = 0; chain.last = 0; }
+  }
+  function followChain(q, onScreen) {
+    if (!onScreen) { chain.on = false; return; }
+    chain.target = q;
+    if (!chain.on || chain.q < 0) { chain.on = true; chain.q = q; drawChain(q); return; } // just came into view: no glide from far away
+    if (!chain.raf) { chain.last = 0; chain.raf = requestAnimationFrame(chainTick); }
   }
 
   function onScroll() {
@@ -572,9 +603,10 @@
       drawBook(clamp((vh - bookRect.top) / vh, 0, 1), clamp(-bookRect.top / Math.max(1, bookRect.height - vh), 0, 1), bookW);
     }
 
-    // The chain cracks and snaps while the top of its section holds still
-    if (chainRect && chainRect.top < vh && chainRect.bottom > 0) {
-      drawChain(clamp(-chainRect.top / Math.max(1, chainRect.height - vh), 0, 1));
+    // The chain cracks and snaps while the top of its section holds still (it glides after the scroll)
+    if (chain) {
+      const on = chainRect.top < vh && chainRect.bottom > 0;
+      followChain(on ? clamp(-chainRect.top / Math.max(1, chainRect.height - vh), 0, 1) : 0, on);
     }
 
     // The last cigarette breaks while its section scrolls by (from when its top is a third of the way up the screen)

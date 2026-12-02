@@ -21,7 +21,7 @@ Each page links to the other from a small button in the top corner of the openin
 | `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The book cover in each language. Replace these files when the final covers are ready |
 | `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, right after "Can you break the chain?" (English on `index.html`, Arabic on `ar.html`). The hero's "Watch the video" button plays it |
 | `assets/journey-poster.jpg` | Still image shown before "Follow the smoke" plays (the same for both languages) |
-| `assets/chain/f00.webp` … `f45.webp`, `assets/chain/broken.webp` | "Can you break the chain?": the 46 frames of the chain cracking and snapping, and the still picture of the broken chain (see "Can you break the chain?" below) |
+| `assets/chain/f00.webp` … `f87.webp`, `assets/chain/broken.webp` | "Can you break the chain?": the 88 frames of the chain cracking and snapping, and the still picture of the broken chain (see "Can you break the chain?" below) |
 | `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
 | `sitemap.xml` | The list of pages for search engines, with each page's other-language version |
 | `robots.txt` | Tells search engines they may read the site |
@@ -33,7 +33,7 @@ The site is at **https://breathagain.health** (Arabic: **https://breathagain.hea
 
 ## Updating the site: the version tag
 
-Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-7`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
+Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-8`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -74,7 +74,9 @@ Right after the book closes, the section asks "Can you break the chain?" (Arabic
 
 How it is made:
 
-- **The chain** is a short clip made with Higgsfield (Seedance 2.5) from a still picture of the chain, cut into 46 frames: `assets/chain/f00.webp` to `f45.webp` (every second frame of the clip while the cracks grow, then every frame of the break), about 1 MB together. They load only when a visitor gets near the section. `script.js` (`drawChain`) draws the frame that matches the scroll position on a canvas. Frame 42 is the last one before the link breaks (`CRACKED`), and the picture freezes on frame 45 (`LAST`).
+- **The chain** is a short clip made with Higgsfield (Seedance 2.5) from a still picture of the chain, cut into 88 frames: `assets/chain/f00.webp` to `f87.webp`, every frame of the clip from the start to the moment the sparks fly, about 1.6 MB together. They load, and are decoded ahead of time, only when a visitor gets near the section. `script.js` (`drawChain`) draws the frame that matches the scroll position on a canvas. Frame 84 is the last one before the link breaks (`CRACKED`), and the picture freezes on frame 87 (`LAST`).
+- **Why it moves like a video:** the chain glides after the scroll (`chainTick` in `script.js`, about a seventh of a second behind it), so the steps of a mouse wheel become smooth motion, and between two frames the next one is blended in. The break itself (frames 84 to 87) is a clean cut. Measured with a mouse wheel on a computer, the chain now moves at most one frame per screen refresh, where before it jumped up to six frames at once.
+- **The question** ("Can you break the chain?") is the section's heading (`.chain-kicker`), in gold capitals: 40px on computers, about 21px on phones.
 - **The speed** comes from the height of the part that holds still: `.chain-live .chain-track` in `styles.css` is `470vh` tall, so it holds still for 370vh of scrolling (its height minus one screen). A bigger number makes it slower, a smaller one faster; the timings below are parts of that scroll, so they stretch with it.
 - **The sentences** are in both pages (section `chainScene`). The first two are in `.chain-pin`; when each comes in and goes is set in `lineTimes` in `script.js`, as parts of that scroll (0 = start, 1 = end). The last two are in `.chain-after`, as ordinary text after it.
 - **"Reduce motion" (or no JavaScript):** visitors see a still picture of the broken chain (`assets/chain/broken.webp`) with the four sentences one under the other.
