@@ -33,7 +33,7 @@ The site is at **https://breathagain.health** (Arabic: **https://breathagain.hea
 
 ## Updating the site: the version tag
 
-Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-9`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
+Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-10`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
 
 ## Putting the site online (GitHub Pages, free)
 

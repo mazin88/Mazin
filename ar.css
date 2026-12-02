@@ -97,3 +97,20 @@ html[dir="rtl"] .exit-cover { transform: rotate(4deg); }
 
 /* "After the last page": Arabic sentences in the page font, with room for the letters */
 html[dir="rtl"] .chain-line { font-family: var(--font-body); font-style: normal; line-height: 1.75; }
+
+/* Small labels. In English they are small capitals with wide letter-spacing; Arabic has neither, so at the same size
+   they looked much smaller. On this page they are about a third bigger. The chain question has its own size. */
+html[dir="rtl"] .eyebrow { font-size: 1.05rem; line-height: 1.4; }
+html[dir="rtl"] .lang-link { font-size: 1rem; }
+html[dir="rtl"] .kicker:not(.chain-kicker) { font-size: 1.2rem; line-height: 1.5; }
+html[dir="rtl"] .play-label { font-size: 1.15rem; }
+html[dir="rtl"] .story-num span { font-size: 1.4rem; line-height: 1.4; }
+html[dir="rtl"] .story-who { font-size: 1.2rem; line-height: 1.4; }
+html[dir="rtl"] .field label { font-size: 1.02rem; line-height: 1.4; }
+html[dir="rtl"] .res-label { font-size: 1.02rem; line-height: 1.4; }
+html[dir="rtl"] .book-format { font-size: 1.05rem; }
+html[dir="rtl"] .page-chapter { font-size: .98rem; line-height: 1.4; }
+html[dir="rtl"] .author-facts span { font-size: 1.1rem; line-height: 1.4; }
+@media (max-width: 520px) {
+  html[dir="rtl"] .kicker:not(.chain-kicker) { font-size: 1.05rem; }
+}
