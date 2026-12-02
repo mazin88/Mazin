@@ -17,7 +17,7 @@ Each page links to the other from a small button in the top corner of the openin
 | `ar.html` | Arabic page |
 | `styles.css` | Colours, fonts and layout, shared by both pages |
 | `ar.css` | Arabic font and right-to-left changes (loaded only on `ar.html`) |
-| `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form, share buttons, visitor stats (off until set up). Works for both languages |
+| `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form, share buttons, visitor stats (Umami). Works for both languages |
 | `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The book cover in each language. Replace these files when the final covers are ready |
 | `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, the first section after the opening (English on `index.html`, Arabic on `ar.html`). The hero's "Watch the video" button plays it |
 | `assets/journey-poster.jpg` | Still image shown before "Follow the smoke" plays (the same for both languages) |
@@ -94,11 +94,9 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
 
 ## Visitor stats
 
-The site can count visits, countries and a few moments (video plays, WhatsApp and link shares, taps on the Telegram link, sign-ups, clicks on "Get the book", language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. It is off until a Website ID is added:
+The site counts visits, countries and a few moments (video plays, WhatsApp and link shares, taps on the Telegram link, sign-ups, clicks on "Get the book", language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. The stats are on: open <https://cloud.umami.is> and choose the website to see them. Both pages share one Website ID, so English and Arabic visits show together (the page address tells them apart).
 
-1. Create a free account at <https://cloud.umami.is> and add a website with the site's address.
-2. Copy its **Website ID** (it looks like `a1b2c3d4-...`; it is not a secret, it is visible in the page).
-3. In `script.js`, paste it between the quotes of `STATS_WEBSITE_ID` at the top. Nothing else changes.
+The Website ID is set in `script.js`, in `STATS_WEBSITE_ID` at the top (it is not a secret; it is visible in the page). To use another Umami website, paste its ID between those quotes. Nothing else changes. To switch the stats off, leave the quotes empty.
 
 ## Search engines
 

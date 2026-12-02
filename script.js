@@ -14,7 +14,7 @@
         Besides visits, these moments are counted (by name):
         video-play, share-whatsapp, share-link, join-telegram, signup, get-book-click, switch-language.
      ========================================================= */
-  const STATS_WEBSITE_ID = "";
+  const STATS_WEBSITE_ID = "a7cb5ea3-334a-40bd-b715-496cd27fce0c";
   if (STATS_WEBSITE_ID && /^https?:$/.test(location.protocol)) {
     const s = document.createElement("script");
     s.defer = true;
