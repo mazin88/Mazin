@@ -738,7 +738,7 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
 .chain-line .red { color: var(--red-on-dark); }
 .chain-sign { display: block; margin-top: .7em; font: italic 900 .95em/1 var(--font-display); color: var(--gold); }
 
-.chain-live { height: 300vh; height: 300svh; background: none; }
+.chain-live { height: 700vh; height: 700svh; background: none; } /* 600vh of scrolling while the middle holds still */
 .chain-live .chain-pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 76px; padding-bottom: 26px; }
 .chain-live .chain-bg { /* warm light underneath, the dark on top: the dark fades out once the chain has snapped */
   display: block; position: absolute; inset: 0; z-index: -1;

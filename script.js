@@ -525,18 +525,16 @@
       y: pt + (pin.clientHeight - pt - pb) / 2 - (box.offsetTop + box.offsetHeight / 2)
     };
   }
-  const lineTimes = [[-1, 0, 0.22, 0.28], [0.28, 0.36, 0.48, 0.54], [0.69, 0.77, 0.85, 0.89], [0.89, 0.95, 2, 3]]; // in, fully in, going, gone
-  const SNAP = 24, LAST = 42; // the frame where the link breaks, and the last frame
+  const lineTimes = [[-1, 0, 0.16, 0.21], [0.21, 0.26, 0.39, 0.44], [0.69, 0.75, 0.86, 0.9], [0.9, 0.95, 2, 3]]; // in, fully in, going, gone
+  const CRACKED = 42, LAST = 45; // the last frame before the link breaks, and the frame it freezes on (sparks in the air)
   function drawChain(q) {
-    // the cracks grow during the first two sentences, the snap comes with the third, then the pieces settle
-    const f = q < 0.55 ? smooth(part(q, 0, 0.55)) * (SNAP - 2)
-      : q < 0.64 ? (SNAP - 2) + part(q, 0.55, 0.64) * 8
-      : (SNAP + 6) + part(q, 0.64, 0.72) * (LAST - SNAP - 6);
+    // the cracks grow steadily through the first two sentences, then the link snaps and the picture freezes on the sparks
+    const f = q < 0.46 ? part(q, 0, 0.46) * CRACKED : CRACKED + part(q, 0.46, 0.5) * (LAST - CRACKED);
     drawFrame(Math.max(0, Math.min(LAST, Math.round(f))));
-    const fl = part(q, 0.56, 0.68);                                   // a flash of light where it broke
-    chain.flash.style.opacity = (Math.sin(fl * Math.PI) * 0.85).toFixed(3);
-    chain.flash.style.transform = `scale(${(0.5 + fl * 1.3).toFixed(3)})`;
-    const lift = smooth(part(q, 0.62, 0.72));                         // then the dark (and the chain) give way to warm light
+    const fl = smooth(part(q, 0.47, 0.51));                           // a glow where it broke, held while the picture is frozen
+    chain.flash.style.opacity = (fl * 0.85).toFixed(3);
+    chain.flash.style.transform = `scale(${(0.6 + fl * 0.55).toFixed(3)})`;
+    const lift = smooth(part(q, 0.62, 0.71));                         // then the dark (and the chain) give way to warm light
     chain.dark.style.opacity = (1 - lift).toFixed(3);
     chain.photo.style.opacity = (1 - lift).toFixed(3);
     if (!chain.center) chain.center = chainCenter();                  // and the sentences glide to the middle
