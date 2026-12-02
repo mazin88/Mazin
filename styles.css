@@ -637,13 +637,13 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
    "reduce motion", it is a normal section with the book closed. --bw is the width of the closed book. */
 .js .book-scene { height: 210vh; height: 210svh; }
 .book-pin {
+  --bw: min(230px, 41vw, calc((100svh - 340px) * .563)); /* set here so the button beside the book can use it too */
   display: grid; justify-items: center; align-content: center; gap: clamp(22px, 4vh, 40px);
   padding: 76px var(--gutter-r) 36px var(--gutter-l); text-align: center; overflow: hidden;
 }
 .js .book-pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .book-head { max-width: 19ch; font-size: clamp(1.6rem, 4.2vw, 2.8rem); }
 .book3d {
-  --bw: min(230px, 41vw, calc((100svh - 340px) * .563));
   position: relative; width: calc(var(--bw) * 2); display: flex; justify-content: center; perspective: 1600px;
 }
 .book { position: relative; width: var(--bw); aspect-ratio: 941 / 1672; transform-style: preserve-3d; will-change: transform; }
@@ -676,9 +676,15 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
   background: radial-gradient(closest-side, rgba(30, 22, 18, .32), rgba(30, 22, 18, 0)); will-change: transform, opacity;
 }
 .book-cta { margin: 0; }
-@media (min-width: 900px) { /* wide screens: the heading fits on one line, which leaves more height for the book */
-  .book-head { max-width: none; }
-  .book3d { --bw: min(250px, 41vw, calc((100svh - 290px) * .563)); }
+@media (min-width: 900px) { /* computers: the heading fits on one line and the button sits beside the book, so the book can be much bigger */
+  .book-pin {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "head head head" ". book cta";
+    column-gap: clamp(20px, 3vw, 48px); padding-bottom: 24px;
+    --bw: min(360px, 34vw, calc((100svh - 200px) * .563));
+  }
+  .book-head { grid-area: head; max-width: none; }
+  .book3d { grid-area: book; }
+  .book-cta { grid-area: cta; justify-self: start; align-self: center; margin-inline-start: calc(var(--bw) / -2); } /* right next to the closed book */
 }
 
 /* ================= EXIT OFFER (pop-up) ================= */
