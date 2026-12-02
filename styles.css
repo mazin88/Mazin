@@ -732,10 +732,20 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
   display: grid; justify-items: center; align-content: center; gap: clamp(20px, 3.6vh, 40px);
   padding: clamp(70px, 10vw, 120px) var(--gutter-r) 0 var(--gutter-l);
 }
-.chain-scene .chain-kicker { /* the question, big */
-  margin: 0; color: var(--gold); font-size: clamp(1.3rem, 3.4vw, 2.5rem); letter-spacing: .07em; line-height: 1.15; gap: .55em; text-wrap: balance;
+.chain-scene .chain-kicker { /* the question, big, in the chain's rusty bronze; after the break, the answer */
+  position: relative; z-index: 0;
+  margin: 0; color: #d0894f; font-size: clamp(1.3rem, 3.4vw, 2.5rem); letter-spacing: .07em; line-height: 1.15; gap: .55em; text-wrap: balance;
 }
-.chain-scene .chain-pin .chain-kicker::before, .chain-scene .chain-pin .chain-kicker::after { width: 1.1em; height: 3px; }
+.chain-scene .chain-pin .chain-kicker::before, .chain-scene .chain-pin .chain-kicker::after { width: 1.1em; height: 3px; background: linear-gradient(90deg, #7f4322, #d0894f); }
+.chain-scene .chain-pin .chain-kicker::after { background: linear-gradient(90deg, #d0894f, #7f4322); }
+.chain-words { display: grid; justify-items: center; row-gap: .2em; }
+.chain-half, .chain-yes { display: inline-block; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.chain-half { background-image: linear-gradient(180deg, #f5d0a3 0%, #d58f55 48%, #9a5430 100%); } /* rusty bronze, like the chain */
+.chain-yes { background-image: linear-gradient(180deg, #fff3cf 0%, #ffc462 42%, #f0782a 100%); }  /* hot, like the sparks */
+.chain-heat { /* an ember glow behind the words */
+  position: absolute; inset: -70% -6%; z-index: -1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(240, 120, 42, .42), rgba(240, 120, 42, 0)); opacity: .55;
+}
 .chain-photo { /* the photo melts into the dark at its edges */
   position: relative; width: min(100%, 960px, calc((100svh - 370px) * 16 / 9)); aspect-ratio: 16 / 9;
   -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 58%, transparent 100%);
@@ -763,6 +773,10 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
 .chain-live .chain-canvas { display: block; }
 .chain-live .chain-lines { display: grid; gap: 0; }
 .chain-live .chain-pin .chain-line { grid-area: 1 / 1; opacity: 0; will-change: transform, opacity; }
+.chain-live .chain-words > * { grid-area: 1 / 1; } /* the answer takes the question's place */
+.chain-live .chain-half { will-change: transform, opacity; }
+.chain-live .chain-yes { opacity: 0; will-change: transform, opacity; }
+.chain-live .chain-heat { opacity: 0; will-change: opacity; }
 .chain-live .chain-after { /* after the break the page scrolls on, and each sentence gets room of its own */
   gap: clamp(140px, 50vh, 460px); padding-top: clamp(60px, 16vh, 160px); padding-bottom: clamp(120px, 26vh, 260px);
 }

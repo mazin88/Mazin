@@ -493,6 +493,8 @@
   const chainScene = $("#chainScene");
   const chain = chainScene && !reduceMotion && window.HTMLCanvasElement && {
     track: $(".chain-track", chainScene), canvas: $(".chain-canvas", chainScene), lines: $$(".chain-pin .chain-line", chainScene),
+    halves: $$(".chain-half", chainScene), yes: $(".chain-yes", chainScene), heat: $(".chain-heat", chainScene), title: "",
+    dir: document.documentElement.dir === "rtl" ? -1 : 1,
     frames: [], shown: "", count: Number(chainScene.dataset.frames) || 0,
     target: 0, q: -1, raf: 0, last: 0, on: false
   };
@@ -550,6 +552,20 @@
       el.style.opacity = v.toFixed(3);
       el.style.transform = `translateY(${((1 - v) * 18).toFixed(1)}px)`;
     });
+    // the question heats up as the chain cracks, splits apart when it snaps, and the answer comes in its place
+    const heat = q < 0.75 ? 0.7 * smooth(part(q, 0.04, 0.75)) : q < 0.79 ? 0.7 + 0.3 * part(q, 0.75, 0.79) : 1 - 0.2 * part(q, 0.79, 0.86);
+    const brk = smooth(part(q, 0.75, 0.8)), yes = smooth(part(q, 0.78, 0.85));
+    const key = heat.toFixed(3) + brk.toFixed(3) + yes.toFixed(3);
+    if (!chain.yes || !chain.heat || key === chain.title) return; // (an older cached page has no answer to show)
+    chain.title = key;
+    chain.heat.style.opacity = heat.toFixed(3);
+    chain.halves.forEach((el, i) => {
+      const s = (i ? 1 : -1) * chain.dir; // the first half goes one way, the second the other (mirrored in Arabic)
+      el.style.opacity = (1 - brk).toFixed(3);
+      el.style.transform = brk ? `translate(${(s * brk * 0.35).toFixed(3)}em, ${(brk * 0.18).toFixed(3)}em) rotate(${(s * brk * 5).toFixed(2)}deg)` : "";
+    });
+    chain.yes.style.opacity = yes.toFixed(3);
+    chain.yes.style.transform = `scale(${(0.86 + 0.14 * yes).toFixed(3)})`;
   }
   function chainTick(now) {
     // glide towards where the scroll is (about a seventh of a second behind it)

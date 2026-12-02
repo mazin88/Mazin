@@ -33,7 +33,7 @@ The site is at **https://breathagain.health** (Arabic: **https://breathagain.hea
 
 ## Updating the site: the version tag
 
-Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-8`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
+Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-9`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -69,14 +69,14 @@ To add another video like this, copy the `journey` section in both pages, give i
 Right after the book closes, the section asks "Can you break the chain?" (Arabic: «هل تستطيع كسر السلسلة؟»), and the visitor breaks it by scrolling:
 
 1. The top of the section holds still for nearly four screens of scrolling. Cracks spread slowly through a real rusty bronze chain while the first two sentences come and go ("I smoked for 13 years. I know that trap from the inside." and "Read it at your own pace…").
-2. A link snaps, and the picture freezes on that moment, with the sparks in the air, for a little while. There is no flash and the section stays dark.
+2. A link snaps, and the picture freezes on that moment, with the sparks in the air, for a little while. There is no flash and the section stays dark. At the same moment the question above it splits apart like the chain, and the answer takes its place: "Yes, we can!" (Arabic: «نعم، نستطيع!»).
 3. Then the page simply scrolls on: the broken chain moves up and away, and the last two sentences come up one at a time, each with room of its own ("I won't make you a promise. But I'm sure of one thing…" and "That's why I wrote this book… — Mazin"). They fade in like the rest of the site's text.
 
 How it is made:
 
 - **The chain** is a short clip made with Higgsfield (Seedance 2.5) from a still picture of the chain, cut into 88 frames: `assets/chain/f00.webp` to `f87.webp`, every frame of the clip from the start to the moment the sparks fly, about 1.6 MB together. They load, and are decoded ahead of time, only when a visitor gets near the section. `script.js` (`drawChain`) draws the frame that matches the scroll position on a canvas. Frame 84 is the last one before the link breaks (`CRACKED`), and the picture freezes on frame 87 (`LAST`).
 - **Why it moves like a video:** the chain glides after the scroll (`chainTick` in `script.js`, about a seventh of a second behind it), so the steps of a mouse wheel become smooth motion, and between two frames the next one is blended in. The break itself (frames 84 to 87) is a clean cut. Measured with a mouse wheel on a computer, the chain now moves at most one frame per screen refresh, where before it jumped up to six frames at once.
-- **The question** ("Can you break the chain?") is the section's heading (`.chain-kicker`), in gold capitals: 40px on computers, about 21px on phones.
+- **The question and the answer** are the section's heading (`.chain-kicker`), in capitals, 40px on computers and about 21px on phones. The question is in the chain's rusty bronze (a metal gradient on `.chain-half`), and an ember glow (`.chain-heat`) builds behind it as the cracks grow. When the link snaps, its two halves (`.chain-half`) move apart and fade, and "Yes, we can!" (`.chain-yes`) comes in their place in the hot orange-gold of the sparks (`drawChain` in `script.js`; opacity and transform only). Without motion, the answer shows under the question. To change the words, edit the `chain-half` and `chain-yes` texts in both pages.
 - **The speed** comes from the height of the part that holds still: `.chain-live .chain-track` in `styles.css` is `470vh` tall, so it holds still for 370vh of scrolling (its height minus one screen). A bigger number makes it slower, a smaller one faster; the timings below are parts of that scroll, so they stretch with it.
 - **The sentences** are in both pages (section `chainScene`). The first two are in `.chain-pin`; when each comes in and goes is set in `lineTimes` in `script.js`, as parts of that scroll (0 = start, 1 = end). The last two are in `.chain-after`, as ordinary text after it.
 - **"Reduce motion" (or no JavaScript):** visitors see a still picture of the broken chain (`assets/chain/broken.webp`) with the four sentences one under the other.
