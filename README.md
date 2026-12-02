@@ -84,7 +84,7 @@ How it is made:
 ## "Read the first page" and "About the author"
 
 - **Read the first page** shows the opening of the book's introduction, set like a printed page (the Arabic page uses the Amiri book font). It ends with the start of the next paragraph fading out and a "keep reading" button that leads to the sign-up. If the opening of the book changes, update the text in both pages (section `first-page`).
-- **About the author** is told in the author's own words, from chapter 1. On purpose, it shows no name (the heading is just "About the author") and gives no year for the last cigarette. The last number, years smoke-free, is worked out by `script.js` from the date in `data-years-since`, so it goes up by itself every year.
+- **About the author** is told in the author's own words, from chapter 1. On purpose, it shows no name (the heading is just "About the author") and gives no year for the last cigarette. It also shows no count of years smoke-free.
 
 ## "Know someone who smokes?"
 
