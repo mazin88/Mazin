@@ -1,5 +1,5 @@
-# Search engines may read every page.
+# Search engines may read every page. (This file only counts once the site has its own web address.)
 User-agent: *
 Allow: /
 
-Sitemap: https://thelastcigarettebook.com/sitemap.xml
+Sitemap: https://mazin88.github.io/Mazin/sitemap.xml
