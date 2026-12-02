@@ -107,6 +107,33 @@
 
   <main id="main">
 
+    <!-- ============ THE BOOK CLOSES ============
+         Right after "Are you ready?": an open book that closes while you scroll, ending on its real front cover.
+         The section holds still while you scroll through it (CSS), and script.js turns the scroll into the
+         closing (drawBook), writing only transform and opacity. -->
+    <section class="book-scene" id="bookScene" aria-labelledby="book-title">
+      <div class="book-pin">
+        <h2 class="book-head" id="book-title">Read it. Then put out <span class="red">your last cigarette.</span></h2>
+        <div class="book3d" aria-hidden="true">
+          <div class="book">
+            <div class="book-pages">
+              <div class="title-page">
+                <p class="tp-title">The <em>Last</em> Cigarette</p>
+                <span class="tp-rule"></span>
+                <p class="tp-sub">Smoke While You Read</p>
+              </div>
+            </div>
+            <div class="book-cover">
+              <div class="cover-face cover-front"><img src="assets/cover-en.jpg" alt="" width="941" height="1672" decoding="async"></div>
+              <div class="cover-face cover-inside"></div>
+            </div>
+          </div>
+          <div class="book-shadow"></div>
+        </div>
+        <p class="book-cta"><a href="#get" class="btn btn-red btn-shine">Get 29% off</a></p>
+      </div>
+    </section>
+
     <!-- ============ FOLLOW THE SMOKE ============ -->
     <section class="band journey" id="journey" aria-labelledby="journey-title">
       <div class="wrap">
@@ -492,6 +519,31 @@
     <p class="muted">© <span id="year">2026</span> All rights reserved.</p>
     <p class="muted"><a class="lang-link" href="ar.html" lang="ar" hreflang="ar">العربية</a></p>
   </footer>
+
+  <!-- ============ EXIT OFFER ============
+       A pop-up with a bigger discount, shown once, when a visitor seems about to leave: the mouse heads for the
+       top of the window (computers), or a fast scroll back up after reading part of the page (phones).
+       Not shown in the first seconds, while a video plays, or to anyone who already signed up. script.js, "exit offer". -->
+  <dialog class="exit-offer" id="exitOffer" aria-labelledby="exit-title">
+    <form method="dialog"><button class="exit-x" type="submit" aria-label="Close">&times;</button></form>
+    <div class="exit-inner">
+      <img class="exit-cover" src="assets/cover-en.jpg" alt="" width="941" height="1672" loading="lazy">
+      <div class="exit-body">
+        <p class="kicker">Wait, before you go</p>
+        <h2 id="exit-title" tabindex="-1" autofocus>Take <span class="red">50% off</span> the book</h2>
+        <p class="exit-lead">Leave your email and we'll send you a code for 50% off The Last Cigarette.</p>
+        <form class="notify exit-form" id="exitForm" action="https://formspree.io/f/mbgozngw" method="POST">
+          <label for="exitEmail" class="sr-only">Email address</label>
+          <input id="exitEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" data-fs-field>
+          <button type="submit" class="btn btn-red" data-fs-submit-btn>Send my 50% code</button>
+          <p class="form-msg err" data-fs-error="email">Please enter a valid email address, like name@example.com.</p>
+        </form>
+        <p class="form-msg err" data-fs-error>Something went wrong. Please check your connection and try again.</p>
+        <p class="form-msg" data-fs-success>Done! Check your inbox for your 50% code.</p>
+        <form method="dialog"><button class="exit-no" type="submit">No thanks</button></form>
+      </div>
+    </div>
+  </dialog>
 
   <script>
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };

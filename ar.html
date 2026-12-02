@@ -108,6 +108,32 @@
 
   <main id="main">
 
+    <!-- ============ الكتاب يُغلق ============
+         بعد «هل أنت مستعد؟» مباشرة: كتاب مفتوح يُغلق أثناء التمرير، وينتهي على غلافه الحقيقي.
+         يثبت هذا الجزء في مكانه أثناء التمرير (CSS)، ويحوّل script.js التمرير إلى إغلاق الكتاب (drawBook). -->
+    <section class="book-scene" id="bookScene" aria-labelledby="book-title">
+      <div class="book-pin">
+        <h2 class="book-head" id="book-title">اقرأه. ثم أطفئ <span class="red">سيجارتك الأخيرة.</span></h2>
+        <div class="book3d" aria-hidden="true">
+          <div class="book">
+            <div class="book-pages">
+              <div class="title-page">
+                <p class="tp-title">السيجارة <em>الأخيرة</em></p>
+                <span class="tp-rule"></span>
+                <p class="tp-sub">دخِّن وأنت تقرأ</p>
+              </div>
+            </div>
+            <div class="book-cover">
+              <div class="cover-face cover-front"><img src="assets/cover-ar.jpg" alt="" width="941" height="1672" decoding="async"></div>
+              <div class="cover-face cover-inside"></div>
+            </div>
+          </div>
+          <div class="book-shadow"></div>
+        </div>
+        <p class="book-cta"><a href="#get" class="btn btn-red btn-shine">احصل على خصم 29%</a></p>
+      </div>
+    </section>
+
     <!-- ============ اتبع الدخان ============ -->
     <section class="band journey" id="journey" aria-labelledby="journey-title">
       <div class="wrap">
@@ -493,6 +519,31 @@
     <p class="muted">© <span id="year">2026</span> جميع الحقوق محفوظة.</p>
     <p class="muted"><a class="lang-link" href="index.html" lang="en" hreflang="en">English</a></p>
   </footer>
+
+  <!-- ============ عرض المغادرة ============
+       نافذة بخصم أكبر تظهر مرة واحدة عندما يبدو أن الزائر سيغادر: الفأرة تتجه إلى أعلى النافذة (الكمبيوتر)،
+       أو تمرير سريع إلى الأعلى بعد قراءة جزء من الصفحة (الجوال). لا تظهر في الثواني الأولى، ولا أثناء تشغيل الفيديو،
+       ولا لمن سجّل بريده. script.js، "exit offer". -->
+  <dialog class="exit-offer" id="exitOffer" aria-labelledby="exit-title">
+    <form method="dialog"><button class="exit-x" type="submit" aria-label="إغلاق">&times;</button></form>
+    <div class="exit-inner">
+      <img class="exit-cover" src="assets/cover-ar.jpg" alt="" width="941" height="1672" loading="lazy">
+      <div class="exit-body">
+        <p class="kicker">لحظة، قبل أن تغادر</p>
+        <h2 id="exit-title" tabindex="-1" autofocus>خذ الكتاب <span class="red">بخصم 50%</span></h2>
+        <p class="exit-lead">اترك بريدك الإلكتروني وسنرسل لك كود خصم 50% على كتاب السيجارة الأخيرة.</p>
+        <form class="notify exit-form" id="exitForm" action="https://formspree.io/f/mbgozngw" method="POST">
+          <label for="exitEmail" class="sr-only">البريد الإلكتروني</label>
+          <input id="exitEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" dir="ltr" data-fs-field>
+          <button type="submit" class="btn btn-red" data-fs-submit-btn>أرسل لي كود خصم 50%</button>
+          <p class="form-msg err" data-fs-error="email">يرجى إدخال بريد إلكتروني صحيح، مثل name@example.com.</p>
+        </form>
+        <p class="form-msg err" data-fs-error>حدث خطأ. تحقّق من اتصالك وحاول مرة أخرى.</p>
+        <p class="form-msg" data-fs-success>تم! تفقّد بريدك الإلكتروني لتحصل على كود خصم 50%.</p>
+        <form method="dialog"><button class="exit-no" type="submit">لا، شكرًا</button></form>
+      </div>
+    </div>
+  </dialog>
 
   <script>
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };

@@ -80,7 +80,8 @@ The "Join the community" card (right after "About the author", before "Know some
 The site is built to scroll smoothly on phones. Keep it that way when changing it:
 
 - Animate only `opacity` and `transform` while the page scrolls. A `filter: blur()` that changes on every scroll step, or a `backdrop-filter`, makes scrolling stutter, especially on iPhones.
-- The words "Your journey starts now. Are you ready?" come in by themselves once the message is on screen (CSS transitions in `styles.css`, started by `script.js`); scrolling only decides when, not how fast.
+- The words "Your journey starts now. Are you ready?" come in by themselves once the message is on screen (CSS transitions in `styles.css`, started by `script.js`); scrolling only decides when, not how fast. Each word keeps its own layer (`will-change`), so the big text is not redrawn the moment the words finish, which used to make it stutter, and the message holds only briefly (`.ready` is 125vh tall).
+- The smoke and gold-dust canvases are rebuilt only when the window really changes size, not each time a phone or iPad slides its toolbars in or out while scrolling.
 - The blurred glow of the burnt corner is its own layer, so its flicker never redraws the blur.
 - The other effects play once, when their part of the page comes on screen (`script.js` adds `.in`; the CSS is in the "MOTION" part of `styles.css`):
   - the line under the top bar burns down like a cigarette as you read, and goes out at the end;
@@ -91,8 +92,21 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - a gold brush stroke sweeps under the red words of each heading;
   - the cover floats, a light passes over it, and on a computer it leans toward the mouse.
   - a hand-drawn red arrow points at the video ("20 seconds that could change your life"): it fades in, nudges gently toward the video, and fades away when the video plays. It sits beside the video on wider screens and above it on phones.
+  - right after "Are you ready?", an open book closes as you scroll and ends on its front cover, with a "Get 29% off" button. The section holds still while it closes (`drawBook` in `script.js`). The inside of the cover is a red endpaper and the page under it is a title page; the Arabic book opens the other way, like a real Arabic book;
   - the last cigarette snaps as you scroll: its section holds still while the cigarette bends, breaks in two, drops its tobacco crumbs and goes out, as "A cigarette feels good for a moment." and then "Quitting feels good for a lifetime." come in (Arabic: «السيجارة تريحك لحظة.» / «وتركها يريحك العمر كله.»). The scroll position drives it (`drawSnap` in `script.js`), writing only transform and opacity.
 - People who turn on "reduce motion" on their phone or computer see everything in place, without the movement.
+
+## Exit offer (pop-up)
+
+A pop-up offers **50% off** to visitors who seem about to leave without signing up:
+
+- **On a computer**, it appears when the mouse leaves the window through the top (towards the tabs or the close button).
+- **On a phone or iPad**, it appears on a fast scroll back up after the visitor has read at least a third of the page.
+- It never appears in the first 12 seconds, while a video plays, or while someone is typing, and it appears **only once per visitor** (the browser remembers it). Anyone who has already signed up never sees it.
+
+Sign-ups from the pop-up go to the same Formspree form as the 29% sign-up, marked `offer: 50% off (exit pop-up)`. Formspree's automatic reply sends the same email to everyone, so either send these people the 50% code yourself, or create a second Formspree form with its own automatic reply and put its ID in `script.js` (`formId` in the `#exitForm` part).
+
+To change the discount (for example to 70%), change the number in the pop-up's text in both pages (the heading, the line under it, the button and the thank-you message) and in `offer` in `script.js`.
 
 ## Visitor stats
 

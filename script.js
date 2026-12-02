@@ -12,7 +12,8 @@
         Paste the site's "Website ID" from Umami between the quotes
         to switch the stats on. Left empty, nothing is loaded or counted.
         Besides visits, these moments are counted (by name):
-        video-play, share-whatsapp, share-link, join-telegram, signup, get-book-click, switch-language.
+        video-play, share-whatsapp, share-link, join-telegram, signup, get-book-click, switch-language,
+        exit-offer-shown, exit-offer-signup.
      ========================================================= */
   const STATS_WEBSITE_ID = "a7cb5ea3-334a-40bd-b715-496cd27fce0c";
   if (STATS_WEBSITE_ID && /^https?:$/.test(location.protocol)) {
@@ -22,6 +23,11 @@
     s.dataset.websiteId = STATS_WEBSITE_ID;
     document.head.appendChild(s);
   }
+  // The exit offer is shown once per visitor, and never after a sign-up: this browser remembers which
+  // (localStorage; when the browser does not allow it, the offer can show once per visit).
+  const OFFER_KEY = "lastCigaretteOffer";
+  const offerMemory = () => { try { return localStorage.getItem(OFFER_KEY); } catch (e) { return null; } };
+  const rememberOffer = (v) => { try { localStorage.setItem(OFFER_KEY, v); } catch (e) { /* not allowed: fine */ } };
   function track(name) {
     try { if (window.umami && typeof window.umami.track === "function") window.umami.track(name); } catch (e) { /* stats must never break the page */ }
   }
@@ -349,12 +355,18 @@
   }
   function stopLoop() { running = false; cancelAnimationFrame(raf); }
 
-  function resizeAll() {
+  // Redraw the canvases only for a real size change. On phones and iPads the browser's toolbars slide in and out
+  // while you scroll, which fires "resize"; rebuilding both canvases each time made the opening stutter.
+  let lastW = 0, lastH = 0;
+  function resizeAll(force) {
+    const w = window.innerWidth, h = window.innerHeight;
+    if (force !== true && w === lastW && Math.abs(h - lastH) < 160) return;
+    lastW = w; lastH = h;
     smoke.resize();
     dust.resize();
     if (!running) render(performance.now());
   }
-  resizeAll();
+  resizeAll(true);
   let resizeTimer = 0;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
@@ -436,6 +448,31 @@
   }
   if (snap && reduceMotion) drawSnap(0.95); // "reduce motion": already broken, both sentences shown
 
+  // THE BOOK CLOSES: an open book that closes while its section scrolls by, ending on the front cover.
+  // "enter" is how far the section has come up the screen; "pinned" is how far you have scrolled while it holds still.
+  const bookScene = $("#bookScene");
+  const book = bookScene && {
+    el: $(".book", bookScene), cover: $(".book-cover", bookScene), shadow: $(".book-shadow", bookScene),
+    box: $(".book3d", bookScene), head: $(".book-head", bookScene), cta: $(".book-cta", bookScene)
+  };
+  const bookDir = document.documentElement.dir === "rtl" ? -1 : 1; // an Arabic book opens the other way
+  function drawBook(enter, pinned, bw) {
+    const a = smooth(part(enter, 0.2, 0.8));      // the open book comes up into view...
+    const c = smooth(part(pinned, 0.04, 0.78));   // ...and closes while the section holds still
+    const shift = (1 - c) * (bw / 2) * bookDir;   // keeps the open spread centred, then the closed book
+    const tilt = (1 - c) * 22;                    // open, it lies back a little; closed, it faces you
+    book.el.style.transform = `translate3d(${shift.toFixed(1)}px, ${((1 - a) * 60).toFixed(1)}px, 0) rotateX(${tilt.toFixed(2)}deg)`;
+    book.cover.style.transform = `rotateY(${(-180 * (1 - c) * bookDir).toFixed(2)}deg) translateZ(2px)`;
+    book.box.style.opacity = a.toFixed(3);
+    book.head.style.opacity = a.toFixed(3);
+    book.shadow.style.transform = `scaleX(${(1 - c * 0.45).toFixed(3)})`;
+    const cta = smooth(part(pinned, 0.72, 0.9)); // the button comes in once the book is closed
+    book.cta.style.opacity = cta.toFixed(3);
+    book.cta.style.transform = `translateY(${((1 - cta) * 14).toFixed(1)}px)`;
+    book.cta.style.visibility = cta > 0.02 ? "visible" : "hidden";
+  }
+  if (book && reduceMotion) drawBook(1, 1, 0); // "reduce motion": the book is simply shown closed
+
   function onScroll() {
     const vh = window.innerHeight;
     const y = window.scrollY || window.pageYOffset;
@@ -445,6 +482,9 @@
     const mainTop = main ? main.getBoundingClientRect().top + y : 0;
     const pageH = document.documentElement.scrollHeight;
     const snapRect = snap && !reduceMotion ? snapScene.getBoundingClientRect() : null;
+    const bookRect = book && !reduceMotion ? bookScene.getBoundingClientRect() : null;
+    const bookOn = bookRect && bookRect.top < vh && bookRect.bottom > 0;
+    const bookW = bookOn ? book.el.offsetWidth : 0;
 
     // Title drifts up and fades as you scroll
     if (heroContent && !reduceMotion) {
@@ -460,6 +500,11 @@
       density = s < 0.5 ? 1 : 1 - smooth((s - 0.5) / 0.5) * 0.82;
       if (!running) render(performance.now());
       if (topbar) topbar.classList.toggle("show", sr.bottom < 80);
+    }
+
+    // The book closes while its section scrolls by
+    if (bookOn) {
+      drawBook(clamp((vh - bookRect.top) / vh, 0, 1), clamp(-bookRect.top / Math.max(1, bookRect.height - vh), 0, 1), bookW);
     }
 
     // The last cigarette breaks while its section scrolls by (from when its top is a third of the way up the screen)
@@ -685,6 +730,7 @@
     // emptied here (Formspree only does that itself when there is no callback) and the sign-up is counted.
     onSuccess: (context) => {
       track("signup");
+      rememberOffer("signed-up");
       if (context && context.form) context.form.reset();
     }
   });
@@ -747,6 +793,56 @@
     area.addEventListener("pointerleave", () => {
       rx = ry = 0;
       if (!pending) pending = requestAnimationFrame(apply);
+    });
+  }
+
+  /* =========================================================
+     11. EXIT OFFER  (the pop-up with 50% off)
+         Shown once per visitor, when they seem about to leave:
+         - computers: the mouse leaves the window through the top (towards the tabs or the close button);
+         - phones and tablets: a fast scroll back up after reading at least a third of the page.
+         Never in the first 12 seconds, while a video plays, while typing, or after a sign-up.
+         Its sign-ups go to the same Formspree form, marked with the offer.
+     ========================================================= */
+  const exitOffer = $("#exitOffer");
+  if (exitOffer && typeof exitOffer.showModal === "function") {
+    const readyAt = performance.now() + 12000;
+    let shownNow = false;
+    const showOffer = () => {
+      if (shownNow || offerMemory() || performance.now() < readyAt) return;
+      if ($(".player.playing")) return;
+      const active = document.activeElement;
+      if (active && /^(INPUT|SELECT|TEXTAREA)$/.test(active.tagName)) return;
+      shownNow = true;
+      rememberOffer("shown");
+      exitOffer.showModal();
+      track("exit-offer-shown");
+    };
+    document.addEventListener("mouseout", (e) => { if (!e.relatedTarget && e.clientY <= 0) showOffer(); });
+    if (window.matchMedia("(hover: none)").matches) {
+      let lastY = window.scrollY, lastT = performance.now(), deepest = 0;
+      let pageEnd = document.documentElement.scrollHeight - window.innerHeight;
+      window.addEventListener("resize", () => { pageEnd = document.documentElement.scrollHeight - window.innerHeight; });
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY, t = performance.now();
+        const speed = (y - lastY) / Math.max(1, t - lastT); // pixels per millisecond; below zero means going up
+        lastY = y; lastT = t;
+        if (y > deepest) { deepest = y; pageEnd = Math.max(pageEnd, y); }
+        if (deepest > pageEnd * 0.33 && speed < -2.5 && y < deepest - window.innerHeight) showOffer();
+      }, { passive: true });
+    }
+    exitOffer.addEventListener("click", (e) => { if (e.target === exitOffer) exitOffer.close(); }); // a tap outside the box closes it
+  }
+  if ($("#exitForm")) {
+    window.formspree("initForm", {
+      formElement: "#exitForm",
+      formId: "mbgozngw",
+      data: { language: document.documentElement.lang, offer: "50% off (exit pop-up)" },
+      onSuccess: (context) => {
+        track("exit-offer-signup");
+        rememberOffer("signed-up");
+        if (context && context.form) context.form.reset();
+      }
     });
   }
 
