@@ -94,3 +94,6 @@ html[dir="rtl"] .book-pages { box-shadow: -2px 0 0 #ece2d0, -4px 1px 0 #f6eedf, 
 html[dir="rtl"] .cover-front::after { background: linear-gradient(270deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 5%, rgba(255, 255, 255, .12) 7%, rgba(0, 0, 0, 0) 11%); }
 html[dir="rtl"] .tp-title { line-height: 1.4; }
 html[dir="rtl"] .exit-cover { transform: rotate(4deg); }
+
+/* "After the last page": Arabic sentences in the page font, with room for the letters */
+html[dir="rtl"] .chain-line { font-family: var(--font-body); font-style: normal; line-height: 1.75; }

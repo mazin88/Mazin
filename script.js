@@ -473,6 +473,83 @@
   }
   if (book && reduceMotion) drawBook(1, 1, 0); // "reduce motion": the book is simply shown closed
 
+  // AFTER THE LAST PAGE: frames of a real chain cracking (assets/chain/f00.webp ...) are drawn on a canvas as you
+  // scroll; one sentence at a time comes in, the third one snaps the chain, and the dark lifts into warm light.
+  // Only with motion allowed (otherwise the still version shows). The frames load once the section gets near.
+  const chainScene = $("#chainScene");
+  const chain = chainScene && !reduceMotion && window.HTMLCanvasElement && {
+    canvas: $(".chain-canvas", chainScene), photo: $(".chain-photo", chainScene), dark: $(".chain-dark", chainScene),
+    flash: $(".chain-flash", chainScene), lines: $$(".chain-line", chainScene), linesBox: $(".chain-lines", chainScene),
+    frames: [], shown: -1, count: Number(chainScene.dataset.frames) || 0, center: null
+  };
+  if (chain) {
+    chainScene.classList.add("chain-live");
+    chain.ctx = chain.canvas.getContext("2d");
+    // where the last sentences go is measured once, and again after a resize or when the fonts arrive
+    const recenter = () => { chain.center = null; requestAnimationFrame(onScroll); };
+    window.addEventListener("resize", recenter);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(recenter);
+    const loadFrames = () => {
+      for (let i = 0; i < chain.count; i++) {
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => { if (i === 0 && chain.shown < 0) drawFrame(0); };
+        img.src = `assets/chain/f${String(i).padStart(2, "0")}.webp`;
+        chain.frames[i] = img;
+      }
+    };
+    if ("IntersectionObserver" in window) {
+      const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); loadFrames(); } }, { rootMargin: "200% 0px" });
+      near.observe(chainScene);
+    } else {
+      loadFrames();
+    }
+  }
+  function drawFrame(i) {
+    // the nearest frame that has loaded (so a slow connection still shows something sensible)
+    for (let k = i; k >= 0; k--) {
+      const img = chain.frames[k];
+      if (img && img.complete && img.naturalWidth) {
+        if (k !== chain.shown) { chain.ctx.drawImage(img, 0, 0, chain.canvas.width, chain.canvas.height); chain.shown = k; }
+        return;
+      }
+    }
+  }
+  function chainCenter() {
+    // how far the sentences must move to sit in the middle of the section (they start beside or under the photo)
+    const box = chain.linesBox, pin = box.offsetParent, cs = getComputedStyle(pin);
+    const pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+    const pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight);
+    return {
+      x: pl + (pin.clientWidth - pl - pr) / 2 - (box.offsetLeft + box.offsetWidth / 2),
+      y: pt + (pin.clientHeight - pt - pb) / 2 - (box.offsetTop + box.offsetHeight / 2)
+    };
+  }
+  const lineTimes = [[-1, 0, 0.22, 0.28], [0.28, 0.36, 0.48, 0.54], [0.69, 0.77, 0.85, 0.89], [0.89, 0.95, 2, 3]]; // in, fully in, going, gone
+  const SNAP = 24, LAST = 42; // the frame where the link breaks, and the last frame
+  function drawChain(q) {
+    // the cracks grow during the first two sentences, the snap comes with the third, then the pieces settle
+    const f = q < 0.55 ? smooth(part(q, 0, 0.55)) * (SNAP - 2)
+      : q < 0.64 ? (SNAP - 2) + part(q, 0.55, 0.64) * 8
+      : (SNAP + 6) + part(q, 0.64, 0.72) * (LAST - SNAP - 6);
+    drawFrame(Math.max(0, Math.min(LAST, Math.round(f))));
+    const fl = part(q, 0.56, 0.68);                                   // a flash of light where it broke
+    chain.flash.style.opacity = (Math.sin(fl * Math.PI) * 0.85).toFixed(3);
+    chain.flash.style.transform = `scale(${(0.5 + fl * 1.3).toFixed(3)})`;
+    const lift = smooth(part(q, 0.62, 0.72));                         // then the dark (and the chain) give way to warm light
+    chain.dark.style.opacity = (1 - lift).toFixed(3);
+    chain.photo.style.opacity = (1 - lift).toFixed(3);
+    if (!chain.center) chain.center = chainCenter();                  // and the sentences glide to the middle
+    chain.linesBox.style.transform = `translate(${(chain.center.x * lift).toFixed(1)}px, ${(chain.center.y * lift).toFixed(1)}px)`;
+    chain.lines.forEach((el, i) => {
+      const t = lineTimes[i];
+      if (!t) return;
+      const v = Math.min(smooth(part(q, t[0], t[1])), 1 - smooth(part(q, t[2], t[3])));
+      el.style.opacity = v.toFixed(3);
+      el.style.transform = `translateY(${((1 - v) * 18).toFixed(1)}px)`;
+    });
+  }
+
   function onScroll() {
     const vh = window.innerHeight;
     const y = window.scrollY || window.pageYOffset;
@@ -484,6 +561,7 @@
     const snapRect = snap && !reduceMotion ? snapScene.getBoundingClientRect() : null;
     const bookRect = book && !reduceMotion ? bookScene.getBoundingClientRect() : null;
     const bookOn = bookRect && bookRect.top < vh && bookRect.bottom > 0;
+    const chainRect = chain ? chainScene.getBoundingClientRect() : null;
     const bookW = bookOn ? book.el.offsetWidth : 0;
 
     // Title drifts up and fades as you scroll
@@ -505,6 +583,11 @@
     // The book closes while its section scrolls by
     if (bookOn) {
       drawBook(clamp((vh - bookRect.top) / vh, 0, 1), clamp(-bookRect.top / Math.max(1, bookRect.height - vh), 0, 1), bookW);
+    }
+
+    // The chain cracks and snaps while its section holds still
+    if (chainRect && chainRect.top < vh && chainRect.bottom > 0) {
+      drawChain(clamp(-chainRect.top / Math.max(1, chainRect.height - vh), 0, 1));
     }
 
     // The last cigarette breaks while its section scrolls by (from when its top is a third of the way up the screen)

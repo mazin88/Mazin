@@ -19,8 +19,9 @@ Each page links to the other from a small button in the top corner of the openin
 | `ar.css` | Arabic font and right-to-left changes (loaded only on `ar.html`) |
 | `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form, share buttons, visitor stats (Umami). Works for both languages |
 | `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The book cover in each language. Replace these files when the final covers are ready |
-| `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, the first section after the opening (English on `index.html`, Arabic on `ar.html`). The hero's "Watch the video" button plays it |
+| `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, right after "After the last page" (English on `index.html`, Arabic on `ar.html`). The hero's "Watch the video" button plays it |
 | `assets/journey-poster.jpg` | Still image shown before "Follow the smoke" plays (the same for both languages) |
+| `assets/chain/f00.webp` … `f42.webp`, `assets/chain/broken.webp` | "After the last page": the 43 frames of the chain cracking and snapping, and the still picture of the broken chain (see "After the last page" below) |
 | `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
 | `sitemap.xml` | The list of pages for search engines, with each page's other-language version |
 | `robots.txt` | Tells search engines they may read the site |
@@ -32,7 +33,7 @@ The site is at **https://breathagain.health** (Arabic: **https://breathagain.hea
 
 ## Updating the site: the version tag
 
-Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-3`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
+Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-4`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -62,6 +63,20 @@ The man from the cover smokes, the camera follows the smoke into his lungs (a da
 - The files in `assets/` are smaller copies for the website. The full-quality versions for social media are kept outside this repository.
 
 To add another video like this, copy the `journey` section in both pages, give its `figure` a new `id`, and change `data-src` and `poster`. Any `.player` with a `data-src` works without changes to `script.js`. A link with `data-play-video="<that id>"` scrolls to it and plays it.
+
+## "After the last page"
+
+Right after the book closes, this section holds still while you scroll through it, and a real rusty bronze chain breaks:
+
+1. Cracks spread through the chain while the first two sentences come and go ("I smoked for 13 years. I know that trap from the inside." and "Read it at your own pace…").
+2. A link snaps, with sparks and a flash of light.
+3. The dark gives way to warm light, the chain fades, and the last two sentences come in, in the middle of the screen ("I won't make you a promise. But I'm sure of one thing…" and "That's why I wrote this book… — Mazin").
+
+How it is made:
+
+- **The chain** is a short clip made with Higgsfield (Seedance 2.5) from a still picture of the chain, cut into 43 frames: `assets/chain/f00.webp` to `f42.webp`, about 1 MB together. They load only when a visitor gets near the section. `script.js` (`drawChain`) draws the frame that matches the scroll position on a canvas, and the link breaks at frame 24 (`SNAP`).
+- **The sentences** are in both pages (section `chainScene`, four `chain-line` paragraphs). When each one comes in and goes is set in `lineTimes` in `script.js`, as parts of the section's scroll (0 = start, 1 = end).
+- **"Reduce motion" (or no JavaScript):** visitors see a still picture of the broken chain (`assets/chain/broken.webp`) with the four sentences one under the other.
 
 ## "Read the first page" and "About the author"
 
@@ -97,6 +112,7 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - the cover floats, a light passes over it, and on a computer it leans toward the mouse.
   - a hand-drawn red arrow points at the video ("20 seconds that could change your life"): it fades in, nudges gently toward the video, and fades away when the video plays. It sits beside the video on wider screens and above it on phones.
   - right after "Are you ready?", an open book closes as you scroll and ends on its front cover, with a "Get 29% off" button. The section holds still while it closes (`drawBook` in `script.js`). The inside of the cover is a red endpaper and the page under it is a title page; the Arabic book opens the other way, like a real Arabic book;
+  - just after the book, a real chain cracks and snaps as you scroll, then the dark lifts into warm light (see "After the last page" above; `drawChain` in `script.js`);
   - the last cigarette snaps as you scroll: its section holds still while the cigarette bends, breaks in two, drops its tobacco crumbs and goes out, as "A cigarette feels good for a moment." and then "Quitting feels good for a lifetime." come in (Arabic: «السيجارة تريحك لحظة.» / «وتركها يريحك العمر كله.»). The scroll position drives it (`drawSnap` in `script.js`), writing only transform and opacity.
 - People who turn on "reduce motion" on their phone or computer see everything in place, without the movement.
 
