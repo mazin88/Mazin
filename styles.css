@@ -712,17 +712,18 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
 }
 .exit-x:hover { background: rgba(30, 22, 18, .16); }
 
-/* ================= AFTER THE LAST PAGE: THE CHAIN BREAKS =================
+/* ================= CAN YOU BREAK THE CHAIN? =================
    The base styles are the still version (no JavaScript, or "reduce motion"): the broken chain and the sentences
-   one under the other, in the dark. With .chain-live (added by script.js) the section is tall, its middle holds
-   still while you scroll, the chain cracks frame by frame on the canvas and snaps, and the dark lifts into warm
-   light for the last two sentences. drawChain() changes only transform and opacity, and redraws the canvas
-   only when the frame changes. */
+   one under the other, in the dark. With .chain-live (added by script.js) the top part (.chain-track) is tall and
+   its middle (.chain-pin) holds still while you scroll: the chain cracks frame by frame on the canvas while the
+   first two sentences come and go, then a link snaps and the picture freezes on the sparks. After that the page
+   scrolls on normally to the last two sentences (.chain-after). drawChain() changes only opacity and transform,
+   and redraws the canvas only when the frame changes. */
 .chain-scene { position: relative; background: var(--ink); }
 .chain-pin {
   position: relative; isolation: isolate; overflow: hidden;
   display: grid; justify-items: center; align-content: center; gap: clamp(20px, 3.6vh, 40px);
-  padding: clamp(70px, 10vw, 120px) var(--gutter-r) clamp(70px, 10vw, 120px) var(--gutter-l);
+  padding: clamp(70px, 10vw, 120px) var(--gutter-r) 0 var(--gutter-l);
 }
 .chain-kicker { margin: 0; color: var(--gold); }
 .chain-photo { /* the photo melts into the dark at its edges */
@@ -731,37 +732,30 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
   mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 58%, transparent 100%);
 }
 .chain-still, .chain-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.chain-canvas, .chain-flash { display: none; }
-.chain-bg { display: none; }
+.chain-canvas { display: none; }
 .chain-lines { display: grid; gap: 1.1em; max-width: 34ch; }
 .chain-line { font: italic 500 clamp(1.25rem, 3.3vw, 2rem)/1.45 var(--font-body); color: var(--paper); text-wrap: balance; }
 .chain-line .red { color: var(--red-on-dark); }
 .chain-sign { display: block; margin-top: .7em; font: italic 900 .95em/1 var(--font-display); color: var(--gold); }
-
-.chain-live { height: 700vh; height: 700svh; background: none; } /* 600vh of scrolling while the middle holds still */
-.chain-live .chain-pin { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 76px; padding-bottom: 26px; }
-.chain-live .chain-bg { /* warm light underneath, the dark on top: the dark fades out once the chain has snapped */
-  display: block; position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(ellipse 90% 70% at 50% 45%, #fff6dc, var(--paper) 70%);
+.chain-after { /* the last two sentences, read after the break */
+  display: grid; justify-items: center; gap: 1.1em;
+  padding: 1.1em var(--gutter-r) clamp(70px, 10vw, 120px) var(--gutter-l);
 }
-.chain-dark {
-  position: absolute; inset: 0; will-change: opacity;
+.chain-after .chain-line { max-width: 34ch; }
+
+.chain-live { background: #120b08; }
+.chain-live .chain-track { height: 470vh; height: 470svh; } /* 370vh of scrolling while the middle holds still */
+.chain-live .chain-pin {
+  position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 76px; padding-bottom: 26px;
   background: radial-gradient(ellipse 80% 60% at 50% 42%, #24150f, #120b08 75%);
 }
-.chain-live .chain-photo { will-change: opacity; }
 .chain-live .chain-still { display: none; }
 .chain-live .chain-canvas { display: block; }
-.chain-live .chain-flash {
-  display: block; position: absolute; left: 50%; top: 55%; width: 46%; aspect-ratio: 1; transform-origin: center;
-  translate: -50% -50%; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 236, 170, .95), rgba(242, 196, 95, .4) 45%, rgba(242, 196, 95, 0));
-  opacity: 0; will-change: transform, opacity; pointer-events: none;
+.chain-live .chain-lines { display: grid; gap: 0; }
+.chain-live .chain-pin .chain-line { grid-area: 1 / 1; opacity: 0; will-change: transform, opacity; }
+.chain-live .chain-after { /* after the break the page scrolls on, and each sentence gets room of its own */
+  gap: clamp(140px, 50vh, 460px); padding-top: clamp(60px, 16vh, 160px); padding-bottom: clamp(120px, 26vh, 260px);
 }
-.chain-live .chain-lines { display: grid; gap: 0; will-change: transform; } /* glides to the middle in the light */
-.chain-live .chain-line { grid-area: 1 / 1; opacity: 0; will-change: transform, opacity; }
-.chain-live .chain-line:nth-child(n+3) { color: var(--ink); } /* the last two are read in the warm light */
-.chain-live .chain-line:nth-child(n+3) .red { color: var(--red); }
-.chain-live .chain-sign { color: var(--gold-deep); }
 @media (min-width: 900px) { /* computers: the sentences sit beside the photo, which can then be bigger */
   .chain-pin { /* the dark reaches the edges of the window; the photo and the sentences stay in the middle 1320px */
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-areas: "kicker kicker" "photo lines";
@@ -773,7 +767,6 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
   .chain-photo { grid-area: photo; width: 100%; }
   .chain-lines { grid-area: lines; justify-self: start; }
   .chain-line { font-size: clamp(1.3rem, 2vw, 1.85rem); }
-  .chain-live .chain-line:nth-child(n+3) { text-align: center; } /* read in the middle, once the photo has gone */
 }
 
 /* ================= MOTION =================

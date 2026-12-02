@@ -49,8 +49,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261202-5">
-  <link rel="stylesheet" href="ar.css?v=20261202-5">
+  <link rel="stylesheet" href="styles.css?v=20261202-6">
+  <link rel="stylesheet" href="ar.css?v=20261202-6">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -134,25 +134,27 @@
       </div>
     </section>
 
-    <!-- ============ بعد الصفحة الأخيرة: السلسلة تنكسر ============
-         يثبت هذا الجزء أثناء التمرير. تظهر جملة بعد جملة بينما تتشقق سلسلة حقيقية (لقطات من مقطع قصير تُرسم
-         أثناء التمرير)، وتنكسر مع الجملة الثالثة، ثم يتحوّل الظلام إلى ضوء دافئ (script.js، drawChain).
-         من دون JavaScript، أو مع «تقليل الحركة»، تظهر السلسلة مكسورة والجمل تحت بعضها. -->
+    <!-- ============ هل تستطيع كسر السلسلة؟ ============
+         يثبت الجزء العلوي أثناء التمرير: تتشقق سلسلة حقيقية بينما تظهر الجملتان الأوليان وتختفيان (لقطات من مقطع قصير
+         تُرسم أثناء التمرير؛ script.js، drawChain)، ثم تنكسر حلقة وتتوقف الصورة على الشرر. بعدها تكمل الصفحة التمرير
+         بشكل عادي إلى الجملتين الأخيرتين. من دون JavaScript، أو مع «تقليل الحركة»، تظهر السلسلة مكسورة والجمل تحت بعضها. -->
     <section class="chain-scene" id="chainScene" aria-labelledby="chain-title" data-frames="46">
-      <div class="chain-pin center">
-        <div class="chain-bg" aria-hidden="true"><span class="chain-dark"></span></div>
-        <h2 class="kicker chain-kicker" id="chain-title">بعد الصفحة الأخيرة</h2>
-        <div class="chain-photo" aria-hidden="true">
-          <img class="chain-still" src="assets/chain/broken.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
-          <canvas class="chain-canvas" width="960" height="540"></canvas>
-          <span class="chain-flash"></span>
+      <div class="chain-track">
+        <div class="chain-pin center">
+          <h2 class="kicker chain-kicker" id="chain-title">هل تستطيع كسر السلسلة؟</h2>
+          <div class="chain-photo" aria-hidden="true">
+            <img class="chain-still" src="assets/chain/broken.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+            <canvas class="chain-canvas" width="960" height="540"></canvas>
+          </div>
+          <div class="chain-lines">
+            <p class="chain-line">دخّنت ثلاثة عشر عامًا. أعرف هذا الفخ من الداخل.</p>
+            <p class="chain-line">اقرأه على مهلك: يومان أو أكثر، لا يهم. ودخّن كما تشاء وأنت تقرأ.</p>
+          </div>
         </div>
-        <div class="chain-lines">
-          <p class="chain-line">دخّنت ثلاثة عشر عامًا. أعرف هذا الفخ من الداخل.</p>
-          <p class="chain-line">اقرأه على مهلك: يومان أو أكثر، لا يهم. ودخّن كما تشاء وأنت تقرأ.</p>
-          <p class="chain-line">لن أعدك بشيء. لكنني متأكد من أمر واحد: اقرأه حتى النهاية، وستكون مستعدًا لإطفاء <span class="red">سيجارتك الأخيرة.</span></p>
-          <p class="chain-line">لهذا كتبت هذا الكتاب: لأنني أعرف الألم، وأعرف كيف ينتهي.<span class="chain-sign">— مازن</span></p>
-        </div>
+      </div>
+      <div class="chain-after center">
+        <p class="chain-line reveal">لن أعدك بشيء. لكنني متأكد من أمر واحد: اقرأه حتى النهاية، وستكون مستعدًا لإطفاء <span class="red">سيجارتك الأخيرة.</span></p>
+        <p class="chain-line reveal">لهذا كتبت هذا الكتاب: لأنني أعرف الألم، وأعرف كيف ينتهي.<span class="chain-sign">— مازن</span></p>
       </div>
     </section>
 
@@ -571,6 +573,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="https://unpkg.com/@formspree/ajax@1.1.5" defer></script>
-  <script src="script.js?v=20261202-5"></script>
+  <script src="script.js?v=20261202-6"></script>
 </body>
 </html>

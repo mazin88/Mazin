@@ -19,9 +19,9 @@ Each page links to the other from a small button in the top corner of the openin
 | `ar.css` | Arabic font and right-to-left changes (loaded only on `ar.html`) |
 | `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form, share buttons, visitor stats (Umami). Works for both languages |
 | `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The book cover in each language. Replace these files when the final covers are ready |
-| `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, right after "After the last page" (English on `index.html`, Arabic on `ar.html`). The hero's "Watch the video" button plays it |
+| `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, right after "Can you break the chain?" (English on `index.html`, Arabic on `ar.html`). The hero's "Watch the video" button plays it |
 | `assets/journey-poster.jpg` | Still image shown before "Follow the smoke" plays (the same for both languages) |
-| `assets/chain/f00.webp` … `f45.webp`, `assets/chain/broken.webp` | "After the last page": the 46 frames of the chain cracking and snapping, and the still picture of the broken chain (see "After the last page" below) |
+| `assets/chain/f00.webp` … `f45.webp`, `assets/chain/broken.webp` | "Can you break the chain?": the 46 frames of the chain cracking and snapping, and the still picture of the broken chain (see "Can you break the chain?" below) |
 | `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
 | `sitemap.xml` | The list of pages for search engines, with each page's other-language version |
 | `robots.txt` | Tells search engines they may read the site |
@@ -33,7 +33,7 @@ The site is at **https://breathagain.health** (Arabic: **https://breathagain.hea
 
 ## Updating the site: the version tag
 
-Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-5`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
+Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-6`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -64,19 +64,19 @@ The man from the cover smokes, the camera follows the smoke into his lungs (a da
 
 To add another video like this, copy the `journey` section in both pages, give its `figure` a new `id`, and change `data-src` and `poster`. Any `.player` with a `data-src` works without changes to `script.js`. A link with `data-play-video="<that id>"` scrolls to it and plays it.
 
-## "After the last page"
+## "Can you break the chain?"
 
-Right after the book closes, this section holds still for about six screens of scrolling, and a real rusty bronze chain breaks:
+Right after the book closes, the section asks "Can you break the chain?" (Arabic: «هل تستطيع كسر السلسلة؟»), and the visitor breaks it by scrolling:
 
-1. Cracks spread slowly through the chain while the first two sentences come and go ("I smoked for 13 years. I know that trap from the inside." and "Read it at your own pace…").
-2. A link snaps, and the picture freezes on that moment: sparks in the air and a golden glow, held for a little while.
-3. The dark gives way to warm light, the chain fades, and the last two sentences come in, in the middle of the screen ("I won't make you a promise. But I'm sure of one thing…" and "That's why I wrote this book… — Mazin").
+1. The top of the section holds still for nearly four screens of scrolling. Cracks spread slowly through a real rusty bronze chain while the first two sentences come and go ("I smoked for 13 years. I know that trap from the inside." and "Read it at your own pace…").
+2. A link snaps, and the picture freezes on that moment, with the sparks in the air, for a little while. There is no flash and the section stays dark.
+3. Then the page simply scrolls on: the broken chain moves up and away, and the last two sentences come up one at a time, each with room of its own ("I won't make you a promise. But I'm sure of one thing…" and "That's why I wrote this book… — Mazin"). They fade in like the rest of the site's text.
 
 How it is made:
 
 - **The chain** is a short clip made with Higgsfield (Seedance 2.5) from a still picture of the chain, cut into 46 frames: `assets/chain/f00.webp` to `f45.webp` (every second frame of the clip while the cracks grow, then every frame of the break), about 1 MB together. They load only when a visitor gets near the section. `script.js` (`drawChain`) draws the frame that matches the scroll position on a canvas. Frame 42 is the last one before the link breaks (`CRACKED`), and the picture freezes on frame 45 (`LAST`).
-- **The speed** comes from the section's height: `.chain-live` in `styles.css` is `700vh` tall, so it holds still for 600vh of scrolling (its height minus one screen). A bigger number makes everything slower, a smaller one faster; the timings below are parts of that scroll, so they stretch with it.
-- **The sentences** are in both pages (section `chainScene`, four `chain-line` paragraphs). When each one comes in and goes is set in `lineTimes` in `script.js`, as parts of the section's scroll (0 = start, 1 = end).
+- **The speed** comes from the height of the part that holds still: `.chain-live .chain-track` in `styles.css` is `470vh` tall, so it holds still for 370vh of scrolling (its height minus one screen). A bigger number makes it slower, a smaller one faster; the timings below are parts of that scroll, so they stretch with it.
+- **The sentences** are in both pages (section `chainScene`). The first two are in `.chain-pin`; when each comes in and goes is set in `lineTimes` in `script.js`, as parts of that scroll (0 = start, 1 = end). The last two are in `.chain-after`, as ordinary text after it.
 - **"Reduce motion" (or no JavaScript):** visitors see a still picture of the broken chain (`assets/chain/broken.webp`) with the four sentences one under the other.
 
 ## "Read the first page" and "About the author"
@@ -113,7 +113,7 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - the cover floats, a light passes over it, and on a computer it leans toward the mouse.
   - a hand-drawn red arrow points at the video ("20 seconds that could change your life"): it fades in, nudges gently toward the video, and fades away when the video plays. It sits beside the video on wider screens and above it on phones.
   - right after "Are you ready?", an open book closes as you scroll and ends on its front cover, with a "Get 29% off" button. The section holds still while it closes (`drawBook` in `script.js`). The inside of the cover is a red endpaper and the page under it is a title page; the Arabic book opens the other way, like a real Arabic book;
-  - just after the book, a real chain cracks and snaps as you scroll, then the dark lifts into warm light (see "After the last page" above; `drawChain` in `script.js`);
+  - just after the book, a real chain cracks and snaps as you scroll, and the picture freezes on the sparks (see "Can you break the chain?" above; `drawChain` in `script.js`);
   - the last cigarette snaps as you scroll: its section holds still while the cigarette bends, breaks in two, drops its tobacco crumbs and goes out, as "A cigarette feels good for a moment." and then "Quitting feels good for a lifetime." come in (Arabic: «السيجارة تريحك لحظة.» / «وتركها يريحك العمر كله.»). The scroll position drives it (`drawSnap` in `script.js`), writing only transform and opacity.
 - People who turn on "reduce motion" on their phone or computer see everything in place, without the movement.
 
