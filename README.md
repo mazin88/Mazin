@@ -30,6 +30,10 @@ Each page links to the other from a small button in the top corner of the openin
 
 The site is at **https://breathagain.health** (Arabic: **https://breathagain.health/ar.html**). It is hosted free on GitHub Pages; the address was bought from Namecheap. The old address, https://mazin88.github.io/Mazin/, forwards to the new one by itself.
 
+## Updating the site: the version tag
+
+Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-2`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
+
 ## Putting the site online (GitHub Pages, free)
 
 1. Open <https://github.com/mazin88/Mazin> and tap **Settings**. On a phone, use the browser's "Desktop site" option if you don't see it.

@@ -676,6 +676,10 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
   background: radial-gradient(closest-side, rgba(30, 22, 18, .32), rgba(30, 22, 18, 0)); will-change: transform, opacity;
 }
 .book-cta { margin: 0; }
+@media (min-width: 900px) { /* wide screens: the heading fits on one line, which leaves more height for the book */
+  .book-head { max-width: none; }
+  .book3d { --bw: min(250px, 41vw, calc((100svh - 290px) * .563)); }
+}
 
 /* ================= EXIT OFFER (pop-up) ================= */
 .exit-offer {
