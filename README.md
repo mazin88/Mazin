@@ -21,7 +21,12 @@ The site is in two languages. It is a plain static site (HTML, CSS and JavaScrip
 | `assets/journey-poster.jpg` | Still image shown before "Follow the smoke" plays (the same for both languages) |
 | `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
 | `sitemap.xml` | The list of pages for search engines, with each page's other-language version |
-| `robots.txt` | Tells search engines they may read the site (it only counts once the site has its own web address) |
+| `robots.txt` | Tells search engines they may read the site |
+| `CNAME` | The site's own web address, `breathagain.health` (GitHub Pages reads it; keep only the address in it) |
+
+## The site's address
+
+The site is at **https://breathagain.health** (Arabic: **https://breathagain.health/ar.html**). It is hosted free on GitHub Pages; the address was bought from Namecheap. The old address, https://mazin88.github.io/Mazin/, forwards to the new one by itself.
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -29,9 +34,7 @@ The site is in two languages. It is a plain static site (HTML, CSS and JavaScrip
 2. In the left menu, choose **Pages**.
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 4. Set **Branch** to `claude/sharp-dijkstra-1gd1ph` (or `main` once it is merged there) and the folder to `/ (root)`. Tap **Save**.
-5. Wait one or two minutes. The site will be at:
-   - English: **https://mazin88.github.io/Mazin/**
-   - Arabic: **https://mazin88.github.io/Mazin/ar.html**
+5. Wait one or two minutes. The site will be at **https://breathagain.health** (see "Own web address" below).
 
 To view the site without hosting, download the repository as a ZIP, unzip it and open `index.html` in a browser. Clicking `index.html` inside GitHub only shows the code.
 
@@ -92,18 +95,18 @@ The site can count visits, countries and a few moments (video plays, WhatsApp an
 
 ## Search engines
 
-Both pages tell Google about each other (`hreflang`), give the book's details in a form Google reads (`application/ld+json`), and point to their own address (`canonical`). These addresses are written in full (`https://mazin88.github.io/Mazin/...`) in `index.html`, `ar.html`, `sitemap.xml` and `robots.txt`. If the site moves to its own web address, replace that start of the address in those four files.
+Both pages tell Google about each other (`hreflang`), give the book's details in a form Google reads (`application/ld+json`), and point to their own address (`canonical`). These addresses are written in full (`https://breathagain.health/...`) in `index.html`, `ar.html`, `sitemap.xml` and `robots.txt`. If the site ever moves to another address, replace that start of the address in those four files and in `CNAME`.
 
 To get the site into Google faster, add it to [Google Search Console](https://search.google.com/search-console) as a "URL prefix" property with the site's address, verify it with the "HTML tag" method (the tag goes in the `<head>` of both pages), then submit `sitemap.xml` under **Sitemaps**.
 
 ## Own web address
 
-The site can have its own address (for example `thelastcigarettebook.com`) and still be hosted free on GitHub Pages:
+The site uses its own address, `breathagain.health` (bought from Namecheap), and is still hosted free on GitHub Pages. How it is connected:
 
-1. Buy the address from any domain seller.
-2. In the seller's DNS settings, add four `A` records for the bare address (`@`) pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and a `CNAME` record for `www` pointing to `mazin88.github.io`.
-3. In the repository's **Settings → Pages**, type the address under **Custom domain**, save, and turn on **Enforce HTTPS** once it is offered (it can take up to a day).
-4. Replace `https://mazin88.github.io/Mazin/` with the new address in the four files listed under "Search engines". The old address then forwards to the new one by itself.
+1. **Namecheap → Domain List → Manage → Advanced DNS.** Four `A` records for the bare address (`@`) point to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and the `CNAME` record for `www` points to `mazin88.github.io`. Namecheap's own parking `CNAME` (parkingpage.namecheap.com) and its "URL Redirect Record" are removed. The `TXT` record for email forwarding can stay.
+2. **The `CNAME` file** in this repository holds the address, which tells GitHub Pages to serve the site there. (The same appears under the repository's **Settings → Pages → Custom domain**.)
+3. **HTTPS:** once GitHub has checked the address (it can take up to a day), tick **Enforce HTTPS** under **Settings → Pages**, so every visit uses the padlock.
+4. The site's own links (search engines, sharing) use the new address (see "Search engines"). Visits to the old `mazin88.github.io/Mazin` address forward to the new one by themselves.
 
 ## Before release
 
