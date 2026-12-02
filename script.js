@@ -221,7 +221,7 @@
     }
     return {
       resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5); // soft glitter: sharper pixels would not show
+        const dpr = 1; // soft glitter: sharper pixels would not show, and one pixel per point keeps the canvas light on phones
         const nw = canvas.clientWidth, nh = canvas.clientHeight;
         const reseed = Math.abs(nw - W) > 2 || Math.abs(nh - H) > 140 || !parts.length;
         W = nw; H = nh;
@@ -335,17 +335,29 @@
   let density = 1;
   let running = false;
   let raf = 0;
+  let lastDraw = -1e9;
+  let scrollingUntil = 0; // while the page is being scrolled, the smoke and the dust hold still
   const T_OFFSET = 30; // start mid-stream so the smoke is already there on load
   const t0 = performance.now();
 
   function render(now) {
     const t = (now - t0) / 1000 + T_OFFSET;
-    smoke.draw(t, density);
-    dust.draw(t, density);
+    smoke.draw(t, 1); // how thick the smoke is (density) is the layers' opacity, set in onScroll
+    dust.draw(t, 1);
+    lastDraw = now;
   }
   function loop(now) {
-    render(now);
+    // The smoke moves in slow motion, so 30 frames a second look the same as 60 at half the work; and nothing is
+    // drawn while the page is being scrolled, so the scrolling (and what it moves) gets the whole frame on phones.
+    if (now >= scrollingUntil && now - lastDraw >= 28) render(now);
     if (running) raf = requestAnimationFrame(loop);
+  }
+  function setDensity(d) {
+    if (d === density) return;
+    density = d;
+    const o = d >= 1 ? "" : d.toFixed(3);
+    if (smokeCanvas) smokeCanvas.style.opacity = o;
+    if (dustCanvas) dustCanvas.style.opacity = o;
   }
   function startLoop() {
     if (running) return;
@@ -544,14 +556,14 @@
       const k = clamp(y / (vh * 0.75), 0, 1);
       heroContent.style.opacity = (1 - k).toFixed(3);
       heroContent.style.transform = `translateY(${(y * 0.3).toFixed(1)}px)`;
-      heroContent.style.visibility = k >= 1 ? "hidden" : "visible";
+      const vis = k >= 1 ? "hidden" : "visible";
+      if (heroContent.style.visibility !== vis) heroContent.style.visibility = vis;
     }
 
     // Smoke slowly clears as the journey starts
     if (sr) {
       const s = clamp(-sr.top / Math.max(1, stageH - vh), 0, 1);
-      density = s < 0.5 ? 1 : 1 - smooth((s - 0.5) / 0.5) * 0.82;
-      if (!running) render(performance.now());
+      setDensity(s < 0.5 ? 1 : 1 - smooth((s - 0.5) / 0.5) * 0.82);
       if (topbar) topbar.classList.toggle("show", sr.bottom < 80);
     }
 
@@ -580,6 +592,7 @@
 
   let ticking = false;
   window.addEventListener("scroll", () => {
+    scrollingUntil = performance.now() + 180; // the smoke and the dust wait until the scrolling stops
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => { ticking = false; onScroll(); });

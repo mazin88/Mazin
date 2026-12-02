@@ -33,7 +33,7 @@ The site is at **https://breathagain.health** (Arabic: **https://breathagain.hea
 
 ## Updating the site: the version tag
 
-Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-6`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
+Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-7`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -102,7 +102,9 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
 - Animate only `opacity` and `transform` while the page scrolls. A `filter: blur()` that changes on every scroll step, or a `backdrop-filter`, makes scrolling stutter, especially on iPhones.
 - The words "Your journey starts now. Are you ready?" come in by themselves once the message is on screen (CSS transitions in `styles.css`, started by `script.js`); scrolling only decides when, not how fast. Each word keeps its own layer (`will-change`), so the big text is not redrawn the moment the words finish, which used to make it stutter, and the message holds only briefly (`.ready` is 125vh tall).
 - The smoke and gold-dust canvases are rebuilt only when the window really changes size, not each time a phone or iPad slides its toolbars in or out while scrolling.
-- The blurred glow of the burnt corner is its own layer, so its flicker never redraws the blur.
+- The smoke and the gold dust hold still while the page is being scrolled and start again a moment after it stops (`scrollingUntil` in `script.js`); otherwise they are drawn 30 times a second, which looks the same for slow smoke at half the work. The smoke thinning out as you scroll is done by fading the two canvases (`opacity`), not by redrawing them. The gold dust is drawn at one pixel per screen point (soft glitter looks the same). On a slowed-down phone test this took the opening from about 47 to 60 frames a second while scrolling.
+- Never animate a `filter` (such as `drop-shadow`) on something that keeps moving: the browser repaints it every frame. The burn hole's breathing glow is a soft halo that fades in and out (`opacity`) instead.
+- The blurred glow of the burnt corner is its own layer, so its flicker never redraws the blur; the crawling embers and sparks are on a small layer of their own too.
 - The other effects play once, when their part of the page comes on screen (`script.js` adds `.in`; the CSS is in the "MOTION" part of `styles.css`):
   - the line under the top bar burns down like a cigarette as you read, and goes out at the end;
   - the recovery timeline draws itself, step by step;
