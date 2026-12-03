@@ -70,7 +70,7 @@ To add another video like this, copy the `journey` section in both pages, give i
 
 The opening is prepared for a silent six-second film behind the live title. A locked overhead camera shows a hand reach for an unbranded cigarette pack, stop, then move to the book and open it as a red ribbon slips onto the table. The wide crop keeps its middle clear for the English or Arabic title. The portrait crop keeps the action low so the phone title remains readable.
 
-The live page keeps its current smoke background until all four `hero-reach-*` files above are present. Then change `data-film-ready="false"` to `data-film-ready="true"` in both `index.html` and `ar.html`. `script.js` loads only the crop needed by the visitor's screen, plays it once, leaves the final frame in place and exposes a small pause button. Reduced-motion visitors get the still poster.
+The opening film is enabled in both `index.html` and `ar.html`. `script.js` loads only the crop needed by the visitor's screen, plays it once, leaves the final frame in place and exposes a small pause button. Reduced-motion visitors get the still poster, while the existing smoke background remains the fallback if video playback fails.
 
 ## "Can you break the chain?"
 
