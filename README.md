@@ -41,7 +41,7 @@ The site is at **https://breathagain.health** (Arabic: **https://breathagain.hea
 
 ## Updating the site: the version tag
 
-Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261203-5`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css`, `script.js`, `preview.js` or `preview.css` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once. (`script.js` passes its own tag on to `preview.js` and `preview.css`.)
+Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261203-6`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css`, `script.js`, `preview.js` or `preview.css` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once. (`script.js` passes its own tag on to `preview.js` and `preview.css`.)
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -96,14 +96,19 @@ How it is made:
 
 ## "Know someone who smokes?"
 
-The section after the Telegram card (just before the FAQ) has two buttons. **Send on WhatsApp** opens WhatsApp with a short ready-made message and the page's address. **Share the link** opens the phone's share menu; on a computer without one it copies the link.
+The section after the channels card (just before the FAQ) has two buttons. **Send on WhatsApp** opens WhatsApp with a short ready-made message and the page's address. **Share the link** opens the phone's share menu; on a computer without one it copies the link.
 
 - The message is in the section's `data-share-text` (one per language). The page address is added by `script.js` from the address the visitor is on, so it keeps working if the site moves to its own web address.
 - The `href` written in the HTML is only a fallback for browsers without JavaScript.
 
-## Telegram community
+## WhatsApp and Telegram channels
 
-The "Join the community" card (right after "About the author", before "Know someone who smokes?") and a link in the footer lead to the book's Telegram channel, through its invite link `https://t.me/+oAhWxCDWjJo4YzA0`. The link appears twice in each page. If the invite link is reset in Telegram, or the channel gets a public `t.me/name` address, replace it in both places in `index.html` and `ar.html`.
+The "Join the community" card (right after "About the author", before "Know someone who smokes?") and the footer lead to the book's channels. Each link appears twice in its page (the card and the footer):
+
+- Arabic page (`ar.html`): the Arabic WhatsApp channel `https://whatsapp.com/channel/0029VbEbTcRISTkFl4dkKV1n` and the Arabic Telegram channel `https://t.me/breathagain1ar`, side by side (one above the other on phones).
+- English page (`index.html`): the Telegram invite link `https://t.me/+oAhWxCDWjJo4YzA0`.
+
+To change a link, replace it in both places in that page. A new English channel can use the same two-button layout as the Arabic page (`<div class="community-btns">`).
 
 ## Smooth scrolling and animation
 
@@ -183,7 +188,7 @@ To switch an idea on for everyone, its part of `preview.js` and `preview.css` mo
 
 ## Visitor stats
 
-The site counts visits, countries and a few moments (video plays, WhatsApp and link shares, taps on the Telegram link, sign-ups, clicks on "Reserve your copy" and the other buttons that lead to the sign-up, language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. The stats are on: open <https://cloud.umami.is> and choose the website to see them. Both pages share one Website ID, so English and Arabic visits show together (the page address tells them apart). The part of an address after `#` is never sent.
+The site counts visits, countries and a few moments (video plays, WhatsApp and link shares, taps on the WhatsApp and Telegram channel links, sign-ups, clicks on "Reserve your copy" and the other buttons that lead to the sign-up, language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. The stats are on: open <https://cloud.umami.is> and choose the website to see them. Both pages share one Website ID, so English and Arabic visits show together (the page address tells them apart). The part of an address after `#` is never sent.
 
 The Website ID is set in `script.js`, in `STATS_WEBSITE_ID` at the top (it is not a secret; it is visible in the page). To use another Umami website, paste its ID between those quotes. Nothing else changes. To switch the stats off, leave the quotes empty.
 

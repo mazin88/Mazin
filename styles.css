@@ -576,7 +576,7 @@ h3 { font-family: var(--font-display); }
 .share-btns .btn-line svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .share-msg { margin-top: 14px; min-height: 1.5em; font: 700 .95rem/1.4 var(--font-display); color: var(--gold-deep); overflow-wrap: anywhere; }
 
-/* ================= JOIN THE COMMUNITY (Telegram) ================= */
+/* ================= JOIN THE COMMUNITY (WhatsApp and Telegram channels) ================= */
 .community-card {
   max-width: 760px; margin-inline: auto;
   padding: clamp(30px, 5vw, 56px) clamp(20px, 5vw, 56px);
@@ -590,7 +590,10 @@ h3 { font-family: var(--font-display); }
 .btn-tg { margin-top: 28px; background: #15719c; color: #fff; box-shadow: 0 12px 26px -10px rgba(34, 158, 217, .55); } /* Telegram blue, dark enough for white text */
 .btn-tg:hover { background: #105a7c; }
 .btn-tg svg { width: 1.25em; height: 1.25em; }
+.community-btns { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; } /* the Arabic page: WhatsApp and Telegram */
+.community-btns .btn-tg { margin-top: 0; }
 .community-note { margin-top: 14px; font: 700 .85rem/1.4 var(--font-display); color: rgba(251, 244, 234, .55); }
+.footer-tg { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 26px; }
 .footer-tg a { display: inline-flex; align-items: center; min-height: 44px; gap: .45em; color: rgba(251, 244, 234, .9); font: 700 .95rem/1.4 var(--font-display); text-decoration: underline; text-underline-offset: 4px; }
 .footer-tg a:hover { color: #fff; }
 .footer-tg svg { width: 1.1em; height: 1.1em; fill: currentColor; }
@@ -992,7 +995,7 @@ h2 .red {
   .field-row { grid-template-columns: minmax(0, 1fr); }
   .notify { flex-direction: column; }
   .share-btns { flex-direction: column; align-items: stretch; width: min(340px, 100%); margin-inline: auto; }
-  .btn-tg { width: min(340px, 100%); }
+  .btn-tg, .community-btns .btn { width: min(340px, 100%); }
   .brand { font-size: .9rem; }
   .kicker { font-size: .82rem; letter-spacing: .14em; gap: 10px; }
   .kicker::before, .center .kicker::after { width: 18px; }
