@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261203-2">
+  <link rel="stylesheet" href="styles.css?v=20261203-3">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -96,6 +96,7 @@
           <a href="#first-page" class="btn btn-line">Read the first page</a>
         </div>
       </div>
+      <a class="scroll-cue" id="scrollCue" href="#ready" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
     </header>
 
     <section class="ready" id="ready" aria-label="Your journey starts now">
@@ -125,7 +126,7 @@
               </div>
             </div>
             <div class="book-cover">
-              <div class="cover-face cover-front"><img src="assets/cover-en.jpg" alt="" width="941" height="1672" decoding="async"></div>
+              <div class="cover-face cover-front"><img src="assets/cover-en.webp" alt="" width="760" height="1350" decoding="async"></div>
               <div class="cover-face cover-inside"></div>
             </div>
           </div>
@@ -175,7 +176,7 @@
             <svg viewBox="0 0 160 90"><path class="va-line" d="M8 14C48 6 98 18 128 58"/><path class="va-head" d="M110 55 130 61 127 41"/></svg>
           </span>
           <figure class="player tall" id="journeyPlayer">
-            <video playsinline preload="none" poster="assets/journey-poster.jpg" data-src="assets/journey-en.mp4"></video>
+            <video playsinline preload="none" poster="assets/journey-poster.webp" data-src="assets/journey-en.mp4"></video>
             <button class="play" type="button" aria-label="Play the video (20 seconds)">
               <span class="play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
               <span class="play-label">Play <span class="dur">0:19</span></span>
@@ -547,7 +548,7 @@
   <dialog class="exit-offer" id="exitOffer" aria-labelledby="exit-title">
     <form method="dialog"><button class="exit-x" type="submit" aria-label="Close">&times;</button></form>
     <div class="exit-inner">
-      <img class="exit-cover" src="assets/cover-en.jpg" alt="" width="941" height="1672" loading="lazy">
+      <img class="exit-cover" src="assets/cover-en.webp" alt="" width="760" height="1350" loading="lazy">
       <div class="exit-body">
         <p class="kicker">Wait, before you go</p>
         <h2 id="exit-title" tabindex="-1" autofocus>Get <span class="red">50% off</span> at launch</h2>
@@ -569,6 +570,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="https://unpkg.com/@formspree/ajax@1.1.5" defer></script>
-  <script src="script.js?v=20261203-2"></script>
+  <script src="script.js?v=20261203-3"></script>
 </body>
 </html>

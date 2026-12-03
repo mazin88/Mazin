@@ -327,6 +327,9 @@
   const main = $("#main");
   const burnLine = $(".burnline");
   const burnFill = burnLine && $("i", burnLine);
+  // The small "scroll" arrow under the title: shown a moment after the title has come in, gone once you scroll
+  const scrollCue = $("#scrollCue");
+  let cueReady = reduceMotion;
 
   buildBurnCorner($("#burnCorner"));
   const smoke = (smokeCanvas && (createGLSmoke(smokeCanvas) || create2DSmoke(smokeCanvas))) || { resize() {}, draw() {} };
@@ -629,6 +632,8 @@
       if (heroContent.style.visibility !== vis) heroContent.style.visibility = vis;
     }
 
+    if (scrollCue) scrollCue.classList.toggle("on", cueReady && y < 40);
+
     // Smoke slowly clears as the journey starts
     if (sr) {
       const s = clamp(-sr.top / Math.max(1, stageH - vh), 0, 1);
@@ -666,6 +671,9 @@
     requestAnimationFrame(() => { ticking = false; onScroll(); });
   }, { passive: true });
   onScroll();
+  if (scrollCue && !cueReady) setTimeout(() => { cueReady = true; onScroll(); }, 3000);
+  // iPhones show a button's pressed look (.btn:active in styles.css) only when the page listens for touches
+  document.addEventListener("touchstart", () => {}, { passive: true });
 
   /* =========================================================
      5. REVEAL ON SCROLL + NUMBERS THAT COUNT UP
