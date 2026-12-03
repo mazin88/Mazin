@@ -45,11 +45,12 @@
     ]
   }
   </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261203-2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/montserrat-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261203-3">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -74,21 +75,21 @@
     </div>
 
     <header class="hero">
-      <a class="lang-link lang-corner fade-in" style="--d:2.2s" href="ar.html" lang="ar" hreflang="ar">العربية</a>
+      <a class="lang-link lang-corner fade-in" style="--d:1.4s" href="ar.html" lang="ar" hreflang="ar">العربية</a>
       <div class="hero-content" id="heroContent">
-        <p class="eyebrow fade-in" style="--d:.3s">A book about breaking free</p>
-        <h1 class="title fade-in" style="--d:.7s">
+        <p class="eyebrow fade-in" style="--d:.15s">A book about breaking free</p>
+        <h1 class="title fade-in" style="--d:.35s">
           <span class="t1">The <span class="t-master">Last</span></span>
           <span class="t2">Cigarette</span>
         </h1>
-        <svg class="swoosh fade-in" style="--d:1.2s" viewBox="0 0 600 40" aria-hidden="true">
+        <svg class="swoosh fade-in" style="--d:.7s" viewBox="0 0 600 40" aria-hidden="true">
           <path d="M40 34 C 110 12, 190 4, 270 6 C 190 10, 110 20, 40 34 Z"/>
           <path d="M300 8 C 400 2, 500 8, 572 24 C 500 13, 400 8, 300 8 Z"/>
         </svg>
-        <p class="subtitle fade-in" style="--d:1.5s">Smoke While You Read</p>
-        <p class="sub2 fade-in" style="--d:1.7s">How nicotine enslaves you… and how to break free for good.</p>
+        <p class="subtitle fade-in" style="--d:.85s">Smoke While You Read</p>
+        <p class="sub2 fade-in" style="--d:.95s">How nicotine enslaves you… and how to break free for good.</p>
         <!-- Two ways in: reserve now (the red button, with the launch discount under it), or read the first page first -->
-        <div class="hero-cta fade-in" style="--d:2s">
+        <div class="hero-cta fade-in" style="--d:1.1s">
           <div class="cta-main">
             <a href="#get" class="btn btn-red btn-shine">Reserve your copy</a>
             <p class="cta-note">29% off at launch</p>
@@ -125,7 +126,7 @@
               </div>
             </div>
             <div class="book-cover">
-              <div class="cover-face cover-front"><img src="assets/cover-en.jpg" alt="" width="941" height="1672" decoding="async"></div>
+              <div class="cover-face cover-front"><img src="assets/cover-en.webp" alt="The Last Cigarette book cover" width="720" height="1279" decoding="async"></div>
               <div class="cover-face cover-inside"></div>
             </div>
           </div>
@@ -175,10 +176,10 @@
             <svg viewBox="0 0 160 90"><path class="va-line" d="M8 14C48 6 98 18 128 58"/><path class="va-head" d="M110 55 130 61 127 41"/></svg>
           </span>
           <figure class="player tall" id="journeyPlayer">
-            <video playsinline preload="none" poster="assets/journey-poster.jpg" data-src="assets/journey-en.mp4"></video>
-            <button class="play" type="button" aria-label="Play the video (20 seconds)">
+            <video playsinline preload="none" data-poster="assets/journey-poster.webp" data-src="assets/journey-en.mp4"></video>
+            <button class="play" type="button">
               <span class="play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="play-label">Play <span class="dur">0:19</span></span>
+              <span class="play-label">Play <span class="dur">0:19</span><span class="sr-only"> (the video, 19 seconds)</span></span>
             </button>
           </figure>
         </div>
@@ -186,7 +187,7 @@
     </section>
 
     <!-- ============ NOT ANOTHER QUIT PLAN ============ -->
-    <section class="band different" aria-labelledby="diff-title">
+    <section class="band different" id="different" aria-labelledby="diff-title">
       <div class="wrap two-col">
         <div class="reveal">
           <p class="kicker">Not another quit plan</p>
@@ -340,12 +341,12 @@
                     <option value="JOD">JOD</option>
                     <option value="TRY">TRY</option>
                   </select>
-                  <input type="number" id="packPrice" inputmode="decimal" min="0" step="0.25" value="10">
+                  <input type="text" id="packPrice" inputmode="decimal" autocomplete="off" spellcheck="false" value="10">
                 </div>
               </div>
               <div class="field">
                 <label for="perPack">Cigarettes per pack</label>
-                <input type="number" id="perPack" inputmode="numeric" min="1" max="50" value="20">
+                <input type="text" id="perPack" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="3" value="20">
               </div>
             </div>
           </form>
@@ -361,7 +362,7 @@
     </section>
 
     <!-- ============ QUESTIONS THE BOOK ANSWERS ============ -->
-    <section class="band questions" aria-labelledby="q-title">
+    <section class="band questions" id="questions" aria-labelledby="q-title">
       <div class="wrap two-col">
         <div class="reveal">
           <p class="kicker">Inside the book</p>
@@ -475,7 +476,7 @@
     </section>
 
     <!-- ============ FAQ ============ -->
-    <section class="band faq" aria-labelledby="faq-title">
+    <section class="band faq" id="faq" aria-labelledby="faq-title">
       <div class="wrap narrow">
         <header class="sec-head center reveal">
           <p class="kicker">Questions</p>
@@ -547,7 +548,7 @@
   <dialog class="exit-offer" id="exitOffer" aria-labelledby="exit-title">
     <form method="dialog"><button class="exit-x" type="submit" aria-label="Close">&times;</button></form>
     <div class="exit-inner">
-      <img class="exit-cover" src="assets/cover-en.jpg" alt="" width="941" height="1672" loading="lazy">
+      <img class="exit-cover" src="assets/cover-en.webp" alt="" width="720" height="1279" loading="lazy">
       <div class="exit-body">
         <p class="kicker">Wait, before you go</p>
         <h2 id="exit-title" tabindex="-1" autofocus>Get <span class="red">50% off</span> at launch</h2>
@@ -568,7 +569,7 @@
   <script>
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
-  <script src="https://unpkg.com/@formspree/ajax@1.1.5" defer></script>
-  <script src="script.js?v=20261203-2"></script>
+  <script src="assets/formspree-ajax-1.1.5.js" defer></script>
+  <script src="script.js?v=20261203-3"></script>
 </body>
 </html>

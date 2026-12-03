@@ -21,6 +21,7 @@
     s.defer = true;
     s.src = "https://cloud.umami.is/script.js";
     s.dataset.websiteId = STATS_WEBSITE_ID;
+    s.dataset.excludeHash = "true"; // the part after "#" (a section, or a name) is never sent
     document.head.appendChild(s);
   }
   // The exit offer is shown once per visitor, and never after a sign-up: this browser remembers which
@@ -419,7 +420,7 @@
         if (e.isIntersecting) ready.classList.add("show");
         // hide again only after scrolling back up above it, so it plays again next time
         else if (e.boundingClientRect.top > 0) ready.classList.remove("show");
-      }, { threshold: 1, rootMargin: "0px 0px -12% 0px" }).observe(firstLine);
+      }, { threshold: 0.6, rootMargin: "0px 0px -4% 0px" }).observe(firstLine); // as soon as it is coming up the screen
     }
   }
 
@@ -493,12 +494,13 @@
     const c = smooth(part(pinned, 0.04, 0.78));   // ...and closes while the section holds still
     const shift = (1 - c) * (bw / 2) * bookDir;   // keeps the open spread centred, then the closed book
     const tilt = (1 - c) * 22;                    // open, it lies back a little; closed, it faces you
-    book.el.style.transform = `translate3d(${shift.toFixed(1)}px, ${((1 - a) * 60).toFixed(1)}px, 0) rotateX(${tilt.toFixed(2)}deg)`;
+    book.el.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0) rotateX(${tilt.toFixed(2)}deg)`; // (no rise while it moves with the page: it would judder on iPhones)
     book.cover.style.transform = `rotateY(${(-180 * (1 - c) * bookDir).toFixed(2)}deg) translateZ(2px)`;
     book.box.style.opacity = a.toFixed(3);
     book.head.style.opacity = a.toFixed(3);
     book.shadow.style.transform = `scaleX(${(1 - c * 0.45).toFixed(3)})`;
-    const cta = smooth(part(pinned, 0.72, 0.9)); // the button comes in once the book is closed
+    // the button comes in once the book is closed (at once for keyboard users who reach it, so it never vanishes under them)
+    const cta = book.cta.contains(document.activeElement) ? 1 : smooth(part(pinned, 0.72, 0.9));
     book.cta.style.opacity = cta.toFixed(3);
     book.cta.style.transform = `translateY(${((1 - cta) * 14).toFixed(1)}px)`;
     book.cta.style.visibility = cta > 0.02 ? "visible" : "hidden";
@@ -620,11 +622,13 @@
     const chainRect = chain ? chain.track.getBoundingClientRect() : null;
     const bookW = bookOn ? book.el.offsetWidth : 0;
 
-    // Title drifts up and fades as you scroll
+    // The title scrolls away with the page and fades into the smoke on its way out. Only its opacity is set here:
+    // the phone moves it (a position set from here would trail behind the scrolling on iPhones and make it judder),
+    // and it is still fading out while "Your journey starts now" comes up, so the screen is never empty.
     if (heroContent && !reduceMotion) {
-      const k = clamp(y / (vh * 0.75), 0, 1);
-      heroContent.style.opacity = (1 - k).toFixed(3);
-      heroContent.style.transform = `translateY(${(y * 0.3).toFixed(1)}px)`;
+      const k = clamp((y - vh * 0.12) / (vh * 0.6), 0, 1);
+      const o = (1 - k).toFixed(2);
+      if (heroContent.style.opacity !== o) heroContent.style.opacity = o;
       const vis = k >= 1 ? "hidden" : "visible";
       if (heroContent.style.visibility !== vis) heroContent.style.visibility = vis;
     }
@@ -656,6 +660,17 @@
       burnFill.style.transform = `translateX(${((p - 1) * 100).toFixed(2)}%)`;
       burnLine.classList.toggle("out", p > 0.995);
     }
+  }
+
+  // On phones the scroll events start a little after the finger moves: hold the smoke and the dust still from the
+  // first touch, so the whole swipe has the phone's full attention. (After a tap they carry on at once.)
+  const holdStill = () => { scrollingUntil = Math.max(scrollingUntil, performance.now() + 700); };
+  window.addEventListener("touchstart", holdStill, { passive: true });
+  window.addEventListener("touchmove", holdStill, { passive: true });
+  window.addEventListener("touchend", () => { scrollingUntil = performance.now() + 120; }, { passive: true });
+  if (book) { // keyboard: show the button at once when it gets the focus
+    book.cta.addEventListener("focusin", () => requestAnimationFrame(onScroll));
+    book.cta.addEventListener("focusout", () => requestAnimationFrame(onScroll));
   }
 
   let ticking = false;
@@ -737,6 +752,16 @@
         Starting one video pauses any other.
      ========================================================= */
   const players = $$(".player").filter((p) => $("video", p) && $(".play", p));
+  // The still picture shown before play (data-poster) loads only when its player comes near the screen,
+  // so it does not hold up the opening.
+  const setPoster = (v) => { if (v.dataset.poster && !v.getAttribute("poster")) v.poster = v.dataset.poster; };
+  const posterVideos = $$("video[data-poster]");
+  if ("IntersectionObserver" in window) {
+    const posterIo = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { setPoster(en.target); posterIo.unobserve(en.target); }
+    }), { rootMargin: "150% 0px" });
+    posterVideos.forEach((v) => posterIo.observe(v));
+  } else posterVideos.forEach(setPoster);
   const pauseOthers = (current) => players.forEach((p) => {
     const v = $("video", p);
     if (p !== current && !v.paused) v.pause();
@@ -747,6 +772,7 @@
     const playBtn = $(".play", player);
 
     const start = () => {
+      setPoster(video);
       if (!video.getAttribute("src")) video.src = video.dataset.src;
       track("video-play");
       pauseOthers(player);
@@ -814,10 +840,24 @@
       perDay.addEventListener("input", moved);
       perDay.addEventListener("pointerdown", moved);
     }
+    // What was typed, as a number: Arabic (٠١٢) and Persian (۰۱۲) digits are understood, and so is a comma
+    // or "٫" as the decimal mark (1,5 = 1.5). With more than one comma, or a comma before a point, the commas
+    // separate thousands (1,250,000 or 1,250.50).
+    const toNumber = (text) => {
+      let t = String(text || "")
+        .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660))
+        .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x6F0))
+        .replace(/[\s\u066C'\u2019]/g, "") // spaces, "٬" and apostrophes separate thousands
+        .replace(/[\u066B]/g, ".")
+        .replace(/\u060C/g, ",");
+      t = (t.split(",").length > 2 || (t.includes(",") && t.includes("."))) ? t.replace(/,/g, "") : t.replace(",", ".");
+      const m = t.match(/\d*\.?\d+/);
+      return m ? parseFloat(m[0]) : NaN;
+    };
     const update = () => {
       const n = Number(perDay.value) || 0;
-      const price = Math.max(0, Number(packPrice.value) || 0);
-      const pack = Math.max(1, Number(perPack.value) || 20);
+      const price = Math.max(0, toNumber(packPrice.value) || 0);
+      const pack = Math.max(1, Math.round(toNumber(perPack.value)) || 20);
       const daily = (n / pack) * price * shown;
       perDayOut.textContent = n;
       if (rangeWrap) rangeWrap.style.setProperty("--p", clamp((n - lo) / Math.max(1, hi - lo), 0, 1).toFixed(4));
@@ -1337,12 +1377,19 @@
     if (window.matchMedia("(hover: none)").matches) {
       let lastY = window.scrollY, lastT = performance.now(), deepest = 0;
       let pageEnd = document.documentElement.scrollHeight - window.innerHeight;
+      // A tap on a link to another part of this page makes the page glide there by itself: that is not someone
+      // leaving. Its scrolling is ignored until it has been still for a quarter of a second.
+      let jumpUntil = 0;
+      document.addEventListener("click", (e) => {
+        if (e.target.closest && e.target.closest('a[href^="#"], [data-play-video]')) jumpUntil = performance.now() + 1500;
+      }, true);
       window.addEventListener("resize", () => { pageEnd = document.documentElement.scrollHeight - window.innerHeight; });
       window.addEventListener("scroll", () => {
         const y = window.scrollY, t = performance.now();
         const speed = (y - lastY) / Math.max(1, t - lastT); // pixels per millisecond; below zero means going up
         lastY = y; lastT = t;
         if (y > deepest) { deepest = y; pageEnd = Math.max(pageEnd, y); }
+        if (t < jumpUntil) { jumpUntil = t + 250; return; }
         if (deepest > pageEnd * 0.33 && speed < -2.5 && y < deepest - window.innerHeight) showOffer();
       }, { passive: true });
     }
@@ -1364,7 +1411,19 @@
   // counted when stats are on: buttons that lead to the book, the Telegram community, and switching language
   $$('a[href="#get"]').forEach((a) => a.addEventListener("click", () => track("get-book-click")));
   $$('a[href^="https://t.me/"]').forEach((a) => a.addEventListener("click", () => track("join-telegram")));
-  $$(".lang-link").forEach((a) => a.addEventListener("click", () => track("switch-language")));
+  // Switching language keeps your place: the other page opens at the part you are reading (both pages use the
+  // same section ids). From the opening it simply opens at the top.
+  $$(".lang-link").forEach((a) => a.addEventListener("click", () => {
+    track("switch-language");
+    const page = (a.getAttribute("href") || "").split("#")[0];
+    const line = window.innerHeight * 0.35;
+    let here = "";
+    $$("main section[id]").forEach((el) => {
+      if (el.getBoundingClientRect().top <= line) here = el.id;
+    });
+    if (here === "top" || window.scrollY < window.innerHeight * 0.5) here = "";
+    a.setAttribute("href", page + (here ? "#" + here : ""));
+  }));
 
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();

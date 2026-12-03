@@ -7,7 +7,7 @@ The site is in two languages. It is a plain static site (HTML, CSS and JavaScrip
 - **English:** `index.html`
 - **Arabic (right to left):** `ar.html`
 
-Each page links to the other from a small button in the top corner of the opening screen (top right in English, top left in Arabic) and from the footer.
+Each page links to the other from a small button in the top corner of the opening screen (top right in English, top left in Arabic) and from the footer. Switching language keeps your place: the other page opens at the part you were reading (both pages use the same section names, such as `#cost` or `#faq`).
 
 ## Files
 
@@ -18,11 +18,17 @@ Each page links to the other from a small button in the top corner of the openin
 | `styles.css` | Colours, fonts and layout, shared by both pages |
 | `ar.css` | Arabic font and right-to-left changes (loaded only on `ar.html`) |
 | `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form, share buttons, visitor stats (Umami). Works for both languages |
-| `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The book cover in each language. Replace these files when the final covers are ready |
+| `assets/cover-en.webp`, `assets/cover-ar.webp` | The book cover in each language, as shown on the page (720 × 1279, about 140 KB each) |
+| `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The same covers at full size, for search engines (`application/ld+json`). Replace all four cover files when the final covers are ready |
 | `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, right after "Can you break the chain?" (English on `index.html`, Arabic on `ar.html`) |
-| `assets/journey-poster.jpg` | Still image shown before "Follow the smoke" plays (the same for both languages) |
+| `assets/journey-poster.webp` | Still image shown before "Follow the smoke" plays (the same for both languages). It loads only when the video comes near the screen |
 | `assets/chain/f00.webp` … `f87.webp`, `assets/chain/broken.webp` | "Can you break the chain?": the 88 frames of the chain cracking and snapping, and the still picture of the broken chain (see "Can you break the chain?" below) |
 | `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
+| `assets/fonts/` | The site's fonts (Montserrat, Lora, Cairo, Amiri), kept here instead of loading them from Google Fonts. Each is split by alphabet, so a visitor downloads only the parts a page uses. Their licence (SIL Open Font License) is in `assets/fonts/LICENSE-OFL.txt` |
+| `assets/paper-grain.webp` | The faint paper texture behind the whole site: a small square (128 px) that repeats |
+| `assets/formspree-ajax-1.1.5.js` | A copy of Formspree's sign-up library (`@formspree/ajax` 1.1.5, MIT licence), so the forms do not depend on another server |
+| `favicon.ico`, `assets/favicon.svg`, `assets/apple-touch-icon.png`, `assets/icon-192.png`, `assets/icon-512.png`, `site.webmanifest` | The site's icon in the browser tab, on an iPhone home screen and on Android |
+| `404.html` | The "page not found" page (in both languages) that GitHub Pages shows for a wrong address |
 | `sitemap.xml` | The list of pages for search engines, with each page's other-language version |
 | `robots.txt` | Tells search engines they may read the site |
 | `CNAME` | The site's own web address, `breathagain.health` (GitHub Pages reads it; keep only the address in it) |
@@ -47,7 +53,7 @@ To view the site without hosting, download the repository as a ZIP, unzip it and
 
 ## Email sign-up and the 29% discount
 
-The sign-up form at the bottom of both pages is connected to Formspree (form `mbgozngw`) through the `@formspree/ajax` library, loaded in each page. Each sign-up also records the page language (`en` or `ar`).
+The sign-up form at the bottom of both pages is connected to Formspree (form `mbgozngw`) through the `@formspree/ajax` library (a copy is kept in `assets/`, see above). Each sign-up also records the page language (`en` or `ar`).
 
 The page tells people to check their inbox for a 29% discount code. The email that sends it is set up outside this site, in one of these:
 
@@ -62,7 +68,7 @@ The man from the cover smokes, the camera follows the smoke into his lungs (a da
 - The end card, the voice line (ElevenLabs, through Higgsfield) and the sound mix were added afterwards for each language. The music under the end card comes from the soundtrack of an earlier trailer, which has since been removed from the site.
 - The files in `assets/` are smaller copies for the website. The full-quality versions for social media are kept outside this repository.
 
-To add another video like this, copy the `journey` section in both pages, give its `figure` a new `id`, and change `data-src` and `poster`. Any `.player` with a `data-src` works without changes to `script.js`. A link with `data-play-video="<that id>"` scrolls to it and plays it (no link uses this at the moment).
+To add another video like this, copy the `journey` section in both pages, give its `figure` a new `id`, and change `data-src` and `data-poster`. Any `.player` with a `data-src` works without changes to `script.js`. A link with `data-play-video="<that id>"` scrolls to it and plays it (no link uses this at the moment).
 
 ## "Can you break the chain?"
 
@@ -119,7 +125,13 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - right after "Are you ready?", an open book closes as you scroll and ends on its front cover, with a "Get 29% off" button. The section holds still while it closes (`drawBook` in `script.js`). The inside of the cover is a red endpaper and the page under it is a title page; the Arabic book opens the other way, like a real Arabic book;
   - just after the book, a real chain cracks and snaps as you scroll, and the picture freezes on the sparks (see "Can you break the chain?" above; `drawChain` in `script.js`);
   - the last cigarette snaps, once per visit: a realistic, unbranded cigarette drawn on a canvas (`createCigarette` in `script.js`, section 10) waits whole while "A cigarette feels good for a moment." comes in. About half a second after the cigarette and the room for both sentences are fully on screen, it flexes, snaps in one quick motion with the paper tearing and the tobacco showing, the lit half settles a little way off and three crumbs drop into the gap; then "Quitting feels good for a lifetime." comes in (Arabic: «السيجارة تريحك لحظة.» / «وتركها يريحك العمر كله.»). It takes about two seconds and then stays broken. Scrolled away before it bends, it waits for the next time. The drawing is made in the browser's idle moments while the section is still a screen or so away, and each frame then only moves a few ready-made pictures; once it rests, those are freed. On the Arabic page it lies the other way (filter on the right). To change the timing, edit `T` in `createCigarette`.
+- Nothing is moved from `script.js` while the page scrolls if CSS can do it: on iPhones the page scrolls on its own, ahead of the scripts, so anything a script moves trails behind and jumps. The opening title therefore only fades as you scroll; it no longer slides.
+- The paper texture is a small picture (`assets/paper-grain.webp`), not a texture drawn by the browser (an SVG filter): Safari redrew that filter over and over while scrolling, which made the page jump on iPhones.
 - People who turn on "reduce motion" on their phone or computer see everything in place, without the movement.
+
+## Cost calculator
+
+Visitors set how many cigarettes they smoke a day, the price of a pack and how many are in a pack; the totals per month, per year and over ten years follow at once. The price boxes understand Arabic digits (٠١٢٣) and Persian digits (۰۱۲۳), and a comma or "٫" as the decimal mark (so 1,5 and ١٫٥ both mean 1.5). The starting price is a rough typical price for the visitor's country, guessed from their browser's language.
 
 ## Exit offer (pop-up)
 
@@ -128,6 +140,7 @@ A pop-up offers **50% off** to visitors who seem about to leave without signing 
 - **On a computer**, it appears when the mouse leaves the window through the top (towards the tabs or the close button).
 - **On a phone or iPad**, it appears on a fast scroll back up after the visitor has read at least a third of the page.
 - It never appears in the first 12 seconds, while a video plays, or while someone is typing, and it appears **only once per visitor** (the browser remembers it). Anyone who has already signed up never sees it.
+- A tap on a link that jumps to another part of the page (such as "Get 29% off") is not counted as leaving.
 
 Sign-ups from the pop-up go to the same Formspree form as the 29% sign-up, marked `offer: 50% off (exit pop-up)`. Formspree's automatic reply sends the same email to everyone, so either send these people the 50% code yourself, or create a second Formspree form with its own automatic reply and put its ID in `script.js` (`formId` in the `#exitForm` part).
 
@@ -135,9 +148,13 @@ To change the discount (for example to 70%), change the number in the pop-up's t
 
 ## Visitor stats
 
-The site counts visits, countries and a few moments (video plays, WhatsApp and link shares, taps on the Telegram link, sign-ups, clicks on "Get the book", language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. The stats are on: open <https://cloud.umami.is> and choose the website to see them. Both pages share one Website ID, so English and Arabic visits show together (the page address tells them apart).
+The site counts visits, countries and a few moments (video plays, WhatsApp and link shares, taps on the Telegram link, sign-ups, clicks on "Get the book", language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. The stats are on: open <https://cloud.umami.is> and choose the website to see them. Both pages share one Website ID, so English and Arabic visits show together (the page address tells them apart). The part of an address after `#` is never sent.
 
 The Website ID is set in `script.js`, in `STATS_WEBSITE_ID` at the top (it is not a secret; it is visible in the page). To use another Umami website, paste its ID between those quotes. Nothing else changes. To switch the stats off, leave the quotes empty.
+
+## Page not found
+
+`404.html` is shown by GitHub Pages for any address on the site that does not exist ("This page went up in smoke."), in English and Arabic, with a button back to each page. Its links start with `/` because it can appear at any address.
 
 ## Search engines
 
