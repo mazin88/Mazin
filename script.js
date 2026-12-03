@@ -322,17 +322,82 @@
   const smokeCanvas = $("#smoke");
   const dustCanvas = $("#dust");
   const heroContent = $("#heroContent");
+  const heroFilmShell = $("#heroFilmShell");
+  const heroFilm = $("#heroFilm");
+  const heroFilmToggle = $("#heroFilmToggle");
   const ready = $("#ready");
   const topbar = $("#topbar");
   const main = $("#main");
   const burnLine = $(".burnline");
   const burnFill = burnLine && $("i", burnLine);
 
+  /* The Reach: a silent six-second film behind the live hero title.
+     data-film-ready protects live pages from broken media requests while the final files are being prepared.
+     Once enabled, only one crop is requested. Reduced-motion visitors see its poster without playback. */
+  function setupHeroFilm() {
+    if (!stage || !heroFilmShell || !heroFilm || !heroFilmToggle || heroFilmShell.dataset.filmReady !== "true") return;
+    const portrait = window.matchMedia("(max-width: 760px), (orientation: portrait)").matches;
+    const src = portrait ? heroFilm.dataset.mobileSrc : heroFilm.dataset.desktopSrc;
+    const poster = portrait ? heroFilm.dataset.mobilePoster : heroFilm.dataset.desktopPoster;
+    if (!src || !poster) return;
+
+    heroFilm.poster = poster;
+    const showFilm = () => {
+      stage.classList.add("film-active");
+      setDensity(density, true);
+    };
+
+    if (reduceMotion) {
+      showFilm();
+      return;
+    }
+
+    let finished = false;
+    const setPaused = (paused) => {
+      heroFilmToggle.classList.toggle("is-paused", paused);
+      const label = paused ? heroFilmToggle.dataset.playLabel : heroFilmToggle.dataset.pauseLabel;
+      heroFilmToggle.setAttribute("aria-label", label);
+      heroFilmToggle.title = label;
+    };
+    const fallback = () => {
+      heroFilmToggle.hidden = true;
+      showFilm(); // the poster remains as the quiet fallback
+    };
+
+    heroFilm.addEventListener("loadeddata", () => {
+      showFilm();
+      heroFilmToggle.hidden = false;
+      setPaused(false);
+      const p = heroFilm.play();
+      if (p && p.catch) p.catch(fallback);
+    }, { once: true });
+    heroFilm.addEventListener("error", fallback, { once: true });
+    heroFilm.addEventListener("ended", () => {
+      finished = true;
+      heroFilmToggle.hidden = true;
+      heroFilm.pause(); // browsers keep the last frame visible
+    });
+    heroFilmToggle.addEventListener("click", () => {
+      if (finished) return;
+      if (heroFilm.paused) {
+        const p = heroFilm.play();
+        if (p && p.catch) p.catch(fallback);
+        setPaused(false);
+      } else {
+        heroFilm.pause();
+        setPaused(true);
+      }
+    });
+
+    heroFilm.src = src;
+    heroFilm.load();
+  }
   buildBurnCorner($("#burnCorner"));
   const smoke = (smokeCanvas && (createGLSmoke(smokeCanvas) || create2DSmoke(smokeCanvas))) || { resize() {}, draw() {} };
   const dust = dustCanvas ? createDust(dustCanvas) : { resize() {}, draw() {} };
 
   let density = 1;
+  setupHeroFilm();
   let running = false;
   let raf = 0;
   let lastDraw = -1e9;
@@ -352,10 +417,11 @@
     if (now >= scrollingUntil && now - lastDraw >= 28) render(now);
     if (running) raf = requestAnimationFrame(loop);
   }
-  function setDensity(d) {
-    if (d === density) return;
+  function setDensity(d, force) {
+    if (d === density && !force) return;
     density = d;
-    const o = d >= 1 ? "" : d.toFixed(3);
+    const visibleDensity = d * (stage && stage.classList.contains("film-active") ? 0.18 : 1);
+    const o = visibleDensity >= 1 ? "" : visibleDensity.toFixed(3);
     if (smokeCanvas) smokeCanvas.style.opacity = o;
     if (dustCanvas) dustCanvas.style.opacity = o;
   }
@@ -423,34 +489,66 @@
     }
   }
 
-  // THE LAST CIGARETTE SNAPS: the scroll position inside its section (0 to 1) decides how far the break has gone.
-  // The section is tall and its middle holds still (CSS), so the cigarette breaks while you scroll past it.
+  // THE LAST CIGARETTE SNAPS. The cigarette breaks by itself, once per visit, the first time it is fully on screen
+  // (playSnap); the two sentences under it come in with the scroll (drawSnap). The section is tall and its middle
+  // holds still (CSS). The finished, broken pose is in styles.css; while it plays, poseSnap writes transform and opacity.
   const snapScene = $("#snapScene");
   const snap = snapScene && {
-    l: $(".snap-l", snapScene), r: $(".snap-r", snapScene),
-    ember: $(".cig-ember", snapScene), wisp: $(".cig-wisp", snapScene), shadow: $(".snap-shadow", snapScene),
-    crumbs: $$(".snap-crumbs i", snapScene), lines: $$(".snap-line", snapScene)
+    art: $(".snap-art", snapScene), box: $(".snap", snapScene),
+    l: $$(".snap-l", snapScene), r: $$(".snap-r", snapScene),   // each half and the shadow under it move together
+    torn: $$(".snap-torn", snapScene), edge: $$(".snap-edge", snapScene),
+    crumbs: $$(".snap-crumbs g", snapScene), lines: $$(".snap-line", snapScene)
   };
   const part = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
-  function drawSnap(p) {
-    const bend = smooth(part(p, 0.26, 0.44));   // the cigarette bends...
-    const crack = part(p, 0.44, 0.48);          // ...snaps...
-    const fall = smooth(part(p, 0.48, 0.86));   // ...and the two halves fall apart
-    const rot = bend * 4 + crack * 8 + fall * 12;  // the ends rise into a V, away from the sentences below
-    const gap = crack * 12 + fall * 24;
-    const drop = fall * 12;
-    snap.l.style.transform = `translate(${(-gap / 2).toFixed(1)}px, ${drop.toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
-    snap.r.style.transform = `translate(${(gap / 2).toFixed(1)}px, ${drop.toFixed(1)}px) rotate(${(-rot).toFixed(2)}deg)`;
-    const out = smooth(part(p, 0.44, 0.62));    // the ember goes out and the smoke stops
-    snap.ember.style.opacity = (1 - out).toFixed(3);
-    snap.wisp.style.opacity = (1 - out).toFixed(3);
-    snap.shadow.style.opacity = (1 - fall * 0.7).toFixed(3);
-    const n = snap.crumbs.length;
-    snap.crumbs.forEach((c, i) => {             // tobacco crumbs drop from the break
-      const k = part(p, 0.45 + i * 0.012, 0.9);
-      c.style.opacity = k > 0 && k < 1 ? (1 - k * k).toFixed(3) : "0";
-      c.style.transform = `translate(${((i - (n - 1) / 2) * 8 * k).toFixed(1)}px, ${(k * (40 + i * 7)).toFixed(1)}px)`;
+  const SNAP_HOLD = 500, SNAP_BREAK = 880, SNAP_OPEN = 960, SNAP_END = 2000; // milliseconds: still, bends, snaps, settles
+  // where the three tobacco flecks come to rest in the gap (the same numbers as .snap-crumbs in styles.css)
+  const SNAP_FLECKS = [[272, 30, 40], [281, 13, -70], [276, 39.5, 110]];
+  function poseSnap(t) {
+    const bend = part(t, SNAP_HOLD, SNAP_BREAK) ** 2;            // it flexes at the break point, slowly then faster...
+    const open = 1 - (1 - part(t, SNAP_BREAK, SNAP_OPEN)) ** 3;  // ...snaps in one quick motion...
+    const s = part(t, SNAP_OPEN, SNAP_END);                      // ...and settles
+    const ring = open * (1 - s) * Math.exp(-6 * s) * Math.cos(s * 12); // a small overshoot that dies away
+    const place = (els, x, y, rot) => {
+      const v = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${rot.toFixed(2)}deg)`;
+      els.forEach((el) => { el.style.transform = v; });
+    };
+    // distances are in the drawing's own units (it is 460 wide); both halves turn around the break point
+    place(snap.l, -open * 8 - ring * 1.4, bend * 0.5 + open * 0.3, bend * 1.5 - open * 0.7 + ring * 0.5);
+    place(snap.r, open * 25 + ring * 2.6, bend * 0.5 + open * 2.5, -(bend * 1.5 + open * 3.7 + ring * 1.8));
+    const edge = (bend * 0.3 + open * 0.7).toFixed(3);              // a crease first, then the torn edge of the paper
+    snap.edge.forEach((el) => { el.style.opacity = edge; });
+    const torn = part(t, SNAP_BREAK, SNAP_BREAK + 40).toFixed(3);
+    snap.torn.forEach((el) => { el.style.opacity = torn; });        // the tobacco fibres show only once it is open
+    snap.crumbs.forEach((c, i) => {                                 // two or three flecks drop into the gap
+      const k = 1 - (1 - part(t, SNAP_BREAK + 20 + i * 50, SNAP_BREAK + 560 + i * 90)) ** 3;
+      const [x, y, rot] = SNAP_FLECKS[i] || SNAP_FLECKS[0];
+      c.style.opacity = Math.min(1, k * 8).toFixed(3);
+      c.style.transform = `translate(${(266 + (x - 266) * k).toFixed(2)}px, ${(14 + (y - 14) * k * k).toFixed(2)}px) rotate(${(rot * k).toFixed(1)}deg)`;
     });
+  }
+  function playSnap() {
+    let t0 = 0;
+    const step = (now) => {
+      if (!t0) t0 = now;
+      if (now - t0 < SNAP_END) { poseSnap(now - t0); requestAnimationFrame(step); return; }
+      // done: hand over to the finished pose in styles.css, and never play again on this visit
+      snap.art.classList.add("done");
+      [...snap.l, ...snap.r, ...snap.torn, ...snap.crumbs, ...snap.edge].forEach((el) => { el.style.transform = ""; el.style.opacity = ""; });
+    };
+    requestAnimationFrame(step);
+  }
+  if (snap && snap.art) {
+    if (reduceMotion || !("IntersectionObserver" in window)) snap.art.classList.add("done"); // already broken
+    else {
+      const seen = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) return;
+        seen.disconnect();
+        playSnap();
+      }, { threshold: 1, rootMargin: "0px 0px -8% 0px" });
+      seen.observe(snap.box);
+    }
+  }
+  function drawSnap(p) {
     [smooth(part(p, 0.02, 0.18)), smooth(part(p, 0.5, 0.68))].forEach((v, i) => {
       const line = snap.lines[i];
       if (!line) return;
@@ -458,7 +556,7 @@
       line.style.transform = `translateY(${((1 - v) * 24).toFixed(1)}px)`;
     });
   }
-  if (snap && reduceMotion) drawSnap(0.95); // "reduce motion": already broken, both sentences shown
+  if (snap && reduceMotion) drawSnap(0.95); // "reduce motion": both sentences shown
 
   // THE BOOK CLOSES: an open book that closes while its section scrolls by, ending on the front cover.
   // "enter" is how far the section has come up the screen; "pinned" is how far you have scrolled while it holds still.
