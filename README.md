@@ -103,12 +103,14 @@ The section after the channels card (just before the FAQ) has two buttons. **Sen
 
 ## WhatsApp and Telegram channels
 
-The "Join the community" card (right after "About the author", before "Know someone who smokes?") and the footer lead to the book's channels. Each link appears twice in its page (the card and the footer):
+The "Join the community" card (right after "About the author", before "Know someone who smokes?") and the footer lead to the book's channels, one pair for each language: a WhatsApp button and a Telegram button side by side (one above the other on phones). Each link appears twice in its page (the card and the footer):
 
-- Arabic page (`ar.html`): the Arabic WhatsApp channel `https://whatsapp.com/channel/0029VbEbTcRISTkFl4dkKV1n` and the Arabic Telegram channel `https://t.me/breathagain1ar`, side by side (one above the other on phones).
-- English page (`index.html`): the Telegram invite link `https://t.me/+oAhWxCDWjJo4YzA0`.
+| Page | WhatsApp channel | Telegram channel |
+| --- | --- | --- |
+| English (`index.html`) | `https://whatsapp.com/channel/0029VbEE9674inorXGwgAH1q` | `https://t.me/breathagain1eng` |
+| Arabic (`ar.html`) | `https://whatsapp.com/channel/0029VbEbTcRISTkFl4dkKV1n` | `https://t.me/breathagain1ar` |
 
-To change a link, replace it in both places in that page. A new English channel can use the same two-button layout as the Arabic page (`<div class="community-btns">`).
+To change a link, replace it in both places in that page.
 
 ## Smooth scrolling and animation
 
