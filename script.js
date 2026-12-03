@@ -6,6 +6,10 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smooth = (x) => x * x * (3 - 2 * x);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Links to another part of the page glide there (CSS scroll-behavior), but only once the visitor has touched, clicked
+  // or pressed a key: a visit that opens at a part of the page (ar.html#cost) jumps straight there, without flying past all the rest.
+  const glide = () => document.documentElement.classList.add("smooth-scroll");
+  ["pointerdown", "touchstart", "keydown"].forEach((t) => window.addEventListener(t, glide, { once: true, passive: true, capture: true }));
 
   /* =========================================================
      0. VISITOR STATS  (Umami Cloud, no cookies)
@@ -328,6 +332,9 @@
   const main = $("#main");
   const burnLine = $(".burnline");
   const burnFill = burnLine && $("i", burnLine);
+  // The small "scroll" arrow under the title: shown a moment after the title has come in, gone once you scroll
+  const scrollCue = $("#scrollCue");
+  let cueReady = reduceMotion;
 
   buildBurnCorner($("#burnCorner"));
   const smoke = (smokeCanvas && (createGLSmoke(smokeCanvas) || create2DSmoke(smokeCanvas))) || { resize() {}, draw() {} };
@@ -629,9 +636,12 @@
       const k = clamp((y - vh * 0.12) / (vh * 0.6), 0, 1);
       const o = (1 - k).toFixed(2);
       if (heroContent.style.opacity !== o) heroContent.style.opacity = o;
-      const vis = k >= 1 ? "hidden" : "visible";
-      if (heroContent.style.visibility !== vis) heroContent.style.visibility = vis;
+      // Once it has faded out it cannot be clicked, but it stays readable (screen readers still find the page's title).
+      const pe = k >= 1 ? "none" : "";
+      if (heroContent.style.pointerEvents !== pe) heroContent.style.pointerEvents = pe;
     }
+
+    if (scrollCue) scrollCue.classList.toggle("on", cueReady && y < 40);
 
     // Smoke slowly clears as the journey starts
     if (sr) {
@@ -681,6 +691,9 @@
     requestAnimationFrame(() => { ticking = false; onScroll(); });
   }, { passive: true });
   onScroll();
+  if (scrollCue && !cueReady) setTimeout(() => { cueReady = true; onScroll(); }, 3000);
+  // iPhones show a button's pressed look (.btn:active in styles.css) only when the page listens for touches
+  document.addEventListener("touchstart", () => {}, { passive: true });
 
   /* =========================================================
      5. REVEAL ON SCROLL + NUMBERS THAT COUNT UP

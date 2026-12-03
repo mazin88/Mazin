@@ -37,7 +37,10 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+/* Links to another part of the page glide there, once the visitor has touched, clicked or pressed a key (script.js adds
+   .smooth-scroll). Opening the site at a part of it (such as ar.html#cost) jumps straight there instead of gliding through the whole page. */
+@media (prefers-reduced-motion: no-preference) { html.smooth-scroll { scroll-behavior: smooth; } }
 body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
@@ -72,11 +75,12 @@ button, input, select { font: inherit; color: inherit; }
   display: inline-flex; align-items: center; justify-content: center; gap: .55em;
   padding: 1em 1.7em; border-radius: 999px; border: 2px solid transparent;
   font: 800 1rem/1 var(--font-display); letter-spacing: .01em;
-  text-decoration: none; cursor: pointer; white-space: nowrap;
+  text-decoration: none; cursor: pointer; white-space: nowrap; max-width: 100%;
   transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
 }
 .btn svg { width: 1.15em; height: 1.15em; fill: currentColor; }
 .btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.97); transition-duration: .08s; } /* a press you can feel */
 .btn-red { background: var(--red); color: #fff; box-shadow: 0 12px 26px -10px rgba(215, 20, 27, .6); }
 .btn-red:hover { background: var(--red-deep); }
 .btn-line { border-color: var(--ink); color: var(--ink); background: rgba(255, 250, 243, .55); }
@@ -302,6 +306,7 @@ h3 { font-family: var(--font-display); }
 
 /* ================= NOT ANOTHER QUIT PLAN ================= */
 .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 84px); align-items: start; }
+@media (min-width: 380px) { #diff-title .red { display: inline-block; } } /* the red words move to the next line together */
 .prose { display: grid; gap: 1.1rem; }
 .prose p { font-size: clamp(1.08rem, 1.8vw, 1.22rem); color: var(--ink-2); max-width: 58ch; }
 .prose .aside { font-style: italic; color: var(--ink); padding-left: 18px; border-left: 3px solid var(--red); }
@@ -445,7 +450,7 @@ h3 { font-family: var(--font-display); }
   padding: clamp(22px, 4vw, 44px); background: var(--ink); color: var(--paper);
   display: grid; gap: 16px; align-content: center;
 }
-.res { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(251, 244, 234, .14); }
+.res { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(251, 244, 234, .14); }
 .res-label { font: 700 .82rem/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: rgba(251, 244, 234, .7); }
 .res-val { font: italic 900 clamp(1.4rem, 3vw, 2rem)/1.1 var(--font-display); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; margin-inline-start: auto; }
 .res-big .res-val { color: var(--red-on-dark); font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
@@ -804,6 +809,45 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
   .chain-line { font-size: clamp(1.3rem, 2vw, 1.85rem); }
 }
 
+/* ================= SHORT SCREENS (a phone held sideways) =================
+   The opening, the closing book and the chain are sized from the height of the screen. On a screen this short
+   they had almost no room (the book and the chain shrank to a few pixels, and the title pushed the buttons off
+   the screen), so here they sit beside their text. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { padding-block: 64px 36px; }
+  .eyebrow { margin-bottom: .8rem; }
+  .title { font-size: clamp(2.4rem, 15vh, 4.6rem); }
+  .swoosh { width: min(300px, 60%); margin-top: .2rem; }
+  .subtitle { margin-top: .5rem; font-size: 1.05rem; }
+  .sub2 { margin-top: .3rem; max-width: 60ch; font-size: .95rem; }
+  .hero-cta { margin-top: 1rem; }
+  .hero-cta .btn { padding: .8em 1.4em; font-size: .9rem; }
+  .cta-note { margin-top: .45rem; }
+  .ready-line { font-size: clamp(1.8rem, 15vh, 3.6rem); }
+
+  .book-pin {
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head book" "cta book";
+    column-gap: clamp(20px, 5vw, 60px); row-gap: 18px; padding-top: 68px; padding-bottom: 14px;
+    --bw: min(30vw, calc((100svh - 104px) * .563));
+  }
+  .book-head { grid-area: head; align-self: end; justify-self: center; max-width: 16ch; font-size: clamp(1.4rem, 8.4vh, 2.2rem); }
+  .book3d { grid-area: book; align-self: center; }
+  .book-cta { grid-area: cta; align-self: start; justify-self: center; margin-inline-start: 0; }
+
+  .chain-pin, .chain-live .chain-pin {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: "kicker kicker" "photo lines";
+    column-gap: clamp(20px, 4vw, 48px); row-gap: 10px; align-items: center; justify-items: stretch; text-align: start;
+    padding-top: 66px; padding-bottom: 14px;
+  }
+  .chain-scene .chain-kicker { grid-area: kicker; justify-self: center; font-size: clamp(1.05rem, 6.4vh, 1.7rem); }
+  .chain-photo { grid-area: photo; justify-self: end; width: min(100%, calc((100svh - 130px) * 16 / 9)); }
+  .chain-lines { grid-area: lines; justify-self: start; }
+  .chain-line { font-size: clamp(1rem, 5.2vh, 1.3rem); line-height: 1.4; }
+
+  .snap-lines { max-width: 34ch; font-size: clamp(1.3rem, 8.4vh, 2.2rem); } /* each sentence on one line, under the cigarette */
+  .hero .scroll-cue { display: none; }
+}
+
 /* ================= MOTION =================
    Everything here moves only opacity and transform, which the browser animates without repainting,
    so scrolling stays smooth. Each effect plays once when it comes on screen (script.js adds .in),
@@ -871,11 +915,49 @@ h2 .red {
 }
 @keyframes shine { 0% { transform: translateX(-130%) skewX(-15deg); } 15%, 100% { transform: translateX(260%) skewX(-15deg); } }
 
-@media (min-width: 761px) {
+/* "Scroll" cue at the foot of the opening screen: a small arrow that bobs gently, and fades away once you scroll
+   (script.js adds .on a moment after the title has come in, and takes it off on the first scroll) */
+.scroll-cue {
+  position: absolute; z-index: 2; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  width: 48px; height: 48px; margin-left: -24px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--ink-2);
+  transition: opacity .7s ease, color .2s ease;
+}
+.js .scroll-cue { opacity: 0; pointer-events: none; }
+.js .scroll-cue.on { opacity: .85; pointer-events: auto; }
+.js .scroll-cue:not(.on) svg { animation-play-state: paused; } /* no bobbing while it is hidden */
+.scroll-cue:hover { color: var(--red); }
+@media (max-height: 600px) { .hero .scroll-cue { display: none; } } /* short screens: the title and buttons fill it, with no room left for the arrow */
+.scroll-cue svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: cueBob 2.2s ease-in-out infinite; }
+@keyframes cueBob { 0%, 100% { transform: translateY(-4px); opacity: .55; } 50% { transform: translateY(5px); opacity: 1; } }
+
+/* FAQ: an answer slides open and fades in (the height glides in browsers that can animate it; elsewhere it just fades in) */
+.faq-list details[open] > p { animation: faqIn .45s cubic-bezier(.2, .7, .2, 1); }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-8px); } }
+@supports (interpolate-size: allow-keywords) {
+  .faq-list details { interpolate-size: allow-keywords; }
+  .faq-list details::details-content { block-size: 0; overflow: clip; transition: block-size .4s cubic-bezier(.2, .7, .2, 1), content-visibility .4s allow-discrete; }
+  .faq-list details[open]::details-content { block-size: auto; }
+}
+
+/* Computers: cards lift a little under the mouse, and questions turn red */
+@media (hover: hover) and (pointer: fine) {
+  .js .story.reveal.in:hover { transform: translateY(-6px); transition-duration: .35s; transition-delay: 0s; box-shadow: 0 40px 70px -40px rgba(30, 22, 18, .6); }
+  .story { transition: box-shadow .35s ease; }
+  .js .author-facts.reveal.in li:hover { transform: translateY(-4px); transition-duration: .3s; transition-delay: 0s; }
+  .q-list li { transition: color .25s ease; }
+  .q-list li:hover { color: var(--red); }
+  .faq-list summary { transition: color .25s ease; }
+  .faq-list summary:hover { color: var(--red); }
+}
+
+@media (min-width: 901px) {
   .js .timeline .step:nth-child(2) { transition-delay: .3s; }
   .js .timeline .step:nth-child(3) { transition-delay: .6s; }
   .js .timeline .step:nth-child(4) { transition-delay: .9s; }
   .js .timeline .step:nth-child(5) { transition-delay: 1.2s; }
+}
+@media (min-width: 761px) {
   .js .story-list .story:nth-child(even) { transition-delay: .15s; }
 }
 
@@ -884,17 +966,21 @@ h2 .red {
   .two-col { grid-template-columns: minmax(0, 1fr); }
   .calc { grid-template-columns: minmax(0, 1fr); }
   .author-grid { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 760px) {
-  .video-arrow { position: relative; inset: auto; display: block; width: 96px; margin: -16px auto 12px; transform: rotate(37deg); }
-  .timeline { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-  .story-list { grid-template-columns: minmax(0, 1fr); }
+  /* Recovery timeline: five columns are too tight on tablets, so the steps go one under the other along a vertical line */
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 600px; margin-inline: auto; }
   .timeline::before { top: 12px; bottom: 12px; left: 33px; right: auto; width: 3px; height: auto; background: linear-gradient(var(--gold), var(--red)); }
   .js .timeline::before { transform: scaleY(0); transform-origin: 50% 0; }
   .js .timeline.drawn::before { transform: none; }
   .step { display: grid; grid-template-columns: 68px minmax(0, 1fr); column-gap: 20px; text-align: left; }
   .step-icon { grid-row: 1 / span 3; margin: 0; }
   .step-time { margin-top: 6px; }
+}
+@media (min-width: 521px) and (max-width: 900px) { /* tablets: the author's two numbers sit side by side */
+  .author-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .video-arrow { position: relative; inset: auto; display: block; width: 96px; margin: -16px auto 12px; transform: rotate(37deg); }
+  .story-list { grid-template-columns: minmax(0, 1fr); }
   .notify { margin-inline: auto; }
 }
 @media (max-width: 520px) {
@@ -912,6 +998,16 @@ h2 .red {
   .kicker::before, .center .kicker::after { width: 18px; }
   .faq-list details p { padding-right: 0; }
   .burn-hole { left: 5%; top: 12%; } /* up in the empty corner, clear of the buttons */
+  .btn:not(.btn-sm) { white-space: normal; text-align: center; line-height: 1.2; } /* a long button label wraps instead of running off the screen */
+}
+@media (max-width: 520px) and (max-height: 700px) { /* short phones: the opening fills the screen, so the burn hole moves higher, clear of the first line */
+  .burn-hole { top: 5.5%; }
+}
+@media (max-width: 400px) { /* the narrowest phones (320 to 400px wide) */
+  .eyebrow { font-size: .7rem; letter-spacing: .2em; } /* "A book about breaking free" stays on one line */
+  .story-num { gap: 10px; }
+  .res-big .res-val { font-size: 1.7rem; }
+  .btn:not(.btn-sm) { padding-inline: 1.1em; font-size: .94rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -929,7 +1025,7 @@ h2 .red {
   .js .q-list.reveal li::before { transform: translateY(-50%) rotate(-24deg) !important; }
   .js .reveal h2 .red { background-size: 100% .28em !important; }
   .btn-shine::after, .step-final .step-icon::after, .burnline i::after, .js .range-wrap::after { display: none; }
-  .video-arrow svg { animation: none; }
+  .video-arrow svg, .scroll-cue svg, .faq-list details[open] > p { animation: none; }
   .js .player-wrap.reveal .video-arrow { opacity: 1; }
 }
 

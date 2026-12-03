@@ -18,10 +18,10 @@ Each page links to the other from a small button in the top corner of the openin
 | `styles.css` | Colours, fonts and layout, shared by both pages |
 | `ar.css` | Arabic font and right-to-left changes (loaded only on `ar.html`) |
 | `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form, share buttons, visitor stats (Umami). Works for both languages |
-| `assets/cover-en.webp`, `assets/cover-ar.webp` | The book cover in each language, as shown on the page (720 × 1279, about 140 KB each) |
-| `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The same covers at full size, for search engines (`application/ld+json`). Replace all four cover files when the final covers are ready |
+| `assets/cover-en.webp`, `assets/cover-ar.webp` | The book cover in each language, as the page shows it: 720px wide (about 140 KB each), less than half the size of the originals and the same to the eye |
+| `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The full-size covers (Google reads these, from the book details in each page). When the final covers are ready, replace these and make new `.webp` copies from them |
 | `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, right after "Can you break the chain?" (English on `index.html`, Arabic on `ar.html`) |
-| `assets/journey-poster.webp` | Still image shown before "Follow the smoke" plays (the same for both languages). It loads only when the video comes near the screen |
+| `assets/journey-poster.webp` | Still image shown before "Follow the smoke" plays (the same for both languages). It loads only when the video comes near the screen; `journey-poster.jpg` is its full-size original |
 | `assets/chain/f00.webp` … `f87.webp`, `assets/chain/broken.webp` | "Can you break the chain?": the 88 frames of the chain cracking and snapping, and the still picture of the broken chain (see "Can you break the chain?" below) |
 | `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
 | `assets/fonts/` | The site's fonts (Montserrat, Lora, Cairo, Amiri), kept here instead of loading them from Google Fonts. Each is split by alphabet, so a visitor downloads only the parts a page uses. Their licence (SIL Open Font License) is in `assets/fonts/LICENSE-OFL.txt` |
@@ -39,7 +39,7 @@ The site is at **https://breathagain.health** (Arabic: **https://breathagain.hea
 
 ## Updating the site: the version tag
 
-Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261203-1`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
+Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261203-4`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -55,10 +55,10 @@ To view the site without hosting, download the repository as a ZIP, unzip it and
 
 The sign-up form at the bottom of both pages is connected to Formspree (form `mbgozngw`) through the `@formspree/ajax` library (a copy is kept in `assets/`, see above). Each sign-up also records the page language (`en` or `ar`).
 
-The page tells people to check their inbox for a 29% discount code. The email that sends it is set up outside this site, in one of these:
+The book is not out yet, so the page tells people they are on the list and will get a 29% discount code by email on launch day. Until then, any automatic reply should say only that ("You're on the list. Your code is coming on launch day"), not send a code. On launch day, the code goes out in one of these:
 
-- **Formspree:** turn on the form's automatic reply and paste in the discount email.
-- **An email service** (MailerLite or Mailchimp): create a welcome email that goes to each new subscriber.
+- **Formspree:** export the sign-ups (Formspree → the form → Submissions → Export) and email the code to everyone on the list; then change the form's automatic reply to send the code to new sign-ups.
+- **An email service** (MailerLite or Mailchimp): import the list, send the launch email, and set a welcome email for each new subscriber.
 
 ## The "Follow the smoke" video
 
@@ -122,12 +122,24 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - a gold brush stroke sweeps under the red words of each heading;
   - the last page ("Ready to break the chain?" and the sign-up form) is a banner: a picture of a broken cigarette beside an open book with a red ribbon (`assets/last-page-*.webp`, 960/1280/1672 wide) runs across the full width, its top fading into the page, with the heading and the form on the empty paper in its middle. On tablets and phones (900px and narrower) the picture is a strip with the heading on it, and the rest follows below it.
   - a hand-drawn red arrow points at the video ("20 seconds that could change your life"): it fades in, nudges gently toward the video, and fades away when the video plays. It sits beside the video on wider screens and above it on phones.
-  - right after "Are you ready?", an open book closes as you scroll and ends on its front cover, with a "Get 29% off" button. The section holds still while it closes (`drawBook` in `script.js`). The inside of the cover is a red endpaper and the page under it is a title page; the Arabic book opens the other way, like a real Arabic book;
+  - right after "Are you ready?", an open book closes as you scroll and ends on its front cover, with a "Be the first to read it" button. The section holds still while it closes (`drawBook` in `script.js`). The inside of the cover is a red endpaper and the page under it is a title page; the Arabic book opens the other way, like a real Arabic book;
   - just after the book, a real chain cracks and snaps as you scroll, and the picture freezes on the sparks (see "Can you break the chain?" above; `drawChain` in `script.js`);
   - the last cigarette snaps, once per visit: a realistic, unbranded cigarette drawn on a canvas (`createCigarette` in `script.js`, section 10) waits whole while "A cigarette feels good for a moment." comes in. About half a second after the cigarette and the room for both sentences are fully on screen, it flexes, snaps in one quick motion with the paper tearing and the tobacco showing, the lit half settles a little way off and three crumbs drop into the gap; then "Quitting feels good for a lifetime." comes in (Arabic: «السيجارة تريحك لحظة.» / «وتركها يريحك العمر كله.»). It takes about two seconds and then stays broken. Scrolled away before it bends, it waits for the next time. The drawing is made in the browser's idle moments while the section is still a screen or so away, and each frame then only moves a few ready-made pictures; once it rests, those are freed. On the Arabic page it lies the other way (filter on the right). To change the timing, edit `T` in `createCigarette`.
+  - a small arrow bobs gently under the opening title, a few seconds after it comes in, and fades away as soon as you scroll (tapping it scrolls down);
+  - FAQ answers slide open and fade in, instead of popping open;
+  - on computers, the story cards and the author's numbers lift a little under the mouse, and the questions turn red;
+  - every button presses in slightly when tapped or clicked.
 - Nothing is moved from `script.js` while the page scrolls if CSS can do it: on iPhones the page scrolls on its own, ahead of the scripts, so anything a script moves trails behind and jumps. The opening title therefore only fades as you scroll; it no longer slides.
 - The paper texture is a small picture (`assets/paper-grain.webp`), not a texture drawn by the browser (an SVG filter): Safari redrew that filter over and over while scrolling, which made the page jump on iPhones.
 - People who turn on "reduce motion" on their phone or computer see everything in place, without the movement.
+
+## Screen sizes
+
+The page is checked on small phones (320px wide), ordinary phones, phones held sideways, tablets and computers, in both languages.
+
+- **Phones held sideways** (screens 520px tall or less, in `styles.css` and `ar.css` under "SHORT SCREENS"): the opening is smaller so its buttons stay on the first screen, and the closing book and the chain sit beside their text instead of shrinking under it.
+- **Tablets** (900px and narrower): the recovery timeline runs as a vertical list (five columns were too tight), and the author's two numbers sit side by side.
+- **Small phones** (400px and narrower): smaller small labels and buttons, so nothing runs off the screen; a long button label wraps; a long amount in the calculator moves to its own line instead of breaking in the middle of the number.
 
 ## Cost calculator
 
@@ -148,7 +160,7 @@ To change the discount (for example to 70%), change the number in the pop-up's t
 
 ## Visitor stats
 
-The site counts visits, countries and a few moments (video plays, WhatsApp and link shares, taps on the Telegram link, sign-ups, clicks on "Get the book", language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. The stats are on: open <https://cloud.umami.is> and choose the website to see them. Both pages share one Website ID, so English and Arabic visits show together (the page address tells them apart). The part of an address after `#` is never sent.
+The site counts visits, countries and a few moments (video plays, WhatsApp and link shares, taps on the Telegram link, sign-ups, clicks on "Reserve your copy" and the other buttons that lead to the sign-up, language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. The stats are on: open <https://cloud.umami.is> and choose the website to see them. Both pages share one Website ID, so English and Arabic visits show together (the page address tells them apart). The part of an address after `#` is never sent.
 
 The Website ID is set in `script.js`, in `STATS_WEBSITE_ID` at the top (it is not a secret; it is visible in the page). To use another Umami website, paste its ID between those quotes. Nothing else changes. To switch the stats off, leave the quotes empty.
 
@@ -174,7 +186,7 @@ The site uses its own address, `breathagain.health` (bought from Namecheap), and
 ## Before release
 
 - Have a native Arabic speaker proofread `ar.html`.
-- Replace the "Get the book" buttons with the real sales links.
+- Replace the "Reserve your copy" buttons with the real sales links, and show the price.
 - Switch on the automatic email that sends the 29% discount code (see above).
 - Check the FAQ, the "Inside the book" questions and the four stories ("Four smokers. Four stories.") against the final book. The stories are plain text in both pages, in the `stories` section.
 - Check "Read the first page" and "About the author" against the final book too (the English first page is a translation of the Arabic opening).

@@ -77,16 +77,16 @@ html[dir="rtl"] .snap-canvas { transform: scaleX(-1); } /* the cigarette lies th
   html[dir="rtl"] .video-arrow { transform: scaleX(-1) rotate(37deg); }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) { /* the same width as the one-column timeline in styles.css */
   html[dir="rtl"] .timeline::before { left: auto; right: 33px; background: linear-gradient(var(--gold), var(--red)); transform-origin: 50% 0; }
   html[dir="rtl"] .step { text-align: right; }
 }
 @media (max-width: 520px) {
-  html[dir="rtl"] .timeline::before { right: 21px; }
   html[dir="rtl"] .burn-hole { right: 5%; }
 }
 
 html[dir="rtl"] .sub2 { max-width: 42ch; }
+@media (max-height: 660px) { html[dir="rtl"] .hero .scroll-cue { display: none; } } /* the Arabic opening is a little taller: on short phones it leaves no room for the arrow */
 
 /* "Read the first page": set in Amiri, a book face (Naskh), like a printed Arabic page */
 html[dir="rtl"] .page-text p, html[dir="rtl"] .page-title { font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif; }
@@ -127,4 +127,14 @@ html[dir="rtl"] .page-chapter { font-size: .98rem; line-height: 1.4; }
 html[dir="rtl"] .author-facts span { font-size: 1.1rem; line-height: 1.4; }
 @media (max-width: 520px) {
   html[dir="rtl"] .kicker:not(.chain-kicker) { font-size: 1.05rem; }
+}
+
+/* A phone held sideways: the Arabic title and sentences follow the short-screen sizes in styles.css */
+@media (max-height: 520px) and (orientation: landscape) {
+  html[dir="rtl"] .title { font-size: clamp(2.2rem, 13vh, 4.2rem); line-height: 1.08; } /* two lines of Arabic: a little smaller, so the buttons stay on the first screen */
+  html[dir="rtl"] .eyebrow { margin-bottom: .5rem; }
+  html[dir="rtl"] .subtitle { font-size: 1.1rem; }
+  html[dir="rtl"] .ready-line { line-height: 1.35; }
+  html[dir="rtl"] .chain-line { line-height: 1.55; }
+  html[dir="rtl"] .snap-lines { font-size: clamp(1.5rem, 9vh, 2.4rem); line-height: 1.35; }
 }
