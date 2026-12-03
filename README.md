@@ -20,6 +20,8 @@ Each page links to the other from a small button in the top corner of the openin
 | `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form, share buttons, visitor stats (Umami). Works for both languages |
 | `assets/cover-en.webp`, `assets/cover-ar.webp` | The book cover in each language, as the page shows it: 720px wide (about 140 KB each), less than half the size of the originals and the same to the eye |
 | `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The full-size covers (Google reads these, from the book details in each page). When the final covers are ready, replace these and make new `.webp` copies from them |
+| `preview.js`, `preview.css` | New ideas being tried out. They load only for addresses ending in `?preview` (see "Trying new ideas" below) |
+| `assets/master.webp` | The Master (the crowned brain), cut from the cover, for the "Meet the Master" idea (preview only for now) |
 | `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, right after "Can you break the chain?" (English on `index.html`, Arabic on `ar.html`) |
 | `assets/journey-poster.webp` | Still image shown before "Follow the smoke" plays (the same for both languages). It loads only when the video comes near the screen; `journey-poster.jpg` is its full-size original |
 | `assets/chain/f00.webp` … `f87.webp`, `assets/chain/broken.webp` | "Can you break the chain?": the 88 frames of the chain cracking and snapping, and the still picture of the broken chain (see "Can you break the chain?" below) |
@@ -39,7 +41,7 @@ The site is at **https://breathagain.health** (Arabic: **https://breathagain.hea
 
 ## Updating the site: the version tag
 
-Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261203-4`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
+Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261203-5`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css`, `script.js`, `preview.js` or `preview.css` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once. (`script.js` passes its own tag on to `preview.js` and `preview.css`.)
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -157,6 +159,27 @@ A pop-up offers **50% off** to visitors who seem about to leave without signing 
 Sign-ups from the pop-up go to the same Formspree form as the 29% sign-up, marked `offer: 50% off (exit pop-up)`. Formspree's automatic reply sends the same email to everyone, so either send these people the 50% code yourself, or create a second Formspree form with its own automatic reply and put its ID in `script.js` (`formId` in the `#exitForm` part).
 
 To change the discount (for example to 70%), change the number in the pop-up's text in both pages (the heading, the line under it, the button and the thank-you message) and in `offer` in `script.js`.
+
+## Trying new ideas (preview)
+
+New ideas can be tried on the real site, on a real phone, before visitors see them. They appear only when the address ends in `?preview`:
+
+- English: <https://breathagain.health/?preview>
+- Arabic: <https://breathagain.health/ar.html?preview>
+
+For those addresses only, `script.js` also loads `preview.js` and `preview.css`; every other visitor gets the site exactly as it is. A badge in the bottom corner lists the ideas, with a link to each one, and "Leave the preview". Switching language keeps the preview on.
+
+The ideas being tried now:
+
+1. **A personal invitation.** In "Know someone who smokes?", a box for the first name of the person you are sending it to. The link then carries the name (`#for=Ahmed`), and whoever opens it is greeted at the top: "Ahmed, someone who cares about you sent you this." Only letters are kept (at most 30), the name is shown as plain text, and it is taken out of the address at once, so it is not passed on and the stats never see it.
+2. **Your recovery, with real dates.** The timeline counts from the minute the page is open ("Tonight, 10:11 PM", "3 December 2036") and shows the money kept by each date, from the calculator.
+3. **Smoke you can touch.** The smoke at the opening parts and swirls around a finger or the mouse, then closes again over two seconds. (The swirl itself is drawn by the smoke in `script.js`; without a touch it looks exactly as before.)
+4. **Meet the Master.** Three of his whispers ("You deserve a break.", "Coffee won't taste right without it.", "One can't hurt.") appear between the sections as you scroll and burn away; then, before "What is the Master costing you?", a card names him.
+5. **Days a year** with a cigarette in your hand, under the calculator (about 5 minutes a cigarette: 20 a day is 25 days a year).
+6. **Sound**, off until the switch in the corner is turned on: a soft crackle at the opening, a snap when the cigarette breaks, a clink when the chain snaps. The sounds are made in the browser (no sound files). On an iPhone they are silent while the phone is on silent.
+7. **A picture for a WhatsApp status.** Made on the phone (1080 x 1920, about 300 KB) from the two sentences of the snap, the cover and the site's address; the phone's share menu sends it (WhatsApp, then "My status"). On a computer it downloads.
+
+To switch an idea on for everyone, its part of `preview.js` and `preview.css` moves into `script.js`, `styles.css` and the pages. To drop one, delete its part of `preview.js`.
 
 ## Visitor stats
 

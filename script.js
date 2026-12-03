@@ -1,11 +1,18 @@
 (() => {
   "use strict";
+  const thisScript = document.currentScript;
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smooth = (x) => x * x * (3 - 2 * x);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // NEW IDEAS, PREVIEW ONLY: with ?preview in the address (https://breathagain.health/?preview), preview.js and
+  // preview.css add the ideas being tried out (see the end of this file). Other visitors never load them.
+  // `site` is how preview.js talks to this file: where the smoke is touched, and what the calculator shows.
+  const PREVIEW = /[?&]preview(?:[=&]|$)/.test(location.search);
+  const site = window.lastCigarette = { preview: PREVIEW, touch: { x: 0.5, y: 0.5, p: 0, at: 0 }, cost: null };
+  const tell = (name) => { try { document.dispatchEvent(new CustomEvent("site:" + name)); } catch (e) { /* very old browser */ } };
   // Links to another part of the page glide there (CSS scroll-behavior), but only once the visitor has touched, clicked
   // or pressed a key: a visit that opens at a part of the page (ar.html#cost) jumps straight there, without flying past all the rest.
   const glide = () => document.documentElement.classList.add("smooth-scroll");
@@ -49,6 +56,7 @@
     uniform vec2 uRes;
     uniform float uTime;
     uniform float uDensity;
+    uniform vec3 uTouch;                     /* a finger or the mouse: where (0 to 1, from the bottom left) and how strongly */
 
     float hash(vec2 p) {
       p = fract(p * vec2(234.34, 435.345));
@@ -70,7 +78,12 @@
     void main() {
       vec2 uv = gl_FragCoord.xy / uRes;
       float aspect = uRes.x / uRes.y;
-      vec2 p = vec2(uv.x * aspect * 1.9, uv.y * 1.25);
+      vec2 dv = (uv - uTouch.xy) * vec2(aspect, 1.0);
+      float g = exp(-dot(dv, dv) * 7.0);                               /* 1 at the touch, fading out around it */
+      float near = g * uTouch.z;
+      float ring = g * (1.0 - g) * 4.0 * uTouch.z;                     /* the band around it, where the smoke is pushed to */
+      vec2 w = uv + (vec2(-dv.y, dv.x) * 0.9 - dv * 0.45) * near / vec2(aspect, 1.0); /* the smoke swirls round it and parts */
+      vec2 p = vec2(w.x * aspect * 1.9, w.y * 1.25);
       float t = uTime * 0.035;                 /* slow motion */
       p.y -= t * 1.3;                          /* smoke rises */
       vec2 q = vec2(fbm(p + vec2(0.0, t * 0.6)), fbm(p + vec2(5.2, 1.3) - vec2(t * 0.4, 0.0)));
@@ -81,7 +94,7 @@
       float low = smoothstep(1.15, 0.0, uv.y);                       /* thicker near the bottom */
       vec2 c = (uv - vec2(0.5, 0.56)) * vec2(1.4, 1.0);
       float aroundTitle = smoothstep(0.10, 0.75, length(c));         /* lighter behind the title */
-      float a = wisps * (0.38 + 0.62 * low) * mix(0.4, 1.0, aroundTitle) * uDensity * 0.66;
+      float a = wisps * (0.38 + 0.62 * low) * mix(0.4, 1.0, aroundTitle) * uDensity * 0.66 * (1.0 - 0.9 * near) * (1.0 + 0.9 * ring);
       vec3 col = mix(vec3(0.31, 0.27, 0.25), vec3(0.6, 0.55, 0.52), f);
       gl_FragColor = vec4(col * a, a);
     }`;
@@ -118,6 +131,7 @@
     const uRes = gl.getUniformLocation(prog, "uRes");
     const uTime = gl.getUniformLocation(prog, "uTime");
     const uDensity = gl.getUniformLocation(prog, "uDensity");
+    const uTouch = gl.getUniformLocation(prog, "uTouch");
     const SCALE = 0.5; // smoke is soft, so half resolution looks the same and is much lighter
     const MAX_W = 640; // and on big screens it stays soft at this width too
 
@@ -128,11 +142,12 @@
         canvas.height = Math.max(1, Math.round(canvas.clientHeight * k));
         gl.viewport(0, 0, canvas.width, canvas.height);
       },
-      draw(t, density) {
+      draw(t, density, touch) {
         if (gl.isContextLost()) return;
         gl.uniform2f(uRes, canvas.width, canvas.height);
         gl.uniform1f(uTime, t);
         gl.uniform1f(uDensity, density);
+        gl.uniform3f(uTouch, touch ? touch.x : 0.5, touch ? touch.y : 0.5, touch ? touch.s : 0);
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -348,9 +363,13 @@
   const T_OFFSET = 30; // start mid-stream so the smoke is already there on load
   const t0 = performance.now();
 
+  const touchNow = { x: 0.5, y: 0.5, s: 0 };
   function render(now) {
     const t = (now - t0) / 1000 + T_OFFSET;
-    smoke.draw(t, 1); // how thick the smoke is (density) is the layers' opacity, set in onScroll
+    // a touch (set by preview.js) is strongest at first and dies away over two seconds
+    const tk = site.touch.at ? clamp(1 - (now - site.touch.at) / 2000, 0, 1) : 0;
+    touchNow.x = site.touch.x; touchNow.y = site.touch.y; touchNow.s = site.touch.p * smooth(tk);
+    smoke.draw(t, 1, touchNow); // how thick the smoke is (density) is the layers' opacity, set in onScroll
     dust.draw(t, 1);
     lastDraw = now;
   }
@@ -451,6 +470,7 @@
     const t = (now - snap.t0) / 1000;
     if (t >= cig.T.end) { snap.state = "done"; snap.raf = 0; snapScene.classList.add("snapped"); showSnap(); return; }
     if (t >= cig.T.hold) cig.draw(t); // (until then it lies still, as already drawn)
+    if (!snap.told && t >= cig.T.snap) { snap.told = true; tell("snap"); }
     if (t >= cig.T.snap + 0.15) snapScene.classList.add("snapped");
     snap.raf = requestAnimationFrame(snapTick);
   }
@@ -575,6 +595,7 @@
     // the cracks grow steadily through the two sentences, then the link snaps and the picture freezes on the sparks;
     // at the end the middle stops holding still and the page scrolls on to the last two sentences
     drawFrame(q < 0.75 ? part(q, 0, 0.75) * CRACKED : CRACKED + Math.round(part(q, 0.75, 0.81) * (LAST - CRACKED)));
+    if (q >= 0.75 && !chain.told) { chain.told = true; tell("chain"); } else if (q < 0.6) chain.told = false;
     chain.lines.forEach((el, i) => {
       const t = lineTimes[i];
       const v = Math.min(smooth(part(q, t[0], t[1])), 1 - smooth(part(q, t[2], t[3])));
@@ -878,6 +899,8 @@
       $("#rYear").textContent = fmt(daily * 365);
       $("#rTen").textContent = fmt(daily * 3652.5);
       $("#rCigs").textContent = Math.round(n * 365 * shown).toLocaleString("en");
+      site.cost = { perDay: n, daily: (n / pack) * price, fmt };
+      tell("cost");
     };
     const endIntro = () => {
       cancelAnimationFrame(introRaf);
@@ -938,28 +961,34 @@
     const pageUrl = /^https?:$/.test(location.protocol)
       ? location.origin + location.pathname.replace(/index\.html$/, "")
       : (canonical ? canonical.href : location.href);
-    const text = share.dataset.shareText || document.title;
     const wa = $("#shareWa");
     const more = $("#shareMore");
     const msg = $("#shareMsg");
-    if (wa) {
-      wa.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + pageUrl);
-      wa.addEventListener("click", () => track("share-whatsapp"));
-    }
+    // preview.js can change the message and the link (data-text, data-link) and then send "share:update"
+    let text = share.dataset.shareText || document.title;
+    let link = pageUrl;
+    const refresh = () => {
+      text = share.dataset.text || share.dataset.shareText || document.title;
+      link = share.dataset.link || pageUrl;
+      if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + link);
+    };
+    refresh();
+    share.addEventListener("share:update", refresh);
+    if (wa) wa.addEventListener("click", () => track("share-whatsapp"));
     if (more) {
       const label = $("span", more);
       if (!navigator.share && label && share.dataset.copyLabel) label.textContent = share.dataset.copyLabel;
       more.addEventListener("click", async () => {
         track("share-link");
         if (navigator.share) {
-          try { await navigator.share({ title: document.title, text, url: pageUrl }); } catch (e) { /* closed the menu */ }
+          try { await navigator.share({ title: document.title, text, url: link }); } catch (e) { /* closed the menu */ }
           return;
         }
         try {
-          await navigator.clipboard.writeText(pageUrl);
-          if (msg) msg.textContent = share.dataset.copied || pageUrl;
+          await navigator.clipboard.writeText(link);
+          if (msg) msg.textContent = share.dataset.copied || link;
         } catch (e) {
-          if (msg) msg.textContent = pageUrl; // copying not allowed: show the link to copy by hand
+          if (msg) msg.textContent = link; // copying not allowed: show the link to copy by hand
         }
       });
     }
@@ -1435,9 +1464,25 @@
       if (el.getBoundingClientRect().top <= line) here = el.id;
     });
     if (here === "top" || window.scrollY < window.innerHeight * 0.5) here = "";
-    a.setAttribute("href", page + (here ? "#" + here : ""));
+    a.setAttribute("href", page + (PREVIEW ? "?preview" : "") + (here ? "#" + here : ""));
   }));
 
   const year = $("#year");
   if (year) year.textContent = new Date().getFullYear();
+
+  /* =========================================================
+     12. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
+         Loaded only with ?preview in the address, so the ideas can be tried on a real phone before they go live.
+     ========================================================= */
+  if (PREVIEW) {
+    const v = (thisScript && thisScript.src.split("?")[1]) || "";
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "preview.css" + (v ? "?" + v : "");
+    document.head.appendChild(css);
+    const js = document.createElement("script");
+    js.src = "preview.js" + (v ? "?" + v : "");
+    js.defer = true;
+    document.body.appendChild(js);
+  }
 })();

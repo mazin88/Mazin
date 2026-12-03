@@ -1,0 +1,136 @@
+/* =========================================================
+   NEW IDEAS: PREVIEW ONLY  (see preview.js)
+   Loaded by script.js only with ?preview in the address. Like the rest of the site, everything that moves
+   here moves only opacity and transform, so scrolling stays smooth.
+   ========================================================= */
+
+/* ---------- The preview badge (bottom corner): what is new, with links to each idea ---------- */
+.pv-badge {
+  position: fixed; z-index: 60; inset-inline-start: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  max-width: min(320px, calc(100vw - 96px)); font: 700 .8rem/1.35 var(--font-display); color: var(--paper);
+  background: rgba(30, 22, 18, .92); border-radius: 18px; box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .6);
+}
+.pv-badge summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; }
+.pv-badge summary::-webkit-details-marker { display: none; }
+.pv-badge summary::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 0 4px rgba(242, 196, 95, .25); }
+.pv-badge ol { margin: 0; padding: 2px 16px 10px; padding-inline-start: 34px; display: grid; gap: 2px; font-weight: 600; }
+.pv-badge li::marker { color: var(--gold-light); }
+.pv-badge a { color: var(--paper); text-decoration: none; display: block; padding: 6px 0; }
+.pv-badge a:hover { color: var(--gold-light); }
+.pv-badge .pv-leave { display: block; margin: 0 16px 12px; padding-top: 8px; border-top: 1px solid rgba(251, 244, 234, .18); color: rgba(251, 244, 234, .7); font-weight: 600; }
+html[dir="rtl"] .pv-badge { font-size: .85rem; }
+
+/* ---------- 1. The personal invitation: the greeting at the top, and the name box in "Know someone who smokes?" ---------- */
+.pv-invite {
+  display: inline-flex; align-items: center; gap: .5em; margin: 0 auto 1rem; padding: .45em 1em;
+  font: italic 500 clamp(.98rem, 2.6vw, 1.12rem)/1.35 var(--font-body); color: var(--ink);
+  background: rgba(255, 250, 243, .78); border: 1px solid rgba(215, 20, 27, .25); border-radius: 999px;
+  box-shadow: 0 10px 26px -18px rgba(168, 15, 21, .55); text-wrap: balance;
+}
+.pv-invite strong { font-style: normal; font-weight: 800; font-family: var(--font-display); color: var(--red); }
+.pv-invite svg { flex: 0 0 auto; width: 1.05em; height: 1.05em; fill: var(--red); }
+html[dir="rtl"] .pv-invite { font-style: normal; }
+@media (max-width: 400px) { .pv-invite { border-radius: 18px; } }
+
+.pv-name { margin: 26px auto 0; max-width: 360px; display: grid; gap: 8px; text-align: start; }
+.pv-name label { font: 800 .82rem/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+html[dir="rtl"] .pv-name label { letter-spacing: 0; font-size: .95rem; }
+.pv-name input {
+  width: 100%; padding: 12px 16px; font: 700 1rem/1.2 var(--font-display); color: var(--ink);
+  background: var(--paper); border: 2px solid var(--line-strong); border-radius: 12px;
+}
+.pv-name input:focus { outline: none; border-color: var(--red); }
+.pv-name-hint { min-height: 1.4em; font: italic 400 .95rem/1.4 var(--font-body); color: var(--muted); }
+html[dir="rtl"] .pv-name-hint { font-style: normal; }
+.pv-name + .share-btns { margin-top: 14px; }
+
+/* ---------- 2. The recovery timeline with real dates and the money kept ---------- */
+.pv-now {
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin: -18px auto 34px;
+  font: 800 .95rem/1.3 var(--font-display); color: var(--ink); text-align: center;
+}
+.pv-now .pv-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(215, 20, 27, .5); animation: pvPulse 1.8s ease-out infinite; }
+@keyframes pvPulse { 0% { box-shadow: 0 0 0 0 rgba(215, 20, 27, .5); } 80%, 100% { box-shadow: 0 0 0 10px rgba(215, 20, 27, 0); } }
+.pv-when { margin-top: 4px; font: 800 .86rem/1.3 var(--font-display); letter-spacing: .02em; color: var(--red); }
+.pv-kept { display: block; margin-top: 10px; font: 800 .9rem/1.3 var(--font-display); color: var(--gold-deep); }
+.pv-kept b { font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pv-kept:empty { display: none; }
+.pv-dated .step h3 + p { color: var(--ink-2); } /* the description is no longer the step's last line */
+@media (max-width: 900px) { /* the vertical timeline: everything but the icon in the second column */
+  .pv-dated .step > :not(.step-icon) { grid-column: 2; }
+  .pv-dated .step-icon { grid-row: 1 / span 5; }
+}
+
+/* ---------- 4. Meet the Master: his whispers, and the card that names him ---------- */
+.pv-whisper {
+  position: relative; z-index: 3; pointer-events: none; text-align: center;
+  padding-block: clamp(30px, 6vw, 56px); padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+}
+.pv-whisper p { margin: 0 auto; max-width: 30ch; font: italic 400 clamp(1.25rem, 3.4vw, 1.7rem)/1.3 var(--font-body); color: var(--ink-2); text-wrap: balance; }
+html[dir="rtl"] .pv-whisper p { font: 400 clamp(1.4rem, 3.8vw, 1.9rem)/1.5 "Amiri", "Noto Naskh Arabic", serif; }
+.pv-whisper .w { display: inline-block; opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1.3s ease, color .4s ease; transition-delay: calc(var(--i) * 120ms); }
+.pv-whisper.say .w { opacity: .7; transform: none; }
+.pv-whisper.burn .w { opacity: 0; transform: translateY(-16px) scale(.92); color: var(--ember); transition-duration: .6s, 1.2s, .2s; transition-delay: calc(var(--i) * 90ms); }
+
+.pv-master { position: relative; overflow: hidden; background: var(--ink); color: var(--paper); padding-block: clamp(70px, 10vw, 120px); }
+.pv-master::before { /* a red and gold glow behind him */
+  content: ""; position: absolute; inset: -20% auto auto -10%; width: 70%; height: 140%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(215, 20, 27, .28), rgba(201, 147, 40, .1) 55%, transparent);
+}
+html[dir="rtl"] .pv-master::before { inset: -20% -10% auto auto; }
+.pv-master-inner { position: relative; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: center; }
+.pv-master-img {
+  width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover;
+  box-shadow: 0 0 0 4px var(--gold), 0 0 0 10px rgba(201, 147, 40, .18), 0 30px 80px -20px rgba(215, 20, 27, .55);
+}
+html[dir="rtl"] .pv-master-img { transform: scaleX(-1); } /* he looks towards the text */
+.pv-master .kicker { color: var(--gold-light); }
+.pv-master h2 { color: var(--paper); }
+.pv-master h2 .red { color: var(--red-on-dark); }
+.pv-master p:not(.kicker) { margin-top: 1rem; max-width: 52ch; font-size: clamp(1.05rem, 1.8vw, 1.2rem); color: rgba(251, 244, 234, .86); }
+.pv-master .pv-master-quote { margin-top: 1.4rem; padding-inline-start: 18px; border-inline-start: 3px solid var(--red-on-dark); font-style: italic; color: var(--paper); }
+html[dir="rtl"] .pv-master .pv-master-quote { font-style: normal; }
+@media (max-width: 760px) {
+  .pv-master-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+  .pv-master-img { width: min(220px, 60vw); }
+  .pv-master .kicker { justify-content: center; }
+  .pv-master .kicker::after { content: ""; flex: 0 0 auto; width: 26px; height: 2px; background: var(--gold); border-radius: 2px; }
+  .pv-master p:not(.kicker) { margin-inline: auto; }
+  .pv-master .pv-master-quote { position: relative; padding-inline-start: 0; border-inline-start: 0; padding-top: 20px; }
+  .pv-master .pv-master-quote::before { content: ""; position: absolute; top: 0; left: 50%; width: 56px; height: 3px; margin-left: -28px; border-radius: 2px; background: var(--red-on-dark); }
+}
+.pv-reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s ease, transform 1.1s cubic-bezier(.2, .7, .2, 1); }
+.pv-reveal.in { opacity: 1; transform: none; }
+
+/* ---------- 5. Days a year, in the calculator ---------- */
+.pv-days { margin-top: -6px; }
+
+/* ---------- 6. Sound, off by default: the switch in the other bottom corner ---------- */
+.pv-sound {
+  position: fixed; z-index: 60; inset-inline-end: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px;
+  font: 800 .8rem/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+  background: rgba(255, 250, 243, .92); border: 1.5px solid var(--line-strong); border-radius: 999px; cursor: pointer;
+  box-shadow: 0 12px 30px -16px rgba(30, 22, 18, .55);
+}
+html[dir="rtl"] .pv-sound { letter-spacing: 0; font-size: .9rem; padding: 0 12px 0 16px; }
+.pv-sound svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pv-sound .pv-wave { opacity: 0; transition: opacity .25s ease; }
+.pv-sound[aria-pressed="true"] { color: #fff; background: var(--red); border-color: var(--red); }
+.pv-sound[aria-pressed="true"] .pv-wave { opacity: 1; }
+.pv-sound[aria-pressed="true"] .pv-mute { opacity: 0; }
+.pv-sound.pv-flash { animation: pvFlash .7s ease 3; }
+@keyframes pvFlash { 50% { transform: scale(1.12); box-shadow: 0 0 0 8px rgba(215, 20, 27, .25), 0 12px 30px -16px rgba(30, 22, 18, .55); } }
+
+/* ---------- 7. A picture for a WhatsApp status ---------- */
+.pv-status { margin-top: 6px; display: grid; justify-items: center; gap: 12px; }
+.pv-status .btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pv-status img { width: 120px; height: auto; border-radius: 10px; box-shadow: 0 16px 36px -18px rgba(30, 22, 18, .6); }
+.pv-status-note { font: italic 400 .92rem/1.4 var(--font-body); color: var(--muted); max-width: 34ch; text-align: center; }
+html[dir="rtl"] .pv-status-note { font-style: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-now .pv-dot, .pv-sound.pv-flash { animation: none; }
+  .pv-whisper .w { opacity: .7 !important; transform: none !important; color: inherit !important; }
+  .pv-reveal { opacity: 1 !important; transform: none !important; }
+}
