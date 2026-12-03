@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261203-1">
+  <link rel="stylesheet" href="styles.css?v=20261203-2">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -67,6 +67,15 @@
   <!-- ============ OPENING: smoke + title + "Are you ready?" ============ -->
   <div class="stage" id="top">
     <div class="stage-bg" aria-hidden="true">
+      <!-- Opening film. The script loads only the desktop or mobile version that this screen needs. -->
+      <div class="hero-film-shell" id="heroFilmShell" data-film-ready="true">
+        <video class="hero-film" id="heroFilm" muted playsinline preload="none"
+          data-desktop-src="assets/hero-reach-desktop.mp4"
+          data-mobile-src="assets/hero-reach-mobile.mp4"
+          data-desktop-poster="assets/hero-reach-desktop-poster.webp"
+          data-mobile-poster="assets/hero-reach-mobile-poster.webp"></video>
+        <span class="hero-film-wash"></span>
+      </div>
       <canvas id="smoke"></canvas>
       <canvas id="dust"></canvas>
       <svg class="burn-corner" id="burnCorner" viewBox="0 0 400 320" preserveAspectRatio="xMaxYMin meet"></svg>
@@ -75,6 +84,9 @@
 
     <header class="hero">
       <a class="lang-link lang-corner fade-in" style="--d:2.2s" href="ar.html" lang="ar" hreflang="ar">العربية</a>
+      <button class="hero-film-toggle" id="heroFilmToggle" type="button" hidden
+        data-pause-label="Pause opening film" data-play-label="Continue opening film"
+        aria-label="Pause opening film" title="Pause opening film"></button>
       <div class="hero-content" id="heroContent">
         <p class="eyebrow fade-in" style="--d:.3s">A book about breaking free</p>
         <h1 class="title fade-in" style="--d:.7s">
@@ -88,12 +100,10 @@
         <p class="subtitle fade-in" style="--d:1.5s">Smoke While You Read</p>
         <p class="sub2 fade-in" style="--d:1.7s">How nicotine enslaves you… and how to break free for good.</p>
         <div class="hero-cta fade-in" style="--d:2s">
-          <a href="#journey" class="btn btn-red btn-shine" data-play-video="journeyPlayer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-            Watch the video
-          </a>
-          <a href="#get" class="btn btn-line">Reserve your copy</a>
+          <a href="#get" class="btn btn-red btn-shine">Reserve your copy</a>
+          <a href="#first-page" class="btn btn-line">Read the first page</a>
         </div>
+        <p class="hero-offer fade-in" style="--d:2.15s">29% off at launch</p>
       </div>
     </header>
 
@@ -259,11 +269,52 @@
     <section class="band last snap-scene" id="snapScene" aria-labelledby="snap-title">
       <div class="snap-pin">
         <div class="snap" aria-hidden="true">
-          <span class="snap-shadow"></span>
-          <div class="snap-half snap-l"><div class="snap-paper"></div><div class="cig-filter"></div></div>
-          <div class="snap-half snap-r"><div class="snap-paper"></div><div class="cig-ash"></div><div class="cig-ember"></div></div>
-          <div class="cig-wisp"><i></i><i></i><i></i></div>
-          <div class="snap-crumbs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <svg class="snap-art" viewBox="0 0 460 40" focusable="false">
+            <defs>
+              <linearGradient id="snapPaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3c7ae"/><stop offset=".09" stop-color="#eee4d0"/><stop offset=".3" stop-color="#fffaf0"/><stop offset=".56" stop-color="#f1e8d5"/><stop offset=".84" stop-color="#d5c8ae"/><stop offset="1" stop-color="#ab9c80"/></linearGradient>
+              <linearGradient id="snapCork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a27a48"/><stop offset=".1" stop-color="#c29a63"/><stop offset=".3" stop-color="#dab682"/><stop offset=".56" stop-color="#c49c66"/><stop offset=".84" stop-color="#a0763f"/><stop offset="1" stop-color="#7c572b"/></linearGradient>
+              <linearGradient id="snapRound" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a0c" stop-opacity=".22"/><stop offset=".3" stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#2a1a0c" stop-opacity=".04"/><stop offset="1" stop-color="#2a1a0c" stop-opacity=".4"/></linearGradient>
+              <linearGradient id="snapScorch" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4424" stop-opacity="0"/><stop offset=".6" stop-color="#6b4424" stop-opacity=".3"/><stop offset="1" stop-color="#2b211b" stop-opacity=".85"/></linearGradient>
+              <linearGradient id="snapAsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f6963"/><stop offset=".3" stop-color="#b4aea6"/><stop offset=".6" stop-color="#8c867f"/><stop offset="1" stop-color="#4a443f"/></linearGradient>
+              <radialGradient id="snapGlow"><stop offset="0" stop-color="#d7141b" stop-opacity=".34"/><stop offset="1" stop-color="#d7141b" stop-opacity="0"/></radialGradient>
+              <filter id="snapBlurA" x="-10%" y="-150%" width="120%" height="400%"><feGaussianBlur stdDeviation="2.2"/></filter>
+              <filter id="snapBlurB" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <g class="snap-shade snap-l"><path d="M265 22V49H10a6 6 0 0 1-6-6V28a6 6 0 0 1 6-6z" fill="#2e1e12" opacity=".15" filter="url(#snapBlurB)"/><path d="M265 20V44.500H6a4 4 0 0 1-4-4V24a4 4 0 0 1 4-4z" fill="#2e1e12" opacity=".5" filter="url(#snapBlurA)"/></g>
+            <g class="snap-shade snap-r"><path d="M265 22V49H450a6 6 0 0 0 6-6V28a6 6 0 0 0-6-6z" fill="#2e1e12" opacity=".15" filter="url(#snapBlurB)"/><path d="M265 20V44.500H453a4 4 0 0 0 4-4V24a4 4 0 0 0-4-4z" fill="#2e1e12" opacity=".5" filter="url(#snapBlurA)"/></g>
+            <g class="snap-crumbs">
+              <g><path d="M-2.4 .9l1.3-1.7 2.6-.4 1.4 1.2-1 1.8-2.9.5z" fill="#2e1e12" opacity=".3" transform="translate(.5 1.3)"/><path d="M-2.4 .9l1.3-1.7 2.6-.4 1.4 1.2-1 1.8-2.9.5z" fill="#6b4420"/></g>
+              <g><path d="M-1.7-.6l1.9-.8 1.5.9-.5 1.4-2.2.4z" fill="#2e1e12" opacity=".3" transform="translate(.5 1.2)"/><path d="M-1.7-.6l1.9-.8 1.5.9-.5 1.4-2.2.4z" fill="#8a5c2b"/></g>
+              <g><path d="M-1.4.3l.8-1.2 1.7.1.6 1.1-1.3 1-1.5-.2z" fill="#2e1e12" opacity=".3" transform="translate(.4 1.1)"/><path d="M-1.4.3l.8-1.2 1.7.1.6 1.1-1.3 1-1.5-.2z" fill="#4a2e15"/></g>
+            </g>
+            <g class="snap-half snap-r">
+              <g class="snap-torn" fill="none" stroke-linecap="round"><path d="M268 3L260.5 2.5 L258.5 5 L261 9 L258.5 13 L262.5 17 L259.5 21 L264 25 L260.5 29 L262 33 L259.5 37.5 L268 37.5Z" fill="#3f2712"/><path d="M265 4Q257.9 5.6 255.7 3" stroke="#4a2e15" stroke-width="0.8"/><path d="M265 8.4Q256.8 6.6 254 7.4" stroke="#6b4420" stroke-width="0.9"/><path d="M265 12.7Q258.3 14.2 257.5 12.5" stroke="#8a5c2b" stroke-width="0.8"/><path d="M265 18.8Q257 19.8 254.9 18.9" stroke="#a9783d" stroke-width="1.1"/><path d="M265 21.1Q256.7 22.2 254 22.8" stroke="#35200f" stroke-width="0.9"/><path d="M265 25.7Q257 24.8 254.5 26" stroke="#7a4f24" stroke-width="1"/><path d="M265 30.8Q258.9 30.2 255.9 32" stroke="#4a2e15" stroke-width="0.7"/><path d="M265 37.1Q257.8 37.6 255 39.9" stroke="#6b4420" stroke-width="1"/></g>
+              <path d="M262 0L260 4.5 L263.5 8 L260.5 12.5 L265 16 L261.5 20 L266 24 L262.5 28 L264.5 32 L261 36 L263 40H441V0Z" fill="url(#snapPaper)"/>
+              <path d="M270 1.5V38.5M274.3 1.5V38.5M278.6 1.5V38.5M282.9 1.5V38.5M287.2 1.5V38.5M291.5 1.5V38.5M295.8 1.5V38.5M300.1 1.5V38.5M304.4 1.5V38.5M308.7 1.5V38.5M313 1.5V38.5M317.3 1.5V38.5M321.6 1.5V38.5M325.9 1.5V38.5M330.2 1.5V38.5M334.5 1.5V38.5M338.8 1.5V38.5M343.1 1.5V38.5M347.4 1.5V38.5M351.7 1.5V38.5M356 1.5V38.5M360.3 1.5V38.5M364.6 1.5V38.5M368.9 1.5V38.5M373.2 1.5V38.5M377.5 1.5V38.5M381.8 1.5V38.5M386.1 1.5V38.5M390.4 1.5V38.5M394.7 1.5V38.5M399 1.5V38.5M403.3 1.5V38.5M407.6 1.5V38.5M411.9 1.5V38.5M416.2 1.5V38.5M420.5 1.5V38.5" stroke="#7a6240" stroke-width=".4" opacity=".055"/>
+              <path d="M262 26.4H441" stroke="#fff" stroke-width=".5" opacity=".4"/><path d="M262 27H441" stroke="#6e583a" stroke-width=".45" opacity=".24"/>
+              <rect x="418" width="23" height="40" fill="url(#snapScorch)"/>
+              <ellipse cx="444" cy="20" rx="13" ry="27" fill="url(#snapGlow)"/>
+              <path d="M446 .6l6 1.2 4.6 4.4 1.6 7-.6 8.6 1 6.4-2.4 6-5.2 4.2-5 .8z" fill="url(#snapAsh)"/>
+              <path d="M449 6l2.4 1.2-.8 2.2-2-.6zM452 18l2.6.6-.4 2.6-2.4-.4zM449.5 28l2.2.800-.600 2.4-2-.600zM454 11l1.4 1-.800 1.600z" fill="#2b241f" opacity=".5"/>
+              <path d="M439.5 0l1.2 4.5-.5 5 1.4 5.5-.3 5.5 1 5.5-.9 5 .8 4.5-.2 4.500h6l.6-5-.8-5 .9-5.5-.6-5.5.7-5.5-.9-5 .6-4.500z" fill="#231c18"/>
+              <path d="M444.2 3.500l.5 3.500M444.8 10.500l.3 5.500M444.9 19.500l.4 5M444.6 28l.4 4.500M444.7 35l-.1 2" stroke="#c9201a" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M445 12.500v1.600M445.2 21.500v2M444.9 30v1.4" stroke="#ef6a1c" stroke-width=".7" stroke-linecap="round" opacity=".9"/>
+              <path d="M266 0H441M267 40H441" stroke="#5a442a" stroke-width=".6" opacity=".5"/>
+              <path class="snap-edge" d="M262 0L260 4.5 L263.5 8 L260.5 12.5 L265 16 L261.5 20 L266 24 L262.5 28 L264.5 32 L261 36 L263 40" fill="none" stroke="#6b5334" stroke-width=".7" stroke-linejoin="round"/>
+            </g>
+            <g class="snap-half snap-l">
+              <g class="snap-torn" fill="none" stroke-linecap="round"><path d="M262 3L267.5 2.5 L268.5 7 L266.5 11 L270.5 15 L268 20 L272 24 L268.5 28.5 L270 32 L266.5 37 L262 37.5Z" fill="#3f2712"/><path d="M263 3.2Q268.8 2 270.2 3" stroke="#4a2e15" stroke-width="0.9"/><path d="M263 8.5Q269.8 7.7 273.2 8.6" stroke="#6b4420" stroke-width="0.9"/><path d="M263 12.9Q270.2 14.6 272.5 11.8" stroke="#8a5c2b" stroke-width="0.9"/><path d="M263 16.9Q268.9 16.2 270.2 14.7" stroke="#a9783d" stroke-width="0.8"/><path d="M263 23.1Q270.4 21.2 271.9 21.7" stroke="#35200f" stroke-width="0.7"/><path d="M263 28Q269.2 26.7 272.6 27.1" stroke="#7a4f24" stroke-width="0.9"/><path d="M263 30.8Q268.4 31.5 269.8 29.3" stroke="#4a2e15" stroke-width="1.1"/><path d="M263 35.7Q268.7 35.1 271 34.8" stroke="#6b4420" stroke-width="0.8"/></g>
+              <path d="M128 0H266L263.5 4 L267 7.5 L264 12 L269 15 L265.5 19.5 L270.5 23 L266 27.5 L268.5 31 L264.5 35.5 L267 40H128Z" fill="url(#snapPaper)"/>
+              <path d="M134.5 1.5V38.5M138.8 1.5V38.5M143.1 1.5V38.5M147.4 1.5V38.5M151.7 1.5V38.5M156 1.5V38.5M160.3 1.5V38.5M164.6 1.5V38.5M168.9 1.5V38.5M173.2 1.5V38.5M177.5 1.5V38.5M181.8 1.5V38.5M186.1 1.5V38.5M190.4 1.5V38.5M194.7 1.5V38.5M199 1.5V38.5M203.3 1.5V38.5M207.6 1.5V38.5M211.9 1.5V38.5M216.2 1.5V38.5M220.5 1.5V38.5M224.8 1.5V38.5M229.1 1.5V38.5M233.4 1.5V38.5M237.7 1.5V38.5M242 1.5V38.5M246.3 1.5V38.5M250.6 1.5V38.5M254.9 1.5V38.5M259.2 1.5V38.5" stroke="#7a6240" stroke-width=".4" opacity=".055"/>
+              <path d="M130 26.4H266" stroke="#fff" stroke-width=".5" opacity=".4"/><path d="M130 27H266" stroke="#6e583a" stroke-width=".45" opacity=".24"/>
+              <path d="M3 0H130V40H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill="url(#snapCork)"/>
+              <ellipse cx="71" cy="14.4" rx="1.1" ry="0.5" fill="#f3dcae" opacity="0.5" transform="rotate(88 71 14.4)"/><ellipse cx="51.7" cy="2.7" rx="0.5" ry="0.8" fill="#7a5226" opacity="0.5" transform="rotate(89 51.7 2.7)"/><ellipse cx="13.6" cy="19.9" rx="1.2" ry="0.6" fill="#7a5226" opacity="0.6" transform="rotate(51 13.6 19.9)"/><ellipse cx="58.5" cy="8.1" rx="0.8" ry="0.6" fill="#7a5226" opacity="0.5" transform="rotate(144 58.5 8.1)"/><ellipse cx="67.9" cy="21.6" rx="0.8" ry="0.5" fill="#f3dcae" opacity="0.5" transform="rotate(105 67.9 21.6)"/><ellipse cx="121.9" cy="19" rx="0.6" ry="0.5" fill="#7a5226" opacity="0.4" transform="rotate(165 121.9 19)"/><ellipse cx="61.5" cy="31.6" rx="1.1" ry="0.8" fill="#7a5226" opacity="0.5" transform="rotate(94 61.5 31.6)"/><ellipse cx="109.3" cy="11.5" rx="1" ry="0.8" fill="#7a5226" opacity="0.5" transform="rotate(41 109.3 11.5)"/><ellipse cx="54.5" cy="25.6" rx="0.8" ry="0.9" fill="#f3dcae" opacity="0.5" transform="rotate(82 54.5 25.6)"/><ellipse cx="95.4" cy="32.4" rx="1.2" ry="0.7" fill="#7a5226" opacity="0.5" transform="rotate(52 95.4 32.4)"/><ellipse cx="86.3" cy="2.5" rx="1.1" ry="0.6" fill="#7a5226" opacity="0.4" transform="rotate(140 86.3 2.5)"/><ellipse cx="19.9" cy="7.4" rx="1.2" ry="0.9" fill="#7a5226" opacity="0.6" transform="rotate(10 19.9 7.4)"/><ellipse cx="97.2" cy="13.1" rx="0.5" ry="0.7" fill="#f3dcae" opacity="0.6" transform="rotate(9 97.2 13.1)"/><ellipse cx="66.8" cy="2.3" rx="0.6" ry="0.6" fill="#7a5226" opacity="0.4" transform="rotate(7 66.8 2.3)"/><ellipse cx="93.6" cy="11.3" rx="0.5" ry="0.5" fill="#7a5226" opacity="0.5" transform="rotate(8 93.6 11.3)"/><ellipse cx="83.3" cy="15.6" rx="0.6" ry="0.5" fill="#7a5226" opacity="0.6" transform="rotate(136 83.3 15.6)"/><ellipse cx="33.2" cy="14" rx="1.2" ry="0.8" fill="#f3dcae" opacity="0.5" transform="rotate(146 33.2 14)"/><ellipse cx="34.3" cy="10.3" rx="0.8" ry="0.9" fill="#7a5226" opacity="0.6" transform="rotate(105 34.3 10.3)"/><ellipse cx="39.5" cy="33.9" rx="0.7" ry="0.7" fill="#7a5226" opacity="0.4" transform="rotate(96 39.5 33.9)"/><ellipse cx="53.9" cy="30.3" rx="0.5" ry="0.5" fill="#7a5226" opacity="0.3" transform="rotate(43 53.9 30.3)"/><ellipse cx="45.7" cy="19" rx="1" ry="0.9" fill="#f3dcae" opacity="0.4" transform="rotate(121 45.7 19)"/><ellipse cx="115.9" cy="17.9" rx="0.6" ry="0.5" fill="#7a5226" opacity="0.6" transform="rotate(44 115.9 17.9)"/><ellipse cx="110.7" cy="20.5" rx="0.7" ry="0.4" fill="#7a5226" opacity="0.6" transform="rotate(116 110.7 20.5)"/><ellipse cx="9.6" cy="21.8" rx="1.2" ry="0.6" fill="#7a5226" opacity="0.4" transform="rotate(27 9.6 21.8)"/><ellipse cx="118.2" cy="10.4" rx="0.6" ry="0.5" fill="#f3dcae" opacity="0.6" transform="rotate(42 118.2 10.4)"/><ellipse cx="92" cy="5.9" rx="0.7" ry="0.9" fill="#7a5226" opacity="0.3" transform="rotate(94 92 5.9)"/><ellipse cx="26.4" cy="31.6" rx="0.8" ry="0.9" fill="#7a5226" opacity="0.4" transform="rotate(138 26.4 31.6)"/><ellipse cx="44.7" cy="16.1" rx="0.7" ry="0.7" fill="#7a5226" opacity="0.5" transform="rotate(150 44.7 16.1)"/><ellipse cx="124.6" cy="4.6" rx="0.7" ry="0.9" fill="#f3dcae" opacity="0.5" transform="rotate(56 124.6 4.6)"/><ellipse cx="28.3" cy="3.5" rx="1.2" ry="0.8" fill="#7a5226" opacity="0.5" transform="rotate(168 28.3 3.5)"/><ellipse cx="42.5" cy="4.4" rx="1" ry="0.7" fill="#7a5226" opacity="0.6" transform="rotate(86 42.5 4.4)"/><ellipse cx="103.1" cy="28.7" rx="0.7" ry="0.7" fill="#7a5226" opacity="0.4" transform="rotate(31 103.1 28.7)"/><ellipse cx="79.7" cy="21.3" rx="0.6" ry="0.6" fill="#f3dcae" opacity="0.5" transform="rotate(130 79.7 21.3)"/><ellipse cx="4.9" cy="10.4" rx="1.2" ry="0.8" fill="#7a5226" opacity="0.5" transform="rotate(53 4.9 10.4)"/><ellipse cx="115.6" cy="16.4" rx="0.8" ry="0.6" fill="#7a5226" opacity="0.5" transform="rotate(51 115.6 16.4)"/><ellipse cx="107.6" cy="10.8" rx="1" ry="0.5" fill="#7a5226" opacity="0.4" transform="rotate(142 107.6 10.8)"/><ellipse cx="29.9" cy="20.1" rx="1.2" ry="0.8" fill="#f3dcae" opacity="0.5" transform="rotate(62 29.9 20.1)"/><ellipse cx="33.7" cy="9.4" rx="1" ry="0.9" fill="#7a5226" opacity="0.3" transform="rotate(27 33.7 9.4)"/><ellipse cx="113.8" cy="17.3" rx="0.6" ry="0.5" fill="#7a5226" opacity="0.5" transform="rotate(154 113.8 17.3)"/><ellipse cx="82.7" cy="16.3" rx="0.9" ry="0.4" fill="#7a5226" opacity="0.3" transform="rotate(10 82.7 16.3)"/><ellipse cx="16.8" cy="24.4" rx="0.7" ry="0.4" fill="#f3dcae" opacity="0.5" transform="rotate(81 16.8 24.4)"/><ellipse cx="113.2" cy="21.5" rx="0.6" ry="0.6" fill="#7a5226" opacity="0.3" transform="rotate(10 113.2 21.5)"/><ellipse cx="66.1" cy="7.9" rx="0.5" ry="0.9" fill="#7a5226" opacity="0.5" transform="rotate(109 66.1 7.9)"/><ellipse cx="98.4" cy="30.3" rx="0.9" ry="0.7" fill="#7a5226" opacity="0.4" transform="rotate(26 98.4 30.3)"/><ellipse cx="123.2" cy="11" rx="0.7" ry="0.4" fill="#f3dcae" opacity="0.5" transform="rotate(86 123.2 11)"/><ellipse cx="83.2" cy="5.1" rx="1.1" ry="0.4" fill="#7a5226" opacity="0.4" transform="rotate(136 83.2 5.1)"/><ellipse cx="70.4" cy="30.1" rx="1.1" ry="0.6" fill="#7a5226" opacity="0.5" transform="rotate(85 70.4 30.1)"/><ellipse cx="123.2" cy="26.6" rx="0.6" ry="0.8" fill="#7a5226" opacity="0.4" transform="rotate(156 123.2 26.6)"/><ellipse cx="33" cy="9.8" rx="0.8" ry="0.4" fill="#f3dcae" opacity="0.4" transform="rotate(30 33 9.8)"/><ellipse cx="34.8" cy="28.7" rx="0.5" ry="0.8" fill="#7a5226" opacity="0.4" transform="rotate(155 34.8 28.7)"/><ellipse cx="124.2" cy="36.8" rx="0.5" ry="0.9" fill="#7a5226" opacity="0.5" transform="rotate(57 124.2 36.8)"/><ellipse cx="17.7" cy="22.7" rx="0.9" ry="0.4" fill="#7a5226" opacity="0.6" transform="rotate(132 17.7 22.7)"/><ellipse cx="70.2" cy="21.5" rx="0.5" ry="0.6" fill="#f3dcae" opacity="0.4" transform="rotate(81 70.2 21.5)"/><ellipse cx="20.8" cy="6.7" rx="0.7" ry="0.5" fill="#7a5226" opacity="0.5" transform="rotate(10 20.8 6.7)"/><ellipse cx="104.5" cy="28.7" rx="0.6" ry="0.7" fill="#7a5226" opacity="0.6" transform="rotate(37 104.5 28.7)"/><ellipse cx="30.2" cy="29.4" rx="0.9" ry="0.5" fill="#7a5226" opacity="0.4" transform="rotate(4 30.2 29.4)"/><ellipse cx="89.4" cy="14.3" rx="1.1" ry="0.5" fill="#f3dcae" opacity="0.4" transform="rotate(19 89.4 14.3)"/><ellipse cx="46" cy="25.4" rx="0.8" ry="0.8" fill="#7a5226" opacity="0.4" transform="rotate(97 46 25.4)"/><ellipse cx="23.3" cy="2.9" rx="0.7" ry="0.5" fill="#7a5226" opacity="0.5" transform="rotate(145 23.3 2.9)"/><ellipse cx="98.9" cy="11.8" rx="1" ry="0.8" fill="#7a5226" opacity="0.3" transform="rotate(134 98.9 11.8)"/><ellipse cx="21.9" cy="32.7" rx="1" ry="0.7" fill="#f3dcae" opacity="0.4" transform="rotate(6 21.9 32.7)"/><ellipse cx="23.4" cy="25.3" rx="1.2" ry="0.4" fill="#7a5226" opacity="0.4" transform="rotate(92 23.4 25.3)"/><ellipse cx="6.4" cy="31.9" rx="0.6" ry="0.9" fill="#7a5226" opacity="0.5" transform="rotate(46 6.4 31.9)"/><ellipse cx="9" cy="14.3" rx="1.2" ry="0.4" fill="#7a5226" opacity="0.4" transform="rotate(91 9 14.3)"/><ellipse cx="63.4" cy="25.3" rx="0.7" ry="0.9" fill="#f3dcae" opacity="0.4" transform="rotate(139 63.4 25.3)"/><ellipse cx="49.5" cy="26.8" rx="1.2" ry="0.7" fill="#7a5226" opacity="0.4" transform="rotate(141 49.5 26.8)"/><ellipse cx="38.3" cy="27.1" rx="1" ry="0.6" fill="#7a5226" opacity="0.4" transform="rotate(83 38.3 27.1)"/><ellipse cx="9.3" cy="15" rx="0.6" ry="0.8" fill="#7a5226" opacity="0.4" transform="rotate(5 9.3 15)"/><ellipse cx="60.5" cy="11.3" rx="1.1" ry="0.7" fill="#f3dcae" opacity="0.4" transform="rotate(36 60.5 11.3)"/><ellipse cx="68.9" cy="10.9" rx="0.7" ry="0.6" fill="#7a5226" opacity="0.5" transform="rotate(78 68.9 10.9)"/><ellipse cx="11" cy="3.6" rx="1.2" ry="0.7" fill="#7a5226" opacity="0.4" transform="rotate(62 11 3.6)"/><ellipse cx="85.8" cy="35.4" rx="1" ry="0.4" fill="#7a5226" opacity="0.6" transform="rotate(33 85.8 35.4)"/><ellipse cx="124.9" cy="36.9" rx="1.2" ry="0.4" fill="#f3dcae" opacity="0.4" transform="rotate(31 124.9 36.9)"/><ellipse cx="82.4" cy="13" rx="1.2" ry="0.4" fill="#7a5226" opacity="0.3" transform="rotate(126 82.4 13)"/><ellipse cx="10.3" cy="25.9" rx="0.7" ry="0.6" fill="#7a5226" opacity="0.3" transform="rotate(62 10.3 25.9)"/><ellipse cx="21.8" cy="9.1" rx="0.8" ry="0.4" fill="#7a5226" opacity="0.4" transform="rotate(132 21.8 9.1)"/><ellipse cx="39.7" cy="4.3" rx="0.8" ry="0.7" fill="#f3dcae" opacity="0.5" transform="rotate(42 39.7 4.3)"/><ellipse cx="125.8" cy="29.1" rx="0.9" ry="0.8" fill="#7a5226" opacity="0.6" transform="rotate(48 125.8 29.1)"/><ellipse cx="93.6" cy="34.3" rx="1.1" ry="0.7" fill="#7a5226" opacity="0.4" transform="rotate(137 93.6 34.3)"/><ellipse cx="70.7" cy="30.7" rx="0.5" ry="0.5" fill="#7a5226" opacity="0.5" transform="rotate(138 70.7 30.7)"/><ellipse cx="99.9" cy="22.3" rx="0.6" ry="0.5" fill="#f3dcae" opacity="0.5" transform="rotate(124 99.9 22.3)"/><ellipse cx="51.4" cy="4.8" rx="1.2" ry="0.9" fill="#7a5226" opacity="0.5" transform="rotate(5 51.4 4.8)"/><ellipse cx="125.1" cy="17.3" rx="0.8" ry="0.5" fill="#7a5226" opacity="0.3" transform="rotate(90 125.1 17.3)"/><ellipse cx="90.9" cy="16.9" rx="0.7" ry="0.7" fill="#7a5226" opacity="0.3" transform="rotate(123 90.9 16.9)"/><ellipse cx="70.4" cy="23" rx="0.8" ry="0.4" fill="#f3dcae" opacity="0.4" transform="rotate(142 70.4 23)"/><ellipse cx="97.5" cy="7.2" rx="1.1" ry="0.7" fill="#7a5226" opacity="0.6" transform="rotate(113 97.5 7.2)"/><ellipse cx="24.6" cy="11.6" rx="0.7" ry="0.9" fill="#7a5226" opacity="0.5" transform="rotate(26 24.6 11.6)"/><ellipse cx="47.1" cy="16.9" rx="0.7" ry="0.4" fill="#7a5226" opacity="0.4" transform="rotate(18 47.1 16.9)"/><ellipse cx="21.8" cy="15.1" rx="0.6" ry="0.6" fill="#f3dcae" opacity="0.4" transform="rotate(76 21.8 15.1)"/><ellipse cx="80.9" cy="20.6" rx="1.1" ry="0.5" fill="#7a5226" opacity="0.3" transform="rotate(158 80.9 20.6)"/>
+              <path d="M3 0H130V40H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill="url(#snapRound)"/>
+              <path d="M122.5 .5V39.5" stroke="#f6e3bb" stroke-width="1.4" opacity=".4"/><path d="M130 .3V39.7" stroke="#5c3d1c" stroke-width=".7" opacity=".55"/>
+              <path d="M266 0H3a3 3 0 0 0-3 3V37a3 3 0 0 0 3 3H267" fill="none" stroke="#5a442a" stroke-width=".6" opacity=".5"/>
+              <path class="snap-edge" d="M266 0L263.5 4 L267 7.5 L264 12 L269 15 L265.5 19.5 L270.5 23 L266 27.5 L268.5 31 L264.5 35.5 L267 40" fill="none" stroke="#6b5334" stroke-width=".7" stroke-linejoin="round"/>
+            </g>
+          </svg>
         </div>
         <h2 class="snap-lines" id="snap-title">
           <span class="snap-line">A cigarette feels good for a moment.</span>
@@ -571,6 +622,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="https://unpkg.com/@formspree/ajax@1.1.5" defer></script>
-  <script src="script.js?v=20261203-1"></script>
+  <script src="script.js?v=20261203-2"></script>
 </body>
 </html>
