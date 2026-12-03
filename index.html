@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261203-1">
+  <link rel="stylesheet" href="styles.css?v=20261203-2">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -87,12 +87,13 @@
         </svg>
         <p class="subtitle fade-in" style="--d:1.5s">Smoke While You Read</p>
         <p class="sub2 fade-in" style="--d:1.7s">How nicotine enslaves you… and how to break free for good.</p>
+        <!-- Two ways in: reserve now (the red button, with the launch discount under it), or read the first page first -->
         <div class="hero-cta fade-in" style="--d:2s">
-          <a href="#journey" class="btn btn-red btn-shine" data-play-video="journeyPlayer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-            Watch the video
-          </a>
-          <a href="#get" class="btn btn-line">Reserve your copy</a>
+          <div class="cta-main">
+            <a href="#get" class="btn btn-red btn-shine">Reserve your copy</a>
+            <p class="cta-note">29% off at launch</p>
+          </div>
+          <a href="#first-page" class="btn btn-line">Read the first page</a>
         </div>
       </div>
     </header>
@@ -255,16 +256,10 @@
     </section>
 
     <!-- ============ THE LAST CIGARETTE SNAPS ============
-         This part holds still while you scroll, and the scrolling breaks the cigarette (script.js, "snap"). -->
+         A cigarette drawn on the canvas (script.js, section 10) snaps in two, once, a moment after it comes into view. -->
     <section class="band last snap-scene" id="snapScene" aria-labelledby="snap-title">
-      <div class="snap-pin">
-        <div class="snap" aria-hidden="true">
-          <span class="snap-shadow"></span>
-          <div class="snap-half snap-l"><div class="snap-paper"></div><div class="cig-filter"></div></div>
-          <div class="snap-half snap-r"><div class="snap-paper"></div><div class="cig-ash"></div><div class="cig-ember"></div></div>
-          <div class="cig-wisp"><i></i><i></i><i></i></div>
-          <div class="snap-crumbs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
+      <div class="snap-wrap">
+        <canvas class="snap-canvas" width="640" height="128" aria-hidden="true"></canvas>
         <h2 class="snap-lines" id="snap-title">
           <span class="snap-line">A cigarette feels good for a moment.</span>
           <span class="snap-line red">Quitting feels good for a lifetime.</span>
@@ -410,7 +405,10 @@
             <p class="page-num" aria-hidden="true">1</p>
           </article>
         </div>
-        <p class="excerpt-cta reveal"><a href="#get" class="btn btn-red">Want the rest? Be the first to read it</a></p>
+        <div class="excerpt-cta reveal">
+          <p class="excerpt-more">Want the rest?</p>
+          <a href="#get" class="btn btn-red">Reserve your copy</a>
+        </div>
       </div>
     </section>
 
@@ -571,6 +569,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="https://unpkg.com/@formspree/ajax@1.1.5" defer></script>
-  <script src="script.js?v=20261203-1"></script>
+  <script src="script.js?v=20261203-2"></script>
 </body>
 </html>

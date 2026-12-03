@@ -49,8 +49,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261203-1">
-  <link rel="stylesheet" href="ar.css?v=20261203-1">
+  <link rel="stylesheet" href="styles.css?v=20261203-2">
+  <link rel="stylesheet" href="ar.css?v=20261203-2">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -88,12 +88,13 @@
         </svg>
         <p class="subtitle fade-in" style="--d:1.5s">دخِّن وأنت تقرأ</p>
         <p class="sub2 fade-in" style="--d:1.7s">كيف يستعبدك النيكوتين… وكيف تتحرر منه إلى الأبد.</p>
+        <!-- طريقان: احجز الآن (الزر الأحمر، وتحته خصم الإطلاق)، أو اقرأ الصفحة الأولى أولًا -->
         <div class="hero-cta fade-in" style="--d:2s">
-          <a href="#journey" class="btn btn-red btn-shine" data-play-video="journeyPlayer">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-            شاهد الفيديو
-          </a>
-          <a href="#get" class="btn btn-line">احجز نسختك</a>
+          <div class="cta-main">
+            <a href="#get" class="btn btn-red btn-shine">احجز نسختك</a>
+            <p class="cta-note">خصم 29% عند الإطلاق</p>
+          </div>
+          <a href="#first-page" class="btn btn-line">اقرأ الصفحة الأولى</a>
         </div>
       </div>
     </header>
@@ -253,16 +254,10 @@
     </section>
 
     <!-- ============ السيجارة الأخيرة تنكسر ============
-         هذا الجزء يثبت في مكانه أثناء التمرير، والتمرير يكسر السيجارة (script.js، "snap"). -->
+         سيجارة مرسومة على اللوحة (script.js، القسم 10) تنكسر نصفين مرة واحدة، بعد لحظة من ظهورها. -->
     <section class="band last snap-scene" id="snapScene" aria-labelledby="snap-title">
-      <div class="snap-pin">
-        <div class="snap" aria-hidden="true">
-          <span class="snap-shadow"></span>
-          <div class="snap-half snap-l"><div class="snap-paper"></div><div class="cig-filter"></div></div>
-          <div class="snap-half snap-r"><div class="snap-paper"></div><div class="cig-ash"></div><div class="cig-ember"></div></div>
-          <div class="cig-wisp"><i></i><i></i><i></i></div>
-          <div class="snap-crumbs"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
+      <div class="snap-wrap">
+        <canvas class="snap-canvas" width="640" height="128" aria-hidden="true"></canvas>
         <h2 class="snap-lines" id="snap-title">
           <span class="snap-line">السيجارة تريحك لحظة.</span>
           <span class="snap-line red">وتركها يريحك العمر كله.</span>
@@ -408,7 +403,10 @@
             <p class="page-num" aria-hidden="true">1</p>
           </article>
         </div>
-        <p class="excerpt-cta reveal"><a href="#get" class="btn btn-red">تريد البقية؟ كن أول من يقرؤه</a></p>
+        <div class="excerpt-cta reveal">
+          <p class="excerpt-more">تريد البقية؟</p>
+          <a href="#get" class="btn btn-red">احجز نسختك</a>
+        </div>
       </div>
     </section>
 
@@ -569,6 +567,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="https://unpkg.com/@formspree/ajax@1.1.5" defer></script>
-  <script src="script.js?v=20261203-1"></script>
+  <script src="script.js?v=20261203-2"></script>
 </body>
 </html>

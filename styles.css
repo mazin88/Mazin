@@ -185,7 +185,10 @@ button, input, select { font: inherit; color: inherit; }
   transition: background-color .2s ease, color .2s ease;
 }
 .lang-link.lang-corner:hover { background: var(--ink); color: var(--paper); }
-.hero-cta { margin-top: 2.2rem; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.hero-cta { margin-top: 2.2rem; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: flex-start; }
+/* the red "Reserve your copy" with the launch discount right under it; "Read the first page" sits beside it */
+.cta-main { display: flex; flex-direction: column; align-items: stretch; }
+.cta-note { margin-top: .7rem; font: 700 .8rem/1.2 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--gold-deep); }
 
 .fade-in { opacity: 0; animation: fadeUp 1.8s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: var(--d, 0s); }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
@@ -310,63 +313,25 @@ h3 { font-family: var(--font-display); }
 .source-note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ================= THE LAST CIGARETTE SNAPS =================
-   The section is taller than the screen, and its middle (.snap-pin) holds still while you scroll through it.
-   script.js turns how far you have scrolled into the break, writing only transform and opacity:
-   the cigarette bends, snaps in two, the halves fall apart, tobacco crumbs drop and the ember goes out,
-   while the two sentences come in. Without JavaScript, or with "reduce motion", it is a normal section. */
-.js .snap-scene { height: 190vh; height: 190svh; padding-block: 0; }
-.snap-pin {
-  display: grid; justify-items: center; align-content: center; gap: clamp(44px, 8vh, 80px);
-  text-align: center; padding-left: var(--gutter-l); padding-right: var(--gutter-r); overflow: hidden;
+   A cigarette drawn on a canvas (script.js: createCigarette, started in section 4). The first sentence comes in as it
+   comes into view (.seen); a moment after the cigarette and both sentences are on screen it snaps in two, once, and the
+   second sentence comes in (.snapped). Without JavaScript only the sentences show; with "reduce motion" the cigarette
+   is shown already broken. The canvas keeps the drawing's shape (5 : 1) and room around the cigarette for it to move
+   in, so nothing below it moves and neither half reaches the sentences. */
+.snap-wrap {
+  display: grid; justify-items: center; gap: clamp(10px, 2.4vh, 26px);
+  text-align: center; padding-left: var(--gutter-l); padding-right: var(--gutter-r);
 }
-.js .snap-pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
-.snap { position: relative; width: min(360px, 76vw); height: 26px; margin-top: 40px; }
-.snap-shadow {
-  position: absolute; left: 6%; right: 6%; top: 28px; height: 16px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(30, 22, 18, .3), rgba(30, 22, 18, 0));
-}
-/* two halves that overlap a little in the middle, so the cigarette looks whole until it breaks */
-.snap-half { position: absolute; top: 0; bottom: 0; width: 52%; will-change: transform; }
-.snap-l { left: 0; transform-origin: 100% 50%; }
-.snap-r { right: 0; transform-origin: 0 50%; }
-.snap-paper { position: absolute; top: 0; bottom: 0; left: 0; right: 0; background: linear-gradient(#ffffff, #ece5da); }
-.snap-l .snap-paper { border-radius: 4px 0 0 4px; clip-path: polygon(0 0, 97% 0, 100% 22%, 95% 48%, 100% 74%, 96% 100%, 0 100%); }
-.snap-r .snap-paper { right: 18px; clip-path: polygon(4% 0, 100% 0, 100% 100%, 5% 100%, 0 76%, 5% 50%, 1% 24%); }
-.cig-filter {
-  position: absolute; left: 0; top: 0; bottom: 0; width: 58%; border-radius: 4px 0 0 4px;
-  background: #d98b3a radial-gradient(rgba(110, 55, 10, .38) 1px, transparent 1.6px) 0 0 / 6px 6px;
-}
-.cig-ash, .cig-ember { position: absolute; top: 0; bottom: 0; right: 0; width: 18px; border-radius: 0 7px 7px 0; }
-.cig-ash { background: radial-gradient(circle at 35% 50%, #b9b2aa, #8a837c 50%, #5b554f 92%); }
-.cig-ember { background: radial-gradient(circle at 35% 50%, #ffd36a, #ff5a1a 45%, #7a1d08 92%); }
-.cig-ember::after { /* the glow breathes (opacity only); script.js fades the whole ember out when it breaks */
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  box-shadow: 0 0 18px #ff6a22, 0 0 42px rgba(255, 106, 34, .5);
-  animation: flicker 1.6s ease-in-out infinite alternate;
-}
-.cig-wisp { position: absolute; right: 1px; bottom: 100%; width: 16px; height: 140px; }
-.cig-wisp i {
-  position: absolute; left: 0; bottom: 0; width: 16px; height: 16px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(110, 100, 94, .38), rgba(110, 100, 94, 0) 70%);
-  filter: blur(3px); opacity: 0; animation: puff 3.2s ease-out infinite;
-}
-.cig-wisp i:nth-child(2) { animation-delay: 1.05s; }
-.cig-wisp i:nth-child(3) { animation-delay: 2.1s; }
-@keyframes puff {
-  0% { opacity: 0; transform: translate(0, 0) scale(.6); }
-  15% { opacity: 1; }
-  100% { opacity: 0; transform: translate(10px, -130px) scale(4.5); }
-}
-.snap-crumbs { position: absolute; left: 50%; top: 9px; }
-.snap-crumbs i { position: absolute; left: -2px; top: 0; width: 4px; height: 4px; border-radius: 50%; background: #8a5a2b; opacity: 0; will-change: transform, opacity; }
-.snap-crumbs i:nth-child(even) { width: 3px; height: 3px; background: #5f3a1a; }
+.snap-canvas { display: none; width: min(560px, 100%); height: auto; aspect-ratio: 5 / 1; }
+.js .snap-canvas { display: block; }
 .snap-lines {
   margin: 0; max-width: 22ch;
   font: italic 900 clamp(1.7rem, 5.2vw, 3.4rem)/1.12 var(--font-display); letter-spacing: -.02em; color: var(--ink);
 }
 .snap-line { display: block; text-wrap: balance; }
 .snap-line + .snap-line { margin-top: .35em; }
-.js .snap-line { opacity: 0; transform: translateY(24px); will-change: transform, opacity; }
+.js .snap-line { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.js .snap-scene.seen .snap-line:first-child, .js .snap-scene.snapped .snap-line { opacity: 1; transform: none; }
 
 /* ================= STORIES FROM THE BOOK ================= */
 .story-list {
@@ -646,6 +611,7 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
 }
 .page-num { margin-top: 14px; text-align: center; font: 500 .9rem/1 var(--font-body); color: var(--muted); }
 .excerpt-cta { margin-top: clamp(32px, 4vw, 46px); text-align: center; }
+.excerpt-more { margin-bottom: 14px; font: italic 500 1.12rem/1.4 var(--font-body); color: var(--ink-2); } /* "Want the rest?" above "Reserve your copy" */
 .js .page-stack.reveal { transform: perspective(1400px) translateY(46px) rotateX(9deg); transform-origin: 50% 100%; transition-duration: 1.2s; }
 .js .page-stack.reveal.in { transform: none; }
 
@@ -921,6 +887,7 @@ h2 .red {
   .exit-cover { width: 100px; }
   .hero { padding-block: 84px 110px; }
   .hero-cta { flex-direction: column; align-items: stretch; width: min(320px, 100%); margin-inline: auto; }
+  .cta-note { margin-bottom: 6px; }
   .field-row { grid-template-columns: minmax(0, 1fr); }
   .notify { flex-direction: column; }
   .share-btns { flex-direction: column; align-items: stretch; width: min(340px, 100%); margin-inline: auto; }
@@ -929,7 +896,7 @@ h2 .red {
   .kicker { font-size: .82rem; letter-spacing: .14em; gap: 10px; }
   .kicker::before, .center .kicker::after { width: 18px; }
   .faq-list details p { padding-right: 0; }
-  .burn-hole { left: 4%; top: 70%; }
+  .burn-hole { left: 5%; top: 12%; } /* up in the empty corner, clear of the buttons */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -938,8 +905,6 @@ h2 .red {
   .fade-in, .js .reveal, .ready-line .w { opacity: 1 !important; transform: none !important; filter: none !important; }
   .ready { height: auto; }
   .ready-pin { position: relative; height: auto; padding-block: 18vh; }
-  .js .snap-scene { height: auto; padding-block: 12vh; }
-  .js .snap-pin { position: relative; height: auto; }
   .js .snap-line { opacity: 1; transform: none; }
   .js .book-scene { height: auto; }
   .js .book-pin { position: relative; height: auto; padding-block: 12vh; }

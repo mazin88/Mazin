@@ -423,42 +423,62 @@
     }
   }
 
-  // THE LAST CIGARETTE SNAPS: the scroll position inside its section (0 to 1) decides how far the break has gone.
-  // The section is tall and its middle holds still (CSS), so the cigarette breaks while you scroll past it.
+  // THE LAST CIGARETTE SNAPS (drawn by createCigarette, section 10). The first sentence comes in as the cigarette comes
+  // into view (.seen). A moment after the cigarette and both sentences are all on screen, it flexes and snaps in two,
+  // and the second sentence comes in (.snapped). It plays once per visit and stays broken; scrolled away before it
+  // bends, it waits for the next time. With "reduce motion" it is simply shown broken, with both sentences.
   const snapScene = $("#snapScene");
-  const snap = snapScene && {
-    l: $(".snap-l", snapScene), r: $(".snap-r", snapScene),
-    ember: $(".cig-ember", snapScene), wisp: $(".cig-wisp", snapScene), shadow: $(".snap-shadow", snapScene),
-    crumbs: $$(".snap-crumbs i", snapScene), lines: $$(".snap-line", snapScene)
-  };
-  const part = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
-  function drawSnap(p) {
-    const bend = smooth(part(p, 0.26, 0.44));   // the cigarette bends...
-    const crack = part(p, 0.44, 0.48);          // ...snaps...
-    const fall = smooth(part(p, 0.48, 0.86));   // ...and the two halves fall apart
-    const rot = bend * 4 + crack * 8 + fall * 12;  // the ends rise into a V, away from the sentences below
-    const gap = crack * 12 + fall * 24;
-    const drop = fall * 12;
-    snap.l.style.transform = `translate(${(-gap / 2).toFixed(1)}px, ${drop.toFixed(1)}px) rotate(${rot.toFixed(2)}deg)`;
-    snap.r.style.transform = `translate(${(gap / 2).toFixed(1)}px, ${drop.toFixed(1)}px) rotate(${(-rot).toFixed(2)}deg)`;
-    const out = smooth(part(p, 0.44, 0.62));    // the ember goes out and the smoke stops
-    snap.ember.style.opacity = (1 - out).toFixed(3);
-    snap.wisp.style.opacity = (1 - out).toFixed(3);
-    snap.shadow.style.opacity = (1 - fall * 0.7).toFixed(3);
-    const n = snap.crumbs.length;
-    snap.crumbs.forEach((c, i) => {             // tobacco crumbs drop from the break
-      const k = part(p, 0.45 + i * 0.012, 0.9);
-      c.style.opacity = k > 0 && k < 1 ? (1 - k * k).toFixed(3) : "0";
-      c.style.transform = `translate(${((i - (n - 1) / 2) * 8 * k).toFixed(1)}px, ${(k * (40 + i * 7)).toFixed(1)}px)`;
-    });
-    [smooth(part(p, 0.02, 0.18)), smooth(part(p, 0.5, 0.68))].forEach((v, i) => {
-      const line = snap.lines[i];
-      if (!line) return;
-      line.style.opacity = v.toFixed(3);
-      line.style.transform = `translateY(${((1 - v) * 24).toFixed(1)}px)`;
+  const snapCanvas = snapScene && $(".snap-canvas", snapScene);
+  const cig = snapCanvas && snapCanvas.getContext && window.Path2D ? createCigarette(snapCanvas) : null;
+  const snap = snapScene && { state: reduceMotion || !cig ? "done" : "wait", t0: 0, raf: 0, near: false, rt: 0 };
+  function showSnap() { // the cigarette as it is now: whole, or at rest in two
+    if (!cig || !snap.near || snap.state === "play") return;
+    if (snap.state === "done") { cig.draw(cig.T.end); cig.release(); } else cig.draw(0);
+  }
+  function fitSnap() { // match the canvas to its box (on the way in, and when the window changes size), at no more
+    if (!cig || !snap.near) return false; // than 2 pixels a point: on sharper phones it looks the same, at half the work
+    return cig.resize(snapCanvas.clientWidth, Math.min(window.devicePixelRatio || 1, 2));
+  }
+  function snapTick(now) {
+    const t = (now - snap.t0) / 1000;
+    if (t >= cig.T.end) { snap.state = "done"; snap.raf = 0; snapScene.classList.add("snapped"); showSnap(); return; }
+    if (t >= cig.T.hold) cig.draw(t); // (until then it lies still, as already drawn)
+    if (t >= cig.T.snap + 0.15) snapScene.classList.add("snapped");
+    snap.raf = requestAnimationFrame(snapTick);
+  }
+  function followSnap(c, h, vh, barH) { // c, h: where the cigarette and the sentences are on screen
+    if (c.top < vh - 40) snapScene.classList.add("seen");
+    if (snap.state === "wait") {
+      // the whole cigarette in view below the top bar, and the sentences too (or, on a screen too short for all of it,
+      // the cigarette in the upper part)
+      const whole = c.top >= barH && c.bottom <= vh;
+      const fits = h.bottom - c.top <= vh * 0.92 - barH;
+      if (whole && (fits ? h.bottom <= vh * 0.92 : c.top <= barH + (vh - barH) * 0.6)) {
+        snap.state = "play"; snap.t0 = performance.now(); snap.raf = requestAnimationFrame(snapTick);
+      }
+    } else if (snap.state === "play" && (c.bottom < barH || c.top > vh) && performance.now() - snap.t0 < cig.T.flex * 1000) {
+      cancelAnimationFrame(snap.raf); // gone again before it bent: it waits, whole, for the next time
+      snap.state = "wait";
+      showSnap();
+    }
+  }
+  if (snap) {
+    if (snap.state === "done") snapScene.classList.add("seen", "snapped");
+    const nearSnap = () => { snap.near = true; fitSnap(); if (cig) cig.prepare(showSnap); };
+    if (cig && "IntersectionObserver" in window) {
+      // draw it in idle moments while it is still a screen or so away
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); nearSnap(); } }, { rootMargin: "150% 0px" });
+      io.observe(snapScene);
+    } else if (cig) {
+      nearSnap();
+    }
+    window.addEventListener("resize", () => {
+      clearTimeout(snap.rt);
+      snap.rt = setTimeout(() => { if (fitSnap()) showSnap(); }, 150); // (while it plays, the next frame draws it anew)
     });
   }
-  if (snap && reduceMotion) drawSnap(0.95); // "reduce motion": already broken, both sentences shown
+
+  const part = (p, a, b) => clamp((p - a) / (b - a), 0, 1); // how far p is from a to b (0 to 1)
 
   // THE BOOK CLOSES: an open book that closes while its section scrolls by, ending on the front cover.
   // "enter" is how far the section has come up the screen; "pinned" is how far you have scrolled while it holds still.
@@ -592,7 +612,9 @@
     const stageH = stage ? stage.offsetHeight : 0;
     const mainTop = main ? main.getBoundingClientRect().top + y : 0;
     const pageH = document.documentElement.scrollHeight;
-    const snapRect = snap && !reduceMotion ? snapScene.getBoundingClientRect() : null;
+    const snapRect = snap && snap.state !== "done" ? snapCanvas.getBoundingClientRect() : null;
+    const snapText = snapRect ? snapCanvas.nextElementSibling.getBoundingClientRect() : null;
+    const barH = snapRect && topbar ? topbar.offsetHeight : 0;
     const bookRect = book && !reduceMotion ? bookScene.getBoundingClientRect() : null;
     const bookOn = bookRect && bookRect.top < vh && bookRect.bottom > 0;
     const chainRect = chain ? chain.track.getBoundingClientRect() : null;
@@ -625,10 +647,8 @@
       followChain(on ? clamp(-chainRect.top / Math.max(1, chainRect.height - vh), 0, 1) : 0, on);
     }
 
-    // The last cigarette breaks while its section scrolls by (from when its top is a third of the way up the screen)
-    if (snapRect && snapRect.top < vh && snapRect.bottom > 0) {
-      drawSnap(clamp((vh * 0.35 - snapRect.top) / Math.max(1, snapRect.height - vh * 0.65), 0, 1));
-    }
+    // The last cigarette snaps, once, when it and its two sentences are on screen
+    if (snapRect) followSnap(snapRect, snapText, vh, barH);
 
     // The line under the top bar burns down as you read, and goes out at the end
     if (burnFill) {
@@ -712,8 +732,8 @@
   /* =========================================================
      6. VIDEO PLAYER  ("Follow the smoke")
         Each .player has a <video> with data-src (loaded only when someone presses play)
-        and a .play button. A link with data-play-video="<player id>", like the hero's
-        "Watch the video", scrolls to that player and starts it.
+        and a .play button. A link with data-play-video="<player id>" scrolls to that
+        player and starts it (no link uses this right now).
         Starting one video pauses any other.
      ========================================================= */
   const players = $$(".player").filter((p) => $("video", p) && $(".play", p));
@@ -743,7 +763,7 @@
       video.load(); // back to the poster
     });
 
-    // links elsewhere on the page that play this video (the hero's "Watch the video")
+    // links elsewhere on the page that play this video (data-play-video="<player id>")
     if (player.id) {
       $$(`[data-play-video="${player.id}"]`).forEach((a) => a.addEventListener("click", (e) => {
         e.preventDefault();
@@ -890,6 +910,405 @@
         }
       });
     }
+  }
+
+  /* =========================================================
+     10. THE LAST CIGARETTE  (drawn on a canvas)
+         A cigarette lying on the page, seen from above, with the light from the top left: ivory paper with its
+         seam, a tan filter with fine cork speckles and a thin gold line, a charcoal tip with a restrained red ember,
+         and a soft shadow. It is drawn once, in idle moments before its section comes near, into a few layers (the
+         two halves, the tobacco of the right half's broken end, the ember, the shadows); each frame then only moves
+         those layers. draw(t) shows the moment t seconds into the break, and from T.end on the final, broken pose:
+           0 – 0.55 s     still, so it can be recognised
+           0.55 – 0.85 s  it flexes at one point (the paper starts to tear underneath)
+           0.85 – 0.93 s  it snaps there, in one quick motion
+           0.93 – 1.65 s  the lit half settles a little way off; three crumbs of tobacco drop into the gap
+           to 2.1 s       the ember dims; then it holds
+         Section 4 decides when it plays. The shapes are in drawing units (640 x 128); the tear is TEAR.
+         resize(width, pixel ratio) fits the canvas to its box (true if it changed); release() frees the layers.
+     ========================================================= */
+  function createCigarette(canvas) {
+    const W = 640, H = 128;
+    const G = { x0: 45, x1: 595, xF: 193, xB: 569, xf: 345, yT: 40, yB: 88 }; // filter end, tip, filter edge, burn line, break, top, bottom
+    G.yc = (G.yT + G.yB) / 2;
+    const OV = 2;                                     // the left half's paper reaches this far under the right half
+    const T = { hold: 0.55, flex: 0.85, snap: 0.93, rest: 1.65, end: 2.1 };
+    const FLEX = 1.4;                                 // how far (degrees) each half bends before it snaps
+    const ctx = canvas.getContext("2d");
+    let s = 0, L = null, steps = null;
+
+    // a small seeded random, so the cigarette (its speckles, its tobacco) is the same on every visit
+    const rng = (seed) => () => {
+      seed = (seed + 0x6D2B79F5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const pick = (r, a) => a[Math.floor(r() * a.length)];
+    const mix = (a, b, k) => a + (b - a) * k;
+    const stops = (g, list) => { list.forEach(([o, col]) => g.addColorStop(o, col)); return g; };
+    // many small marks, drawn in a few batches (one path per colour) instead of one by one
+    function marks(c, how) {
+      const paths = new Map();
+      const add = (key) => { if (!paths.has(key)) paths.set(key, new Path2D()); return paths.get(key); };
+      return {
+        add,
+        done() {
+          paths.forEach((p, key) => {
+            const [kind, col, w] = key.split("|");
+            if (kind === "f") { c.fillStyle = col; c.fill(p); } else { c.strokeStyle = col; c.lineWidth = +w; c.lineCap = "round"; c.stroke(p); }
+          });
+          if (how) how();
+        }
+      };
+    }
+    const q = (v, step) => Math.round(v / step) * step; // rounds alpha and widths into a few batches
+
+    // the tear: where the paper rips, from just above the top edge to just below the bottom edge (x from xf, y from yT)
+    const TEAR = [[-3, -1], [1.4, 2.2], [-1.2, 4.4], [4.6, 7.6], [1.8, 10.2], [5.4, 13], [2.2, 15.8], [-3.4, 19.4], [0.2, 22],
+      [-4.2, 25.4], [-0.6, 28.2], [3.6, 31.6], [0.8, 34.6], [4.8, 37.8], [1.4, 40.8], [-2, 44], [2.4, 47], [0.8, 49]];
+    const tearX = (y) => {
+      const d = y - G.yT;
+      for (let i = 1; i < TEAR.length; i++) {
+        if (d <= TEAR[i][1]) { const a = TEAR[i - 1], b = TEAR[i]; return G.xf + mix(a[0], b[0], (d - a[1]) / (b[1] - a[1])); }
+      }
+      return G.xf + TEAR[TEAR.length - 1][0];
+    };
+    const burnX = (y) => G.xB + 1.4 * Math.sin((y - G.yT) * 0.29) + 0.8 * Math.sin((y - G.yT) * 0.83 + 1.3); // a slightly wavy burn line
+
+    function leftOutline() {                          // from the filter end to the tear
+      const p = new Path2D(), r = 2.6;
+      p.moveTo(G.x0 + r, G.yT);
+      p.lineTo(tearX(G.yT) + OV, G.yT);
+      TEAR.forEach(([dx, dy]) => { const y = G.yT + dy; if (y > G.yT && y < G.yB) p.lineTo(G.xf + dx + OV, y); });
+      p.lineTo(tearX(G.yB) + OV, G.yB);
+      p.lineTo(G.x0 + r, G.yB);
+      p.quadraticCurveTo(G.x0, G.yB, G.x0, G.yB - r);
+      p.lineTo(G.x0, G.yT + r);
+      p.quadraticCurveTo(G.x0, G.yT, G.x0 + r, G.yT);
+      p.closePath();
+      return p;
+    }
+    function burnPath(dx) {                           // the burn line, top to bottom
+      const p = new Path2D();
+      for (let y = G.yT - 1; y <= G.yB + 1; y += 2) (y === G.yT - 1 ? p.moveTo : p.lineTo).call(p, burnX(y) + dx, y);
+      return p;
+    }
+    function rightPaperOutline() {                    // from the tear to the burn line
+      const p = new Path2D();
+      p.moveTo(tearX(G.yT), G.yT);
+      p.lineTo(burnX(G.yT), G.yT);
+      for (let y = G.yT + 2; y < G.yB; y += 2) p.lineTo(burnX(y), y);
+      p.lineTo(burnX(G.yB), G.yB);
+      p.lineTo(tearX(G.yB), G.yB);
+      for (let i = TEAR.length - 1; i >= 0; i--) { const y = G.yT + TEAR[i][1]; if (y > G.yT && y < G.yB) p.lineTo(G.xf + TEAR[i][0], y); }
+      p.closePath();
+      return p;
+    }
+    function coalOutline() {                          // the burning tip: ash over a glowing coal
+      const p = new Path2D(), { x1, yT, yB, yc } = G, top = yT + 1.3, bot = yB - 1.3;
+      p.moveTo(burnX(top) - 0.8, top);
+      p.lineTo(x1 - 13, yT + 2.3);
+      p.bezierCurveTo(x1 - 4, yT + 3.4, x1 + 0.4, yc - 10, x1 + 0.4, yc);
+      p.bezierCurveTo(x1 + 0.4, yc + 10, x1 - 4, yB - 3.4, x1 - 13, yB - 2.3);
+      p.lineTo(burnX(bot) - 0.8, bot);
+      for (let y = bot - 2; y > top; y -= 2) p.lineTo(burnX(y) - 0.8, y);
+      p.closePath();
+      return p;
+    }
+
+    // Each part is drawn on a canvas just big enough for it (box: x, y, width, height in drawing units, starting on a
+    // whole pixel so it lands sharp), so that each frame copies as few pixels as possible. k: its resolution (1 or 0.5).
+    const BOX = {
+      left: [42, 36, 326, 56], right: [338, 36, 260, 56], fibersR: [326, 36, 38, 56], ember: [558, 34, 42, 62],
+      shadow: [34, 32, 578, 74], shadowWL: [34, 32, 322, 74], shadowWR: [338, 32, 274, 74], shadowL: [34, 32, 346, 74],
+      shadowR: [326, 32, 286, 74]
+    };
+    function layer(box, k) {
+      const sk = s * k, x0 = Math.floor(box[0] * sk), y0 = Math.floor(box[1] * sk); // (in the layer's own pixels)
+      const c = document.createElement("canvas");
+      c.width = Math.ceil((box[0] + box[2]) * sk) - x0;
+      c.height = Math.ceil((box[1] + box[3]) * sk) - y0;
+      const x = c.getContext("2d");
+      x.setTransform(sk, 0, 0, sk, -x0, -y0);
+      c.at = [x0 / k, y0 / k, c.width / k, c.height / k]; // where it goes on the main canvas, in its pixels
+      return [c, x];
+    }
+    function grain() {                                // fine paper grain, as a repeating pattern
+      const g = document.createElement("canvas"); g.width = g.height = 64;
+      const x = g.getContext("2d"), d = x.createImageData(64, 64), r = rng(11);
+      for (let i = 0; i < d.data.length; i += 4) { const v = 120 + r() * 135; d.data[i] = v; d.data[i + 1] = v * 0.96; d.data[i + 2] = v * 0.9; d.data[i + 3] = 255; }
+      x.putImageData(d, 0, 0);
+      return g;
+    }
+    function paintPaper(c, x0, x1) {                  // the white paper, shaded like a cylinder, with its glued seam
+      c.fillStyle = stops(c.createLinearGradient(0, G.yT, 0, G.yB),
+        [[0, "#ddd1bf"], [0.07, "#f1eadf"], [0.22, "#fffdf8"], [0.38, "#fdf9f2"], [0.6, "#f0e8dc"], [0.82, "#ddd1c0"], [0.95, "#cabdab"], [1, "#d2c5b3"]]);
+      c.fillRect(x0, G.yT - 1, x1 - x0, G.yB - G.yT + 2);
+      c.fillStyle = "rgba(232, 222, 205, .22)"; c.fillRect(x0, G.yT + 11.2, x1 - x0, 4.6);
+      c.fillStyle = "rgba(150, 128, 100, .13)"; c.fillRect(x0, G.yT + 11.2, x1 - x0, 0.5);
+      c.fillStyle = "rgba(255, 255, 255, .35)"; c.fillRect(x0, G.yT + 11.7, x1 - x0, 0.4);
+      c.save(); c.globalCompositeOperation = "multiply"; c.globalAlpha = 0.07;
+      c.fillStyle = c.createPattern(L.grain, "repeat"); c.fillRect(x0, G.yT - 1, x1 - x0, G.yB - G.yT + 2);
+      c.restore();
+    }
+    function paintFilter(c) {                         // tan tipping paper, fine cork speckles, a thin gold line
+      const r = rng(7), m = marks(c);
+      c.fillStyle = "#c49b6b"; c.fillRect(G.x0 - 1, G.yT - 1, G.xF - G.x0 + 1, G.yB - G.yT + 2);
+      for (let i = 0; i < 1300; i++) {
+        const x = G.x0 + r() * (G.xF - G.x0), y = G.yT + r() * (G.yB - G.yT), k = r(), rad = 0.25 + r() * 0.5, a = q(0.3 + r() * 0.5, 0.1);
+        const col = k < 0.55 ? `rgba(150,100,54,${a})` : k < 0.8 ? `rgba(110,68,30,${a})` : `rgba(240,212,168,${a})`;
+        const p = m.add("f|" + col), rx = rad * (1 + r() * 0.9);
+        p.moveTo(x + rx, y); p.ellipse(x, y, rx, rad, 0, 0, Math.PI * 2);
+      }
+      m.done();
+      c.fillStyle = stops(c.createLinearGradient(0, G.yT, 0, G.yB), [[0, "#806226"], [0.22, "#ecd27e"], [0.5, "#b8913f"], [0.86, "#76581c"], [1, "#8a6a2a"]]);
+      c.fillRect(G.xF - 8, G.yT - 1, 1.5, G.yB - G.yT + 2);
+      c.fillStyle = stops(c.createLinearGradient(0, G.yT, 0, G.yB), [[0, "rgba(90,55,22,.34)"], [0.1, "rgba(255,240,215,0)"], [0.24, "rgba(255,244,222,.32)"],
+        [0.44, "rgba(255,240,215,0)"], [0.72, "rgba(80,48,18,.15)"], [0.93, "rgba(70,40,14,.38)"], [1, "rgba(70,40,14,.26)"]]);
+      c.fillRect(G.x0 - 1, G.yT - 1, G.xF - G.x0 + 1, G.yB - G.yT + 2);
+      c.fillStyle = "rgba(255, 238, 210, .35)"; c.fillRect(G.xF - 0.6, G.yT - 1, 0.5, G.yB - G.yT + 2);
+    }
+    function paintChar(c) {                           // the paper scorched brown, then black, up to the burn line
+      [[13, "rgba(180,140,95,.22)"], [8, "rgba(150,108,70,.35)"], [4.6, "rgba(84,58,38,.75)"], [2, "#2a1f19"]].forEach(([w, col]) => {
+        c.strokeStyle = col; c.lineWidth = w; c.lineJoin = "round"; c.stroke(burnPath(0));
+      });
+    }
+    function paintCoal(c) {                           // grey ash with flakes and the lines of the burnt paper
+      const r = rng(23), m = marks(c);
+      c.save(); c.clip(coalOutline());
+      c.fillStyle = stops(c.createLinearGradient(0, G.yT, 0, G.yB), [[0, "#5b544e"], [0.18, "#a49c93"], [0.34, "#948c83"], [0.6, "#6b645e"], [0.86, "#403a36"], [1, "#4b4440"]]);
+      c.fillRect(G.xB - 6, G.yT, G.x1 - G.xB + 8, G.yB - G.yT);
+      for (let i = 0; i < 90; i++) {
+        const x = G.xB - 2 + r() * (G.x1 - G.xB + 2), y = G.yT + r() * (G.yB - G.yT), sz = 0.6 + r() * 2.2;
+        const p = m.add("f|" + (r() < 0.6 ? `rgba(196,188,178,${q(0.18 + r() * 0.4, 0.1)})` : `rgba(38,33,30,${q(0.25 + r() * 0.45, 0.1)})`));
+        p.moveTo(x, y); p.lineTo(x + sz, y + (r() - 0.5) * sz); p.lineTo(x + sz * 0.6, y + sz * 0.8); p.lineTo(x - sz * 0.3, y + sz * 0.5); p.closePath();
+      }
+      for (let i = 0; i < 9; i++) {
+        const y = G.yT + 4 + i * 4.8 + (r() - 0.5) * 2, p = m.add(`s|rgba(${r() < 0.5 ? "50,44,40" : "200,192,182"},${q(0.18 + r() * 0.22, 0.1)})|0.45`);
+        p.moveTo(burnX(y) - 1, y); p.lineTo(G.x1 - 6 - r() * 6, y + (r() - 0.5) * 1.5);
+      }
+      for (let i = 0; i < 7; i++) { const x = G.xB + 4 + r() * 16, y = G.yT + 6 + r() * 36, p = m.add("s|rgba(30,26,24,.45)|0.4"); p.moveTo(x, y); p.lineTo(x + 2 + r() * 4, y + (r() - 0.5) * 5); }
+      m.done();
+      c.restore();
+    }
+    function paintEmber(c) {                          // a restrained red where the paper turns to ash
+      const r = rng(31);
+      c.save(); c.clip(coalOutline());
+      [[18, "rgba(150,36,16,.18)"], [10, "rgba(190,48,20,.28)"], [5, "rgba(215,58,22,.42)"]].forEach(([w, col]) => {
+        c.strokeStyle = col; c.lineWidth = w; c.lineJoin = "round"; c.stroke(burnPath(-0.8));
+      });
+      c.restore();
+      c.save();
+      c.shadowColor = "rgba(255,80,24,.9)"; c.shadowBlur = 3 * s; c.lineCap = "round";
+      for (let i = 0; i < 16; i++) {
+        const y = G.yT + 3 + r() * (G.yB - G.yT - 6), x = burnX(y) + r() * 2.4;
+        c.strokeStyle = `rgba(255,${80 + Math.floor(r() * 60)},${30 + Math.floor(r() * 20)},${(0.45 + r() * 0.5).toFixed(2)})`; c.lineWidth = 0.5 + r() * 0.6;
+        c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + (r() - 0.5) * 2, y + 1.5, x + (r() - 0.5) * 1.5, y + 1.5 + r() * 3); c.stroke();
+      }
+      c.fillStyle = "#ffc56e";
+      for (let i = 0; i < 4; i++) { const y = G.yT + 8 + r() * 32; c.beginPath(); c.arc(burnX(y) + 0.6 + r() * 1.5, y, 0.45 + r() * 0.35, 0, Math.PI * 2); c.fill(); }
+      c.restore();
+    }
+    function paintTorn(c, side) {                     // a torn end: tobacco, loose strands, frayed paper (side 1: the left half's end)
+      const r = rng(side > 0 ? 41 : 43), edge = (y) => tearX(y) + (side > 0 ? OV : 0);
+      const far = (y) => (side > 0 ? Math.max : Math.min)(edge(y - 1.3), edge(y), edge(y + 1.3)); // the paper's furthest reach nearby
+      const top = G.yT + 2, bot = G.yB - 2, blob = new Path2D(), out = [];
+      let w = 3.6;
+      for (let y = top; y <= bot; y += 1.1) { w = clamp(w + (r() - 0.5) * 2.2, 2.2, 5.6); out.push([far(y) + side * w, y]); }
+      blob.moveTo(edge(top) - side * 10, top);
+      out.forEach(([x, y]) => blob.lineTo(x, y));
+      blob.lineTo(edge(bot) - side * 10, bot);
+      blob.closePath();
+      c.fillStyle = stops(c.createLinearGradient(0, G.yT, 0, G.yB), [[0, "#8a5527"], [0.26, "#b97c3e"], [0.62, "#8d5829"], [1, "#663c1a"]]);
+      c.fill(blob);
+      c.save(); c.clip(blob);
+      let m = marks(c);
+      for (let i = 0; i < 260; i++) {                 // cut strands, mostly along the cigarette
+        const y = top + r() * (bot - top), x = edge(y) + side * (6 - r() * 16), len = 1.2 + r() * 3.6, a = (r() - 0.5) * 1.3;
+        const p = m.add(`s|${pick(r, ["#b07740", "#7c4b22", "#d09a5c", "#5a3519", "#9a6532", "#c58a4c"])}|${q(0.28 + r() * 0.42, 0.1)}`);
+        p.moveTo(x, y); p.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
+      }
+      m.done();
+      c.restore();
+      m = marks(c);
+      for (let i = 0; i < 18; i++) {                  // loose strands sticking out of the break
+        const k = Math.floor(r() * out.length), y = out[k][1], x = out[k][0] - side * (0.4 + r() * 1.2);
+        const len = 2.2 + r() * 4.6, a = (r() - 0.5) * 1.2;
+        const ex = x + side * Math.cos(a) * len, ey = clamp(y + Math.sin(a) * len, G.yT + 2.5, G.yB - 2.5);
+        const p = m.add(`s|${pick(r, ["#b57d43", "#8c5a2a", "#d4a064", "#6c401d"])}|${q(0.32 + r() * 0.4, 0.1)}`);
+        p.moveTo(x, y); p.quadraticCurveTo((x + ex) / 2 + (r() - 0.5) * 2, (y + ey) / 2 + (r() - 0.5) * 2, ex, ey);
+      }
+      for (let y = G.yT + 0.6; y < G.yB - 0.4; y += 0.7) { // the paper's torn edge frays into fine fibres
+        const x = edge(y), len = 0.5 + r() * 1.5, a = (r() - 0.5) * 1.3, sh = q((y - G.yT) / (G.yB - G.yT), 0.25);
+        const p = m.add(`s|rgba(${Math.round(255 - sh * 40)},${Math.round(252 - sh * 44)},${Math.round(245 - sh * 50)},.85)|0.35`);
+        p.moveTo(x - side * 0.3, y); p.lineTo(x + side * Math.cos(a) * len, y + Math.sin(a) * len);
+      }
+      m.done();
+    }
+    function paintShadow(c, path, k) {                // a soft shadow and a tight contact shadow under a shape (k: layer scale)
+      const OFF = 4000;
+      [[2.4, 4.6, 7, "rgba(70,45,22,.24)"], [0.5, 1.2, 1.7, "rgba(60,38,18,.32)"]].forEach(([dx, dy, blur, col]) => {
+        c.save();
+        c.shadowColor = col; c.shadowBlur = blur * s * k; c.shadowOffsetX = dx * s * k + OFF; c.shadowOffsetY = dy * s * k;
+        c.translate(-OFF / (s * k), 0); c.fillStyle = "#000"; c.fill(path);
+        c.restore();
+      });
+    }
+
+    // the drawing, in steps small enough to run in idle moments one at a time
+    function makeSteps() {
+      const leftP = leftOutline(), rightP = rightPaperOutline(), coalP = coalOutline();
+      return [
+        () => { s = canvas.width / W; L = { grain: grain() }; },
+        () => {                                       // the left half: tobacco under its torn end, then the filter and the paper
+          const [c, x] = layer(BOX.left, 1);
+          paintTorn(x, 1);
+          x.save(); x.clip(leftP);
+          paintPaper(x, G.xF - 1, G.xf + 12);
+          x.fillStyle = stops(x.createLinearGradient(G.xF, 0, G.xF + 2.8, 0), [[0, "rgba(80,50,20,.28)"], [1, "rgba(80,50,20,0)"]]);
+          x.fillRect(G.xF, G.yT - 1, 2.8, G.yB - G.yT + 2);
+          paintFilter(x);
+          x.restore();
+          L.left = c;
+        },
+        () => {                                       // the right half: paper, scorched edge, ash
+          const [c, x] = layer(BOX.right, 1);
+          x.save(); x.clip(rightP); paintPaper(x, G.xf - 8, G.xB + 4); paintChar(x); x.restore();
+          paintCoal(x);
+          L.right = c;
+        },
+        () => { const [c, x] = layer(BOX.fibersR, 1); paintTorn(x, -1); L.fibersR = c; }, // the right half's torn end (under the left half until it breaks)
+        () => { const [c, x] = layer(BOX.ember, 1); paintEmber(x); L.ember = c; },
+        () => {                                       // shadows, at half size (they are soft anyway). Until it breaks, the whole
+          const whole = new Path2D(); whole.addPath(leftP); whole.addPath(rightP); whole.addPath(coalP); // cigarette's, in two
+          const [wc, wx] = layer(BOX.shadow, 0.5); paintShadow(wx, whole, 0.5);  // parts that fade into each other across the break, so
+          [["shadowWL", 1], ["shadowWR", 0]].forEach(([key, a]) => {  // each follows its half as it flexes, with no seam
+            const [c, x] = layer(BOX[key], 0.5);
+            x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(wc, (wc.at[0] - c.at[0]) / 2, (wc.at[1] - c.at[1]) / 2); x.restore();
+            x.globalCompositeOperation = "destination-in";
+            x.fillStyle = stops(x.createLinearGradient(G.xf - 6, 0, G.xf + 6, 0), [[0, `rgba(0,0,0,${a})`], [1, `rgba(0,0,0,${1 - a})`]]);
+            x.fillRect(-W, -H, 3 * W, 3 * H);
+            L[key] = c;
+          });
+        },
+        () => {                                       // ...and from the break on, each half's own
+          const right = new Path2D(); right.addPath(rightPaperOutline()); right.addPath(coalOutline());
+          [["shadowL", leftOutline()], ["shadowR", right]].forEach(([key, p]) => { const [c, x] = layer(BOX[key], 0.5); paintShadow(x, p, 0.5); L[key] = c; });
+          L.ready = true;
+        }
+      ];
+    }
+    let waiting = [];                                 // what to do once the layers are ready
+    function prepare(done) {                          // draw the layers in idle moments, one step at a time
+      if (L && L.ready) { if (done) done(); return; }
+      if (done) waiting.push(done);
+      if (steps) return;                              // already under way
+      const mine = steps = makeSteps();
+      const idle = window.requestIdleCallback || ((f) => setTimeout(f, 30));
+      const next = () => {
+        if (steps !== mine) return;                   // resized or drawn meanwhile: this run is no longer needed
+        steps.shift()();
+        if (steps.length) { idle(next, { timeout: 400 }); return; }
+        steps = null;
+        const w = waiting; waiting = [];
+        w.forEach((f) => f());
+      };
+      idle(next, { timeout: 400 });
+    }
+    function buildNow() {                             // needed right now: finish the drawing at once
+      if (!steps) steps = makeSteps();
+      while (steps.length) steps.shift()();
+      steps = null; waiting = [];                     // (whoever waited would only have drawn it)
+    }
+
+    const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+    const spring = (k) => (k >= 1 ? 1 : 1 - Math.exp(-6 * k) * Math.cos(7.5 * k)); // settles with one small overshoot
+    function pose(t) {                                // where each half is at time t (degrees, drawing units)
+      const P = { L: { a: 0, x: 0, y: 0 }, R: { a: 0, x: 0, y: 0 }, split: 0 };
+      if (t > T.hold) { const f = smooth(clamp((t - T.hold) / (T.flex - T.hold), 0, 1)); P.L.a = FLEX * f; P.R.a = -FLEX * f; }
+      if (t > T.flex) {                               // the snap: one quick motion
+        const e = easeOut(clamp((t - T.flex) / (T.snap - T.flex), 0, 1));
+        P.split = 1;
+        P.R = { a: mix(-FLEX, -8.2, e), x: mix(0, 35, e), y: mix(0, 1.6, e) };
+        P.L = { a: mix(FLEX, -0.7, e), x: mix(0, -1.6, e), y: 0 };
+      }
+      if (t > T.snap) {                               // the lit half settles a little way off
+        const k = spring(clamp((t - T.snap) / (T.rest - T.snap), 0, 1));
+        P.R = { a: mix(-8.2, -4.8, k), x: mix(35, 31, k), y: mix(1.6, 3, k) };
+        P.L = { a: mix(-0.7, 0, k), x: mix(-1.6, -1, k), y: 0 };
+      }
+      const out = clamp((t - T.flex) / (T.end - T.flex), 0, 1);
+      P.ember = 1 - 0.55 * out; P.glow = 1 - out;     // the ember dims after the break
+      return P;
+    }
+    const CRUMBS = [                                  // three crumbs of tobacco that drop into the gap (from xf, yc)
+      { from: [6, -4], to: [16.5, 6], r: 1.9, d: 0, a: 1.2 },
+      { from: [8, 3], to: [21, 16], r: 1.5, d: 0.05, a: -0.8 },
+      { from: [5, 9], to: [13.5, 29], r: 1.7, d: 0.1, a: 2.1 }
+    ];
+    function crumb(cx, cy, rad, ang, k) {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+      const sc = 1.25 - 0.25 * k; ctx.scale(sc, sc);  // a touch bigger while it is still falling
+      ctx.fillStyle = `rgba(60,38,18,${(0.28 * k).toFixed(3)})`; ctx.beginPath(); ctx.ellipse(0.4, 0.9, rad, rad * 0.75, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#6b4220"; ctx.beginPath();
+      ctx.moveTo(-rad, -rad * 0.2); ctx.lineTo(-rad * 0.3, -rad * 0.9); ctx.lineTo(rad * 0.8, -rad * 0.5); ctx.lineTo(rad, rad * 0.4); ctx.lineTo(0, rad * 0.8); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(200,150,90,.6)"; ctx.fillRect(-rad * 0.4, -rad * 0.5, rad * 0.6, rad * 0.25);
+      ctx.restore();
+    }
+    function place(tr) {                             // turn about the break point and move (in canvas pixels)
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.translate((G.xf + tr.x) * s, (G.yc + tr.y) * s);
+      ctx.rotate(tr.a * Math.PI / 180);
+      ctx.translate(-G.xf * s, -G.yc * s);
+    }
+    function put(img, tr, alpha) {                   // a layer, in a half's pose
+      if (alpha <= 0) return;
+      ctx.globalAlpha = alpha;
+      place(tr);
+      ctx.drawImage(img, img.at[0], img.at[1], img.at[2], img.at[3]);
+    }
+    function draw(t) {
+      if (!L || !L.ready) buildNow();
+      const P = pose(t);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      put(L.shadowWL, P.L, 1 - P.split);              // the shadows, on the page
+      put(L.shadowWR, P.R, 1 - P.split);
+      put(L.shadowL, P.L, P.split);
+      put(L.shadowR, P.R, P.split);
+      if (P.glow > 0) {                               // the ember's faint warm light on the page
+        place(P.R);
+        ctx.globalAlpha = 0.85 * P.glow;
+        const gx = burnX(G.yc) + 8, gr = ctx.createRadialGradient(gx * s, G.yc * s, 0, gx * s, G.yc * s, 16 * s);
+        ctx.fillStyle = stops(gr, [[0, "rgba(255,110,50,.30)"], [1, "rgba(255,110,50,0)"]]);
+        ctx.fillRect((gx - 17) * s, (G.yc - 17) * s, 34 * s, 34 * s);
+      }
+      put(L.fibersR, P.R, 1);                         // under the left half: it shows only once the halves part
+      put(L.left, P.L, 1);
+      put(L.right, P.R, 1);
+      put(L.ember, P.R, P.ember);
+      ctx.globalAlpha = 1;
+      if (P.split) {
+        ctx.setTransform(s, 0, 0, s, 0, 0);
+        CRUMBS.forEach((cr) => {
+          if (t - T.flex - cr.d < 0) return;
+          const k = easeOut(clamp((t - T.flex - cr.d) / 0.5, 0, 1));
+          crumb(G.xf + mix(cr.from[0], cr.to[0], k), G.yc + mix(cr.from[1], cr.to[1], k), cr.r, cr.a * k, k);
+        });
+      }
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    function resize(cssW, dpr) {                      // match the canvas to its box; true if it changed (then draw again)
+      const w = Math.round(cssW * dpr);
+      if (!w || w === canvas.width) return false;
+      canvas.width = w; canvas.height = Math.round(w * H / W);
+      L = null; steps = null; waiting = [];
+      return true;
+    }
+    function release() { L = null; steps = null; waiting = []; } // once it rests broken: free the layers (drawn again if needed)
+    return { draw, prepare, resize, release, T };
   }
 
   /* =========================================================
