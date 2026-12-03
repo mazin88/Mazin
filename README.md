@@ -33,7 +33,7 @@ The site is at **https://breathagain.health** (Arabic: **https://breathagain.hea
 
 ## Updating the site: the version tag
 
-Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261202-10`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
+Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like `styles.css?v=20261203-1`. Browsers keep a copy of these files for a while, so after a change a visitor could otherwise get the new page with the old design (a broken mix). **Whenever `styles.css`, `ar.css` or `script.js` changes, change the `?v=` tag in both pages** (for example the date plus a number); browsers then fetch the new files at once.
 
 ## Putting the site online (GitHub Pages, free)
 
@@ -114,7 +114,7 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - the calculator's slider has a big round red handle, and a red ring pulses out from it until the visitor first moves it;
   - questions and FAQ items come in one after another;
   - a gold brush stroke sweeps under the red words of each heading;
-  - the cover floats, a light passes over it, and on a computer it leans toward the mouse.
+  - the last page ("Ready to break the chain?" and the sign-up form) is a banner: a picture of a broken cigarette beside an open book with a red ribbon (`assets/last-page-*.webp`, 960/1280/1672 wide) runs across the full width, its top fading into the page, with the heading and the form on the empty paper in its middle. On tablets and phones (900px and narrower) the picture is a strip with the heading on it, and the rest follows below it.
   - a hand-drawn red arrow points at the video ("20 seconds that could change your life"): it fades in, nudges gently toward the video, and fades away when the video plays. It sits beside the video on wider screens and above it on phones.
   - right after "Are you ready?", an open book closes as you scroll and ends on its front cover, with a "Get 29% off" button. The section holds still while it closes (`drawBook` in `script.js`). The inside of the cover is a red endpaper and the page under it is a title page; the Arabic book opens the other way, like a real Arabic book;
   - just after the book, a real chain cracks and snaps as you scroll, and the picture freezes on the sparks (see "Can you break the chain?" above; `drawChain` in `script.js`);

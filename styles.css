@@ -86,6 +86,11 @@ button, input, select { font: inherit; color: inherit; }
 .brand { font: italic 900 1.02rem/1 var(--font-display); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
 .brand span { font-size: .78em; font-weight: 800; }
 .brand em { color: var(--red); }
+@media (max-width: 359px) { /* the smallest phones: the name and "Reserve your copy" share 288px */
+  .topbar-inner { gap: 8px; }
+  .topbar .brand { font-size: .78rem; }
+  .topbar .btn-sm { font-size: .76rem; padding-inline: .9em; }
+}
 
 /* ================= OPENING STAGE ================= */
 .stage { position: relative; }
@@ -502,25 +507,50 @@ h3 { font-family: var(--font-display); }
 .faq-list details[open] summary::after { transform: translateY(-50%) rotate(45deg); background: var(--ink); }
 .faq-list details p { padding: 0 52px 24px 0; color: var(--ink-2); font-size: 1.08rem; }
 
-/* ================= GET THE BOOK ================= */
-.get-grid {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(30px, 6vw, 80px); align-items: center;
-  width: min(1020px, 100%);
+/* ================= GET THE BOOK: the last page, as a banner ================= */
+/* The picture runs edge to edge at its own shape (16:9), but never taller than the screen: then its plain top
+   and bottom are trimmed (object-fit), never its sides. Its broken cigarette fills the left 14% and the book
+   the right 23%, so the text keeps to the paper between them: physical left/right padding, on the Arabic page
+   too (the picture is not mirrored). The top of the picture fades into the page above it. */
+.band.get { padding-block: 0; }
+.get-banner {
+  position: relative; display: grid; place-items: center;
+  height: min(56.28vw, 94vh); height: min(56.28vw, 94svh); /* the picture's own shape (941 / 1672), never taller than the screen */
+  min-height: min-content; /* and always tall enough for its text */
+  padding: clamp(40px, 5vw, 84px) 23% clamp(32px, 4vw, 64px) 14%;
 }
-.get-cover { width: clamp(150px, 22vw, 270px); height: auto; border-radius: 6px; box-shadow: 0 40px 60px -30px rgba(30, 22, 18, .7); }
-/* The cover sits tilted. It floats gently, a light sweeps across it once, and on a computer it leans toward the mouse (script.js). */
-.get-cover-wrap { position: relative; perspective: 1000px; }
-.cover-3d { position: relative; transform: rotate(-4deg); transition: transform .6s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
-.sheen { position: absolute; inset: 0; border-radius: 6px; overflow: hidden; pointer-events: none; }
-.sheen::after {
-  content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 45%;
-  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 250, 235, .6) 50%, rgba(255, 255, 255, 0));
-  transform: translateX(-130%) skewX(-12deg);
+.get-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%);
 }
-.js .get-cover-wrap.reveal.in .sheen::after { animation: sheen 1.7s cubic-bezier(.4, 0, .2, 1) .9s both; }
-.js .get-cover-wrap.reveal.in { animation: floaty 7s ease-in-out 1.5s infinite; }
-@keyframes sheen { to { transform: translateX(330%) skewX(-12deg); } }
-@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.get-text { position: relative; width: min(100%, 640px); }
+.get-text .sec-lead { max-width: 44ch; margin-inline: auto; }
+.get-text .notify { margin-inline: auto; }
+@media (max-width: 900px) {
+  /* Tablets and phones: the picture becomes a strip at its full width with the heading on it (grid row 2), the
+     label above it and the rest below. .get-text steps aside (display: contents) so its children can take those
+     rows; with no box of its own it is never revealed, so the heading's brush stroke and the label's lines just show. */
+  .band.get { padding-block: clamp(44px, 9vw, 72px) clamp(64px, 12vw, 96px); }
+  .get-banner { grid-template-columns: minmax(0, 1fr); place-items: stretch; height: auto; min-height: 0; padding: 0; }
+  .get-photo {
+    position: static; grid-area: 2 / 1; height: auto; aspect-ratio: 1672 / 941;
+    -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+    mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  }
+  .get-text { display: contents; }
+  .get-text > * { margin-left: var(--gutter-l); margin-right: var(--gutter-r); }
+  .get-text .kicker { justify-self: center; margin-bottom: 0; }
+  .get-text h2 { grid-area: 2 / 1; z-index: 1; align-self: center; margin: 0; padding: 0 23% 0 14%; font-size: clamp(1.5rem, 6.4vw, 2.7rem); }
+  .get-text .sec-lead { margin-top: 4px; }
+  .get-text .notify { justify-self: center; width: min(520px, calc(100% - 32px)); margin-inline: auto; }
+  .js .get-text.reveal h2 .red { background-size: 100% .28em; }
+  .js .get-text.reveal .kicker::before, .js .get-text.reveal .kicker::after { transform: none; }
+}
+@media (max-width: 520px) {
+  /* The English label is too long for one line on a phone: "Coming soon" over "29% off at launch", not a stray last word */
+  .get-text .kicker-dot { display: none; }
+  .get-text .kicker-more { display: block; }
+}
 .book-format { margin-top: 12px; font: 800 .8rem/1.3 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); }
 .notify { display: flex; gap: 10px; margin-top: 26px; max-width: 520px; }
 .notify input {
@@ -884,8 +914,6 @@ h2 .red {
   .step { display: grid; grid-template-columns: 68px minmax(0, 1fr); column-gap: 20px; text-align: left; }
   .step-icon { grid-row: 1 / span 3; margin: 0; }
   .step-time { margin-top: 6px; }
-  .get-grid { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; }
-  .get-text .sec-lead.left { margin-inline: auto; }
   .notify { margin-inline: auto; }
 }
 @media (max-width: 520px) {
@@ -920,10 +948,9 @@ h2 .red {
   .js .reveal .kicker::before, .js .reveal .kicker::after { opacity: 1 !important; transform: none !important; }
   .js .q-list.reveal li::before { transform: translateY(-50%) rotate(-24deg) !important; }
   .js .reveal h2 .red { background-size: 100% .28em !important; }
-  .btn-shine::after, .sheen, .step-final .step-icon::after, .burnline i::after, .js .range-wrap::after { display: none; }
+  .btn-shine::after, .step-final .step-icon::after, .burnline i::after, .js .range-wrap::after { display: none; }
   .video-arrow svg { animation: none; }
   .js .player-wrap.reveal .video-arrow { opacity: 1; }
-  .js .get-cover-wrap.reveal.in { animation: none; }
 }
 
 /* Sign-up messages from Formspree: the field error sits inside the form, on its own line */

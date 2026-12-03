@@ -49,7 +49,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261202-10">
+  <link rel="stylesheet" href="styles.css?v=20261203-1">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -508,19 +508,17 @@
       </div>
     </section>
 
-    <!-- ============ GET THE BOOK ============ -->
+    <!-- ============ GET THE BOOK: the last page, as a banner ============
+         The picture (a broken cigarette and an open book, assets/last-page-*.webp) runs across the full width,
+         with the heading and the sign-up form on the empty paper in its middle. On tablets and phones the
+         picture is a strip with the heading on it, and the rest follows below it. -->
     <section class="band get" id="get" aria-labelledby="get-title">
-      <div class="wrap get-grid">
-        <div class="get-cover-wrap reveal">
-          <div class="cover-3d">
-            <img class="get-cover" src="assets/cover-en.jpg" alt="Cover of the book The Last Cigarette" width="941" height="1672" loading="lazy">
-            <span class="sheen" aria-hidden="true"></span>
-          </div>
-        </div>
-        <div class="get-text reveal">
-          <p class="kicker">Coming soon · 29% off at launch</p>
+      <div class="get-banner">
+        <img class="get-photo" src="assets/last-page-960.webp" srcset="assets/last-page-960.webp 960w, assets/last-page-1280.webp 1280w, assets/last-page-1672.webp 1672w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        <div class="get-text center reveal">
+          <p class="kicker"><span>Coming soon<span class="kicker-dot"> · </span><span class="kicker-more">29% off at launch</span></span></p>
           <h2 id="get-title">Ready to <span class="red">break the chain?</span></h2>
-          <p class="sec-lead left">The book is almost ready. Leave your email, and you'll get 29% off on launch day.</p>
+          <p class="sec-lead">The book is almost ready. Leave your email, and you'll get 29% off on launch day.</p>
           <p class="book-format">eBook · English and Arabic</p>
           <form class="notify" id="notifyForm" action="https://formspree.io/f/mbgozngw" method="POST">
             <label for="email" class="sr-only">Email address</label>
@@ -573,6 +571,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="https://unpkg.com/@formspree/ajax@1.1.5" defer></script>
-  <script src="script.js?v=20261202-10"></script>
+  <script src="script.js?v=20261203-1"></script>
 </body>
 </html>

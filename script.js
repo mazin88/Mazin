@@ -893,29 +893,6 @@
   }
 
   /* =========================================================
-     10. THE COVER LEANS TOWARD THE MOUSE  (computers only)
-     ========================================================= */
-  const cover3d = $(".cover-3d");
-  if (cover3d && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const area = cover3d.closest("section") || cover3d;
-    let rx = 0, ry = 0, pending = 0;
-    const apply = () => {
-      pending = 0;
-      cover3d.style.transform = `rotate(-4deg) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-    };
-    area.addEventListener("pointermove", (e) => {
-      const r = cover3d.getBoundingClientRect();
-      ry = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * 1.5), -1, 1) * 10;
-      rx = -clamp((e.clientY - (r.top + r.height / 2)) / (r.height * 1.5), -1, 1) * 8;
-      if (!pending) pending = requestAnimationFrame(apply);
-    });
-    area.addEventListener("pointerleave", () => {
-      rx = ry = 0;
-      if (!pending) pending = requestAnimationFrame(apply);
-    });
-  }
-
-  /* =========================================================
      11. EXIT OFFER  (the pop-up with 50% off)
          Shown once per visitor, when they seem about to leave:
          - computers: the mouse leaves the window through the top (towards the tabs or the close button);

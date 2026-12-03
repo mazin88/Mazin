@@ -49,8 +49,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261202-10">
-  <link rel="stylesheet" href="ar.css?v=20261202-10">
+  <link rel="stylesheet" href="styles.css?v=20261203-1">
+  <link rel="stylesheet" href="ar.css?v=20261203-1">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -506,19 +506,17 @@
       </div>
     </section>
 
-    <!-- ============ احصل على الكتاب ============ -->
+    <!-- ============ احصل على الكتاب: الصفحة الأخيرة، كلافتة ============
+         The picture (a broken cigarette and an open book, assets/last-page-*.webp) runs across the full width,
+         with the heading and the sign-up form on the empty paper in its middle. On tablets and phones the
+         picture is a strip with the heading on it, and the rest follows below it. -->
     <section class="band get" id="get" aria-labelledby="get-title">
-      <div class="wrap get-grid">
-        <div class="get-cover-wrap reveal">
-          <div class="cover-3d">
-            <img class="get-cover" src="assets/cover-ar.jpg" alt="غلاف كتاب السيجارة الأخيرة" width="941" height="1672" loading="lazy">
-            <span class="sheen" aria-hidden="true"></span>
-          </div>
-        </div>
-        <div class="get-text reveal">
+      <div class="get-banner">
+        <img class="get-photo" src="assets/last-page-960.webp" srcset="assets/last-page-960.webp 960w, assets/last-page-1280.webp 1280w, assets/last-page-1672.webp 1672w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        <div class="get-text center reveal">
           <p class="kicker">قريبًا · خصم 29% عند الإطلاق</p>
           <h2 id="get-title">هل أنت مستعد <span class="red">لكسر السلسلة؟</span></h2>
-          <p class="sec-lead left">الكتاب على وشك الصدور. اترك بريدك الإلكتروني، وستحصل على خصم 29% يوم إطلاقه.</p>
+          <p class="sec-lead">الكتاب على وشك الصدور. اترك بريدك الإلكتروني، وستحصل على خصم 29% يوم إطلاقه.</p>
           <p class="book-format">كتاب إلكتروني · بالعربية والإنجليزية</p>
           <form class="notify" id="notifyForm" action="https://formspree.io/f/mbgozngw" method="POST">
             <label for="email" class="sr-only">البريد الإلكتروني</label>
@@ -571,6 +569,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="https://unpkg.com/@formspree/ajax@1.1.5" defer></script>
-  <script src="script.js?v=20261202-10"></script>
+  <script src="script.js?v=20261203-1"></script>
 </body>
 </html>
