@@ -21,6 +21,8 @@ Each page links to the other from a small button in the top corner of the openin
 | `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The book cover in each language. Replace these files when the final covers are ready |
 | `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, right after "Can you break the chain?" (English on `index.html`, Arabic on `ar.html`). The hero's "Watch the video" button plays it |
 | `assets/journey-poster.jpg` | Still image shown before "Follow the smoke" plays (the same for both languages) |
+| `assets/hero-reach-desktop.mp4`, `assets/hero-reach-mobile.mp4` | Silent six-second opening film, in wide and portrait crops. Both language pages use the same footage because the book opens without readable cover text |
+| `assets/hero-reach-desktop-poster.webp`, `assets/hero-reach-mobile-poster.webp` | Still fallbacks for the opening film, including reduced-motion visitors and blocked autoplay |
 | `assets/chain/f00.webp` … `f87.webp`, `assets/chain/broken.webp` | "Can you break the chain?": the 88 frames of the chain cracking and snapping, and the still picture of the broken chain (see "Can you break the chain?" below) |
 | `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
 | `sitemap.xml` | The list of pages for search engines, with each page's other-language version |
@@ -63,6 +65,12 @@ The man from the cover smokes, the camera follows the smoke into his lungs (a da
 - The files in `assets/` are smaller copies for the website. The full-quality versions for social media are kept outside this repository.
 
 To add another video like this, copy the `journey` section in both pages, give its `figure` a new `id`, and change `data-src` and `poster`. Any `.player` with a `data-src` works without changes to `script.js`. A link with `data-play-video="<that id>"` scrolls to it and plays it.
+
+## The opening film: "The Reach"
+
+The opening is prepared for a silent six-second film behind the live title. A locked overhead camera shows a hand reach for an unbranded cigarette pack, stop, then move to the book and open it as a red ribbon slips onto the table. The wide crop keeps its middle clear for the English or Arabic title. The portrait crop keeps the action low so the phone title remains readable.
+
+The live page keeps its current smoke background until all four `hero-reach-*` files above are present. Then change `data-film-ready="false"` to `data-film-ready="true"` in both `index.html` and `ar.html`. `script.js` loads only the crop needed by the visitor's screen, plays it once, leaves the final frame in place and exposes a small pause button. Reduced-motion visitors get the still poster.
 
 ## "Can you break the chain?"
 
@@ -118,7 +126,7 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - a hand-drawn red arrow points at the video ("20 seconds that could change your life"): it fades in, nudges gently toward the video, and fades away when the video plays. It sits beside the video on wider screens and above it on phones.
   - right after "Are you ready?", an open book closes as you scroll and ends on its front cover, with a "Get 29% off" button. The section holds still while it closes (`drawBook` in `script.js`). The inside of the cover is a red endpaper and the page under it is a title page; the Arabic book opens the other way, like a real Arabic book;
   - just after the book, a real chain cracks and snaps as you scroll, and the picture freezes on the sparks (see "Can you break the chain?" above; `drawChain` in `script.js`);
-  - the last cigarette snaps as you scroll: its section holds still while the cigarette bends, breaks in two, drops its tobacco crumbs and goes out, as "A cigarette feels good for a moment." and then "Quitting feels good for a lifetime." come in (Arabic: «السيجارة تريحك لحظة.» / «وتركها يريحك العمر كله.»). The scroll position drives it (`drawSnap` in `script.js`), writing only transform and opacity.
+  - the last cigarette snaps, once per visit: the first time it is fully on screen it holds still for half a second, bends at one point, snaps there, and one half turns a few degrees and settles a little away from the other, with a few tobacco fibres at the torn ends and three flecks in the gap. It takes about two seconds and then stays broken (`playSnap` and `poseSnap` in `script.js`, writing only transform and opacity; the timings are the `SNAP_…` numbers above them). The cigarette is one drawing (`.snap-art`), the same in both pages; its finished, broken pose is in `styles.css` (`.snap-l`, `.snap-r`, `.snap-crumbs`), so change the gap in both places. The two sentences under it still come in with the scroll (`drawSnap`): "A cigarette feels good for a moment." and then "Quitting feels good for a lifetime." (Arabic: «السيجارة تريحك لحظة.» / «وتركها يريحك العمر كله.»). With "reduce motion", or without JavaScript, the cigarette is shown already broken.
 - People who turn on "reduce motion" on their phone or computer see everything in place, without the movement.
 
 ## Exit offer (pop-up)
