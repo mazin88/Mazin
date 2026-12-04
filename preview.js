@@ -9,6 +9,7 @@
      5. Days a year with a cigarette in your hand, in the calculator.
      6. Sound, off by default: a switch adds the crackle of burning, the snap of the cigarette and of the chain.
      7. A picture for a WhatsApp status, made on the phone from the site's own words and cover.
+     8. The opening film: a hand takes the book and opens it, its first words write themselves, then the title arrives.
    ========================================================= */
 (() => {
   "use strict";
@@ -51,9 +52,10 @@
 
   /* ---------- the badge: what is new, with a link to each idea ---------- */
   const badge = make("details", "pv-badge");
-  const summary = make("summary", null, say("7 new ideas", "7 أفكار جديدة"));
+  const summary = make("summary", null, say("8 new ideas", "8 أفكار جديدة"));
   const list = make("ol");
   [
+    ["#top", say("The opening film", "الفيلم الافتتاحي")],
     ["#share", say("A personal invitation (type a name)", "دعوة شخصية (اكتب اسمًا)")],
     ["#recovery", say("Your recovery, with real dates", "تعافيك بتواريخ حقيقية")],
     ["#top", say("Touch the smoke", "المس الدخان")],
@@ -629,5 +631,166 @@
       a.click();
       a.remove();
     });
+  }
+
+  /* =========================================================
+     8. THE OPENING FILM
+        The first screen becomes a short film: the book floats, a hand takes it and opens it, and its first words
+        write themselves on the page. A tall screen gets the tall film, a wide one the wide film (and switches if the
+        phone is turned). While it plays, only a thin burning line (how far along it is) and "Skip" sit on it. Once
+        the key sentence is written, the title and the buttons come in around the book. Scrolling, or moving to a
+        button with the keyboard, brings them in at once. Off screen the film pauses; it plays once, then holds on
+        the open book, with "Watch again". With "reduce motion", or when the browser will not start a film by itself
+        (an iPhone saving power), the page opens on the open book with its words, and a button plays the film.
+     ========================================================= */
+  const hero = $(".hero");
+  if (hero && heroContent) {
+    const root = document.documentElement;
+    const LANG = AR ? "ar" : "en";
+    const ARRIVE = 2.4;                       // seconds before the end: the key sentence is written, the title comes in
+    const shapeNow = () => (window.innerWidth > window.innerHeight ? "wide" : "tall");
+    const file = (shape, end) => `assets/opening-${shape}-${LANG}${end}`;
+    let shape = shapeNow();
+    let arrived = false;
+
+    const film = make("div", "pv-film");
+    film.setAttribute("aria-hidden", "true");
+    const video = document.createElement("video");
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    ["muted", "playsinline", "disablepictureinpicture", "disableremoteplayback"].forEach((a) => video.setAttribute(a, ""));
+    video.preload = "auto";
+    const line = make("span", "pv-film-line");
+    const fill = make("i");
+    line.appendChild(fill);
+    film.append(video, line);
+
+    const skip = make("button", "pv-film-skip", say("Skip", "تخطَّ"));
+    skip.type = "button";
+    const again = make("button", "pv-film-again");
+    again.type = "button";
+    again.appendChild(svg('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/></svg>'));
+    const againText = make("span", null, say("Watch again", "شاهد مرة أخرى"));
+    again.appendChild(againText);
+
+    hero.insertBefore(film, hero.firstChild);
+    hero.append(skip, again);
+    root.classList.add("pv-film-on");
+    hero.classList.add("pv-filming");
+    if (site.releaseHero) site.releaseHero();
+
+    const arrive = () => {
+      if (arrived) return;
+      arrived = true;
+      hero.classList.remove("pv-filming");
+      hero.classList.add("pv-arrived");
+    };
+    const finish = (label) => {
+      arrive();
+      hero.classList.add("pv-ended");
+      againText.textContent = label;
+    };
+    // the browser would not start the film: show the open book with its words, and offer to play it
+    const showEnd = () => {
+      video.poster = file(shape, "-end.webp");
+      finish(say("Play the film", "شغّل الفيلم"));
+    };
+    const play = () => {
+      const p = video.play();
+      if (p && p.catch) p.catch(() => { if (video.paused && !arrived) showEnd(); });
+    };
+
+    // the burning line, and the moment the title comes in, follow the film itself
+    let raf = 0;
+    const tick = () => {
+      raf = 0;
+      const d = video.duration;
+      if (d && isFinite(d)) {
+        const p = Math.min(1, video.currentTime / d);
+        fill.style.transform = `translateX(${((p - 1) * (AR ? -100 : 100)).toFixed(2)}%)`;
+        if (!arrived && video.currentTime >= d - ARRIVE) arrive();
+      }
+      if (!video.paused && !video.ended) raf = requestAnimationFrame(tick);
+    };
+    const wake = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    video.addEventListener("play", wake);
+    video.addEventListener("seeked", wake);
+    video.addEventListener("ended", () => finish(say("Watch again", "شاهد مرة أخرى")));
+
+    skip.addEventListener("click", () => {
+      const d = video.duration;
+      video.pause();
+      if (d && isFinite(d)) {
+        video.currentTime = Math.max(0, d - 0.05);   // the last picture: the open book with all its words
+        finish(say("Watch again", "شاهد مرة أخرى"));
+      } else {
+        showEnd();
+      }
+      const first = $(".hero-cta a", heroContent);
+      if (first) first.focus({ preventScroll: true });
+    });
+    again.addEventListener("click", () => {
+      arrived = false;
+      hero.classList.remove("pv-arrived", "pv-ended");
+      hero.classList.add("pv-filming");
+      video.poster = file(shape, "-start.webp");
+      try { video.currentTime = 0; } catch (e) { /* not loaded yet */ }
+      play();
+    });
+
+    // scrolling, or the keyboard reaching a button, brings the title in at once (the film plays on behind it)
+    heroContent.addEventListener("focusin", arrive);
+    const sideways = () => {
+      const y = window.scrollY || window.pageYOffset;
+      if (y > 30) arrive();
+      site.hush = y < 4;                                  // the film covers the smoke: it need not be drawn
+      root.classList.toggle("pv-at-top", y < hero.offsetHeight * 0.55);
+    };
+    window.addEventListener("scroll", sideways, { passive: true });
+    sideways();
+
+    // off screen, the film waits
+    if ("IntersectionObserver" in window) {
+      let resume = false;
+      new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) {
+          resume = !video.paused && !video.ended;
+          if (resume) video.pause();
+        } else if (resume) {
+          resume = false;
+          play();
+        }
+      }).observe(hero);
+    }
+
+    // the phone is turned: the other film takes over at the same moment
+    let turnTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(turnTimer);
+      turnTimer = setTimeout(() => {
+        const s = shapeNow();
+        if (s === shape) return;
+        const t = video.currentTime;
+        const running = !video.paused && !video.ended;
+        const ended = hero.classList.contains("pv-ended");
+        shape = s;
+        video.poster = file(s, ended ? "-end.webp" : "-start.webp");
+        video.src = file(s, ".mp4");
+        video.addEventListener("loadedmetadata", () => {
+          try { video.currentTime = Math.min(t, video.duration - 0.05); } catch (e) { /* fine */ }
+          if (running) play();
+        }, { once: true });
+      }, 160);
+    });
+
+    video.poster = file(shape, reduceMotion ? "-end.webp" : "-start.webp");
+    video.src = file(shape, ".mp4");
+    if (reduceMotion) {
+      video.preload = "metadata";
+      showEnd();
+    } else {
+      play();
+    }
   }
 })();

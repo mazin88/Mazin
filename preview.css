@@ -134,3 +134,119 @@ html[dir="rtl"] .pv-status-note { font-style: normal; }
   .pv-whisper .w { opacity: .7 !important; transform: none !important; color: inherit !important; }
   .pv-reveal { opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------- 8. The opening film ----------
+   The first screen is a short film (preview.js): a hand takes the book, opens it, and its first words write themselves.
+   While it plays, only a thin burning line (how far along it is) and "Skip" sit on it. When the key sentence is
+   written, the title and the buttons come in around the book: above and below it on a tall screen, beside it on a
+   wide one, each on a soft wash of the page's paper colour. Only opacity and transform move. */
+.pv-film-on .hero {
+  display: block; padding: 0; overflow: hidden;
+  min-height: 0; height: 100vh; height: 100svh;
+}
+.pv-film { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #c9a983; }
+.pv-film video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 2.6s cubic-bezier(.3, .1, .15, 1);
+}
+.pv-film::before, .pv-film::after { /* the washes behind the words */
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  opacity: 0; transition: opacity 1.3s ease;
+}
+.pv-arrived .pv-film::before, .pv-arrived .pv-film::after { opacity: 1; }
+.pv-film-on .hero-content { position: relative; z-index: 2; }
+.pv-filming .hero-content .fade-in { animation: none; opacity: 0; } /* the title waits for the open book; arriving restarts its fade-in */
+.pv-filming .scroll-cue { visibility: hidden; }
+
+/* the film's burning line: how far along it is, with an ember at its tip (like the line under the top bar) */
+.pv-film-line { position: absolute; z-index: 2; inset-inline: 0; bottom: 0; height: 3px; clip-path: inset(-8px 0); transition: opacity .8s ease; }
+.pv-film-line i {
+  position: absolute; inset: 0; transform: translateX(-100%); will-change: transform;
+  background: linear-gradient(90deg, rgba(75, 60, 51, .1), rgba(75, 60, 51, .35) 80%, rgba(239, 106, 28, .9));
+}
+.pv-film-line i::after {
+  content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+  background: radial-gradient(circle, #fff0b8 0 18%, #ffb347 34%, #ef6a1c 52%, rgba(239, 106, 28, 0) 72%);
+  animation: flicker 1.4s ease-in-out infinite alternate;
+}
+html[dir="rtl"] .pv-film-line i { transform: translateX(100%); background: linear-gradient(270deg, rgba(75, 60, 51, .1), rgba(75, 60, 51, .35) 80%, rgba(239, 106, 28, .9)); }
+html[dir="rtl"] .pv-film-line i::after { right: auto; left: -5px; }
+.pv-ended .pv-film-line { opacity: 0; }
+
+/* "Skip" while it plays; "Watch again" once it has ended */
+.pv-film-skip, .pv-film-again {
+  position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .5em;
+  min-height: 44px; padding: 0 1.1em; border-radius: 999px; cursor: pointer;
+  font: 700 .86rem/1 var(--font-display); color: var(--ink);
+  background: rgba(255, 250, 243, .72); border: 1px solid rgba(30, 22, 18, .18);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: opacity .5s ease, visibility .5s, background-color .2s ease;
+}
+.pv-film-skip:hover, .pv-film-again:hover { background: rgba(255, 250, 243, .95); }
+.pv-film-skip { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(16px, env(safe-area-inset-right, 0px)); }
+.pv-film-skip::after { content: "›"; font-size: 1.3em; line-height: 0; margin-top: -.08em; }  /* in Arabic the browser shows it mirrored, pointing left */
+html[dir="rtl"] .pv-film-skip, html[dir="rtl"] .pv-film-again { font-size: .98rem; }
+.pv-arrived .pv-film-skip { opacity: 0; visibility: hidden; }
+.pv-film-again { opacity: 0; visibility: hidden; }
+.pv-film-again svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+html[dir="rtl"] .pv-film-again svg { transform: scaleX(-1); }
+.pv-ended .pv-film-again { opacity: 1; visibility: visible; }
+
+/* ----- tall screens (phones): the title above the book, the buttons below it ----- */
+@media (orientation: portrait) {
+  .pv-film::before { inset: 0 0 auto 0; height: 44%; background: linear-gradient(to bottom, rgba(251, 244, 234, .9), rgba(251, 244, 234, .62) 46%, rgba(251, 244, 234, 0)); }
+  .pv-film::after { inset: auto 0 0 0; height: 30%; background: linear-gradient(to top, rgba(251, 244, 234, .94), rgba(251, 244, 234, .66) 52%, rgba(251, 244, 234, 0)); }
+  .pv-film-on .hero-content {
+    height: 100%; display: flex; flex-direction: column; align-items: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 70px) var(--gutter-r) calc(env(safe-area-inset-bottom, 0px) + 16px) var(--gutter-l);
+  }
+  .pv-film-on .hero .eyebrow { margin-bottom: .75rem; }
+  .pv-film-on .hero .title { font-size: clamp(2.3rem, 11.6vw, 4.6rem); }
+  .pv-film-on .hero .swoosh { width: min(250px, 62%); margin-top: .3rem; }
+  .pv-film-on .hero .subtitle { margin-top: .4rem; font-size: clamp(1rem, 4.4vw, 1.3rem); }
+  .pv-film-on .hero .sub2 { display: none; }
+  .pv-film-on .hero .hero-cta {
+    margin-top: auto; width: 100%; flex-direction: row; flex-wrap: nowrap; justify-content: center; align-items: flex-start; gap: 8px;
+  }
+  .pv-film-on .hero .hero-cta .btn { padding: .8em 1.05em; font-size: clamp(.76rem, 3.4vw, .92rem); white-space: nowrap; }
+  .pv-film-on .hero .cta-note { margin-top: .4rem; font-size: .7rem; }
+  .pv-film-again { top: calc(16px + env(safe-area-inset-top, 0px)); inset-inline-start: max(16px, env(safe-area-inset-left, 0px)); }
+  .pv-film-on .hero .scroll-cue { display: none; }
+}
+
+/* ----- wide screens: the title and the buttons beside the book; the film eases over to make room ----- */
+@media (orientation: landscape) {
+  /* dense over the book's left page (its own small title would show through as a ghost of ours), then clearing */
+  .pv-film::before { inset: 0; background: linear-gradient(90deg, rgba(251, 244, 234, .97), rgba(251, 244, 234, .96) 37%, rgba(251, 244, 234, .72) 46%, rgba(251, 244, 234, .25) 54%, rgba(251, 244, 234, 0) 62%); }
+  html[dir="rtl"] .pv-film::before { background: linear-gradient(270deg, rgba(251, 244, 234, .97), rgba(251, 244, 234, .96) 37%, rgba(251, 244, 234, .72) 46%, rgba(251, 244, 234, .25) 54%, rgba(251, 244, 234, 0) 62%); }
+  .pv-film::after { display: none; }
+  .pv-arrived .pv-film video { transform: translateX(6%) scale(1.12); }
+  html[dir="rtl"] .pv-arrived .pv-film video { transform: translateX(-6%) scale(1.12); }
+  .pv-film-on .hero-content {
+    position: absolute; inset-block: 0; inset-inline-start: 0; width: min(46vw, 660px);
+    padding-inline-start: max(5vw, var(--gutter-l)); padding-inline-end: 1vw;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: start;
+  }
+  .pv-film-on .hero .title { align-items: flex-start; font-size: clamp(2.4rem, 5.6vw, 6.2rem); }
+  .pv-film-on .hero .swoosh { margin-inline: 0; width: min(380px, 82%); }
+  .pv-film-on .hero .sub2 { margin-inline: 0; }
+  .pv-film-on .hero .hero-cta { justify-content: flex-start; }
+  .pv-film-again { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(16px, env(safe-area-inset-right, 0px)); }
+}
+/* a phone held sideways: a smaller title, so it all fits the short screen */
+@media (orientation: landscape) and (max-height: 600px) {
+  .pv-film-on .hero-content { width: min(50vw, 560px); }
+  .pv-film-on .hero .title { font-size: clamp(1.9rem, 11vh, 3.2rem); }
+  .pv-film-on .hero .eyebrow { margin-bottom: .5rem; }
+  .pv-film-on .hero .sub2 { display: none; }
+  .pv-film-on .hero .hero-cta { margin-top: .9rem; }
+}
+
+/* the preview badge and the sound switch step aside while the opening is on screen, so they do not sit on its buttons */
+.pv-at-top .pv-badge, .pv-at-top .pv-sound { opacity: 0; visibility: hidden; }
+.pv-badge, .pv-sound { transition: opacity .4s ease, visibility .4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-film video { transition: none; }
+  .pv-film-line i::after { animation: none; }
+}

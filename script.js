@@ -11,7 +11,15 @@
   // preview.css add the ideas being tried out (see the end of this file). Other visitors never load them.
   // `site` is how preview.js talks to this file: where the smoke is touched, and what the calculator shows.
   const PREVIEW = /[?&]preview(?:[=&]|$)/.test(location.search);
-  const site = window.lastCigarette = { preview: PREVIEW, touch: { x: 0.5, y: 0.5, p: 0, at: 0 }, cost: null };
+  const site = window.lastCigarette = { preview: PREVIEW, touch: { x: 0.5, y: 0.5, p: 0, at: 0 }, cost: null, hush: false };
+  // Preview: the title waits, hidden, until preview.js has put the opening film in place (or 4 seconds have passed)
+  if (PREVIEW) {
+    const hold = document.createElement("style");
+    hold.textContent = ".hero-content, .hero .scroll-cue { visibility: hidden; }";
+    document.head.appendChild(hold);
+    site.releaseHero = () => hold.remove();
+    setTimeout(site.releaseHero, 4000);
+  }
   const tell = (name) => { try { document.dispatchEvent(new CustomEvent("site:" + name)); } catch (e) { /* very old browser */ } };
   // Links to another part of the page glide there (CSS scroll-behavior), but only once the visitor has touched, clicked
   // or pressed a key: a visit that opens at a part of the page (ar.html#cost) jumps straight there, without flying past all the rest.
@@ -376,7 +384,8 @@
   function loop(now) {
     // The smoke moves in slow motion, so 30 frames a second look the same as 60 at half the work; and nothing is
     // drawn while the page is being scrolled, so the scrolling (and what it moves) gets the whole frame on phones.
-    if (now >= scrollingUntil && now - lastDraw >= 28) render(now);
+    // site.hush: something opaque covers the whole opening (preview: the opening film), so nothing needs drawing
+    if (now >= scrollingUntil && now - lastDraw >= 28 && !site.hush) render(now);
     if (running) raf = requestAnimationFrame(loop);
   }
   function setDensity(d) {
