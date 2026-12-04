@@ -128,6 +128,8 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
 - The other effects play once, when their part of the page comes on screen (`script.js` adds `.in`; the CSS is in the "MOTION" part of `styles.css`):
   - the line under the top bar burns down like a cigarette as you read, and goes out at the end;
   - the recovery timeline draws itself, step by step;
+  - the words come in gently, one part after another: in each section heading the small label, then the heading, then the line under it; in each story card its number, who it is, the title and the story (each part rises a little and fades in);
+  - once on screen, the four story cards and the WhatsApp and Telegram buttons in "Join the community" float gently up and down, each at its own pace (`floaty` in `styles.css`; it uses the separate `translate` property, so it adds to the other movements instead of replacing them);
   - the numbers in the stories and the calculator's totals count up;
   - the calculator's slider has a big round red handle, and a red ring pulses out from it until the visitor first moves it;
   - questions and FAQ items come in one after another;

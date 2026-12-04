@@ -259,7 +259,7 @@ h3 { font-family: var(--font-display); }
 .sec-lead.left { max-width: 46ch; }
 
 /* scroll reveal (only hides when JS is running) */
-.js .reveal { opacity: 0; transform: translateY(34px); transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
+.js .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1.1s cubic-bezier(.33, 0, .2, 1), transform 1.3s cubic-bezier(.16, 1, .3, 1); }
 .js .reveal.in { opacity: 1; transform: none; }
 
 /* ================= VIDEO PLAYER ================= */
@@ -885,6 +885,30 @@ h2 .red {
   .faq-list details[open]::details-content { block-size: auto; }
 }
 
+/* Words come in gently, one part after another: in each section heading the small label, then the heading, then
+   the line under it; in each story card its number, who it is, the title and the story. Each part rises a little
+   and fades in (opacity and transform only). */
+.js .sec-head.reveal > *, .js .community-card.reveal > *, .js .story.reveal > * {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 1s cubic-bezier(.33, 0, .2, 1), transform 1.2s cubic-bezier(.16, 1, .3, 1);
+}
+.js .sec-head.reveal > :nth-child(2), .js .community-card.reveal > :nth-child(2), .js .story.reveal > :nth-child(2) { transition-delay: .14s; }
+.js .sec-head.reveal > :nth-child(3), .js .community-card.reveal > :nth-child(3), .js .story.reveal > :nth-child(3) { transition-delay: .28s; }
+.js .sec-head.reveal > :nth-child(4), .js .community-card.reveal > :nth-child(4), .js .story.reveal > :nth-child(4) { transition-delay: .42s; }
+.js .sec-head.reveal > :nth-child(n+5), .js .community-card.reveal > :nth-child(n+5) { transition-delay: .56s; }
+.js .sec-head.reveal.in > *, .js .community-card.reveal.in > *, .js .story.reveal.in > * { opacity: 1; transform: none; }
+
+/* Floating: once on screen, the four story cards and the WhatsApp and Telegram buttons drift gently up and down,
+   each at its own pace, so they never move together. It uses the separate "translate" property, so it adds to the
+   other movements (coming in, lifting under the mouse, pressing) instead of replacing them. */
+@keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 var(--float, -7px); } }
+.js .story.reveal.in { animation: floaty 6.4s ease-in-out 1.4s infinite; }
+.js .story-list .story.reveal.in:nth-child(2) { animation-duration: 7.2s; animation-delay: 2.1s; }
+.js .story-list .story.reveal.in:nth-child(3) { animation-duration: 6.8s; animation-delay: 2.8s; }
+.js .story-list .story.reveal.in:nth-child(4) { animation-duration: 7.6s; animation-delay: 1.8s; }
+.js .community-card.reveal.in .community-btns .btn { --float: -5px; animation: floaty 3.6s ease-in-out 1.2s infinite; }
+.js .community-card.reveal.in .community-btns .btn + .btn { animation-duration: 4.1s; animation-delay: 2.3s; }
+
 /* Computers: cards lift a little under the mouse, and questions turn red */
 @media (hover: hover) and (pointer: fine) {
   .js .story.reveal.in:hover { transform: translateY(-6px); transition-duration: .35s; transition-delay: 0s; box-shadow: 0 40px 70px -40px rgba(30, 22, 18, .6); }
@@ -959,6 +983,8 @@ h2 .red {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .fade-in, .js .reveal, .ready-line .w { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .js .sec-head.reveal > *, .js .community-card.reveal > *, .js .story.reveal > * { opacity: 1 !important; transform: none !important; }
+  .js .story.reveal.in, .js .community-card.reveal.in .community-btns .btn { animation: none !important; translate: none !important; }
   .ready { height: auto; }
   .ready-pin { position: relative; height: auto; padding-block: 18vh; }
   .js .snap-line { opacity: 1; transform: none; }
