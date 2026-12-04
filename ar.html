@@ -50,8 +50,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261204-2">
-  <link rel="stylesheet" href="ar.css?v=20261204-2">
+  <link rel="stylesheet" href="styles.css?v=20261204-3">
+  <link rel="stylesheet" href="ar.css?v=20261204-3">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- الصورة الأولى من الفيلم الافتتاحي، تُجلب مبكرًا (والفيلم نفسه يشغّله script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-ar-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -151,26 +151,17 @@
     </section>
 
     <!-- ============ هل تستطيع كسر السلسلة؟ ============
-         يثبت الجزء العلوي أثناء التمرير: تتشقق سلسلة حقيقية بينما تظهر الجملتان الأوليان وتختفيان (لقطات من مقطع قصير
-         تُرسم أثناء التمرير؛ script.js، drawChain)، ثم تنكسر حلقة وتتوقف الصورة على الشرر. بعدها تكمل الصفحة التمرير
-         بشكل عادي إلى الجملتين الأخيرتين. من دون JavaScript، أو مع «تقليل الحركة»، تظهر السلسلة مكسورة والجمل تحت بعضها. -->
-    <section class="chain-scene" id="chainScene" aria-labelledby="chain-title" data-frames="88">
-      <div class="chain-track">
-        <div class="chain-pin center">
-          <h2 class="kicker chain-kicker" id="chain-title"><span class="chain-heat" aria-hidden="true"></span><span class="chain-words"><span class="chain-q"><span class="chain-half">هل تستطيع</span> <span class="chain-half">كسر السلسلة؟</span></span> <span class="chain-yes">نعم، تستطيع!</span></span></h2>
-          <div class="chain-photo" aria-hidden="true">
-            <img class="chain-still" src="assets/chain/broken.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
-            <canvas class="chain-canvas" width="960" height="540"></canvas>
-          </div>
-          <div class="chain-lines">
-            <p class="chain-line">دخّنت ثلاثة عشر عامًا. أعرف هذا الفخ من الداخل.</p>
-            <p class="chain-line">اقرأه على مهلك: يومان أو أكثر، لا يهم. ودخّن كما تشاء وأنت تقرأ.</p>
-          </div>
+         كلمات المؤلف على خلفية داكنة: السؤال وجوابه، ثم أربع جمل تظهر واحدة بعد الأخرى أثناء التمرير. (حتى 4 ديسمبر 2026
+         كان هنا فيلم لسلسلة حقيقية تنكسر أثناء التمرير؛ أُزيل لأنه ثقيل على الهواتف ولم يكن لافتًا.) -->
+    <section class="chain-scene" id="chainScene" aria-labelledby="chain-title">
+      <div class="chain-pin center">
+        <h2 class="kicker chain-kicker reveal" id="chain-title"><span class="chain-words"><span class="chain-q"><span class="chain-half">هل تستطيع</span> <span class="chain-half">كسر السلسلة؟</span></span> <span class="chain-yes">نعم، تستطيع!</span></span></h2>
+        <div class="chain-lines">
+          <p class="chain-line reveal">دخّنت ثلاثة عشر عامًا. أعرف هذا الفخ من الداخل.</p>
+          <p class="chain-line reveal">اقرأه على مهلك: يومان أو أكثر، لا يهم. ودخّن كما تشاء وأنت تقرأ.</p>
+          <p class="chain-line reveal">لن أعدك بشيء. لكنني متأكد من أمر واحد: اقرأه حتى النهاية، وستكون مستعدًا لإطفاء <span class="red">سيجارتك الأخيرة.</span></p>
+          <p class="chain-line reveal">لهذا كتبت هذا الكتاب: لأنني أعرف الألم، وأعرف كيف ينتهي.<span class="chain-sign">— مازن</span></p>
         </div>
-      </div>
-      <div class="chain-after center">
-        <p class="chain-line reveal">لن أعدك بشيء. لكنني متأكد من أمر واحد: اقرأه حتى النهاية، وستكون مستعدًا لإطفاء <span class="red">سيجارتك الأخيرة.</span></p>
-        <p class="chain-line reveal">لهذا كتبت هذا الكتاب: لأنني أعرف الألم، وأعرف كيف ينتهي.<span class="chain-sign">— مازن</span></p>
       </div>
     </section>
 
@@ -592,8 +583,7 @@
     </div>
   </dialog>
 
-  <!-- الصوت، مطفأ حتى يُشغَّل (script.js، قسم SOUND): طقطقة الاحتراق في الافتتاحية، وانكسار السيجارة، وصوت السلسلة.
-       مخفي حتى يجهز script.js. -->
+  <!-- الصوت، مطفأ حتى يُشغَّل (script.js، قسم SOUND): صوت انكسار السيجارة. مخفي حتى يجهز script.js. -->
   <button class="sound-switch" id="soundSwitch" type="button" aria-pressed="false" data-on="الصوت يعمل" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
     <span>الصوت</span>
@@ -603,6 +593,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261204-2"></script>
+  <script src="script.js?v=20261204-3"></script>
 </body>
 </html>

@@ -50,7 +50,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/montserrat-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261204-2">
+  <link rel="stylesheet" href="styles.css?v=20261204-3">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- The opening film's first picture, fetched early (the film itself is started by script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-en-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -152,28 +152,18 @@
     </section>
 
     <!-- ============ CAN YOU BREAK THE CHAIN? ============
-         The top part holds still while you scroll: a real chain cracks while the first two sentences come and go
-         (frames of a short clip, drawn on the canvas as you scroll; script.js, drawChain), then a link snaps and the
-         picture freezes on the sparks. After that the page scrolls on normally to the last two sentences.
-         The frames load only when the section gets near. Without JavaScript, or with "reduce motion", it shows the
-         broken chain and the sentences one under the other. -->
-    <section class="chain-scene" id="chainScene" aria-labelledby="chain-title" data-frames="88">
-      <div class="chain-track">
-        <div class="chain-pin center">
-          <h2 class="kicker chain-kicker" id="chain-title"><span class="chain-heat" aria-hidden="true"></span><span class="chain-words"><span class="chain-q"><span class="chain-half">Can you break</span> <span class="chain-half">the chain?</span></span> <span class="chain-yes">Yes, you can!</span></span></h2>
-          <div class="chain-photo" aria-hidden="true">
-            <img class="chain-still" src="assets/chain/broken.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
-            <canvas class="chain-canvas" width="960" height="540"></canvas>
-          </div>
-          <div class="chain-lines">
-            <p class="chain-line">I smoked for 13 years. I know that trap from the inside.</p>
-            <p class="chain-line">Read it at your own pace: a couple of days, or longer, it doesn't matter. And smoke as much as you like while you read.</p>
-          </div>
+         The author's own words on a dark band: the question, its answer, then four sentences that come in one after
+         another as you scroll. (Until 4 December 2026 a film of a real chain breaking played here as you scrolled;
+         it was taken out: too heavy for phones, and it did not catch the eye.) -->
+    <section class="chain-scene" id="chainScene" aria-labelledby="chain-title">
+      <div class="chain-pin center">
+        <h2 class="kicker chain-kicker reveal" id="chain-title"><span class="chain-words"><span class="chain-q"><span class="chain-half">Can you break</span> <span class="chain-half">the chain?</span></span> <span class="chain-yes">Yes, you can!</span></span></h2>
+        <div class="chain-lines">
+          <p class="chain-line reveal">I smoked for 13 years. I know that trap from the inside.</p>
+          <p class="chain-line reveal">Read it at your own pace: a couple of days, or longer, it doesn't matter. And smoke as much as you like while you read.</p>
+          <p class="chain-line reveal">I won't make you a promise. But I'm sure of one thing: read it to the end, and you'll be ready to put out <span class="red">your last cigarette.</span></p>
+          <p class="chain-line reveal">That's why I wrote this book. I know the pain, and I know how to end it.<span class="chain-sign">— Mazin</span></p>
         </div>
-      </div>
-      <div class="chain-after center">
-        <p class="chain-line reveal">I won't make you a promise. But I'm sure of one thing: read it to the end, and you'll be ready to put out <span class="red">your last cigarette.</span></p>
-        <p class="chain-line reveal">That's why I wrote this book. I know the pain, and I know how to end it.<span class="chain-sign">— Mazin</span></p>
       </div>
     </section>
 
@@ -595,8 +585,7 @@
     </div>
   </dialog>
 
-  <!-- Sound, off until it is switched on (script.js, "SOUND"): a crackle at the opening, the snap of the cigarette,
-       the clink of the chain. Hidden until script.js is ready. -->
+  <!-- Sound, off until it is switched on (script.js, "SOUND"): the snap of the cigarette. Hidden until script.js is ready. -->
   <button class="sound-switch" id="soundSwitch" type="button" aria-pressed="false" data-on="Sound on" hidden>
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
     <span>Sound</span>
@@ -606,6 +595,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261204-2"></script>
+  <script src="script.js?v=20261204-3"></script>
 </body>
 </html>

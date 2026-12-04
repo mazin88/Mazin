@@ -739,83 +739,32 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
 .exit-x:hover { background: rgba(30, 22, 18, .16); }
 
 /* ================= CAN YOU BREAK THE CHAIN? =================
-   The base styles are the still version (no JavaScript, or "reduce motion"): the broken chain and the sentences
-   one under the other, in the dark. With .chain-live (added by script.js) the top part (.chain-track) is tall and
-   its middle (.chain-pin) holds still while you scroll: the chain cracks frame by frame on the canvas while the
-   first two sentences come and go, then a link snaps and the picture freezes on the sparks. After that the page
-   scrolls on normally to the last two sentences (.chain-after). drawChain() changes only opacity and transform,
-   and redraws the canvas only when the frame changes. */
-.chain-scene { position: relative; background: var(--ink); }
+   The author's own words on a dark band: the question in the rusty bronze of a chain, the answer glowing like
+   sparks, then four sentences that come in one after another as you scroll (.reveal, like the rest of the page). */
+.chain-scene { position: relative; background: radial-gradient(ellipse 90% 70% at 50% 28%, #24150f, #120b08 78%); }
 .chain-pin {
-  position: relative; isolation: isolate; overflow: hidden;
-  display: grid; justify-items: center; align-content: center; gap: clamp(20px, 3.6vh, 40px);
-  padding: clamp(70px, 10vw, 120px) var(--gutter-r) 0 var(--gutter-l);
+  display: grid; justify-items: center; gap: clamp(40px, 7vh, 72px);
+  padding: clamp(84px, 12vw, 150px) var(--gutter-r) clamp(84px, 12vw, 150px) var(--gutter-l);
 }
-.chain-scene .chain-kicker { /* the question, big, in the chain's rusty bronze; after the break, the answer */
-  position: relative; z-index: 0;
+.chain-scene .chain-kicker { /* the question, big, in rusty bronze; the answer under it, hot like sparks */
   margin: 0; color: #d0894f; font-size: clamp(1.3rem, 3.4vw, 2.5rem); letter-spacing: .07em; line-height: 1.15; gap: .55em; text-wrap: balance;
 }
 .chain-scene .chain-pin .chain-kicker::before, .chain-scene .chain-pin .chain-kicker::after { width: 1.1em; height: 3px; background: linear-gradient(90deg, #7f4322, #d0894f); }
 .chain-scene .chain-pin .chain-kicker::after { background: linear-gradient(90deg, #d0894f, #7f4322); }
-.chain-words { display: grid; justify-items: center; row-gap: .2em; }
+.chain-words { display: grid; justify-items: center; row-gap: .3em; }
 .chain-half, .chain-yes { display: inline-block; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
-.chain-half { background-image: linear-gradient(180deg, #f5d0a3 0%, #d58f55 48%, #9a5430 100%); } /* rusty bronze, like the chain */
-.chain-yes { background-image: linear-gradient(180deg, #fff3cf 0%, #ffc462 42%, #f0782a 100%); }  /* hot, like the sparks */
-.chain-heat { /* an ember glow behind the words */
-  position: absolute; inset: -70% -6%; z-index: -1; pointer-events: none; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(240, 120, 42, .42), rgba(240, 120, 42, 0)); opacity: .55;
-}
-.chain-photo { /* the photo melts into the dark at its edges */
-  position: relative; width: min(100%, 960px, calc((100svh - 370px) * 16 / 9)); aspect-ratio: 16 / 9;
-  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 58%, transparent 100%);
-  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 58%, transparent 100%);
-}
-.chain-still, .chain-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.chain-canvas { display: none; }
-.chain-lines { display: grid; gap: 1.1em; max-width: 34ch; }
-.chain-line { font: italic 500 clamp(1.25rem, 3.3vw, 2rem)/1.45 var(--font-body); color: var(--paper); text-wrap: balance; }
+.chain-half { background-image: linear-gradient(180deg, #f5d0a3 0%, #d58f55 48%, #9a5430 100%); }
+.chain-yes { background-image: linear-gradient(180deg, #fff3cf 0%, #ffc462 42%, #f0782a 100%); }
+.chain-lines { display: grid; justify-items: center; gap: clamp(1.4em, 5vh, 2.4em); }
+.chain-line { max-width: 32ch; font: italic 500 clamp(1.25rem, 3.3vw, 2rem)/1.45 var(--font-body); color: var(--paper); text-wrap: balance; }
 .chain-line .red { color: var(--red-on-dark); }
 .chain-sign { display: block; margin-top: .7em; font: italic 900 .95em/1 var(--font-display); color: var(--gold); }
-.chain-after { /* the last two sentences, read after the break */
-  display: grid; justify-items: center; gap: 1.1em;
-  padding: 1.1em var(--gutter-r) clamp(70px, 10vw, 120px) var(--gutter-l);
-}
-.chain-after .chain-line { max-width: 34ch; }
-
-.chain-live { background: #120b08; }
-.chain-live .chain-track { height: 470vh; height: 470svh; } /* 370vh of scrolling while the middle holds still */
-.chain-live .chain-pin {
-  position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: 76px; padding-bottom: 26px;
-  background: radial-gradient(ellipse 80% 60% at 50% 42%, #24150f, #120b08 75%);
-}
-.chain-live .chain-still { display: none; }
-.chain-live .chain-canvas { display: block; }
-.chain-live .chain-lines { display: grid; gap: 0; }
-.chain-live .chain-pin .chain-line { grid-area: 1 / 1; opacity: 0; will-change: transform, opacity; }
-.chain-live .chain-words > * { grid-area: 1 / 1; } /* the answer takes the question's place */
-.chain-live .chain-half { will-change: transform, opacity; }
-.chain-live .chain-yes { opacity: 0; will-change: transform, opacity; }
-.chain-live .chain-heat { opacity: 0; will-change: opacity; }
-.chain-live .chain-after { /* after the break the page scrolls on, and each sentence gets room of its own */
-  gap: clamp(140px, 50vh, 460px); padding-top: clamp(60px, 16vh, 160px); padding-bottom: clamp(120px, 26vh, 260px);
-}
-@media (min-width: 900px) { /* computers: the sentences sit beside the photo, which can then be bigger */
-  .chain-pin { /* the dark reaches the edges of the window; the photo and the sentences stay in the middle 1320px */
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-areas: "kicker kicker" "photo lines";
-    column-gap: clamp(28px, 4vw, 64px); align-items: center; justify-items: stretch; text-align: start;
-    padding-left: calc(max(0px, (100% - 1320px) / 2) + var(--gutter-l));
-    padding-right: calc(max(0px, (100% - 1320px) / 2) + var(--gutter-r));
-  }
-  .chain-kicker { grid-area: kicker; justify-self: center; }
-  .chain-photo { grid-area: photo; width: min(100%, calc((100svh - 240px) * 16 / 9)); justify-self: end; }
-  .chain-lines { grid-area: lines; justify-self: start; }
-  .chain-line { font-size: clamp(1.3rem, 2vw, 1.85rem); }
-}
+@media (min-width: 900px) { .chain-line { font-size: clamp(1.3rem, 2vw, 1.85rem); } }
 
 /* ================= SHORT SCREENS (a phone held sideways) =================
-   The opening, the closing book and the chain are sized from the height of the screen. On a screen this short
-   they had almost no room (the book and the chain shrank to a few pixels, and the title pushed the buttons off
-   the screen), so here they sit beside their text. */
+   The opening and the closing book are sized from the height of the screen. On a screen this short they had
+   almost no room (the book shrank to a few pixels, and the title pushed the buttons off the screen), so here the
+   book sits beside its text. */
 @media (max-height: 520px) and (orientation: landscape) {
   .hero { padding-block: 64px 36px; }
   .eyebrow { margin-bottom: .8rem; }
@@ -837,14 +786,7 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
   .book3d { grid-area: book; align-self: center; }
   .book-cta { grid-area: cta; align-self: start; justify-self: center; margin-inline-start: 0; }
 
-  .chain-pin, .chain-live .chain-pin {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-areas: "kicker kicker" "photo lines";
-    column-gap: clamp(20px, 4vw, 48px); row-gap: 10px; align-items: center; justify-items: stretch; text-align: start;
-    padding-top: 66px; padding-bottom: 14px;
-  }
-  .chain-scene .chain-kicker { grid-area: kicker; justify-self: center; font-size: clamp(1.05rem, 6.4vh, 1.7rem); }
-  .chain-photo { grid-area: photo; justify-self: end; width: min(100%, calc((100svh - 130px) * 16 / 9)); }
-  .chain-lines { grid-area: lines; justify-self: start; }
+  .chain-scene .chain-kicker { font-size: clamp(1.05rem, 6.4vh, 1.7rem); }
   .chain-line { font-size: clamp(1rem, 5.2vh, 1.3rem); line-height: 1.4; }
 
   .snap-lines { max-width: 34ch; font-size: clamp(1.3rem, 8.4vh, 2.2rem); } /* each sentence on one line, under the cigarette */
@@ -1051,13 +993,11 @@ dialog:not([open]) { display: none; }
   .book-pin { --bw: min(230px, 41vw, calc((100vh - 340px) * .563)); }
   .player-wrap { --pw: min(440px, 100%, calc(80vh * 9 / 16)); }
   .player.tall { width: min(440px, 100%, calc(80vh * 9 / 16)); }
-  .chain-photo { width: min(100%, 960px, calc((100vh - 370px) * 16 / 9)); }
   .exit-offer { max-height: calc(100vh - 32px); }
 }
 @supports not (height: 1svh) {
   @media (min-width: 900px) {
     .book-pin { --bw: min(360px, 34vw, calc((100vh - 200px) * .563)); }
-    .chain-photo { width: min(100%, calc((100vh - 240px) * 16 / 9)); }
   }
 }
 

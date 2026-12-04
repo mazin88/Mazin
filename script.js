@@ -713,106 +713,6 @@
   }
   if (book && reduceMotion) drawBook(1, 1, 0); // "reduce motion": the book is simply shown closed
 
-  // CAN YOU BREAK THE CHAIN?: every frame of a short clip of a real chain cracking (assets/chain/f00.webp ...) is
-  // drawn on a canvas as you scroll, while the first two sentences come and go; then a link snaps and the picture
-  // freezes on the sparks. The chain glides after the scroll (so the steps of a mouse wheel become smooth motion) and
-  // neighbouring frames are blended, so it moves like a video. Only with motion allowed (otherwise the still version
-  // shows). The frames load, and are decoded ahead of time, once the section gets near.
-  const chainScene = $("#chainScene");
-  const chain = chainScene && !reduceMotion && window.HTMLCanvasElement && {
-    track: $(".chain-track", chainScene), canvas: $(".chain-canvas", chainScene), lines: $$(".chain-pin .chain-line", chainScene),
-    halves: $$(".chain-half", chainScene), yes: $(".chain-yes", chainScene), heat: $(".chain-heat", chainScene), title: "",
-    dir: document.documentElement.dir === "rtl" ? -1 : 1,
-    frames: [], shown: "", count: Number(chainScene.dataset.frames) || 0,
-    target: 0, q: -1, raf: 0, last: 0, on: false
-  };
-  if (chain) {
-    chainScene.classList.add("chain-live");
-    chain.ctx = chain.canvas.getContext("2d");
-    const loadFrames = () => {
-      for (let i = 0; i < chain.count; i++) {
-        const img = new Image();
-        img.decoding = "async";
-        img.onload = () => {
-          // decode now (off the main thread), so drawing it later never stalls the scrolling
-          const ready = () => { img.ok = true; if (chain.q >= 0) drawChain(chain.q); };
-          if (img.decode) img.decode().then(ready, ready); else ready();
-        };
-        img.src = `assets/chain/f${String(i).padStart(2, "0")}.webp`;
-        chain.frames[i] = img;
-      }
-    };
-    if ("IntersectionObserver" in window) {
-      const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near.disconnect(); loadFrames(); } }, { rootMargin: "200% 0px" });
-      near.observe(chainScene);
-    } else {
-      loadFrames();
-    }
-  }
-  const lineTimes = [[-1, 0, 0.26, 0.34], [0.34, 0.42, 0.63, 0.71]]; // in, fully in, going, gone
-  const CRACKED = 84, LAST = 87; // the last frame before the link breaks, and the frame it freezes on (sparks in the air)
-  function frameAt(k) {
-    // the nearest ready frame at or before k (so a slow connection still shows something sensible)
-    for (; k >= 0; k--) if (chain.frames[k] && chain.frames[k].ok) return k;
-    return -1;
-  }
-  function drawFrame(f) {
-    // between two frames, the next one is blended in (in twelfths: smooth, and few redraws); the break is a clean cut
-    const i = Math.floor(f);
-    const mix = i >= CRACKED ? 0 : Math.round((f - i) * 12) / 12;
-    const a = frameAt(i), b = mix > 0 ? frameAt(i + 1) : -1;
-    if (a < 0) return;
-    const key = b > a ? a + ":" + mix : String(a);
-    if (key === chain.shown) return;
-    const { ctx, canvas } = chain;
-    ctx.globalAlpha = 1;
-    ctx.drawImage(chain.frames[a], 0, 0, canvas.width, canvas.height);
-    if (b > a) { ctx.globalAlpha = mix; ctx.drawImage(chain.frames[b], 0, 0, canvas.width, canvas.height); ctx.globalAlpha = 1; }
-    chain.shown = key;
-  }
-  function drawChain(q) {
-    // the cracks grow steadily through the two sentences, then the link snaps and the picture freezes on the sparks;
-    // at the end the middle stops holding still and the page scrolls on to the last two sentences
-    drawFrame(q < 0.75 ? part(q, 0, 0.75) * CRACKED : CRACKED + Math.round(part(q, 0.75, 0.81) * (LAST - CRACKED)));
-    if (q >= 0.75 && !chain.told) { chain.told = true; tell("chain"); } else if (q < 0.6) chain.told = false;
-    chain.lines.forEach((el, i) => {
-      const t = lineTimes[i];
-      const v = Math.min(smooth(part(q, t[0], t[1])), 1 - smooth(part(q, t[2], t[3])));
-      el.style.opacity = v.toFixed(3);
-      el.style.transform = `translateY(${((1 - v) * 18).toFixed(1)}px)`;
-    });
-    // the question heats up as the chain cracks, splits apart when it snaps, and the answer comes in its place
-    const heat = q < 0.75 ? 0.7 * smooth(part(q, 0.04, 0.75)) : q < 0.79 ? 0.7 + 0.3 * part(q, 0.75, 0.79) : 1 - 0.2 * part(q, 0.79, 0.86);
-    const brk = smooth(part(q, 0.75, 0.8)), yes = smooth(part(q, 0.78, 0.85));
-    const key = heat.toFixed(3) + brk.toFixed(3) + yes.toFixed(3);
-    if (!chain.yes || !chain.heat || key === chain.title) return; // (an older cached page has no answer to show)
-    chain.title = key;
-    chain.heat.style.opacity = heat.toFixed(3);
-    chain.halves.forEach((el, i) => {
-      const s = (i ? 1 : -1) * chain.dir; // the first half goes one way, the second the other (mirrored in Arabic)
-      el.style.opacity = (1 - brk).toFixed(3);
-      el.style.transform = brk ? `translate(${(s * brk * 0.35).toFixed(3)}em, ${(brk * 0.18).toFixed(3)}em) rotate(${(s * brk * 5).toFixed(2)}deg)` : "";
-    });
-    chain.yes.style.opacity = yes.toFixed(3);
-    chain.yes.style.transform = `scale(${(0.86 + 0.14 * yes).toFixed(3)})`;
-  }
-  function chainTick(now) {
-    // glide towards where the scroll is (about a seventh of a second behind it)
-    const dt = chain.last ? Math.min(0.1, (now - chain.last) / 1000) : 1 / 60;
-    chain.last = now;
-    chain.q += (chain.target - chain.q) * (1 - Math.exp(-dt / 0.14));
-    if (Math.abs(chain.target - chain.q) < 0.0005) chain.q = chain.target;
-    drawChain(chain.q);
-    if (chain.q !== chain.target) chain.raf = requestAnimationFrame(chainTick);
-    else { chain.raf = 0; chain.last = 0; }
-  }
-  function followChain(q, onScreen) {
-    if (!onScreen) { chain.on = false; return; }
-    chain.target = q;
-    if (!chain.on || chain.q < 0) { chain.on = true; chain.q = q; drawChain(q); return; } // just came into view: no glide from far away
-    if (!chain.raf) { chain.last = 0; chain.raf = requestAnimationFrame(chainTick); }
-  }
-
   function onScroll() {
     const vh = window.innerHeight;
     const y = window.scrollY || window.pageYOffset;
@@ -826,7 +726,6 @@
     const barH = snapRect && topbar ? topbar.offsetHeight : 0;
     const bookRect = book && !reduceMotion ? bookScene.getBoundingClientRect() : null;
     const bookOn = bookRect && bookRect.top < vh && bookRect.bottom > 0;
-    const chainRect = chain ? chain.track.getBoundingClientRect() : null;
     const bookW = bookOn ? book.el.offsetWidth : 0;
 
     // The title scrolls away with the page and fades into the smoke on its way out. Only its opacity is set here:
@@ -853,12 +752,6 @@
     // The book closes while its section scrolls by
     if (bookOn) {
       drawBook(clamp((vh - bookRect.top) / vh, 0, 1), clamp(-bookRect.top / Math.max(1, bookRect.height - vh), 0, 1), bookW);
-    }
-
-    // The chain cracks and snaps while the top of its section holds still (it glides after the scroll)
-    if (chain) {
-      const on = chainRect.top < vh && chainRect.bottom > 0;
-      followChain(on ? clamp(-chainRect.top / Math.max(1, chainRect.height - vh), 0, 1) : 0, on);
     }
 
     // The last cigarette snaps, once, when it and its two sentences are on screen
@@ -1793,8 +1686,9 @@
   /* =========================================================
      13. SOUND, OFF UNTIL SWITCHED ON
          The switch in the bottom corner (#soundSwitch; it steps aside while the opening is on screen). Once it is
-         on: a soft crackle of burning while the opening is on screen, a crisp snap when the last cigarette breaks,
-         and a metal clink when the chain snaps. All the sounds are made in the browser (no sound files to download).
+         on: a lighter's flick, and a crisp snap when the last cigarette breaks. The sounds are made in the browser
+         (no sound files to download). (A crackle of burning at the opening and the clink of the chain were taken out
+         on 4 December 2026.)
          The switch is remembered for this visit only. On an iPhone they are silent while the phone is on silent.
      ========================================================= */
   const soundSwitch = $("#soundSwitch");
@@ -1819,7 +1713,7 @@
       if (ac.state === "suspended") ac.resume();
       return true;
     };
-    // a short burst of filtered noise: clicks, crackles, the paper tearing
+    // a short burst of filtered noise: clicks, the paper tearing
     const burst = (t, dur, freq, q, gain, type = "bandpass") => {
       const src = ac.createBufferSource();
       src.buffer = noise;
@@ -1831,17 +1725,6 @@
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       src.connect(f); f.connect(g); g.connect(out);
       src.start(t, Math.random() * 0.8, dur + 0.05);
-    };
-    // a ringing tone that dies away: the metal of the chain
-    const ring = (t, freq, dur, gain) => {
-      const o = ac.createOscillator();
-      o.type = "sine"; o.frequency.value = freq;
-      const g = ac.createGain();
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(gain, t + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(out);
-      o.start(t); o.stop(t + dur + 0.05);
     };
     const thump = (t, from, to, dur, gain) => {
       const o = ac.createOscillator();
@@ -1863,38 +1746,8 @@
         burst(t + 0.008, 0.22, 1300, 0.6, 0.32);     // the paper tearing
         burst(t + 0.03, 0.14, 700, 0.8, 0.18);
         thump(t, 150, 55, 0.14, 0.5);                // and a little weight
-      },
-      chain() {
-        const t = ac.currentTime + 0.01;
-        burst(t, 0.035, 4200, 1, 0.6, "highpass");
-        [[1180, 1.1, 0.16], [1765, 0.8, 0.11], [2630, 0.6, 0.08], [3910, 0.4, 0.05]].forEach(([f, d, g]) => ring(t, f, d, g));
-        // the broken link lands a moment later
-        burst(t + 0.16, 0.03, 3600, 1, 0.3, "highpass");
-        [[1490, 0.5, 0.07], [2240, 0.35, 0.05]].forEach(([f, d, g]) => ring(t + 0.16, f, d, g));
       }
     };
-    // the crackle: tiny pops at random moments, only while the opening is on screen
-    let crackleOn = false, crackleTimer = 0, openingVisible = true;
-    const crackle = () => {
-      if (!crackleOn || !soundOn || !ac) return;
-      const t = ac.currentTime + 0.02;
-      const loud = Math.random() < 0.12;
-      burst(t, 0.006 + Math.random() * 0.02, 1500 + Math.random() * 3500, 0.9, loud ? 0.16 : 0.03 + Math.random() * 0.06);
-      crackleTimer = setTimeout(crackle, 40 + Math.random() * 230);
-    };
-    const setCrackle = () => {
-      const want = soundOn && openingVisible;
-      if (want === crackleOn) return;
-      crackleOn = want;
-      clearTimeout(crackleTimer);
-      if (want) crackle();
-    };
-    if (stage && "IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        openingVisible = entries.some((e) => e.isIntersecting);
-        setCrackle();
-      }).observe($(".hero") || stage);
-    }
     const setSound = (on, quiet) => {
       if (on && !audioReady()) return;
       soundOn = on;
@@ -1902,15 +1755,13 @@
       soundLabel.textContent = on ? ON_LABEL : OFF_LABEL;
       try { sessionStorage.setItem(SOUND_KEY, on ? "on" : "off"); } catch (e) { /* fine */ }
       if (on && !quiet) sounds.on();
-      setCrackle();
     };
     soundSwitch.addEventListener("click", () => setSound(!soundOn));
     document.addEventListener("site:snap", () => { if (soundOn && ac) sounds.snap(); });
-    document.addEventListener("site:chain", () => { if (soundOn && ac) sounds.chain(); });
     document.addEventListener("visibilitychange", () => {
       if (!ac) return;
-      if (document.hidden) { clearTimeout(crackleTimer); crackleOn = false; ac.suspend(); }
-      else if (soundOn) { ac.resume(); setCrackle(); }
+      if (document.hidden) ac.suspend();
+      else if (soundOn) ac.resume();
     });
     // Browsers only allow sound after a tap: a visit that had it on starts with the switch on, and the sound wakes
     // with the first tap anywhere

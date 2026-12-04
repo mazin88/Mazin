@@ -25,7 +25,6 @@ Each page links to the other from a small button in the top corner of the openin
 | `assets/opening-…-start.webp`, `assets/opening-…-end.webp` | The first and last picture of each opening film. The first is shown while the film loads; the last (the open book with its words) when the film is skipped, when "reduce motion" is on, or when the phone will not start a film by itself |
 | `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, right after "Can you break the chain?" (English on `index.html`, Arabic on `ar.html`) |
 | `assets/journey-poster.webp` | Still image shown before "Follow the smoke" plays (the same for both languages). It loads only when the video comes near the screen; `journey-poster.jpg` is its full-size original |
-| `assets/chain/f00.webp` … `f87.webp`, `assets/chain/broken.webp` | "Can you break the chain?": the 88 frames of the chain cracking and snapping, and the still picture of the broken chain (see "Can you break the chain?" below) |
 | `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
 | `assets/fonts/` | The site's fonts (Montserrat, Lora, Cairo, Amiri), kept here instead of loading them from Google Fonts. Each is split by alphabet, so a visitor downloads only the parts a page uses. Their licence (SIL Open Font License) is in `assets/fonts/LICENSE-OFL.txt` |
 | `assets/paper-grain.webp` | The faint paper texture behind the whole site: a small square (128 px) that repeats |
@@ -87,20 +86,9 @@ To add another video like this, copy the `journey` section in both pages, give i
 
 ## "Can you break the chain?"
 
-Right after the book closes, the section asks "Can you break the chain?" (Arabic: «هل تستطيع كسر السلسلة؟»), and the visitor breaks it by scrolling:
+Right after the book closes, a dark band holds the author's own words. At the top, the question "Can you break the chain?" in rusty bronze, and under it the answer "Yes, you can!" glowing like sparks (Arabic: «هل تستطيع كسر السلسلة؟» / «نعم، تستطيع!»). Then four sentences, which come in one after another as you scroll, like the rest of the site's text: "I smoked for 13 years…", "Read it at your own pace…", "I won't make you a promise…" and "That's why I wrote this book… — Mazin". To change the words, edit section `chainScene` in both pages.
 
-1. The top of the section holds still for nearly four screens of scrolling. Cracks spread slowly through a real rusty bronze chain while the first two sentences come and go ("I smoked for 13 years. I know that trap from the inside." and "Read it at your own pace…").
-2. A link snaps, and the picture freezes on that moment, with the sparks in the air, for a little while. There is no flash and the section stays dark. At the same moment the question above it splits apart like the chain, and the answer takes its place: "Yes, you can!" (Arabic: «نعم، تستطيع!»).
-3. Then the page simply scrolls on: the broken chain moves up and away, and the last two sentences come up one at a time, each with room of its own ("I won't make you a promise. But I'm sure of one thing…" and "That's why I wrote this book… — Mazin"). They fade in like the rest of the site's text.
-
-How it is made:
-
-- **The chain** is a short clip made with Higgsfield (Seedance 2.5) from a still picture of the chain, cut into 88 frames: `assets/chain/f00.webp` to `f87.webp`, every frame of the clip from the start to the moment the sparks fly, about 1.6 MB together. They load, and are decoded ahead of time, only when a visitor gets near the section. `script.js` (`drawChain`) draws the frame that matches the scroll position on a canvas. Frame 84 is the last one before the link breaks (`CRACKED`), and the picture freezes on frame 87 (`LAST`).
-- **Why it moves like a video:** the chain glides after the scroll (`chainTick` in `script.js`, about a seventh of a second behind it), so the steps of a mouse wheel become smooth motion, and between two frames the next one is blended in. The break itself (frames 84 to 87) is a clean cut. Measured with a mouse wheel on a computer, the chain now moves at most one frame per screen refresh, where before it jumped up to six frames at once.
-- **The question and the answer** are the section's heading (`.chain-kicker`), in capitals, 40px on computers and about 21px on phones. The question is in the chain's rusty bronze (a metal gradient on `.chain-half`), and an ember glow (`.chain-heat`) builds behind it as the cracks grow. When the link snaps, its two halves (`.chain-half`) move apart and fade, and "Yes, you can!" (`.chain-yes`) comes in their place in the hot orange-gold of the sparks (`drawChain` in `script.js`; opacity and transform only). Without motion, the answer shows under the question. To change the words, edit the `chain-half` and `chain-yes` texts in both pages.
-- **The speed** comes from the height of the part that holds still: `.chain-live .chain-track` in `styles.css` is `470vh` tall, so it holds still for 370vh of scrolling (its height minus one screen). A bigger number makes it slower, a smaller one faster; the timings below are parts of that scroll, so they stretch with it.
-- **The sentences** are in both pages (section `chainScene`). The first two are in `.chain-pin`; when each comes in and goes is set in `lineTimes` in `script.js`, as parts of that scroll (0 = start, 1 = end). The last two are in `.chain-after`, as ordinary text after it.
-- **"Reduce motion" (or no JavaScript):** visitors see a still picture of the broken chain (`assets/chain/broken.webp`) with the four sentences one under the other.
+Until 4 December 2026 a film of a real chain cracking and snapping played here as you scrolled. It was taken out because it was heavy on phones and did not catch the eye; something new may take its place later.
 
 ## "Read the first page" and "About the author"
 
@@ -147,7 +135,6 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - the last page ("Ready to break the chain?" and the sign-up form) is a banner: a picture of a broken cigarette beside an open book with a red ribbon (`assets/last-page-*.webp`, 960/1280/1672 wide) runs across the full width, its top fading into the page, with the heading and the form on the empty paper in its middle. On tablets and phones (900px and narrower) the picture is a strip with the heading on it, and the rest follows below it.
   - a hand-drawn red arrow points at the video ("20 seconds that could change your life"): it fades in, nudges gently toward the video, and fades away when the video plays. It sits beside the video on wider screens and above it on phones.
   - right after "Are you ready?", an open book closes as you scroll and ends on its front cover, with a "Be the first to read it" button. The section holds still while it closes (`drawBook` in `script.js`). The inside of the cover is a red endpaper and the page under it is a title page; the Arabic book opens the other way, like a real Arabic book;
-  - just after the book, a real chain cracks and snaps as you scroll, and the picture freezes on the sparks (see "Can you break the chain?" above; `drawChain` in `script.js`);
   - the last cigarette snaps, once per visit: a realistic, unbranded cigarette drawn on a canvas (`createCigarette` in `script.js`, section 10) waits whole while "A cigarette feels good for a moment." comes in. About half a second after the cigarette and the room for both sentences are fully on screen, it flexes, snaps in one quick motion with the paper tearing and the tobacco showing, the lit half settles a little way off and three crumbs drop into the gap; then "Quitting feels good for a lifetime." comes in (Arabic: «السيجارة تريحك لحظة.» / «وتركها يريحك العمر كله.»). It takes about two seconds and then stays broken. Scrolled away before it bends, it waits for the next time. The drawing is made in the browser's idle moments while the section is still a screen or so away, and each frame then only moves a few ready-made pictures; once it rests, those are freed. On the Arabic page it lies the other way (filter on the right). To change the timing, edit `T` in `createCigarette`.
   - a small arrow bobs gently under the opening title, a few seconds after it comes in, and fades away as soon as you scroll (tapping it scrolls down);
   - FAQ answers slide open and fade in, instead of popping open;
@@ -161,7 +148,7 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
 
 The page is checked on small phones (320px wide), ordinary phones, phones held sideways, tablets and computers, in both languages.
 
-- **Phones held sideways** (screens 520px tall or less, in `styles.css` and `ar.css` under "SHORT SCREENS"): the opening is smaller so its buttons stay on the first screen, and the closing book and the chain sit beside their text instead of shrinking under it.
+- **Phones held sideways** (screens 520px tall or less, in `styles.css` and `ar.css` under "SHORT SCREENS"): the opening is smaller so its buttons stay on the first screen, and the closing book sits beside its text instead of shrinking under it.
 - **Tablets** (900px and narrower): the recovery timeline runs as a vertical list (five columns were too tight), and the author's two numbers sit side by side.
 - **Small phones** (400px and narrower): smaller small labels and buttons, so nothing runs off the screen; a long button label wraps; a long amount in the calculator moves to its own line instead of breaking in the middle of the number.
 
@@ -175,7 +162,7 @@ Each step of the recovery timeline shows its date, counted from the minute the p
 
 ## Sound
 
-Off until the visitor turns it on with the switch in the bottom corner (it appears once the opening is scrolled away, so it never sits on the film's buttons). Then: a soft crackle of burning while the opening is on screen, a snap when the last cigarette breaks, and a metal clink when the chain snaps. The sounds are made in the browser, so there are no sound files to download. The switch is remembered for the visit only. Browsers allow sound only after a tap, so a visit that had it on starts with the switch on, and the sound wakes with the first tap. On an iPhone the sounds are silent while the phone is on silent.
+Off until the visitor turns it on with the switch in the bottom corner (it appears once the opening is scrolled away, so it never sits on the film's buttons). Then: a lighter's flick when it is turned on, and a snap when the last cigarette breaks. (A crackle of burning at the opening and the clink of the chain were taken out on 4 December 2026; something else may come later.) The sounds are made in the browser, so there are no sound files to download. The switch is remembered for the visit only. Browsers allow sound only after a tap, so a visit that had it on starts with the switch on, and the sound wakes with the first tap. On an iPhone the sounds are silent while the phone is on silent.
 
 ## Exit offer (pop-up)
 
