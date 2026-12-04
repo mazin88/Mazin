@@ -194,8 +194,8 @@ button, input, select { font: inherit; color: inherit; }
 .footer .lang-link { color: rgba(251, 244, 234, .8); display: inline-flex; align-items: center; min-height: 44px; padding-inline: 14px; font-size: .95rem; }
 /* The other language: a small pill in the top corner of the opening screen
    (top right on the English page; inset-inline-end puts it top left on the Arabic page) */
-.lang-link.lang-corner {
-  position: absolute; z-index: 2; margin: 0;
+.lang-link.lang-corner { /* above the title's box, which covers the whole opening screen on phones */
+  position: absolute; z-index: 4; margin: 0;
   top: calc(16px + env(safe-area-inset-top, 0px));
   inset-inline-end: max(16px, env(safe-area-inset-right, 0px));
   padding: .62em 1.15em; border-radius: 999px;
