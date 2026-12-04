@@ -50,9 +50,12 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261204-1">
-  <link rel="stylesheet" href="ar.css?v=20261204-1">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css?v=20261204-2">
+  <link rel="stylesheet" href="ar.css?v=20261204-2">
+  <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
+  <!-- الصورة الأولى من الفيلم الافتتاحي، تُجلب مبكرًا (والفيلم نفسه يشغّله script.js) -->
+  <link rel="preload" as="image" href="assets/opening-tall-ar-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
+  <link rel="preload" as="image" href="assets/opening-wide-ar-start.webp" media="(orientation: landscape) and (prefers-reduced-motion: no-preference)">
 </head>
 <body>
   <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -76,8 +79,16 @@
     </div>
 
     <header class="hero">
+      <!-- الفيلم الافتتاحي (script.js، قسم THE OPENING FILM): يد تمسك الكتاب وتفتحه، وتُكتب كلماته الأولى على الصفحة؛ ثم يظهر
+           العنوان والأزرار حول الكتاب. data-film مكان الفيلمين: {shape} هي "tall" للشاشة الطولية و"wide" لغيرها. مخفي حتى يشغّله script.js. -->
+      <div class="film" id="film" aria-hidden="true" data-film="assets/opening-{shape}-ar" hidden>
+        <video muted playsinline disablepictureinpicture disableremoteplayback preload="none"></video>
+        <span class="film-line"><i></i></span>
+      </div>
       <a class="lang-link lang-corner fade-in" style="--d:1.4s" href="./" lang="en" hreflang="en">English</a>
       <div class="hero-content" id="heroContent">
+        <!-- دعوة شخصية: رابط أُرسل باسم (#for=أحمد، انظر «هل تعرف أحدًا يدخّن؟») يحيّي صاحبه هنا -->
+        <p class="invite fade-in" id="invite" style="--d:.05s" data-text="{name}، شخصٌ يهتمّ بك أرسل لك هذا." hidden></p>
         <p class="eyebrow fade-in" style="--d:.15s">كتاب عن التحرر من الإدمان</p>
         <h1 class="title fade-in" style="--d:.35s">
           <span class="t1">السيجارة</span>
@@ -99,6 +110,8 @@
         </div>
       </div>
       <a class="scroll-cue" id="scrollCue" href="#ready" aria-label="انزل إلى الأسفل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      <button class="film-skip" id="filmSkip" type="button" hidden>تخطَّ</button>
+      <button class="film-again" id="filmAgain" type="button" data-play="شغّل الفيلم" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/></svg><span>شاهد مرة أخرى</span></button>
     </header>
 
     <section class="ready" id="ready" aria-label="رحلتك تبدأ الآن">
@@ -209,8 +222,10 @@
           <p class="sec-lead">يبدأ ذلك خلال دقائق. هذه الأوقات من منظمة الصحة العالمية.</p>
         </header>
 
-        <ol class="timeline">
-          <li class="step reveal">
+        <!-- لكل خطوة تاريخها، محسوبًا من لحظة فتح الصفحة، والمال الذي توفّره حتى ذلك اليوم (script.js، قسم
+             YOUR RECOVERY, WITH REAL DATES): الصياغة في data-now … data-saved، وموعد كل خطوة في data-after. -->
+        <ol class="timeline" data-now="لو توقفت الآن، الساعة {time}:" data-today="اليوم، {time}" data-tonight="الليلة، {time}" data-tomorrow="غدًا، {time}" data-day="{day}، {time}" data-range="من {from} إلى {to}" data-saved="وفّرت {amount}">
+          <li class="step reveal" data-after="20m">
             <span class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32"><path d="M16 27C9 22 4 17.6 4 12.2 4 8.8 6.6 6 9.8 6c2.4 0 4.6 1.5 6.2 3.7C17.6 7.5 19.8 6 22.2 6 25.4 6 28 8.8 28 12.2 28 17.6 23 22 16 27Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
             </span>
@@ -218,7 +233,7 @@
             <h3>قلبك يهدأ</h3>
             <p>ينخفض معدل ضربات القلب وضغط الدم.</p>
           </li>
-          <li class="step reveal">
+          <li class="step reveal" data-after="12h">
             <span class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32"><path d="M16 4.5C11 11 8.5 15.4 8.5 19a7.5 7.5 0 0 0 15 0c0-3.6-2.5-8-7.5-14.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12.6 19.6a3.6 3.6 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
             </span>
@@ -226,7 +241,7 @@
             <h3>الغاز السام يغادر دمك</h3>
             <p>يعود مستوى أول أكسيد الكربون في الدم إلى معدله الطبيعي.</p>
           </li>
-          <li class="step reveal">
+          <li class="step reveal" data-after="2w-12w">
             <span class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32"><path d="M16 4v8.5M16 12.5c0 1.6-1.4 2.5-3 2.5M16 12.5c0 1.6 1.4 2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 11c-4 0-7.5 5.5-7.5 11.5 0 2.4 1.5 3.5 3.3 3.5C11 26 13 24.5 13 22ZM19 11c4 0 7.5 5.5 7.5 11.5 0 2.4-1.5 3.5-3.3 3.5C21 26 19 24.5 19 22Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
             </span>
@@ -234,7 +249,7 @@
             <h3>تتنفس بسهولة أكبر</h3>
             <p>تتحسن الدورة الدموية ويتحسن عمل الرئتين.</p>
           </li>
-          <li class="step reveal">
+          <li class="step reveal" data-after="1y">
             <span class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 13h22M11 4v6M21 4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m12 19.5 3 3 5-5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
@@ -242,7 +257,7 @@
             <h3>نصف الخطر على قلبك</h3>
             <p>يصبح خطر الإصابة بأمراض القلب التاجية نحو نصف خطرها لدى المدخن.</p>
           </li>
-          <li class="step step-final reveal">
+          <li class="step step-final reveal" data-after="10y">
             <span class="step-icon" aria-hidden="true">
               <svg viewBox="0 0 32 32"><path d="M16 4.5 26 8.5v7.2c0 5.9-4.2 10.4-10 12.8-5.8-2.4-10-6.9-10-12.8V8.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m11.6 16.4 3.1 3.1 5.9-6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </span>
@@ -465,6 +480,12 @@
           <p class="kicker">أرسلها لمن تحب</p>
           <h2 id="share-title">هل تعرف أحدًا <span class="red">يدخّن؟</span></h2>
           <p class="sec-lead">أب، أخ، زوج، صديق. أرسل له هذه الصفحة، ودع الكتاب يتحدث عن نفسه.</p>
+          <!-- اختياري: اسم من سترسلها له. يحمل الرابط الاسم (#for=أحمد)، فتحيّيه الصفحة باسمه (script.js) -->
+          <div class="name-box" id="nameBox" data-hint="عندما يفتح الرابط يظهر: «{greeting}»" hidden>
+            <label for="shareName">اسم من سترسلها له (اختياري)</label>
+            <input id="shareName" type="text" maxlength="30" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="مثلًا: أحمد" aria-describedby="shareNameHint">
+            <p class="name-hint" id="shareNameHint"></p>
+          </div>
           <div class="share-btns">
             <a class="btn btn-wa" id="shareWa" href="https://wa.me/?text=%D8%AA%D8%B0%D9%83%D9%91%D8%B1%D8%AA%D9%83%20%D8%B9%D9%86%D8%AF%D9%85%D8%A7%20%D8%B1%D8%A3%D9%8A%D8%AA%20%D9%87%D8%B0%D8%A7%20%F0%9F%A4%8D%20%D9%83%D8%AA%D8%A7%D8%A8%20%C2%AB%D8%A7%D9%84%D8%B3%D9%8A%D8%AC%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%B1%D8%A9%C2%BB%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%AD%D8%B1%D8%B1%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AA%D8%AF%D8%AE%D9%8A%D9%86%3A%20https%3A%2F%2Fbreathagain.health%2Far.html" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>
@@ -571,10 +592,17 @@
     </div>
   </dialog>
 
+  <!-- الصوت، مطفأ حتى يُشغَّل (script.js، قسم SOUND): طقطقة الاحتراق في الافتتاحية، وانكسار السيجارة، وصوت السلسلة.
+       مخفي حتى يجهز script.js. -->
+  <button class="sound-switch" id="soundSwitch" type="button" aria-pressed="false" data-on="الصوت يعمل" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    <span>الصوت</span>
+  </button>
+
   <script>
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261204-1"></script>
+  <script src="script.js?v=20261204-2"></script>
 </body>
 </html>

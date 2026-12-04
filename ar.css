@@ -138,3 +138,20 @@ html[dir="rtl"] .author-facts span { font-size: 1.1rem; line-height: 1.4; }
   html[dir="rtl"] .chain-line { line-height: 1.55; }
   html[dir="rtl"] .snap-lines { font-size: clamp(1.5rem, 9vh, 2.4rem); line-height: 1.35; }
 }
+
+/* The opening film (styles.css, "THE OPENING FILM"): the burning line runs from the right, the "Watch again" arrow
+   turns the other way, and on a wide screen the wash and the film's shift are mirrored (the title is on the right) */
+html[dir="rtl"] .film-line i { transform: translateX(100%); background: linear-gradient(270deg, rgba(75, 60, 51, .1), rgba(75, 60, 51, .35) 80%, rgba(239, 106, 28, .9)); }
+html[dir="rtl"] .film-line i::after { right: auto; left: -5px; }
+html[dir="rtl"] .film-skip, html[dir="rtl"] .film-again { font-size: .98rem; }
+html[dir="rtl"] .film-again svg { transform: scaleX(-1); }
+@media (orientation: landscape) {
+  html[dir="rtl"] .film::before { background: linear-gradient(270deg, rgba(251, 244, 234, .97), rgba(251, 244, 234, .96) 37%, rgba(251, 244, 234, .72) 46%, rgba(251, 244, 234, .25) 54%, rgba(251, 244, 234, 0) 62%); }
+  html[dir="rtl"] .film-on .hero.arrived .film video { transform: translateX(-6%) scale(1.12); }
+}
+
+/* A personal invitation, the name box and the sound switch: no italics or wide letter-spacing in Arabic */
+html[dir="rtl"] .invite { font-style: normal; }
+html[dir="rtl"] .name-box label { letter-spacing: 0; font-size: .95rem; }
+html[dir="rtl"] .name-hint { font-style: normal; }
+html[dir="rtl"] .sound-switch { letter-spacing: 0; font-size: .9rem; padding: 0 12px 0 16px; }

@@ -1060,3 +1060,177 @@ dialog:not([open]) { display: none; }
     .chain-photo { width: min(100%, calc((100vh - 240px) * 16 / 9)); }
   }
 }
+
+/* ================= THE OPENING FILM =================
+   The first screen is a short film (script.js, "THE OPENING FILM"): a hand takes the book, opens it, and its first
+   words write themselves. While it plays, only a thin burning line (how far along it is) and "Skip" sit on it. When the
+   key sentence is written, the title and the buttons come in around the book: above and below it on a tall screen,
+   beside it on a wide one, each on a soft wash of the page's paper colour. Only opacity and transform move. */
+.film[hidden], .film-skip[hidden], .film-again[hidden], .invite[hidden], .name-box[hidden], .sound-switch[hidden] { display: none; }
+/* until script.js has put the film in place (at most 4 seconds, see the top of the page), the title waits unseen */
+.film-wait .hero-content, .film-wait .hero .scroll-cue { visibility: hidden; }
+.film-on .hero {
+  display: block; padding: 0; overflow: hidden;
+  min-height: 0; height: 100vh; height: 100svh;
+}
+.film { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #c9a983; }
+.film video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 2.6s cubic-bezier(.3, .1, .15, 1);
+}
+.film::before, .film::after { /* the washes behind the words */
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  opacity: 0; transition: opacity 1.3s ease;
+}
+.hero.arrived .film::before, .hero.arrived .film::after { opacity: 1; }
+.film-on .hero-content { position: relative; z-index: 2; }
+.hero.filming .hero-content .fade-in { animation: none; opacity: 0; } /* the title waits for the open book; arriving restarts its fade-in */
+.hero.filming .scroll-cue { visibility: hidden; }
+
+/* the film's burning line: how far along it is, with an ember at its tip (like the line under the top bar) */
+.film-line { position: absolute; z-index: 2; inset-inline: 0; bottom: 0; height: 3px; clip-path: inset(-8px 0); transition: opacity .8s ease; }
+.film-line i {
+  position: absolute; inset: 0; transform: translateX(-100%); will-change: transform;
+  background: linear-gradient(90deg, rgba(75, 60, 51, .1), rgba(75, 60, 51, .35) 80%, rgba(239, 106, 28, .9));
+}
+.film-line i::after {
+  content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+  background: radial-gradient(circle, #fff0b8 0 18%, #ffb347 34%, #ef6a1c 52%, rgba(239, 106, 28, 0) 72%);
+  animation: flicker 1.4s ease-in-out infinite alternate;
+}
+.hero.ended .film-line { opacity: 0; }
+
+/* "Skip" while it plays; "Watch again" once it has ended */
+.film-skip, .film-again {
+  position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .5em;
+  min-height: 44px; padding: 0 1.1em; border-radius: 999px; cursor: pointer;
+  font: 700 .86rem/1 var(--font-display); color: var(--ink);
+  background: rgba(255, 250, 243, .72); border: 1px solid rgba(30, 22, 18, .18);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: opacity .5s ease, visibility .5s, background-color .2s ease;
+}
+.film-skip:hover, .film-again:hover { background: rgba(255, 250, 243, .95); }
+.film-skip { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(16px, env(safe-area-inset-right, 0px)); }
+.film-skip::after { content: "›"; font-size: 1.3em; line-height: 0; margin-top: -.08em; } /* in Arabic the browser shows it mirrored, pointing left */
+.hero.arrived .film-skip { opacity: 0; visibility: hidden; }
+.film-again { opacity: 0; visibility: hidden; }
+.film-again svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hero.ended .film-again { opacity: 1; visibility: visible; }
+
+/* ----- tall screens (phones): the title above the book, the buttons below it ----- */
+@media (orientation: portrait) {
+  .film::before { inset: 0 0 auto 0; height: 44%; background: linear-gradient(to bottom, rgba(251, 244, 234, .9), rgba(251, 244, 234, .62) 46%, rgba(251, 244, 234, 0)); }
+  .film::after { inset: auto 0 0 0; height: 30%; background: linear-gradient(to top, rgba(251, 244, 234, .94), rgba(251, 244, 234, .66) 52%, rgba(251, 244, 234, 0)); }
+  .film-on .hero-content {
+    height: 100%; display: flex; flex-direction: column; align-items: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 70px) var(--gutter-r) calc(env(safe-area-inset-bottom, 0px) + 16px) var(--gutter-l);
+  }
+  .film-on .hero .eyebrow { margin-bottom: .75rem; }
+  .film-on .hero .title { font-size: clamp(2.3rem, 11.6vw, 4.6rem); }
+  .film-on .hero .swoosh { width: min(250px, 62%); margin-top: .3rem; }
+  .film-on .hero .subtitle { margin-top: .4rem; font-size: clamp(1rem, 4.4vw, 1.3rem); }
+  .film-on .hero .sub2 { display: none; }
+  .film-on .hero .hero-cta {
+    margin-top: auto; width: 100%; flex-direction: row; flex-wrap: nowrap; justify-content: center; align-items: flex-start; gap: 8px;
+  }
+  .film-on .hero .hero-cta .btn { padding: .8em 1.05em; font-size: clamp(.76rem, 3.4vw, .92rem); white-space: nowrap; }
+  .film-on .hero .cta-note { margin-top: .4rem; font-size: .7rem; }
+  .film-again { top: calc(16px + env(safe-area-inset-top, 0px)); inset-inline-start: max(16px, env(safe-area-inset-left, 0px)); }
+  .film-on .hero .scroll-cue { display: none; }
+}
+
+/* ----- wide screens: the title and the buttons beside the book; the film eases over to make room ----- */
+@media (orientation: landscape) {
+  /* dense over the book's far page (its own small title would show through as a ghost of ours), then clearing */
+  .film::before { inset: 0; background: linear-gradient(90deg, rgba(251, 244, 234, .97), rgba(251, 244, 234, .96) 37%, rgba(251, 244, 234, .72) 46%, rgba(251, 244, 234, .25) 54%, rgba(251, 244, 234, 0) 62%); }
+  .film::after { display: none; }
+  .film-on .hero.arrived .film video { transform: translateX(6%) scale(1.12); }
+  .film-on .hero-content {
+    position: absolute; inset-block: 0; inset-inline-start: 0; width: min(46vw, 660px);
+    padding-inline-start: max(5vw, var(--gutter-l)); padding-inline-end: 1vw;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: start;
+  }
+  .film-on .hero .title { align-items: flex-start; font-size: clamp(2.4rem, 5.6vw, 6.2rem); }
+  .film-on .hero .swoosh { margin-inline: 0; width: min(380px, 82%); }
+  .film-on .hero .sub2 { margin-inline: 0; }
+  .film-on .hero .hero-cta { justify-content: flex-start; }
+  .film-again { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(16px, env(safe-area-inset-right, 0px)); }
+}
+/* a phone held sideways: a smaller title, so it all fits the short screen */
+@media (orientation: landscape) and (max-height: 600px) {
+  .film-on .hero-content { width: min(50vw, 560px); }
+  .film-on .hero .title { font-size: clamp(1.9rem, 11vh, 3.2rem); }
+  .film-on .hero .eyebrow { margin-bottom: .5rem; }
+  .film-on .hero .sub2 { display: none; }
+  .film-on .hero .hero-cta { margin-top: .9rem; }
+}
+
+/* ================= A PERSONAL INVITATION =================
+   The greeting at the top for someone sent the page with their name, and the name box in "Know someone who smokes?" */
+.invite {
+  display: inline-flex; align-items: center; gap: .5em; margin: 0 auto 1rem; padding: .45em 1em;
+  font: italic 500 clamp(.98rem, 2.6vw, 1.12rem)/1.35 var(--font-body); color: var(--ink);
+  background: rgba(255, 250, 243, .78); border: 1px solid rgba(215, 20, 27, .25); border-radius: 999px;
+  box-shadow: 0 10px 26px -18px rgba(168, 15, 21, .55); text-wrap: balance;
+}
+.invite strong { font-style: normal; font-weight: 800; font-family: var(--font-display); color: var(--red); }
+.invite svg { flex: 0 0 auto; width: 1.05em; height: 1.05em; fill: var(--red); }
+@media (max-width: 400px) { .invite { border-radius: 18px; } }
+
+/* on a tall screen the greeting takes the place of the small line above the title, so the title still clears the book */
+@media (orientation: portrait) {
+  .film-on .hero.invited .eyebrow { display: none; }
+  .film-on .hero.invited .invite { margin-bottom: .45rem; padding: .32em .9em; font-size: clamp(.84rem, 3.6vw, 1.05rem); line-height: 1.3; }
+  .film-on .hero.invited .title { font-size: clamp(2.1rem, 10.4vw, 4.3rem); }
+}
+
+.name-box { margin: 26px auto 0; max-width: 360px; display: grid; gap: 8px; text-align: start; }
+.name-box label { font: 800 .82rem/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.name-box input {
+  width: 100%; padding: 12px 16px; font: 700 1rem/1.2 var(--font-display); color: var(--ink);
+  background: var(--paper); border: 2px solid var(--line-strong); border-radius: 12px;
+}
+.name-box input:focus { outline: none; border-color: var(--red); }
+.name-hint { min-height: 1.4em; font: italic 400 .95rem/1.4 var(--font-body); color: var(--muted); }
+.name-box + .share-btns { margin-top: 14px; }
+
+/* ================= THE RECOVERY TIMELINE, WITH REAL DATES ================= */
+.now-line {
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin: -18px auto 34px;
+  font: 800 .95rem/1.3 var(--font-display); color: var(--ink); text-align: center;
+}
+.now-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(215, 20, 27, .5); animation: nowPulse 1.8s ease-out infinite; }
+@keyframes nowPulse { 0% { box-shadow: 0 0 0 0 rgba(215, 20, 27, .5); } 80%, 100% { box-shadow: 0 0 0 10px rgba(215, 20, 27, 0); } }
+.step-when { margin-top: 4px; font: 800 .86rem/1.3 var(--font-display); letter-spacing: .02em; color: var(--red); }
+.step-kept { display: block; margin-top: 10px; font: 800 .9rem/1.3 var(--font-display); color: var(--gold-deep); }
+.step-kept b { font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.step-kept:empty { display: none; }
+.timeline.dated .step h3 + p { color: var(--ink-2); } /* the description is no longer the step's last line */
+@media (max-width: 900px) { /* the vertical timeline: everything but the icon in the second column */
+  .timeline.dated .step > :not(.step-icon) { grid-column: 2; }
+  .timeline.dated .step-icon { grid-row: 1 / span 5; }
+}
+
+/* ================= SOUND, OFF UNTIL SWITCHED ON: the switch in the bottom corner ================= */
+.sound-switch {
+  position: fixed; z-index: 60; inset-inline-end: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px;
+  font: 800 .8rem/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
+  background: rgba(255, 250, 243, .92); border: 1.5px solid var(--line-strong); border-radius: 999px; cursor: pointer;
+  box-shadow: 0 12px 30px -16px rgba(30, 22, 18, .55);
+  transition: opacity .4s ease, visibility .4s;
+}
+.sound-switch svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sound-switch .wave { opacity: 0; transition: opacity .25s ease; }
+.sound-switch[aria-pressed="true"] { color: #fff; background: var(--red); border-color: var(--red); }
+.sound-switch[aria-pressed="true"] .wave { opacity: 1; }
+.sound-switch[aria-pressed="true"] .mute { opacity: 0; }
+/* it steps aside while the opening is on screen, so it does not sit on the film's buttons */
+.at-top .sound-switch { opacity: 0; visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .film video { transition: none; }
+  .film-line i::after, .now-dot { animation: none; }
+  /* nothing fades in here (see above), so while the film plays the title is simply hidden; it is back, without a fade, at the end */
+  .hero.filming .hero-content .fade-in { opacity: 0 !important; }
+}

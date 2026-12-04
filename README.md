@@ -20,9 +20,8 @@ Each page links to the other from a small button in the top corner of the openin
 | `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form, share buttons, visitor stats (Umami). Works for both languages |
 | `assets/cover-en.webp`, `assets/cover-ar.webp` | The book cover in each language, as the page shows it: 720px wide (about 140 KB each), less than half the size of the originals and the same to the eye |
 | `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The full-size covers (Google reads these, from the book details in each page). When the final covers are ready, replace these and make new `.webp` copies from them |
-| `preview.js`, `preview.css` | New ideas being tried out. They load only for addresses ending in `?preview` (see "Trying new ideas" below) |
-| `assets/master.webp` | The Master (the crowned brain), cut from the cover, for the "Meet the Master" idea (preview only for now) |
-| `assets/opening-wide-en.mp4`, `assets/opening-tall-en.mp4`, `assets/opening-wide-ar.mp4`, `assets/opening-tall-ar.mp4` | The opening film (preview only for now): a hand takes the book, opens it, and its first words write themselves on the page. "wide" is for computers and phones held sideways, "tall" for phones held upright. The Arabic films are mirrored, so the book opens the Arabic way, with the Arabic cover and spine, and the Arabic title page and introduction inside. 11 to 12 seconds and about 1.3 MB each, no sound |
+| `preview.js`, `preview.css` | New ideas being tried out. They load only for addresses ending in `?preview` (see "Trying new ideas" below). Nothing is being tried right now, so they hold only the badge that says so |
+| `assets/opening-wide-en.mp4`, `assets/opening-tall-en.mp4`, `assets/opening-wide-ar.mp4`, `assets/opening-tall-ar.mp4` | The opening film (see "The opening film" below): a hand takes the book, opens it, and its first words write themselves on the page. "wide" is for computers and phones held sideways, "tall" for phones held upright. The Arabic films are mirrored, so the book opens the Arabic way, with the Arabic cover and spine, and the Arabic title page and introduction inside. 11 to 12 seconds and about 1.3 MB each, no sound |
 | `assets/opening-…-start.webp`, `assets/opening-…-end.webp` | The first and last picture of each opening film. The first is shown while the film loads; the last (the open book with its words) when the film is skipped, when "reduce motion" is on, or when the phone will not start a film by itself |
 | `assets/journey-en.mp4`, `assets/journey-ar.mp4` | "Follow the smoke": a vertical video of about 20 seconds, right after "Can you break the chain?" (English on `index.html`, Arabic on `ar.html`) |
 | `assets/journey-poster.webp` | Still image shown before "Follow the smoke" plays (the same for both languages). It loads only when the video comes near the screen; `journey-poster.jpg` is its full-size original |
@@ -64,6 +63,18 @@ The book is not out yet, so the page tells people they are on the list and will 
 - **Formspree:** export the sign-ups (Formspree → the form → Submissions → Export) and email the code to everyone on the list; then change the form's automatic reply to send the code to new sign-ups.
 - **An email service** (MailerLite or Mailchimp): import the list, send the launch email, and set a welcome email for each new subscriber.
 
+## The opening film
+
+The first screen is a short film, 11 to 12 seconds and silent: the book floats, a hand takes it and opens it, and its first words write themselves on the page. Once the key sentence is written, the title and the buttons come in around the book: above and below it on a phone held upright, beside it on a computer. Scrolling, or reaching a button with the keyboard, brings them in at once.
+
+- While it plays, only a thin burning line (how far along it is) and "Skip" sit on it. "Skip" jumps to the open book and puts the keyboard on "Reserve your copy". At the end the film holds on the open book, with "Watch again".
+- Phones held upright get the tall film; computers and phones held sideways get the wide one (it switches if the phone is turned). On the Arabic page the film is mirrored, so the book opens the Arabic way, with the Arabic cover, spine and pages.
+- With "reduce motion" on, or when a phone saving power will not start a film by itself, the page opens on the open book with its words, and a button plays the film.
+- Off screen, the film pauses, and it carries on when you come back up. While it covers the opening, the smoke behind it is not drawn.
+- Until `script.js` has put the film in place, the title waits unseen (at most 4 seconds: the `film-wait` line at the top of each page). The film's first picture is fetched early (the `preload` lines in each page's head), so the screen is never empty.
+- The films and their first and last pictures are in `assets/` (see "Files"). Each page names its own in `data-film` on `#film` (`assets/opening-{shape}-en`, where `{shape}` becomes `wide` or `tall`). To change when the title comes in, change `ARRIVE` in `script.js` (seconds before the end).
+- When the page was sent with someone's name, a greeting sits above the title (see "Know someone who smokes?").
+
 ## The "Follow the smoke" video
 
 The man from the cover smokes, the camera follows the smoke into his lungs (a dark tar cave where the Master waits), a ball of light becomes a book, and the cave turns into a sunny forest. It ends on the real cover with "Order the book now. Change your life forever." and a short voice line.
@@ -101,6 +112,7 @@ How it is made:
 The section after the channels card (just before the FAQ) has two buttons. **Send on WhatsApp** opens WhatsApp with a short ready-made message and the page's address. **Share the link** opens the phone's share menu; on a computer without one it copies the link.
 
 - The message is in the section's `data-share-text` (one per language). The page address is added by `script.js` from the address the visitor is on, so it keeps working if the site moves to its own web address.
+- **A personal invitation.** Above the buttons, a box asks for the first name of the person it is for (optional). The message and the link then carry the name (`#for=Ahmed`), and a line under the box shows what they will see. Whoever opens that link is greeted at the top of the page: "Ahmed, someone who cares about you sent you this." (Arabic: «أحمد، شخصٌ يهتمّ بك أرسل لك هذا.»). Only letters are kept (at most 30), the name is shown as plain text, and it is taken out of the address at once, so it is not passed on and never reaches the stats. The words are in the page: the greeting in `data-text` on `#invite`, the line under the box in `data-hint` on `#nameBox`.
 - The `href` written in the HTML is only a fallback for browsers without JavaScript.
 
 ## WhatsApp and Telegram channels
@@ -124,6 +136,7 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
 - The smoke and the gold dust hold still while the page is being scrolled and start again a moment after it stops (`scrollingUntil` in `script.js`); otherwise they are drawn 30 times a second, which looks the same for slow smoke at half the work. The smoke thinning out as you scroll is done by fading the two canvases (`opacity`), not by redrawing them. The gold dust is drawn at one pixel per screen point (soft glitter looks the same). On a slowed-down phone test this took the opening from about 47 to 60 frames a second while scrolling.
 - Never animate a `filter` (such as `drop-shadow`) on something that keeps moving: the browser repaints it every frame. The burn hole's breathing glow is a soft halo that fades in and out (`opacity`) instead.
 - The blurred glow of the burnt corner is its own layer, so its flicker never redraws the blur; the crawling embers and sparks are on a small layer of their own too.
+- The smoke can be touched: it parts and swirls around a finger or the mouse, then closes again over two seconds (where the smoke shows: as the opening film scrolls away, and behind "Your journey starts now"). The touch only sets where and how strongly (`site.touch` in `script.js`); the smoke's own drawing does the swirl, so it costs nothing extra.
 - The other effects play once, when their part of the page comes on screen (`script.js` adds `.in`; the CSS is in the "MOTION" part of `styles.css`):
   - the line under the top bar burns down like a cigarette as you read, and goes out at the end;
   - the recovery timeline draws itself, step by step;
@@ -156,6 +169,14 @@ The page is checked on small phones (320px wide), ordinary phones, phones held s
 
 Visitors set how many cigarettes they smoke a day, the price of a pack and how many are in a pack; the totals per month, per year and over ten years follow at once. The price boxes understand Arabic digits (٠١٢٣) and Persian digits (۰۱۲۳), and a comma or "٫" as the decimal mark (so 1,5 and ١٫٥ both mean 1.5). The starting price is a rough typical price for the visitor's country, guessed from their browser's language.
 
+## Your recovery, with real dates
+
+Each step of the recovery timeline shows its date, counted from the minute the page is open ("Today, 10:43 AM", "Tonight, 10:23 PM", "18 December to 26 February", "4 December 2036"), and the money kept by then, worked out from the calculator (it follows any change made there; the first step, 20 minutes, has no amount). A line above the timeline says "If you stopped right now, at 10:23 AM:". While the timeline is on screen, the times move on by themselves. The words are in the timeline's `data-now` to `data-saved` in each page, and when each step comes in its `data-after` (`20m`, `12h`, `2w-12w`, `1y`, `10y`).
+
+## Sound
+
+Off until the visitor turns it on with the switch in the bottom corner (it appears once the opening is scrolled away, so it never sits on the film's buttons). Then: a soft crackle of burning while the opening is on screen, a snap when the last cigarette breaks, and a metal clink when the chain snaps. The sounds are made in the browser, so there are no sound files to download. The switch is remembered for the visit only. Browsers allow sound only after a tap, so a visit that had it on starts with the switch on, and the sound wakes with the first tap. On an iPhone the sounds are silent while the phone is on silent.
+
 ## Exit offer (pop-up)
 
 A pop-up offers **50% off** to visitors who seem about to leave without signing up:
@@ -178,18 +199,11 @@ New ideas can be tried on the real site, on a real phone, before visitors see th
 
 For those addresses only, `script.js` also loads `preview.js` and `preview.css`; every other visitor gets the site exactly as it is. A badge in the bottom corner lists the ideas, with a link to each one, and "Leave the preview". Switching language keeps the preview on.
 
-The ideas being tried now:
+Nothing is being tried right now, so the badge just says "No new ideas right now".
 
-1. **A personal invitation.** In "Know someone who smokes?", a box for the first name of the person you are sending it to. The link then carries the name (`#for=Ahmed`), and whoever opens it is greeted at the top: "Ahmed, someone who cares about you sent you this." Only letters are kept (at most 30), the name is shown as plain text, and it is taken out of the address at once, so it is not passed on and the stats never see it.
-2. **Your recovery, with real dates.** The timeline counts from the minute the page is open ("Tonight, 10:11 PM", "3 December 2036") and shows the money kept by each date, from the calculator.
-3. **Smoke you can touch.** The smoke at the opening parts and swirls around a finger or the mouse, then closes again over two seconds. (The swirl itself is drawn by the smoke in `script.js`; without a touch it looks exactly as before.)
-4. **Meet the Master.** Three of his whispers ("You deserve a break.", "Coffee won't taste right without it.", "One can't hurt.") appear between the sections as you scroll and burn away; then, before "What is the Master costing you?", a card names him.
-5. **Days a year** with a cigarette in your hand, under the calculator (about 5 minutes a cigarette: 20 a day is 25 days a year).
-6. **Sound**, off until the switch in the corner is turned on: a soft crackle at the opening, a snap when the cigarette breaks, a clink when the chain snaps. The sounds are made in the browser (no sound files). On an iPhone they are silent while the phone is on silent.
-7. **A picture for a WhatsApp status.** Made on the phone (1080 x 1920, about 300 KB) from the two sentences of the snap, the cover and the site's address; the phone's share menu sends it (WhatsApp, then "My status"). On a computer it downloads.
-8. **The opening film.** The first screen becomes a short film, 11 to 12 seconds and silent: the book floats, a hand takes it and opens it, and its first words write themselves on the page. Once the key sentence is written, the title and the buttons come in around the book (at once if the visitor scrolls). While it plays, only a thin burning line (how far along it is) and "Skip" sit on it, and the preview badge stays out of the way. At the end it holds on the open book, with "Watch again". Phones held upright get the tall film, computers the wide one (it switches if the phone is turned). On the Arabic page the film is mirrored, so the book opens the Arabic way, with the Arabic cover, spine and pages. With "reduce motion" on, or when a phone saving power will not start a film by itself, the page opens on the open book with its words, and a button plays the film. Off screen, the film pauses.
+The last round went live for everyone on 4 December 2026: the opening film, the personal invitation, the recovery timeline with real dates, the smoke you can touch, and sound (each is described above). Three ideas were dropped: "Meet the Master" (his whispers and a card naming him), "Days a year" in the calculator, and the picture for a WhatsApp status.
 
-To switch an idea on for everyone, its part of `preview.js` and `preview.css` moves into `script.js`, `styles.css` and the pages. To drop one, delete its part of `preview.js`.
+To try a new idea, add it to `IDEAS` in `preview.js` (where the badge takes you, and its name in both languages), with its code after the badge and its styles in `preview.css`. To switch it on for everyone, move it into `script.js`, `styles.css` (and `ar.css`) and the pages; to drop it, delete it from `preview.js` and `preview.css`.
 
 ## Visitor stats
 

@@ -7,19 +7,15 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const smooth = (x) => x * x * (3 - 2 * x);
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const AR = document.documentElement.lang === "ar";
+  // The pages hold their own words; a few carry blanks to fill in, like "Today, {time}"
+  const fill = (text, values) => String(text || "").replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
   // NEW IDEAS, PREVIEW ONLY: with ?preview in the address (https://breathagain.health/?preview), preview.js and
   // preview.css add the ideas being tried out (see the end of this file). Other visitors never load them.
-  // `site` is how preview.js talks to this file: where the smoke is touched, and what the calculator shows.
+  // `site` is what the parts of this file (and preview.js) share: where the smoke is touched, what the calculator
+  // shows, and whether the opening film covers the smoke.
   const PREVIEW = /[?&]preview(?:[=&]|$)/.test(location.search);
   const site = window.lastCigarette = { preview: PREVIEW, touch: { x: 0.5, y: 0.5, p: 0, at: 0 }, cost: null, hush: false };
-  // Preview: the title waits, hidden, until preview.js has put the opening film in place (or 4 seconds have passed)
-  if (PREVIEW) {
-    const hold = document.createElement("style");
-    hold.textContent = ".hero-content, .hero .scroll-cue { visibility: hidden; }";
-    document.head.appendChild(hold);
-    site.releaseHero = () => hold.remove();
-    setTimeout(site.releaseHero, 4000);
-  }
   const tell = (name) => { try { document.dispatchEvent(new CustomEvent("site:" + name)); } catch (e) { /* very old browser */ } };
   // Links to another part of the page glide there (CSS scroll-behavior), but only once the visitor has touched, clicked
   // or pressed a key: a visit that opens at a part of the page (ar.html#cost) jumps straight there, without flying past all the rest.
@@ -344,7 +340,7 @@
   }
 
   /* =========================================================
-     4. OPENING STAGE: wiring smoke, dust, scroll effects
+     4. OPENING STAGE: the opening film, wiring smoke, dust, scroll effects
      ========================================================= */
   const stage = $(".stage");
   const smokeCanvas = $("#smoke");
@@ -358,6 +354,158 @@
   // The small "scroll" arrow under the title: shown a moment after the title has come in, gone once you scroll
   const scrollCue = $("#scrollCue");
   let cueReady = reduceMotion;
+
+  // THE OPENING FILM: the first screen is a short film. The book floats, a hand takes it and opens it, and its first
+  // words write themselves on the page (data-film in the page: assets/opening-tall-en.mp4 for a screen held upright,
+  // -wide- for the rest; it switches if a phone is turned). While it plays, only a thin burning line (how far along it
+  // is) and "Skip" sit on it. Once the key sentence is written, the title and the buttons come in around the book;
+  // scrolling, or reaching a button with the keyboard, brings them in at once. Off screen the film waits; it plays
+  // once, then holds on the open book, with "Watch again". With "reduce motion", or when the browser will not start a
+  // film by itself (an iPhone saving power), the page opens on the open book with its words, and a button plays it.
+  const root = document.documentElement;
+  const hero = $(".hero");
+  const film = $("#film");
+  const filmVideo = film && $("video", film);
+  const filmSkip = $("#filmSkip");
+  const filmAgain = $("#filmAgain");
+  if (hero && heroContent && filmVideo && filmSkip && filmAgain && film.dataset.film) {
+    const video = filmVideo;
+    const ARRIVE = 2.4;                       // seconds before the end: the key sentence is written, the title comes in
+    const shapeNow = () => (window.innerWidth > window.innerHeight ? "wide" : "tall");
+    const file = (shape, end) => film.dataset.film.replace("{shape}", shape) + end;
+    const lineFill = $(".film-line i", film);
+    const againText = $("span", filmAgain);
+    const WATCH_AGAIN = againText.textContent;
+    const PLAY_FILM = filmAgain.dataset.play || WATCH_AGAIN;
+    let shape = shapeNow();
+    let arrived = false;
+
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    film.hidden = false;
+    filmSkip.hidden = false;
+    filmAgain.hidden = false;
+    root.classList.add("film-on");
+    hero.classList.add("filming");
+    root.classList.remove("film-wait");
+
+    const arrive = () => {
+      if (arrived) return;
+      arrived = true;
+      hero.classList.remove("filming");
+      hero.classList.add("arrived");
+    };
+    const finish = (label) => {
+      arrive();
+      hero.classList.add("ended");
+      againText.textContent = label;
+    };
+    // the browser would not start the film: show the open book with its words, and offer to play it
+    const showEnd = () => {
+      video.poster = file(shape, "-end.webp");
+      finish(PLAY_FILM);
+    };
+    const play = () => {
+      const p = video.play();
+      if (p && p.catch) p.catch(() => { if (video.paused && !arrived) showEnd(); });
+    };
+
+    // the burning line, and the moment the title comes in, follow the film itself
+    let lineRaf = 0;
+    const tick = () => {
+      lineRaf = 0;
+      const d = video.duration;
+      if (d && isFinite(d) && lineFill) {
+        const p = Math.min(1, video.currentTime / d);
+        lineFill.style.transform = `translateX(${((p - 1) * (AR ? -100 : 100)).toFixed(2)}%)`;
+        if (!arrived && video.currentTime >= d - ARRIVE) arrive();
+      }
+      if (!video.paused && !video.ended) lineRaf = requestAnimationFrame(tick);
+    };
+    const wake = () => { if (!lineRaf) lineRaf = requestAnimationFrame(tick); };
+    video.addEventListener("play", wake);
+    video.addEventListener("seeked", wake);
+    video.addEventListener("ended", () => finish(WATCH_AGAIN));
+
+    filmSkip.addEventListener("click", () => {
+      const d = video.duration;
+      video.pause();
+      if (d && isFinite(d)) {
+        video.currentTime = Math.max(0, d - 0.05);   // the last picture: the open book with all its words
+        finish(WATCH_AGAIN);
+      } else {
+        showEnd();
+      }
+      const first = $(".hero-cta a", heroContent);
+      if (first) first.focus({ preventScroll: true });
+    });
+    filmAgain.addEventListener("click", () => {
+      arrived = false;
+      hero.classList.remove("arrived", "ended");
+      hero.classList.add("filming");
+      video.poster = file(shape, "-start.webp");
+      try { video.currentTime = 0; } catch (e) { /* not loaded yet */ }
+      play();
+    });
+
+    // scrolling, or the keyboard reaching a button, brings the title in at once (the film plays on behind it)
+    heroContent.addEventListener("focusin", arrive);
+    const filmScroll = () => {
+      const y = window.scrollY || window.pageYOffset;
+      if (y > 30) arrive();
+      site.hush = y < 4;                                  // the film covers the smoke: it need not be drawn
+      root.classList.toggle("at-top", y < hero.offsetHeight * 0.55);
+    };
+    window.addEventListener("scroll", filmScroll, { passive: true });
+    filmScroll();
+
+    // off screen, the film waits
+    if ("IntersectionObserver" in window) {
+      let resume = false;
+      new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) {
+          resume = !video.paused && !video.ended;
+          if (resume) video.pause();
+        } else if (resume) {
+          resume = false;
+          play();
+        }
+      }).observe(hero);
+    }
+
+    // the phone is turned: the other film takes over at the same moment
+    let turnTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(turnTimer);
+      turnTimer = setTimeout(() => {
+        const s = shapeNow();
+        if (s === shape) return;
+        const t = video.currentTime;
+        const running = !video.paused && !video.ended;
+        const ended = hero.classList.contains("ended");
+        shape = s;
+        video.poster = file(s, ended ? "-end.webp" : "-start.webp");
+        video.src = file(s, ".mp4");
+        video.addEventListener("loadedmetadata", () => {
+          try { video.currentTime = Math.min(t, video.duration - 0.05); } catch (e) { /* fine */ }
+          if (running) play();
+        }, { once: true });
+      }, 160);
+    });
+
+    video.poster = file(shape, reduceMotion ? "-end.webp" : "-start.webp");
+    video.src = file(shape, ".mp4");
+    if (reduceMotion) {
+      video.preload = "metadata";
+      showEnd();
+    } else {
+      play();
+    }
+  } else {
+    root.classList.remove("film-wait");
+  }
 
   buildBurnCorner($("#burnCorner"));
   const smoke = (smokeCanvas && (createGLSmoke(smokeCanvas) || create2DSmoke(smokeCanvas))) || { resize() {}, draw() {} };
@@ -374,7 +522,7 @@
   const touchNow = { x: 0.5, y: 0.5, s: 0 };
   function render(now) {
     const t = (now - t0) / 1000 + T_OFFSET;
-    // a touch (set by preview.js) is strongest at first and dies away over two seconds
+    // a touch (set by the finger or the mouse, below) is strongest at first and dies away over two seconds
     const tk = site.touch.at ? clamp(1 - (now - site.touch.at) / 2000, 0, 1) : 0;
     touchNow.x = site.touch.x; touchNow.y = site.touch.y; touchNow.s = site.touch.p * smooth(tk);
     smoke.draw(t, 1, touchNow); // how thick the smoke is (density) is the layers' opacity, set in onScroll
@@ -384,7 +532,7 @@
   function loop(now) {
     // The smoke moves in slow motion, so 30 frames a second look the same as 60 at half the work; and nothing is
     // drawn while the page is being scrolled, so the scrolling (and what it moves) gets the whole frame on phones.
-    // site.hush: something opaque covers the whole opening (preview: the opening film), so nothing needs drawing
+    // site.hush: the opening film covers the whole opening, so nothing needs drawing
     if (now >= scrollingUntil && now - lastDraw >= 28 && !site.hush) render(now);
     if (running) raf = requestAnimationFrame(loop);
   }
@@ -427,6 +575,28 @@
     }).observe(stage);
   } else {
     startLoop();
+  }
+
+  // SMOKE YOU CAN TOUCH: where a finger taps or the mouse moves over the opening, the smoke swirls away and thins out,
+  // then closes again over two seconds. Only the place and the strength are set here; the smoke's shader draws it.
+  if (stage && smokeCanvas && !reduceMotion) {
+    const poke = (e, power) => {
+      const r = smokeCanvas.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const x = (e.clientX - r.left) / r.width;
+      const y = 1 - (e.clientY - r.top) / r.height;
+      if (x < 0 || x > 1 || y < 0 || y > 1) return;
+      site.touch.x = x; site.touch.y = y; site.touch.p = power; site.touch.at = performance.now();
+    };
+    let lastMove = 0;
+    stage.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const now = performance.now();
+      if (now - lastMove < 32) return;
+      lastMove = now;
+      poke(e, 0.85);
+    }, { passive: true });
+    stage.addEventListener("pointerdown", (e) => poke(e, 1), { passive: true });
   }
 
   // "Your journey starts now. Are you ready?": once the message is on screen, its words come in
@@ -963,7 +1133,41 @@
      9. SEND IT TO A SMOKER
         WhatsApp opens with the message from data-share-text and this page's address.
         The other button opens the phone's share menu, or copies the link on computers without one.
+        A PERSONAL INVITATION: a first name typed in the name box goes into the message and the link (#for=Ahmed).
+        Whoever opens that link is greeted at the top of the page (#invite, its words in data-text). The name is
+        shown as plain text, letters only (30 at most), and taken out of the address at once, so it is not passed
+        on and never reaches the stats.
      ========================================================= */
+  const cleanName = (raw) => String(raw || "").normalize("NFC")
+    .replace(/[^\p{L}\p{M}\s'’.-]/gu, "")
+    .replace(/\s+/g, " ").trim().slice(0, 30).trim();
+  const invite = $("#invite");
+  const greeting = (invite && invite.dataset.text) || "";
+  let invited = "";
+  try { invited = cleanName(new URLSearchParams(location.hash.slice(1)).get("for")); } catch (e) { invited = ""; }
+  if (invited && invite && greeting.includes("{name}")) {
+    const [before, after] = greeting.split("{name}");
+    const heart = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    heart.setAttribute("viewBox", "0 0 24 24");
+    heart.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", "M12 21C5.5 16.4 2 12.9 2 8.6 2 5.5 4.4 3 7.4 3c1.9 0 3.6 1 4.6 2.6C13 4 14.7 3 16.6 3 19.6 3 22 5.5 22 8.6c0 4.3-3.5 7.8-10 12.4Z");
+    heart.appendChild(path);
+    const words = document.createElement("span");
+    const strong = document.createElement("strong");
+    const bdi = document.createElement("bdi");
+    bdi.textContent = invited;
+    strong.appendChild(bdi);
+    words.append(before, strong, after);
+    invite.replaceChildren(heart, words);
+    invite.hidden = false;
+    const top = invite.closest(".hero");
+    if (top) top.classList.add("invited"); // on a phone the greeting takes the place of the line above the title
+  }
+  if (/(^#|&)for=/.test(location.hash)) {
+    try { history.replaceState(history.state, "", location.pathname + location.search); } catch (e) { /* fine */ }
+  }
+
   const share = $("#share");
   if (share) {
     const canonical = $('link[rel="canonical"]');
@@ -973,16 +1177,26 @@
     const wa = $("#shareWa");
     const more = $("#shareMore");
     const msg = $("#shareMsg");
-    // preview.js can change the message and the link (data-text, data-link) and then send "share:update"
-    let text = share.dataset.shareText || document.title;
+    const nameBox = $("#nameBox");
+    const nameInput = nameBox && $("input", nameBox);
+    const nameHint = nameBox && $(".name-hint", nameBox);
+    const baseText = share.dataset.shareText || document.title;
+    let name = "";
+    let text = baseText;
     let link = pageUrl;
     const refresh = () => {
-      text = share.dataset.text || share.dataset.shareText || document.title;
-      link = share.dataset.link || pageUrl;
+      text = !name ? baseText
+        : AR ? `${name}، ${baseText}` : `${name}, ${baseText.charAt(0).toLowerCase()}${baseText.slice(1)}`;
+      link = pageUrl + (name ? "#for=" + encodeURIComponent(name) : "");
       if (wa) wa.href = "https://wa.me/?text=" + encodeURIComponent(text + " " + link);
+      if (nameHint) nameHint.textContent = name ? fill(nameBox.dataset.hint, { greeting: fill(greeting, { name }) }) : "";
     };
     refresh();
-    share.addEventListener("share:update", refresh);
+    if (nameInput && greeting) {
+      nameBox.hidden = false;
+      nameInput.addEventListener("input", () => { name = cleanName(nameInput.value); refresh(); });
+      nameInput.addEventListener("keydown", (e) => { if (e.key === "Enter") nameInput.blur(); });
+    }
     if (wa) wa.addEventListener("click", () => track("share-whatsapp"));
     if (more) {
       const label = $("span", more);
@@ -1481,7 +1695,241 @@
   if (year) year.textContent = new Date().getFullYear();
 
   /* =========================================================
-     12. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
+     12. YOUR RECOVERY, WITH REAL DATES
+         Each step of the timeline gets its date, counted from this minute ("Tonight, 9:52 PM" ... "3 December 2036"),
+         and the money kept by then, from the calculator (it follows any change made there). The words are in the
+         page (the timeline's data-now, data-today ... data-saved); when each step comes is in its data-after
+         (20m, 12h, 2w-12w, 1y, 10y). The times move on by themselves while the timeline is on screen.
+     ========================================================= */
+  const steps = timeline ? $$(".step[data-after]", timeline) : [];   // the timeline itself: section 5
+  if (timeline && steps.length && window.Intl && Intl.DateTimeFormat) {
+    const words = timeline.dataset;
+    const UNIT = { m: 60e3, h: 36e5, d: 864e5, w: 6048e5 };
+    // "2w" -> the moment two weeks from now ("y": the same day, n years on)
+    const at = (now, part) => {
+      const n = parseFloat(part) || 0;
+      const unit = part.replace(/[\d.\s]/g, "");
+      if (unit === "y") { const d = new Date(now.getTime()); d.setFullYear(d.getFullYear() + n); return d; }
+      return new Date(now.getTime() + n * (UNIT[unit] || 0));
+    };
+    // the days of smoking a step saves, counted as the calculator counts them (a year 365 days, ten years 3652.5)
+    const daysTo = (part, now) => {
+      const n = parseFloat(part) || 0;
+      if (/y/.test(part)) return n === 1 ? 365 : n * 365.25;
+      return (at(now, part) - now) / 864e5;
+    };
+    const locale = AR ? "ar-u-nu-latn" : "en-GB";   // Arabic with the digits used across the site
+    const time = new Intl.DateTimeFormat(AR ? "ar-u-nu-latn" : "en-US", { hour: "numeric", minute: "2-digit" });
+    const dayMonth = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long" });
+    const fullDate = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", year: "numeric" });
+    const weekday = new Intl.DateTimeFormat(locale, { weekday: "long" });
+    const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    const when = (d, now) => {
+      const t = time.format(d);
+      const tomorrow = new Date(now.getTime());
+      tomorrow.setDate(now.getDate() + 1);
+      if (sameDay(d, now)) return fill(d.getHours() >= 18 ? words.tonight : words.today, { time: t });
+      if (sameDay(d, tomorrow)) return fill(words.tomorrow, { time: t });
+      const away = (d - now) / 864e5;
+      if (away < 6.5) return fill(words.day, { day: weekday.format(d), time: t });
+      return away < 360 ? dayMonth.format(d) : fullDate.format(d);
+    };
+
+    timeline.classList.add("dated");
+    const head = $("#recovery .sec-head");
+    const nowLine = document.createElement("p");
+    nowLine.className = "now-line";
+    const dot = document.createElement("span");
+    dot.className = "now-dot";
+    const nowText = document.createElement("span");
+    nowLine.append(dot, nowText);
+    if (head) head.insertAdjacentElement("afterend", nowLine);
+    const parts = steps.map((step) => {
+      const whenEl = document.createElement("p");
+      whenEl.className = "step-when";
+      const stepTime = $(".step-time", step);
+      if (stepTime) stepTime.insertAdjacentElement("afterend", whenEl);
+      const kept = document.createElement("span");
+      kept.className = "step-kept";
+      step.appendChild(kept);
+      return { after: step.dataset.after.split("-"), whenEl, kept };
+    });
+
+    let lastKey = "";
+    const render = () => {
+      const now = new Date();
+      const cost = site.cost;
+      const key = now.getHours() + ":" + now.getMinutes() + "|" + (cost ? cost.daily.toFixed(4) + cost.fmt(1) : "");
+      if (key === lastKey) return;
+      lastKey = key;
+      nowText.textContent = fill(words.now, { time: time.format(now) });
+      parts.forEach(({ after, whenEl, kept }) => {
+        const last = after[after.length - 1];
+        whenEl.textContent = after.length > 1
+          ? fill(words.range, { from: dayMonth.format(at(now, after[0])), to: dayMonth.format(at(now, last)) })
+          : /y/.test(last) ? fullDate.format(at(now, last)) : when(at(now, last), now);
+        kept.textContent = "";
+        const days = daysTo(last, now);
+        if (cost && cost.daily > 0 && days >= 0.5 && words.saved && words.saved.includes("{amount}")) {
+          const [before, rest] = words.saved.split("{amount}");
+          const amount = document.createElement("b");
+          amount.dir = "ltr";
+          amount.textContent = cost.fmt(cost.daily * days);
+          kept.append(before, amount, rest);
+        }
+      });
+    };
+    render();
+    document.addEventListener("site:cost", render);
+    let clock = 0;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        clearInterval(clock);
+        if (entries.some((e) => e.isIntersecting)) { render(); clock = setInterval(render, 15000); }
+      }).observe(timeline);
+    }
+  }
+
+  /* =========================================================
+     13. SOUND, OFF UNTIL SWITCHED ON
+         The switch in the bottom corner (#soundSwitch; it steps aside while the opening is on screen). Once it is
+         on: a soft crackle of burning while the opening is on screen, a crisp snap when the last cigarette breaks,
+         and a metal clink when the chain snaps. All the sounds are made in the browser (no sound files to download).
+         The switch is remembered for this visit only. On an iPhone they are silent while the phone is on silent.
+     ========================================================= */
+  const soundSwitch = $("#soundSwitch");
+  const soundLabel = soundSwitch && $("span", soundSwitch);
+  if (soundSwitch && soundLabel && (window.AudioContext || window.webkitAudioContext)) {
+    const SOUND_KEY = "lastCigaretteSound";
+    const OFF_LABEL = soundLabel.textContent;
+    const ON_LABEL = soundSwitch.dataset.on || OFF_LABEL;
+    soundSwitch.hidden = false;
+    let ac = null, out = null, noise = null, soundOn = false;
+    const audioReady = () => {
+      if (!ac) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ac = new AC();
+        out = ac.createGain();
+        out.gain.value = 0.9;
+        out.connect(ac.destination);
+        noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); // one second of noise, used by every sound
+        const d = noise.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      }
+      if (ac.state === "suspended") ac.resume();
+      return true;
+    };
+    // a short burst of filtered noise: clicks, crackles, the paper tearing
+    const burst = (t, dur, freq, q, gain, type = "bandpass") => {
+      const src = ac.createBufferSource();
+      src.buffer = noise;
+      const f = ac.createBiquadFilter();
+      f.type = type; f.frequency.value = freq; f.Q.value = q;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gain, t + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(f); f.connect(g); g.connect(out);
+      src.start(t, Math.random() * 0.8, dur + 0.05);
+    };
+    // a ringing tone that dies away: the metal of the chain
+    const ring = (t, freq, dur, gain) => {
+      const o = ac.createOscillator();
+      o.type = "sine"; o.frequency.value = freq;
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gain, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(out);
+      o.start(t); o.stop(t + dur + 0.05);
+    };
+    const thump = (t, from, to, dur, gain) => {
+      const o = ac.createOscillator();
+      o.type = "sine";
+      o.frequency.setValueAtTime(from, t);
+      o.frequency.exponentialRampToValueAtTime(to, t + dur);
+      const g = ac.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gain, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(out);
+      o.start(t); o.stop(t + dur + 0.05);
+    };
+    const sounds = {
+      on() { const t = ac.currentTime + 0.01; burst(t, 0.03, 3200, 1.2, 0.35); burst(t + 0.05, 0.05, 1800, 1, 0.18); }, // a lighter's flick
+      snap() {
+        const t = ac.currentTime + 0.01;
+        burst(t, 0.05, 2600, 0.7, 0.9, "highpass"); // the crack
+        burst(t + 0.008, 0.22, 1300, 0.6, 0.32);     // the paper tearing
+        burst(t + 0.03, 0.14, 700, 0.8, 0.18);
+        thump(t, 150, 55, 0.14, 0.5);                // and a little weight
+      },
+      chain() {
+        const t = ac.currentTime + 0.01;
+        burst(t, 0.035, 4200, 1, 0.6, "highpass");
+        [[1180, 1.1, 0.16], [1765, 0.8, 0.11], [2630, 0.6, 0.08], [3910, 0.4, 0.05]].forEach(([f, d, g]) => ring(t, f, d, g));
+        // the broken link lands a moment later
+        burst(t + 0.16, 0.03, 3600, 1, 0.3, "highpass");
+        [[1490, 0.5, 0.07], [2240, 0.35, 0.05]].forEach(([f, d, g]) => ring(t + 0.16, f, d, g));
+      }
+    };
+    // the crackle: tiny pops at random moments, only while the opening is on screen
+    let crackleOn = false, crackleTimer = 0, openingVisible = true;
+    const crackle = () => {
+      if (!crackleOn || !soundOn || !ac) return;
+      const t = ac.currentTime + 0.02;
+      const loud = Math.random() < 0.12;
+      burst(t, 0.006 + Math.random() * 0.02, 1500 + Math.random() * 3500, 0.9, loud ? 0.16 : 0.03 + Math.random() * 0.06);
+      crackleTimer = setTimeout(crackle, 40 + Math.random() * 230);
+    };
+    const setCrackle = () => {
+      const want = soundOn && openingVisible;
+      if (want === crackleOn) return;
+      crackleOn = want;
+      clearTimeout(crackleTimer);
+      if (want) crackle();
+    };
+    if (stage && "IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        openingVisible = entries.some((e) => e.isIntersecting);
+        setCrackle();
+      }).observe($(".hero") || stage);
+    }
+    const setSound = (on, quiet) => {
+      if (on && !audioReady()) return;
+      soundOn = on;
+      soundSwitch.setAttribute("aria-pressed", String(on));
+      soundLabel.textContent = on ? ON_LABEL : OFF_LABEL;
+      try { sessionStorage.setItem(SOUND_KEY, on ? "on" : "off"); } catch (e) { /* fine */ }
+      if (on && !quiet) sounds.on();
+      setCrackle();
+    };
+    soundSwitch.addEventListener("click", () => setSound(!soundOn));
+    document.addEventListener("site:snap", () => { if (soundOn && ac) sounds.snap(); });
+    document.addEventListener("site:chain", () => { if (soundOn && ac) sounds.chain(); });
+    document.addEventListener("visibilitychange", () => {
+      if (!ac) return;
+      if (document.hidden) { clearTimeout(crackleTimer); crackleOn = false; ac.suspend(); }
+      else if (soundOn) { ac.resume(); setCrackle(); }
+    });
+    // Browsers only allow sound after a tap: a visit that had it on starts with the switch on, and the sound wakes
+    // with the first tap anywhere
+    let remembered = "off";
+    try { remembered = sessionStorage.getItem(SOUND_KEY) || "off"; } catch (e) { /* fine */ }
+    if (remembered === "on") {
+      soundSwitch.setAttribute("aria-pressed", "true");
+      soundLabel.textContent = ON_LABEL;
+      const wakeSound = (e) => {
+        if (e.target.closest && e.target.closest(".sound-switch")) return;
+        window.removeEventListener("pointerdown", wakeSound, true);
+        setSound(true, true);
+      };
+      window.addEventListener("pointerdown", wakeSound, true);
+    }
+  }
+
+  /* =========================================================
+     14. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
          Loaded only with ?preview in the address, so the ideas can be tried on a real phone before they go live.
      ========================================================= */
   if (PREVIEW) {
