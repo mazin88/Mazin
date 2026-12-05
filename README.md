@@ -118,6 +118,7 @@ To change a link, replace it in both places in that page.
 
 The site is built to scroll smoothly on phones. Keep it that way when changing it:
 
+- Three things follow the reader (`script.js`, "MOTION THAT FOLLOWS THE READER"; live since 5 December 2026). In "Can you break the chain?", the sentence in the middle of the screen is bright and the others wait dimmed. On phones and tablets the recovery timeline's line grows with the scroll, and each step lights up when the line reaches it; the last one turns red only then. In the calculator, the totals run to their new value instead of jumping. None of this runs for visitors who asked their device for less motion.
 - Animate only `opacity` and `transform` while the page scrolls. A `filter: blur()` that changes on every scroll step, or a `backdrop-filter`, makes scrolling stutter, especially on iPhones.
 - The words "Your journey starts now. Are you ready?" come in by themselves once the message is on screen (CSS transitions in `styles.css`, started by `script.js`); scrolling only decides when, not how fast. Each word keeps its own layer (`will-change`), so the big text is not redrawn the moment the words finish, which used to make it stutter, and the message holds only briefly (`.ready` is 125vh tall).
 - The smoke and gold-dust canvases are rebuilt only when the window really changes size, not each time a phone or iPad slides its toolbars in or out while scrolling.
@@ -190,7 +191,7 @@ For those addresses only, `script.js` also loads `preview.js` and `preview.css`;
 
 Nothing is being tried right now, so the badge just says "No new ideas right now".
 
-The last round went live for everyone on 4 December 2026: the opening film, the personal invitation, the recovery timeline with real dates, the smoke you can touch, and sound (each is described above; sound was removed the next day). Three ideas were dropped: "Meet the Master" (his whispers and a card naming him), "Days a year" in the calculator, and the picture for a WhatsApp status.
+The last round went live for everyone on 5 December 2026: the letter that lights up as you read, the recovery timeline that fills as you scroll, and the calculator totals that roll (see "Smooth scrolling and animation"). The round before went live on 4 December 2026: the opening film, the personal invitation, the recovery timeline with real dates, the smoke you can touch, and sound (each is described above; sound was removed on 5 December). Three ideas were dropped: "Meet the Master" (his whispers and a card naming him), "Days a year" in the calculator, and the picture for a WhatsApp status.
 
 To try a new idea, add it to `IDEAS` in `preview.js` (where the badge takes you, and its name in both languages), with its code after the badge and its styles in `preview.css`. To switch it on for everyone, move it into `script.js`, `styles.css` (and `ar.css`) and the pages; to drop it, delete it from `preview.js` and `preview.css`.
 

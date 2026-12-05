@@ -1684,7 +1684,96 @@
   }
 
   /* =========================================================
-     13. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
+     13. MOTION THAT FOLLOWS THE READER  (live since 5 December 2026)
+         Three things that answer the visitor instead of just playing once. Only opacity and transform move,
+         so scrolling stays smooth. None of it runs for visitors who asked for less motion.
+         a. THE LETTER LIGHTS UP: in "Can you break the chain?", a sentence is bright (.lit) while it is in the
+            middle band of the screen; styles.css dims the others.
+         b. RECOVERY FILLS AS YOU SCROLL: only where the timeline is vertical (the same 900px as styles.css).
+            --fill (0 to 1) is how much of the line is drawn: it follows a point 70% down the screen. A step is
+            reached (.reached) once the line gets to the middle of its icon; the last one turns red only then.
+         c. TOTALS THAT ROLL: once the visitor has touched the calculator, its totals run from the old amount
+            to the new one in under half a second. The first count-up (section 7) is left alone: while it
+            runs the results are marked aria-busy.
+     ========================================================= */
+  if (animate) {
+    const root = document.documentElement;
+    root.classList.add("lively");
+
+    const letter = $$("#chainScene .chain-line");
+    if (letter.length) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => e.target.classList.toggle("lit", e.isIntersecting));
+      }, { rootMargin: "-28% 0px -28% 0px" });
+      letter.forEach((line) => io.observe(line));
+    }
+
+    const vertical = window.matchMedia("(max-width: 900px)");
+    if (timeline) {
+      const steps = $$(".step", timeline);
+      const END = 12; // the line starts and ends 12px inside the list (styles.css)
+      let waiting = false, near = false;
+      const fill = () => {
+        waiting = false;
+        root.classList.toggle("fill-on", vertical.matches);
+        if (!vertical.matches) return;
+        const box = timeline.getBoundingClientRect();
+        const drawn = clamp(window.innerHeight * 0.7 - box.top - END, 0, box.height - END * 2);
+        timeline.style.setProperty("--fill", (drawn / Math.max(1, box.height - END * 2)).toFixed(4));
+        steps.forEach((step) => {
+          const icon = $(".step-icon", step);
+          if (!icon) return;
+          const r = icon.getBoundingClientRect();
+          step.classList.toggle("reached", r.top + r.height / 2 - box.top - END <= drawn + 1);
+        });
+      };
+      const ask = () => { if (near && !waiting) { waiting = true; requestAnimationFrame(fill); } };
+      // measured only while the timeline is on screen or close to it
+      new IntersectionObserver(([e]) => { near = e.isIntersecting; ask(); }, { rootMargin: "30% 0px 30% 0px" }).observe(timeline);
+      window.addEventListener("scroll", ask, { passive: true });
+      window.addEventListener("resize", () => { waiting = false; near = true; ask(); });
+      fill();
+    }
+
+    const totals = $(".calc-results");
+    const calcForm = $("#calcForm");
+    const out = ["#rMonth", "#rYear", "#rTen", "#rCigs"].map((id) => $(id));
+    if (totals && calcForm && out.every(Boolean)) {
+      let touched = false, shown = null, raf = 0;
+      const write = (v) => {
+        out[0].textContent = v.fmt(v.daily * 30.44);
+        out[1].textContent = v.fmt(v.daily * 365);
+        out[2].textContent = v.fmt(v.daily * 3652.5);
+        out[3].textContent = Math.round(v.perDay * 365).toLocaleString("en");
+      };
+      calcForm.addEventListener("input", () => { touched = true; }, true);
+      calcForm.addEventListener("change", () => { touched = true; }, true);
+      out[2].addEventListener("animationend", () => out[2].classList.remove("bump"));
+      const roll = () => {
+        const to = site.cost;
+        if (!to) return;
+        cancelAnimationFrame(raf);
+        if (!touched || !shown || totals.getAttribute("aria-busy") === "true") { shown = { daily: to.daily, perDay: to.perDay }; return; }
+        const from = { daily: shown.daily, perDay: shown.perDay };
+        if (from.daily === to.daily && from.perDay === to.perDay) return;
+        const start = performance.now();
+        out[2].classList.add("bump");
+        const step = (now) => {
+          const k = clamp((now - start) / 420, 0, 1);
+          const e = easeOut(k);
+          shown = { daily: from.daily + (to.daily - from.daily) * e, perDay: from.perDay + (to.perDay - from.perDay) * e };
+          write({ daily: shown.daily, perDay: shown.perDay, fmt: to.fmt });
+          if (k < 1) raf = requestAnimationFrame(step);
+        };
+        step(start); // straight away, so the new total never flashes before the run starts
+      };
+      document.addEventListener("site:cost", roll);
+      roll(); // the amounts already on screen are where the first run starts from
+    }
+  }
+
+  /* =========================================================
+     14. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
          Loaded only with ?preview in the address, so the ideas can be tried on a real phone before they go live.
      ========================================================= */
   if (PREVIEW) {
