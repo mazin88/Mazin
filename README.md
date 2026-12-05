@@ -53,11 +53,11 @@ Both pages load `styles.css`, `ar.css` and `script.js` with a version tag, like 
 
 To view the site without hosting, download the repository as a ZIP, unzip it and open `index.html` in a browser. Clicking `index.html` inside GitHub only shows the code.
 
-## Email sign-up and the 29% discount
+## Email sign-up and the 50% discount
 
 The sign-up form at the bottom of both pages is connected to Formspree (form `mbgozngw`) through the `@formspree/ajax` library (a copy is kept in `assets/`, see above). Each sign-up also records the page language (`en` or `ar`).
 
-The book is not out yet, so the page tells people they are on the list and will get a 29% discount code by email on launch day. Until then, any automatic reply should say only that ("You're on the list. Your code is coming on launch day"), not send a code. On launch day, the code goes out in one of these:
+The book is not out yet, so the page tells people they are on the list and will get a 50% discount code by email on launch day (the book costs $29, so $14.50 with the code). Until then, any automatic reply should say only that ("You're on the list. Your code is coming on launch day"), not send a code. On launch day, the code goes out in one of these:
 
 - **Formspree:** export the sign-ups (Formspree → the form → Submissions → Export) and email the code to everyone on the list; then change the form's automatic reply to send the code to new sign-ups.
 - **An email service** (MailerLite or Mailchimp): import the list, send the launch email, and set a welcome email for each new subscriber.
@@ -168,16 +168,16 @@ Off until the visitor turns it on with the switch in the bottom corner (it appea
 
 ## Exit offer (pop-up)
 
-A pop-up offers **50% off** to visitors who seem about to leave without signing up:
+A pop-up offers the same **50% off** as the rest of the page to visitors who seem about to leave without signing up:
 
 - **On a computer**, it appears when the mouse leaves the window through the top (towards the tabs or the close button).
 - **On a phone or iPad**, it appears on a fast scroll back up after the visitor has read at least a third of the page.
 - It never appears in the first 12 seconds, while a video plays, or while someone is typing, and it appears **only once per visitor** (the browser remembers it). Anyone who has already signed up never sees it.
-- A tap on a link that jumps to another part of the page (such as "Get 29% off") is not counted as leaving.
+- A tap on a link that jumps to another part of the page (such as "Reserve your copy") is not counted as leaving.
 
-Sign-ups from the pop-up go to the same Formspree form as the 29% sign-up, marked `offer: 50% off (exit pop-up)`. Formspree's automatic reply sends the same email to everyone, so either send these people the 50% code yourself, or create a second Formspree form with its own automatic reply and put its ID in `script.js` (`formId` in the `#exitForm` part).
+Sign-ups from the pop-up go to the same Formspree form as the main sign-up, marked `offer: 50% off (exit pop-up)`. Everyone gets the same 50% code, so one automatic reply covers both forms.
 
-To change the discount (for example to 70%), change the number in the pop-up's text in both pages (the heading, the line under it, the button and the thank-you message) and in `offer` in `script.js`.
+To change the discount or the price, search both pages for `50%`, `$29` and `$14.50` (the note under the first button, the last question in "Before you start", the sign-up section and the pop-up), and change `offer` in `script.js`.
 
 ## Trying new ideas (preview)
 
@@ -223,6 +223,6 @@ The site uses its own address, `breathagain.health` (bought from Namecheap), and
 
 - Have a native Arabic speaker proofread `ar.html`.
 - Replace the "Reserve your copy" buttons with the real sales links, and show the price.
-- Switch on the automatic email that sends the 29% discount code (see above).
+- Switch on the automatic email that sends the 50% discount code (see above).
 - Check the FAQ, the "Inside the book" questions and the four stories ("Four smokers. Four stories.") against the final book. The stories are plain text in both pages, in the `stories` section.
 - Check "Read the first page" and "About the author" against the final book too (the English first page is a translation of the Arabic opening).
