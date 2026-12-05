@@ -1032,7 +1032,7 @@ dialog:not([open]) { display: none; }
    words write themselves. While it plays, only a thin burning line (how far along it is) and "Skip" sit on it. When the
    key sentence is written, the title and the buttons come in around the book: above and below it on a tall screen,
    beside it on a wide one, each on a soft wash of the page's paper colour. Only opacity and transform move. */
-.film[hidden], .film-skip[hidden], .film-again[hidden], .invite[hidden], .name-box[hidden], .sound-switch[hidden] { display: none; }
+.film[hidden], .film-skip[hidden], .film-again[hidden], .invite[hidden], .name-box[hidden] { display: none; }
 /* until script.js has put the film in place (at most 4 seconds, see the top of the page), the title waits unseen */
 .film-wait .hero-content, .film-wait .hero .scroll-cue { visibility: hidden; }
 .film-on .hero {
@@ -1176,23 +1176,6 @@ dialog:not([open]) { display: none; }
   .timeline.dated .step > :not(.step-icon) { grid-column: 2; }
   .timeline.dated .step-icon { grid-row: 1 / span 5; }
 }
-
-/* ================= SOUND, OFF UNTIL SWITCHED ON: the switch in the bottom corner ================= */
-.sound-switch {
-  position: fixed; z-index: 60; inset-inline-end: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 12px;
-  font: 800 .8rem/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink);
-  background: rgba(255, 250, 243, .92); border: 1.5px solid var(--line-strong); border-radius: 999px; cursor: pointer;
-  box-shadow: 0 12px 30px -16px rgba(30, 22, 18, .55);
-  transition: opacity .4s ease, visibility .4s;
-}
-.sound-switch svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.sound-switch .wave { opacity: 0; transition: opacity .25s ease; }
-.sound-switch[aria-pressed="true"] { color: #fff; background: var(--red); border-color: var(--red); }
-.sound-switch[aria-pressed="true"] .wave { opacity: 1; }
-.sound-switch[aria-pressed="true"] .mute { opacity: 0; }
-/* it steps aside while the opening is on screen, so it does not sit on the film's buttons */
-.at-top .sound-switch { opacity: 0; visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .film video { transition: none; }
