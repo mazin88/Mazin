@@ -1539,7 +1539,8 @@
       setTimeout(finish, 600); // in case the animation never reports its end
     };
     // by itself, at the middle of the page
-    let autoDone = !!offerMemory();
+    // the old exit pop-up remembered "shown"; the new pop-up keeps its own note, so it comes once to everyone who has not signed up
+    let autoDone = ["popup-shown", "signed-up"].includes(offerMemory());
     const atMiddle = () => {
       if (autoDone || performance.now() < readyAt) return;
       const page = document.documentElement.scrollHeight;
@@ -1548,7 +1549,7 @@
       const active = document.activeElement;
       if (active && /^(INPUT|SELECT|TEXTAREA)$/.test(active.tagName)) return;
       autoDone = true;
-      rememberOffer("shown");
+      rememberOffer("popup-shown");
       openOffer("middle");
     };
     window.addEventListener("scroll", atMiddle, { passive: true });
