@@ -1003,7 +1003,7 @@
   }
 
   /* =========================================================
-     8. 29% DISCOUNT SIGN-UP
+     8. 50% DISCOUNT SIGN-UP
      Sent to Formspree form mbgozngw by the @formspree/ajax library
      (loaded in the HTML). Each page's own text is shown for success
      and errors. The language is sent with every sign-up. The discount
