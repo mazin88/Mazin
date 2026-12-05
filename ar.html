@@ -50,8 +50,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261205-2">
-  <link rel="stylesheet" href="ar.css?v=20261205-2">
+  <link rel="stylesheet" href="styles.css?v=20261206-1">
+  <link rel="stylesheet" href="ar.css?v=20261206-1">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- الصورة الأولى من الفيلم الافتتاحي، تُجلب مبكرًا (والفيلم نفسه يشغّله script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-ar-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -100,14 +100,6 @@
         </svg>
         <p class="subtitle fade-in" style="--d:.85s">دخِّن وأنت تقرأ</p>
         <p class="sub2 fade-in" style="--d:.95s">كيف يستعبدك النيكوتين… وكيف تتحرر منه إلى الأبد.</p>
-        <!-- طريقان: احجز الآن (الزر الأحمر، وتحته خصم الإطلاق)، أو اقرأ الصفحة الأولى أولًا -->
-        <div class="hero-cta fade-in" style="--d:1.1s">
-          <div class="cta-main">
-            <a href="#get" class="btn btn-red btn-shine">احجز نسختك</a>
-            <p class="cta-note">خصم 50% عند الإطلاق · <s dir="ltr">$29</s> <span dir="ltr">$14.50</span></p>
-          </div>
-          <a href="#first-page" class="btn btn-line">اقرأ الصفحة الأولى</a>
-        </div>
       </div>
       <a class="scroll-cue" id="scrollCue" href="#ready" aria-label="انزل إلى الأسفل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
       <button class="film-skip" id="filmSkip" type="button" hidden>تخطَّ</button>
@@ -585,17 +577,18 @@
     <p class="muted"><a class="lang-link" href="./" lang="en" hreflang="en">English</a></p>
   </footer>
 
-  <!-- ============ عرض المغادرة ============
-       نافذة بخصم الإطلاق تظهر مرة واحدة عندما يبدو أن الزائر سيغادر: الفأرة تتجه إلى أعلى النافذة (الكمبيوتر)،
-       أو تمرير سريع إلى الأعلى بعد قراءة جزء من الصفحة (الجوال). لا تظهر في الثواني الأولى، ولا أثناء تشغيل الفيديو،
-       ولا لمن سجّل بريده. script.js، "exit offer". -->
+  <!-- ============ احجز نسختك (نافذة منبثقة) ============
+       تنزل من أعلى الشاشة بخصم الإطلاق: وحدها مرة واحدة عندما يصل الزائر إلى منتصف الصفحة (لا في الثواني الأولى،
+       ولا أثناء تشغيل الفيديو، ولا لمن سجّل بريده)، وكلما ضُغط زر «احجز نسختك» بدلًا من القفز إلى آخر الصفحة.
+       script.js، الجزء 11. -->
   <dialog class="exit-offer" id="exitOffer" aria-labelledby="exit-title">
     <form method="dialog"><button class="exit-x" type="submit" aria-label="إغلاق">&times;</button></form>
+    <span class="exit-glare" aria-hidden="true"></span>
     <div class="exit-inner">
-      <img class="exit-cover" src="assets/cover-ar.webp" alt="" width="720" height="1279" loading="lazy">
+      <span class="exit-art"><span class="exit-halo" aria-hidden="true"></span><img class="exit-cover" src="assets/cover-ar.webp" alt="" width="720" height="1279" loading="lazy"></span>
       <div class="exit-body">
-        <p class="kicker">لحظة، قبل أن تغادر</p>
-        <h2 id="exit-title" tabindex="-1" autofocus>احصل على <span class="red">خصم 50%</span> عند الإطلاق</h2>
+        <p class="kicker">قريبًا · خصم 50% عند الإطلاق</p>
+        <h2 id="exit-title" tabindex="-1" autofocus>احجز <span class="red">نسختك</span></h2>
         <p class="exit-lead">كتاب السيجارة الأخيرة على وشك الصدور. اترك بريدك الإلكتروني، وسنرسل لك كود خصم 50% يوم إطلاقه: <span dir="ltr">$14.50</span> بدلًا من <span dir="ltr">$29</span>.</p>
         <form class="notify exit-form" id="exitForm" action="https://formspree.io/f/mbgozngw" method="POST">
           <label for="exitEmail" class="sr-only">البريد الإلكتروني</label>
@@ -605,7 +598,7 @@
         </form>
         <p class="form-msg err" data-fs-error>حدث خطأ. تحقّق من اتصالك وحاول مرة أخرى.</p>
         <p class="form-msg" data-fs-success>تم! سنرسل إليك كود خصم 50% يوم صدور الكتاب.</p>
-        <form method="dialog"><button class="exit-no" type="submit">لا، شكرًا</button></form>
+        <form method="dialog"><button class="exit-no" type="submit">ليس الآن</button></form>
       </div>
     </div>
   </dialog>
@@ -614,6 +607,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261205-2"></script>
+  <script src="script.js?v=20261206-1"></script>
 </body>
 </html>

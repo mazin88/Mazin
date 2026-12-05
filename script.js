@@ -28,7 +28,8 @@
         to switch the stats on. Left empty, nothing is loaded or counted.
         Besides visits, these moments are counted (by name):
         video-play, share-whatsapp, share-link, join-telegram, join-whatsapp, signup, get-book-click, switch-language,
-        exit-offer-shown, exit-offer-signup, book-open.
+        reserve-popup-shown (by itself, at the middle), reserve-popup-button (from a button),
+        reserve-popup-signup, book-open.
      ========================================================= */
   const STATS_WEBSITE_ID = "a7cb5ea3-334a-40bd-b715-496cd27fce0c";
   if (STATS_WEBSITE_ID && /^https?:$/.test(location.protocol)) {
@@ -39,7 +40,7 @@
     s.dataset.excludeHash = "true"; // the part after "#" (a section, or a name) is never sent
     document.head.appendChild(s);
   }
-  // The exit offer is shown once per visitor, and never after a sign-up: this browser remembers which
+  // The reserve pop-up opens by itself once per visitor, and never after a sign-up: this browser remembers which
   // (localStorage; when the browser does not allow it, the offer can show once per visit).
   const OFFER_KEY = "lastCigaretteOffer";
   const offerMemory = () => { try { return localStorage.getItem(OFFER_KEY); } catch (e) { return null; } };
@@ -1510,56 +1511,64 @@
   }
 
   /* =========================================================
-     11. EXIT OFFER  (the pop-up with 50% off)
-         Shown once per visitor, when they seem about to leave:
-         - computers: the mouse leaves the window through the top (towards the tabs or the close button);
-         - phones and tablets: a fast scroll back up after reading at least a third of the page.
-         Never in the first 12 seconds, while a video plays, while typing, or after a sign-up.
+     11. RESERVE YOUR COPY  (the pop-up with 50% off, #exitOffer)
+         It drops down from the top (styles.css, "RESERVE YOUR COPY"):
+         - by itself, once per visitor, when they reach the middle of the page, so they first get to feel the site.
+           Not in the first 10 seconds, while a video plays, while typing, or after a sign-up;
+         - whenever a "Reserve your copy" or "Be the first to read it" button is tapped (the top bar, after the book
+           closes, after the first page): the pop-up opens instead of jumping to the end of the page.
+           The sign-up at the end of the page stays as it is.
          Its sign-ups go to the same Formspree form, marked with the offer.
      ========================================================= */
   const exitOffer = $("#exitOffer");
   if (exitOffer && typeof exitOffer.showModal === "function") {
-    const readyAt = performance.now() + 12000;
-    let shownNow = false;
-    const showOffer = () => {
-      if (shownNow || offerMemory() || performance.now() < readyAt) return;
+    const readyAt = performance.now() + 10000;
+    const openOffer = (why) => {
+      if (exitOffer.open) return;
+      exitOffer.classList.remove("closing");
+      exitOffer.showModal();
+      track(why === "button" ? "reserve-popup-button" : "reserve-popup-shown");
+    };
+    const closeOffer = () => {
+      if (!exitOffer.open || exitOffer.classList.contains("closing")) return;
+      if (reduceMotion) { exitOffer.close(); return; }
+      exitOffer.classList.add("closing");
+      let done = false;
+      const finish = () => { if (done) return; done = true; exitOffer.classList.remove("closing"); exitOffer.close(); };
+      exitOffer.addEventListener("animationend", (e) => { if (e.target === exitOffer) finish(); }, { once: true });
+      setTimeout(finish, 600); // in case the animation never reports its end
+    };
+    // by itself, at the middle of the page
+    let autoDone = !!offerMemory();
+    const atMiddle = () => {
+      if (autoDone || performance.now() < readyAt) return;
+      const page = document.documentElement.scrollHeight;
+      if (window.scrollY + window.innerHeight / 2 < page / 2) return;
       if ($(".player.playing")) return;
       const active = document.activeElement;
       if (active && /^(INPUT|SELECT|TEXTAREA)$/.test(active.tagName)) return;
-      shownNow = true;
+      autoDone = true;
       rememberOffer("shown");
-      exitOffer.showModal();
-      track("exit-offer-shown");
+      openOffer("middle");
     };
-    document.addEventListener("mouseout", (e) => { if (!e.relatedTarget && e.clientY <= 0) showOffer(); });
-    if (window.matchMedia("(hover: none)").matches) {
-      let lastY = window.scrollY, lastT = performance.now(), deepest = 0;
-      let pageEnd = document.documentElement.scrollHeight - window.innerHeight;
-      // A tap on a link to another part of this page makes the page glide there by itself: that is not someone
-      // leaving. Its scrolling is ignored until it has been still for a quarter of a second.
-      let jumpUntil = 0;
-      document.addEventListener("click", (e) => {
-        if (e.target.closest && e.target.closest('a[href^="#"], [data-play-video]')) jumpUntil = performance.now() + 1500;
-      }, true);
-      window.addEventListener("resize", () => { pageEnd = document.documentElement.scrollHeight - window.innerHeight; });
-      window.addEventListener("scroll", () => {
-        const y = window.scrollY, t = performance.now();
-        const speed = (y - lastY) / Math.max(1, t - lastT); // pixels per millisecond; below zero means going up
-        lastY = y; lastT = t;
-        if (y > deepest) { deepest = y; pageEnd = Math.max(pageEnd, y); }
-        if (t < jumpUntil) { jumpUntil = t + 250; return; }
-        if (deepest > pageEnd * 0.33 && speed < -2.5 && y < deepest - window.innerHeight) showOffer();
-      }, { passive: true });
-    }
-    exitOffer.addEventListener("click", (e) => { if (e.target === exitOffer) exitOffer.close(); }); // a tap outside the box closes it
+    window.addEventListener("scroll", atMiddle, { passive: true });
+    // the buttons that used to lead to the end of the page
+    $$('a[href="#get"]').forEach((a) => {
+      if (a.closest("#get")) return;
+      a.addEventListener("click", (e) => { e.preventDefault(); openOffer("button"); });
+    });
+    // closing: the x, "Not now", a tap outside the box, or Esc, all send it back up
+    $$('form[method="dialog"] button', exitOffer).forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); closeOffer(); }));
+    exitOffer.addEventListener("click", (e) => { if (e.target === exitOffer) closeOffer(); });
+    exitOffer.addEventListener("cancel", (e) => { e.preventDefault(); closeOffer(); });
   }
   if ($("#exitForm")) {
     window.formspree("initForm", {
       formElement: "#exitForm",
       formId: "mbgozngw",
-      data: { language: document.documentElement.lang, offer: "50% off (exit pop-up)" },
+      data: { language: document.documentElement.lang, offer: "50% off (reserve pop-up)" },
       onSuccess: (context) => {
-        track("exit-offer-signup");
+        track("reserve-popup-signup");
         rememberOffer("signed-up");
         if (context && context.form) context.form.reset();
       }

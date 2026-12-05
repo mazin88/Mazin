@@ -713,15 +713,49 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
   .book-cta { grid-area: cta; justify-self: start; align-self: center; margin-inline-start: calc(var(--bw) / -2); } /* right next to the closed book */
 }
 
-/* ================= EXIT OFFER (pop-up) ================= */
+/* ================= RESERVE YOUR COPY (the pop-up, #exitOffer) =================
+   It drops down from the top of the screen, overshoots a little and settles, with a gold glow around it and a
+   glare of light that sweeps across it now and then. The cover floats on a soft halo. Closing sends it back up
+   (.closing, set by script.js, which then closes it). When and why it opens: script.js, part 11. */
 .exit-offer {
-  width: min(580px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; border: 0;
-  border-radius: 26px; background: var(--card); color: var(--ink); overflow: auto;
-  box-shadow: 0 50px 100px -30px rgba(30, 22, 18, .6);
+  width: min(580px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: max(16px, env(safe-area-inset-top)) auto auto;
+  padding: 0; border: 0; border-radius: 26px; background: var(--card); color: var(--ink); overflow: auto; isolation: isolate;
+  box-shadow: 0 0 0 1.5px rgba(201, 147, 40, .55), 0 0 46px rgba(242, 196, 95, .38), 0 50px 100px -30px rgba(30, 22, 18, .6);
 }
-.exit-offer::backdrop { background: rgba(30, 22, 18, .6); }
-.exit-offer[open] { animation: exitIn .45s cubic-bezier(.2, .8, .2, 1); }
-@keyframes exitIn { from { opacity: 0; transform: translateY(26px) scale(.97); } }
+.exit-offer::backdrop { background: rgba(30, 22, 18, .55); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.exit-offer[open] { animation: dropIn .95s cubic-bezier(.2, .8, .2, 1) both, offerGlow 3.2s ease-in-out .95s infinite; }
+.exit-offer[open]::backdrop { animation: backdropIn .5s ease both; }
+.exit-offer.closing { animation: dropOut .42s cubic-bezier(.55, 0, .8, .4) both; }
+.exit-offer.closing::backdrop { animation: backdropIn .42s ease reverse both; }
+@keyframes dropIn {
+  0% { opacity: 0; transform: translateY(-115%) scale(.96); }
+  55% { opacity: 1; transform: translateY(16px) scale(1.01); }
+  75% { transform: translateY(-6px); }
+  90% { transform: translateY(2px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes dropOut { to { opacity: 0; transform: translateY(-115%) scale(.96); } }
+@keyframes backdropIn { from { opacity: 0; } }
+@keyframes offerGlow {
+  50% { box-shadow: 0 0 0 1.5px rgba(242, 196, 95, .9), 0 0 70px rgba(242, 196, 95, .6), 0 50px 100px -30px rgba(30, 22, 18, .6); }
+}
+.exit-glare { /* the sweep of light across the pop-up */
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; overflow: hidden;
+}
+.exit-glare::before {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 45%; transform: skewX(-18deg);
+  background: linear-gradient(90deg, rgba(255, 246, 220, 0), rgba(255, 246, 220, .42), rgba(255, 246, 220, 0));
+  animation: glare 4.5s ease-in-out .9s infinite;
+}
+@keyframes glare { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+.exit-halo { /* the warm light behind the cover */
+  position: absolute; inset: -18% -22%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(242, 196, 95, .75), rgba(239, 106, 28, .25) 55%, rgba(242, 196, 95, 0));
+  animation: halo 3.2s ease-in-out infinite;
+}
+@keyframes halo { 50% { opacity: .55; transform: scale(.9); } }
+.exit-art { position: relative; display: block; isolation: isolate; animation: coverFloat 4.5s ease-in-out 1s infinite; }
+@keyframes coverFloat { 50% { translate: 0 -8px; } }
 .exit-inner { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 26px; align-items: center; padding: 38px 30px 24px; }
 .exit-cover { width: 100%; height: auto; border-radius: 4px; transform: rotate(-4deg); box-shadow: 0 24px 40px -20px rgba(30, 22, 18, .6); }
 .exit-body h2 { font-size: clamp(1.6rem, 4.6vw, 2.3rem); }
@@ -955,6 +989,7 @@ h2 .red {
 @media (max-width: 520px) {
   .exit-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 34px 20px 20px; }
   .exit-cover { width: 100px; }
+  .exit-art { width: 100px; }
   .hero { padding-block: 84px 110px; }
   .hero-cta { flex-direction: column; align-items: stretch; width: min(320px, 100%); margin-inline: auto; }
   .cta-note { margin-bottom: 6px; }
@@ -990,7 +1025,7 @@ h2 .red {
   .js .snap-line { opacity: 1; transform: none; }
   .js .book-scene { height: auto; }
   .js .book-pin { position: relative; height: auto; padding-block: 12vh; }
-  .exit-offer[open] { animation: none; }
+  .exit-offer[open], .exit-offer.closing, .exit-offer[open]::backdrop, .exit-glare::before, .exit-halo, .exit-art { animation: none; }
   .js .timeline::before, .js .step.reveal .step-icon, .js .q-list.reveal li, .js .faq-list.reveal details, .js .author-facts.reveal li, .js .page-stack.reveal,
   .js .reveal .kicker::before, .js .reveal .kicker::after { opacity: 1 !important; transform: none !important; }
   .js .q-list.reveal li::before { transform: translateY(-50%) rotate(-24deg) !important; }

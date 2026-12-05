@@ -66,7 +66,7 @@ The book is not out yet, so the page tells people they are on the list and will 
 
 The first screen is a short film, 11 to 12 seconds and silent: the book floats, a hand takes it and opens it, and its first words write themselves on the page. Once the key sentence is written, the title and the buttons come in around the book: above and below it on a phone held upright, beside it on a computer. Scrolling, or reaching a button with the keyboard, brings them in at once.
 
-- While it plays, only a thin burning line (how far along it is) and "Skip" sit on it. "Skip" jumps to the open book and puts the keyboard on "Reserve your copy". At the end the film holds on the open book, with "Watch again".
+- While it plays, only a thin burning line (how far along it is) and "Skip" sit on it. "Skip" jumps to the open book. At the end the film holds on the open book, with "Watch again".
 - Phones held upright get the tall film; computers and phones held sideways get the wide one (it switches if the phone is turned). On the Arabic page the film is mirrored, so the book opens the Arabic way, with the Arabic cover, spine and pages.
 - With "reduce motion" on, or when a phone saving power will not start a film by itself, the page opens on the open book with its words, and a button plays the film.
 - Off screen, the film pauses, and it carries on when you come back up. While it covers the opening, the smoke behind it is not drawn.
@@ -92,7 +92,7 @@ Until 4 December 2026 a film of a real chain cracking and snapping played here a
 
 ## "Read the first page" and "About the author"
 
-- **Read the first page** shows the opening of the book's introduction, set like a printed page (the Arabic page uses the Amiri book font). It ends with the start of the next paragraph fading out, "Want the rest?" and a red "Reserve your copy" button that leads to the sign-up. The opening screen has two buttons: the red "Reserve your copy" (with "29% off at launch" under it) and "Read the first page", which leads here. If the opening of the book changes, update the text in both pages (section `first-page`).
+- **Read the first page** shows the opening of the book's introduction, set like a printed page (the Arabic page uses the Amiri book font). It ends with the start of the next paragraph fading out, "Want the rest?" and a red "Reserve your copy" button that opens the reserve pop-up. If the opening of the book changes, update the text in both pages (section `first-page`).
 - **About the author** is told in the author's own words, from chapter 1. On purpose, it shows no name (the heading is just "About the author") and gives no year for the last cigarette. It also shows no count of years smoke-free.
 
 ## "Know someone who smokes?"
@@ -171,18 +171,16 @@ At the very end of each page, just above the footer, the book appears one last t
 
 The site makes no sound of its own. The sound switch in the bottom corner, the lighter's flick and the snap of the last cigarette were removed on 5 December 2026. (The "Follow the smoke" video still has its own soundtrack, which plays only when a visitor starts the video.)
 
-## Exit offer (pop-up)
+## Reserve your copy (pop-up)
 
-A pop-up offers the same **50% off** as the rest of the page to visitors who seem about to leave without signing up:
+A pop-up with the **50% off** offer drops down from the top of the screen, bounces gently into place, and glows gold, with a sweep of light crossing it now and then and the cover floating on a warm halo. It closes by sliding back up (the x, "Not now", a tap outside it, or Esc).
 
-- **On a computer**, it appears when the mouse leaves the window through the top (towards the tabs or the close button).
-- **On a phone or iPad**, it appears on a fast scroll back up after the visitor has read at least a third of the page.
-- It never appears in the first 12 seconds, while a video plays, or while someone is typing, and it appears **only once per visitor** (the browser remembers it). Anyone who has already signed up never sees it.
-- A tap on a link that jumps to another part of the page (such as "Reserve your copy") is not counted as leaving.
+- **By itself:** once per visitor, when they reach **the middle of the page**, so they first get to enjoy the site and its animations. Never in the first 10 seconds, while a video plays, or while someone is typing. The browser remembers it, so it does not come back by itself, and anyone who has signed up never gets it by itself.
+- **From a button:** the opening screen no longer has buttons. Every other "Reserve your copy" or "Be the first to read it" button (the top bar, after the book closes, after "Read the first page") opens the pop-up instead of jumping to the end of the page. The sign-up section at the end of the page stays as it is.
 
-Sign-ups from the pop-up go to the same Formspree form as the main sign-up, marked `offer: 50% off (exit pop-up)`. Everyone gets the same 50% code, so one automatic reply covers both forms.
+Sign-ups from the pop-up go to the same Formspree form as the main sign-up, marked `offer: 50% off (reserve pop-up)`. Everyone gets the same 50% code, so one automatic reply covers both forms. In the visitor stats it counts as `reserve-popup-shown` (by itself), `reserve-popup-button` (from a button) and `reserve-popup-signup`. Its styles are in `styles.css`, "RESERVE YOUR COPY"; it is still called `exitOffer` in the code.
 
-To change the discount or the price, search both pages for `50%`, `$29` and `$14.50` (the note under the first button, the last question in "Before you start", the sign-up section and the pop-up), and change `offer` in `script.js`.
+To change the discount or the price, search both pages for `50%`, `$29` and `$14.50` (the last question in "Before you start", the sign-up section and the pop-up), and change `offer` in `script.js`.
 
 ## Trying new ideas (preview)
 
