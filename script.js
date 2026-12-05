@@ -28,7 +28,7 @@
         to switch the stats on. Left empty, nothing is loaded or counted.
         Besides visits, these moments are counted (by name):
         video-play, share-whatsapp, share-link, join-telegram, join-whatsapp, signup, get-book-click, switch-language,
-        exit-offer-shown, exit-offer-signup.
+        exit-offer-shown, exit-offer-signup, book-open.
      ========================================================= */
   const STATS_WEBSITE_ID = "a7cb5ea3-334a-40bd-b715-496cd27fce0c";
   if (STATS_WEBSITE_ID && /^https?:$/.test(location.protocol)) {
@@ -1773,7 +1773,40 @@
   }
 
   /* =========================================================
-     14. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
+     14. THE BOOK THAT OPENS  (#gift, just above the footer)
+         A tap or click opens the book (.open; styles.css does the movement) and the words inside write
+         themselves in: "It's easier than you think." A few sparks of gold fly out as it opens. Another tap closes it.
+     ========================================================= */
+  const giftBook = $("#giftBook");
+  if (giftBook) {
+    const say = $(".gift-say", giftBook);
+    const words = AR ? ["افتح الكتاب", "أغلق الكتاب"] : ["Open the book", "Close the book"];
+    const sparks = () => {
+      if (reduceMotion) return;
+      for (let i = 0; i < 14; i++) {
+        const s = document.createElement("span");
+        const a = (i / 14) * Math.PI * 2 + Math.random() * .4;
+        const r = 70 + Math.random() * 90;
+        s.className = "gift-spark";
+        s.setAttribute("aria-hidden", "true");
+        s.style.setProperty("--dx", Math.cos(a) * r * 1.4 + "px");
+        s.style.setProperty("--dy", Math.sin(a) * r + "px");
+        s.style.animationDelay = 0.45 + Math.random() * 0.25 + "s";
+        giftBook.appendChild(s);
+        setTimeout(() => s.remove(), 1900);
+      }
+    };
+    giftBook.addEventListener("click", () => {
+      const open = !giftBook.classList.contains("open");
+      giftBook.classList.toggle("open", open);
+      giftBook.setAttribute("aria-expanded", String(open));
+      if (say) say.textContent = words[open ? 1 : 0];
+      if (open) { sparks(); track("book-open"); }
+    });
+  }
+
+  /* =========================================================
+     15. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
          Loaded only with ?preview in the address, so the ideas can be tried on a real phone before they go live.
      ========================================================= */
   if (PREVIEW) {

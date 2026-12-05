@@ -163,6 +163,10 @@ Visitors set how many cigarettes they smoke a day, the price of a pack and how m
 
 Each step of the recovery timeline shows its date, counted from the minute the page is open ("Today, 10:43 AM", "Tonight, 10:23 PM", "18 December to 26 February", "4 December 2036"), and the money kept by then, worked out from the calculator (it follows any change made there; the first step, 20 minutes, has no amount). A line above the timeline says "If you stopped right now, at 10:23 AM:". While the timeline is on screen, the times move on by themselves. The words are in the timeline's `data-now` to `data-saved` in each page, and when each step comes in its `data-after` (`20m`, `12h`, `2w-12w`, `1y`, `10y`).
 
+## The book that opens
+
+At the very end of each page, just above the footer, the book appears one last time (`#gift`). It floats gently; under the mouse it lifts, turns toward you, its cover lets go a little and a glint crosses it. A tap or click opens it: the cover swings round, the open book slides to the middle with a few sparks of gold, and the words inside write themselves in: "It's easier than you think." (Arabic: «الأمر أسهل مما تظن.»). Another tap closes it. The Arabic book opens the Arabic way, with its spine on the right. Each opening is counted in the visitor stats as `book-open`. Styles: `styles.css` and `ar.css`, "THE BOOK THAT OPENS"; the tap: `script.js`, part 14.
+
 ## Sound
 
 The site makes no sound of its own. The sound switch in the bottom corner, the lighter's flick and the snap of the last cigarette were removed on 5 December 2026. (The "Follow the smoke" video still has its own soundtrack, which plays only when a visitor starts the video.)

@@ -50,7 +50,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/montserrat-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261205-1">
+  <link rel="stylesheet" href="styles.css?v=20261205-2">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- The opening film's first picture, fetched early (the film itself is started by script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-en-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -550,6 +550,33 @@
       </div>
     </section>
 
+    <!-- ============ THE BOOK THAT OPENS ============
+         The book, one last time, just above the footer. It lifts and tilts under the mouse; a tap opens it, and
+         inside it says "It's easier than you think." Another tap closes it. styles.css and script.js, "THE BOOK THAT OPENS". -->
+    <section class="band gift" id="gift" aria-label="The book">
+      <div class="wrap center">
+        <button class="gift-book" id="giftBook" type="button" aria-expanded="false">
+          <span class="sr-only gift-say">Open the book</span>
+          <span class="gift-3d">
+            <span class="gift-pages">
+              <span class="gift-msg" aria-live="polite">
+                <span class="gm-line gm-1">It's easier</span>
+                <span class="gm-line gm-2">than you think.</span>
+                <span class="gm-rule" aria-hidden="true"></span>
+                <span class="gm-sign" aria-hidden="true">The Last Cigarette</span>
+              </span>
+            </span>
+            <span class="gift-cover" aria-hidden="true">
+              <span class="gift-face gift-front"><img src="assets/cover-en.webp" alt="" width="720" height="1279" loading="lazy" decoding="async"></span>
+              <span class="gift-face gift-inside"></span>
+            </span>
+          </span>
+          <span class="gift-shadow" aria-hidden="true"></span>
+        </button>
+        <p class="gift-hint" aria-hidden="true">Tap the book</p>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer">
@@ -589,6 +616,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261205-1"></script>
+  <script src="script.js?v=20261205-2"></script>
 </body>
 </html>

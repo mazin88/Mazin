@@ -154,3 +154,24 @@ html[dir="rtl"] .film-again svg { transform: scaleX(-1); }
 html[dir="rtl"] .invite { font-style: normal; }
 html[dir="rtl"] .name-box label { letter-spacing: 0; font-size: .95rem; }
 html[dir="rtl"] .name-hint { font-style: normal; }
+
+/* The book that opens (#gift): the Arabic book opens the other way, its spine on the right */
+html[dir="rtl"] .gift-3d { transform: rotateY(8deg) rotateX(3deg); }
+html[dir="rtl"] .gift-cover { transform-origin: 100% 50%; }
+html[dir="rtl"] .gift-face, html[dir="rtl"] .gift-pages { border-radius: 6px 2px 2px 6px; }
+html[dir="rtl"] .gift-inside { border-radius: 2px 6px 6px 2px; }
+html[dir="rtl"] .gift-pages {
+  background: linear-gradient(270deg, #efe4d0, #fffcf5 9%, #fffcf5);
+  box-shadow: -2px 0 0 #ece2d0, -4px 1px 0 #f6eedf, -6px 2px 0 #e6dac5, -8px 3px 0 #f3eadb, 0 30px 46px -28px rgba(30, 22, 18, .6);
+}
+html[dir="rtl"] .gift-front::before { background: linear-gradient(270deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 5%, rgba(255, 255, 255, .12) 7%, rgba(0, 0, 0, 0) 11%); }
+html[dir="rtl"] .gm-line { font-style: normal; font-size: calc(var(--gw) * .135); line-height: 1.3; }
+html[dir="rtl"] .gm-sign { font-family: "Amiri", serif; font-style: normal; font-size: calc(var(--gw) * .07); letter-spacing: 0; }
+html[dir="rtl"] .gift-hint { font-size: 1rem; letter-spacing: 0; }
+@media (hover: hover) {
+  html[dir="rtl"] .gift-book:hover .gift-3d { transform: rotateY(12deg) rotateX(5deg) translateY(-12px) scale(1.03); }
+  html[dir="rtl"] .gift-book:hover .gift-cover { transform: rotateY(14deg); }
+}
+html[dir="rtl"] .gift-book:active .gift-3d { transform: rotateY(10deg) rotateX(3deg) scale(.98); }
+html[dir="rtl"] .gift-book.open .gift-3d { transform: translateX(-50%) rotateX(5deg); }
+html[dir="rtl"] .gift-book.open .gift-cover { transform: rotateY(168deg); }
