@@ -166,6 +166,12 @@ Each step of the recovery timeline shows its date, counted from the minute the p
 
 The site makes no sound of its own. The sound switch in the bottom corner, the lighter's flick and the snap of the last cigarette were removed on 5 December 2026. (The "Follow the smoke" video still has its own soundtrack, which plays only when a visitor starts the video.)
 
+## A light touch (haptic feedback)
+
+On phones that can do it, the page gives a very light tick: when any button is pressed, when a video plays to its end, when the last cigarette breaks, and as each part of the page comes in while scrolling (once per part). How long each tick lasts is set by `TICK` in `script.js` ("A LIGHT TOUCH"), in thousandths of a second: raise a number a little for a stronger feel, or set it to 0 to switch that moment off.
+
+Android phones feel it. iPhones do not, because Safari gives web pages no way to do it; nothing happens there. Phones allow it only after the visitor's first tap on the page, so the scrolling ticks start after that. It is left out when the phone is set to "reduce motion", and it follows the phone's own vibration setting.
+
 ## Exit offer (pop-up)
 
 A pop-up offers the same **50% off** as the rest of the page to visitors who seem about to leave without signing up:

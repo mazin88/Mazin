@@ -1684,7 +1684,51 @@
   }
 
   /* =========================================================
-     13. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
+     13. A LIGHT TOUCH (haptic feedback)
+         On phones that can do it, a very light tick: when any button is pressed, when a video ends, when the last
+         cigarette breaks, and as each part of the page comes in while scrolling. Each tick is a few thousandths of a
+         second (TICK below, in milliseconds; raise the numbers a little for a stronger feel, or set one to 0 to
+         switch that moment off).
+         Android phones feel it. iPhones do not: Safari gives web pages no way to do this, so nothing happens there.
+         Phones only allow it once the visitor has tapped the page, so nothing is felt before the first tap. It is
+         left out when the phone is set to "reduce motion". It follows the phone's own vibration setting.
+     ========================================================= */
+  const TICK = { press: 8, part: 6, snap: 10, videoEnd: 12 };
+  const canTick = typeof navigator.vibrate === "function" && window.matchMedia("(pointer: coarse)").matches && !reduceMotion;
+  if (canTick) {
+    let touched = false;                      // before the first tap the phone refuses (and the browser complains)
+    let lastTick = 0;
+    const tick = (ms, gap) => {
+      const now = Date.now();
+      if (!ms || !touched || document.hidden || now - lastTick < (gap || 0)) return;
+      lastTick = now;
+      try { navigator.vibrate(ms); } catch (e) { /* fine */ }
+    };
+    window.addEventListener("pointerdown", () => { touched = true; }, { once: true, passive: true, capture: true });
+    // every button, and every link that looks like one
+    const PRESSABLE = "button, .btn, summary, input[type='submit'], .lang-link, [role='button']";
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest && e.target.closest(PRESSABLE);
+      if (el && !el.disabled) { touched = true; tick(TICK.press); }
+    }, { capture: true, passive: true });
+    // a video played to its end
+    $$(".player video").forEach((v) => v.addEventListener("ended", () => tick(TICK.videoEnd)));
+    // the last cigarette breaks
+    document.addEventListener("site:snap", () => tick(TICK.snap));
+    // each part of the page, the first time it reaches the middle of the screen (the cigarette's part ticks when it
+    // breaks instead). A link that flies past several parts gives one tick, not a rattle.
+    if ("IntersectionObserver" in window) {
+      const partIo = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        partIo.unobserve(en.target);
+        tick(TICK.part, 500);
+      }), { rootMargin: "-48% 0px -48% 0px" });
+      $$("main section:not(#snapScene)").forEach((sec) => partIo.observe(sec));
+    }
+  }
+
+  /* =========================================================
+     14. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
          Loaded only with ?preview in the address, so the ideas can be tried on a real phone before they go live.
      ========================================================= */
   if (PREVIEW) {
