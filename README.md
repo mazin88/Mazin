@@ -164,7 +164,7 @@ Each step of the recovery timeline shows its date, counted from the minute the p
 
 ## Sound
 
-Off until the visitor turns it on with the switch in the bottom corner (it appears once the opening is scrolled away, so it never sits on the film's buttons). Then: a lighter's flick when it is turned on, and a snap when the last cigarette breaks. (A crackle of burning at the opening and the clink of the chain were taken out on 4 December 2026; something else may come later.) The sounds are made in the browser, so there are no sound files to download. The switch is remembered for the visit only. Browsers allow sound only after a tap, so a visit that had it on starts with the switch on, and the sound wakes with the first tap. On an iPhone the sounds are silent while the phone is on silent.
+The site makes no sound of its own. The sound switch in the bottom corner, the lighter's flick and the snap of the last cigarette were removed on 5 December 2026. (The "Follow the smoke" video still has its own soundtrack, which plays only when a visitor starts the video.)
 
 ## Exit offer (pop-up)
 
@@ -190,7 +190,7 @@ For those addresses only, `script.js` also loads `preview.js` and `preview.css`;
 
 Nothing is being tried right now, so the badge just says "No new ideas right now".
 
-The last round went live for everyone on 4 December 2026: the opening film, the personal invitation, the recovery timeline with real dates, the smoke you can touch, and sound (each is described above). Three ideas were dropped: "Meet the Master" (his whispers and a card naming him), "Days a year" in the calculator, and the picture for a WhatsApp status.
+The last round went live for everyone on 4 December 2026: the opening film, the personal invitation, the recovery timeline with real dates, the smoke you can touch, and sound (each is described above; sound was removed the next day). Three ideas were dropped: "Meet the Master" (his whispers and a card naming him), "Days a year" in the calculator, and the picture for a WhatsApp status.
 
 To try a new idea, add it to `IDEAS` in `preview.js` (where the badge takes you, and its name in both languages), with its code after the badge and its styles in `preview.css`. To switch it on for everyone, move it into `script.js`, `styles.css` (and `ar.css`) and the pages; to drop it, delete it from `preview.js` and `preview.css`.
 

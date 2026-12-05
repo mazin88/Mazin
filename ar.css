@@ -150,8 +150,7 @@ html[dir="rtl"] .film-again svg { transform: scaleX(-1); }
   html[dir="rtl"] .film-on .hero.arrived .film video { transform: translateX(-6%) scale(1.12); }
 }
 
-/* A personal invitation, the name box and the sound switch: no italics or wide letter-spacing in Arabic */
+/* A personal invitation and the name box: no italics or wide letter-spacing in Arabic */
 html[dir="rtl"] .invite { font-style: normal; }
 html[dir="rtl"] .name-box label { letter-spacing: 0; font-size: .95rem; }
 html[dir="rtl"] .name-hint { font-style: normal; }
-html[dir="rtl"] .sound-switch { letter-spacing: 0; font-size: .9rem; padding: 0 12px 0 16px; }
