@@ -1,0 +1,1361 @@
+/* Fonts, served from this site (assets/fonts): Montserrat (headings) and Lora (text), both under the SIL Open Font
+   License. Each family is one variable file per alphabet; the browser downloads only the alphabets a page uses. */
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("assets/fonts/lora-italic-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("assets/fonts/lora-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/lora-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("assets/fonts/lora-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("assets/fonts/montserrat-italic-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Montserrat"; font-style: italic; font-weight: 100 900; font-display: swap; src: url("assets/fonts/montserrat-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/montserrat-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Montserrat"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("assets/fonts/montserrat-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Colours come from the book cover: cream paper, title red, chain gold, burnt edge.
+   Layout: a smoky opening "stage" (title, then "Are you ready?") followed by paper bands. */
+:root {
+  --paper: #fbf4ea;
+  --paper-2: #f4e8d6;
+  --card: #fffaf3;
+  --ink: #1e1612;
+  --ink-2: #4b3c33;
+  --muted: #7a6659;
+  --red: #d7141b;
+  --red-deep: #a80f15;
+  --red-on-dark: #ff4a4f;
+  --gold: #c99328;
+  --gold-deep: #8d6114;
+  --gold-light: #f2c45f;
+  --ember: #ef6a1c;
+  --line: rgba(30, 22, 18, .12);
+  --line-strong: rgba(30, 22, 18, .22);
+
+  --font-display: "Montserrat", "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
+
+  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+/* Links to another part of the page glide there, once the visitor has touched, clicked or pressed a key (script.js adds
+   .smooth-scroll). Opening the site at a part of it (such as ar.html#cost) jumps straight there instead of gliding through the whole page. */
+@media (prefers-reduced-motion: no-preference) { html.smooth-scroll { scroll-behavior: smooth; } }
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--paper);
+  /* faint paper grain: a small picture repeated (assets/paper-grain.webp, 7 KB). It used to be drawn by an SVG noise
+     filter, which Safari redraws for every new piece of the page that scrolls into view; that made scrolling stutter
+     on iPhones. The picture is drawn once and repeated. */
+  background-image: url("assets/paper-grain.webp");
+  background-size: 128px 128px;
+  overflow-x: hidden;
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+.red { color: var(--red); }
+.center { text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.skip {
+  position: absolute; left: 16px; top: -60px; z-index: 100;
+  background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px;
+  font: 700 .9rem var(--font-display); text-decoration: none;
+}
+.skip:focus { top: 16px; }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ================= BUTTONS ================= */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .55em;
+  padding: 1em 1.7em; border-radius: 999px; border: 2px solid transparent;
+  font: 800 1rem/1 var(--font-display); letter-spacing: .01em;
+  text-decoration: none; cursor: pointer; white-space: nowrap; max-width: 100%;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.btn svg { width: 1.15em; height: 1.15em; fill: currentColor; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.97); transition-duration: .08s; } /* a press you can feel */
+.btn-red { background: var(--red); color: #fff; box-shadow: 0 12px 26px -10px rgba(215, 20, 27, .6); }
+.btn-red:hover { background: var(--red-deep); }
+.btn-line { border-color: var(--ink); color: var(--ink); background: rgba(255, 250, 243, .55); }
+.btn-line:hover { background: var(--ink); color: var(--paper); }
+.btn-sm { padding: .72em 1.2em; font-size: .85rem; min-height: 44px; } /* 44 points: an easy target for a thumb */
+
+/* ================= TOP BAR ================= */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--paper); /* solid: no blur behind the bar (blurring the page under it on every scroll step is costly), and no text showing through */
+  border-bottom: 1px solid var(--line);
+  transform: translateY(-110%); transition: transform .45s ease, visibility 0s linear .45s; visibility: hidden;
+}
+.topbar.show { transform: none; visibility: visible; transition: transform .45s ease; } /* hidden: out of the keyboard's way too */
+.topbar-inner {
+  max-width: 1200px; margin-inline: auto; height: 60px;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.brand { font: italic 900 1.02rem/1 var(--font-display); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+.topbar .brand { display: inline-flex; align-items: center; min-height: 44px; } /* the whole height of the bar can be tapped */
+.brand span { font-size: .78em; font-weight: 800; }
+.brand em { color: var(--red); }
+@media (max-width: 359px) { /* the smallest phones: the name and "Reserve your copy" share 288px */
+  .topbar-inner { gap: 8px; }
+  .topbar .brand { font-size: .78rem; }
+  .topbar .btn-sm { font-size: .76rem; padding-inline: .9em; }
+}
+
+/* ================= OPENING STAGE ================= */
+.stage { position: relative; }
+.stage-bg {
+  position: sticky; top: 0; z-index: 0;
+  height: 100vh; height: 100lvh;
+  margin-bottom: -100vh; margin-bottom: -100lvh;
+  overflow: hidden; pointer-events: none;
+}
+.stage-bg::after { /* soft warm vignette like the cover's edges */
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(150, 95, 50, .14) 100%);
+}
+#smoke, #dust { position: absolute; inset: 0; width: 100%; height: 100%; }
+#smoke, #dust { will-change: opacity; } /* the smoke clears as you scroll by fading these layers (script.js), so nothing is redrawn */
+
+.burn-corner {
+  position: absolute; top: 0; right: 0;
+  width: clamp(150px, 30vw, 430px); height: auto; aspect-ratio: 400 / 320;
+  overflow: visible;
+}
+.burn-glow { animation: flicker 3.2s ease-in-out infinite alternate; will-change: opacity; } /* its own layer (script.js), so the flicker never redraws the blur */
+.burn-fx { will-change: transform; } /* the crawling embers and sparks are redrawn on a small layer of their own */
+.burn-corner .embers { animation: crawl 9s linear infinite; }
+.burn-corner .spark { animation: spark 4s ease-out infinite; opacity: 0; }
+@keyframes flicker { 0% { opacity: .55; } 40% { opacity: .9; } 60% { opacity: .7; } 100% { opacity: 1; } }
+@keyframes crawl { to { stroke-dashoffset: -260; } }
+@keyframes spark { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-14px, -36px); } }
+
+.burn-hole { /* above the smoke: a breathing halo (::before) under the hole itself (::after) */
+  position: absolute; left: 6%; top: 63%; z-index: 0;
+  width: clamp(26px, 3.6vw, 44px); aspect-ratio: 1.12;
+}
+.burn-hole::before, .burn-hole::after { content: ""; position: absolute; }
+.burn-hole::before { /* the glow breathes by fading in and out (opacity only, so nothing is repainted) */
+  inset: -34%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(239, 106, 28, .7) 52%, rgba(239, 106, 28, 0));
+  opacity: .5; animation: holeGlow 2.8s ease-in-out infinite alternate; will-change: opacity;
+}
+.burn-hole::after {
+  inset: 0; border-radius: 47% 53% 44% 56% / 52% 46% 54% 48%;
+  background: radial-gradient(circle at 50% 50%,
+    #2a170d 0 26%, #6b3412 34%, #e0862e 41%, #f6c56a 45%,
+    rgba(176, 102, 40, .55) 52%, rgba(176, 102, 40, .18) 64%, rgba(176, 102, 40, 0) 72%);
+}
+@keyframes holeGlow { to { opacity: 1; } }
+
+.hero, .ready { position: relative; z-index: 1; }
+.hero {
+  min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  padding-block: 96px 120px;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+}
+.hero-content { text-align: center; will-change: opacity; } /* it scrolls with the page and only fades (script.js) */
+.eyebrow {
+  font: 700 .78rem/1 var(--font-display); letter-spacing: .32em; text-transform: uppercase;
+  color: var(--gold-deep); margin-bottom: 1.4rem;
+}
+.title {
+  font-family: var(--font-display); font-style: italic; font-weight: 900;
+  line-height: .9; letter-spacing: -.025em;
+  font-size: clamp(3rem, 12.5vw, 8.6rem);
+  display: flex; flex-direction: column; align-items: center;
+  text-shadow: 0 2px 0 rgba(255, 250, 243, .6), 0 18px 40px rgba(120, 70, 30, .18);
+}
+.t1 { color: var(--ink); }
+.t2 { display: flex; align-items: baseline; gap: .16em; }
+.t-and { font-size: .5em; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.t-master { color: var(--red); }
+.swoosh { width: min(520px, 82%); height: auto; margin: .5rem auto 0; }
+.swoosh path:first-child { fill: var(--ink); }
+.swoosh path:last-child { fill: var(--red); }
+.subtitle {
+  margin-top: 1.1rem;
+  font: italic 700 clamp(1.02rem, 2.5vw, 1.5rem)/1.35 var(--font-display);
+  color: var(--ink);
+}
+.sub2 { margin: .7rem auto 0; max-width: 36ch; font: 500 1.02rem/1.5 var(--font-body); font-style: italic; color: var(--ink-2); }
+.lang-link { display: inline-block; margin-top: 1.4rem; font: 800 .78rem/1 var(--font-display); letter-spacing: .2em; text-transform: uppercase; color: var(--ink-2); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.lang-link:hover { color: var(--red); }
+.footer .lang-link { color: rgba(251, 244, 234, .8); display: inline-flex; align-items: center; min-height: 44px; padding-inline: 14px; font-size: .95rem; }
+/* The other language: a small pill in the top corner of the opening screen
+   (top right on the English page; inset-inline-end puts it top left on the Arabic page) */
+.lang-link.lang-corner { /* above the title's box, which covers the whole opening screen on phones */
+  position: absolute; z-index: 4; margin: 0;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  inset-inline-end: max(16px, env(safe-area-inset-right, 0px));
+  padding: .62em 1.15em; border-radius: 999px;
+  border: 2px solid var(--ink); background: rgba(255, 250, 243, .78); color: var(--ink);
+  font: 700 .95rem/1 var(--font-display); letter-spacing: normal; text-transform: none; text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+.lang-link.lang-corner:hover { background: var(--ink); color: var(--paper); }
+.hero-cta { margin-top: 2.2rem; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: flex-start; }
+/* the red "Reserve your copy" with the launch discount right under it; "Read the first page" sits beside it */
+.cta-main { display: flex; flex-direction: column; align-items: stretch; }
+.cta-note { margin-top: .7rem; font: 700 .8rem/1.2 var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--gold-deep); }
+
+.fade-in { opacity: 0; animation: fadeUp 1.4s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: var(--d, 0s); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } } /* no blur: on phones an animated blur is redrawn on every frame */
+
+/* "Your journey starts now. Are you ready?" — held on screen for a short moment while the words come in */
+.ready { height: 125vh; }
+.ready-pin {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: grid; place-content: center; text-align: center;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+}
+.ready-line {
+  font: italic 900 clamp(2.2rem, 7.6vw, 5.6rem)/1.08 var(--font-display);
+  letter-spacing: -.02em; color: var(--ink); text-wrap: balance;
+}
+.ready-q { color: var(--red); margin-top: .35em; }
+/* Words come in one after another once the message is on screen (script.js adds .show and each word's --i).
+   Only opacity and position change, so the browser does it without repainting and scrolling stays smooth. */
+.ready-line .w { /* each word keeps its own layer, so the big text is not redrawn when the words finish coming in (that redraw was the freeze) */
+  display: inline-block; opacity: 0; transform: translateY(.45em); will-change: transform, opacity;
+  transition: opacity .45s ease, transform .55s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+.ready.show .ready-line .w { opacity: 1; transform: none; }
+
+/* ================= SHARED SECTION STYLES ================= */
+.band { position: relative; padding-block: clamp(76px, 10vw, 132px); }
+.band:nth-of-type(even) { background-color: rgba(232, 214, 188, .32); }
+.wrap {
+  width: min(1180px, 100%); margin-inline: auto;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+}
+.wrap.narrow { width: min(840px, 100%); }
+.sec-head { margin-bottom: clamp(36px, 5vw, 60px); }
+.sec-head.center { max-width: 780px; margin-inline: auto; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 12px;
+  font: 800 .95rem/1.2 var(--font-display); letter-spacing: .2em; text-transform: uppercase;
+  color: var(--red); margin-bottom: 18px;
+}
+.kicker::before { content: ""; flex: 0 0 auto; width: 26px; height: 2px; background: var(--gold); border-radius: 2px; }
+.center .kicker::after { content: ""; flex: 0 0 auto; width: 26px; height: 2px; background: var(--gold); border-radius: 2px; }
+h2 {
+  font: italic 900 clamp(2rem, 5.2vw, 3.5rem)/1.04 var(--font-display);
+  letter-spacing: -.02em; color: var(--ink); text-wrap: balance;
+}
+h3 { font-family: var(--font-display); }
+.sec-lead { margin-top: 16px; font-size: 1.15rem; color: var(--ink-2); }
+.sec-lead.left { max-width: 46ch; }
+
+/* scroll reveal (only hides when JS is running) */
+.js .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1.1s cubic-bezier(.33, 0, .2, 1), transform 1.3s cubic-bezier(.16, 1, .3, 1); }
+.js .reveal.in { opacity: 1; transform: none; }
+
+/* ================= VIDEO PLAYER ================= */
+.player {
+  position: relative; margin: 0 auto;
+  width: min(1000px, 100%); aspect-ratio: 16 / 9;
+  border-radius: 20px; overflow: hidden; background: #140d0a;
+  box-shadow: 0 40px 80px -36px rgba(30, 22, 18, .6), 0 0 0 1px rgba(30, 22, 18, .1);
+}
+.player.tall { aspect-ratio: 9 / 16; width: min(440px, 100%, calc(80svh * 9 / 16)); }
+.player video { width: 100%; height: 100%; object-fit: cover; background: #140d0a; }
+.play {
+  position: absolute; inset: 0; border: 0; cursor: pointer; color: #fff;
+  display: grid; place-content: center; justify-items: center; gap: 16px;
+  background: radial-gradient(circle at 50% 50%, rgba(20, 13, 10, .05), rgba(20, 13, 10, .45));
+  transition: opacity .4s ease;
+}
+.play-icon {
+  width: 88px; height: 88px; border-radius: 50%; background: var(--red);
+  display: grid; place-items: center; animation: pulse 2.4s ease-out infinite;
+  transition: transform .25s ease;
+}
+.play:hover .play-icon { transform: scale(1.08); }
+.play-icon svg { width: 36px; height: 36px; fill: #fff; margin-left: 5px; }
+.play-label { font: 800 .9rem/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+.play-label .dur { opacity: .75; margin-left: .4em; }
+.player.playing .play { opacity: 0; pointer-events: none; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(215, 20, 27, .55); } 70%, 100% { box-shadow: 0 0 0 22px rgba(215, 20, 27, 0); } }
+
+/* A hand-drawn arrow pointing at the video: beside it on wider screens, above it on phones.
+   It fades in when the video comes on screen, then nudges calmly toward it (transform only),
+   and fades away once the video plays. --pw is the video's width, the same formula as .player.tall. */
+.player-wrap { position: relative; --pw: min(440px, 100%, calc(80svh * 9 / 16)); }
+.video-arrow {
+  position: absolute; top: 34%; inset-inline-end: calc(50% + var(--pw) / 2 + 14px);
+  width: clamp(104px, 11vw, 150px); pointer-events: none; transition: opacity .5s ease;
+}
+.video-arrow svg { display: block; width: 100%; height: auto; overflow: visible; animation: nudge 2.8s ease-in-out infinite; }
+.video-arrow path { fill: none; stroke: var(--red); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes nudge { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(7px, 8px); } }
+.js .player-wrap.reveal .video-arrow { opacity: 0; transition: opacity 1s ease .7s; } /* fades in (no redrawing while you scroll) */
+.js .player-wrap.reveal.in .video-arrow { opacity: 1; }
+.js .player-wrap.reveal:has(.player.playing) .video-arrow, .player-wrap:has(.player.playing) .video-arrow { opacity: 0; transition: opacity .5s ease; }
+
+/* ================= NOT ANOTHER QUIT PLAN ================= */
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 84px); align-items: start; }
+@media (min-width: 380px) { #diff-title .red { display: inline-block; } } /* the red words move to the next line together */
+.prose { display: grid; gap: 1.1rem; }
+.prose p { font-size: clamp(1.08rem, 1.8vw, 1.22rem); color: var(--ink-2); max-width: 58ch; }
+.prose .aside { font-style: italic; color: var(--ink); padding-left: 18px; border-left: 3px solid var(--red); }
+
+/* ================= ONE BOOK, ONE DAY ================= */
+.timeline { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; position: relative; }
+.timeline::before {
+  content: ""; position: absolute; top: 34px; left: 10%; right: 10%; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--red)); border-radius: 3px;
+}
+.step { text-align: center; position: relative; }
+.step-icon {
+  width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 20px;
+  display: grid; place-items: center; position: relative; z-index: 1;
+  background: var(--card); border: 2px solid var(--gold); color: var(--gold-deep);
+}
+.step-icon svg { width: 32px; height: 32px; }
+.step-final .step-icon { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 12px 26px -8px rgba(215, 20, 27, .6); }
+.step-time { font: 900 1.4rem/1.15 var(--font-display); letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; color: var(--gold-deep); } /* when: a little bigger than the result under it */
+.step h3 { font-size: 1.28rem; font-weight: 800; margin: 10px 0 8px; color: var(--ink); }
+.step p:last-child { color: var(--ink-2); }
+.step-final h3 { color: var(--red); }
+.source-note { margin-top: clamp(30px, 4vw, 48px); text-align: center; font-size: .95rem; color: var(--muted); }
+.source-note a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ================= THE LAST CIGARETTE SNAPS =================
+   A cigarette drawn on a canvas (script.js: createCigarette, started in section 4). The first sentence comes in as it
+   comes into view (.seen); a moment after the cigarette and both sentences are on screen it snaps in two, once, and the
+   second sentence comes in (.snapped). Without JavaScript only the sentences show; with "reduce motion" the cigarette
+   is shown already broken. The canvas keeps the drawing's shape (5 : 1) and room around the cigarette for it to move
+   in, so nothing below it moves and neither half reaches the sentences. */
+.snap-wrap {
+  display: grid; justify-items: center; gap: clamp(10px, 2.4vh, 26px);
+  text-align: center; padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+}
+.snap-canvas { display: none; width: min(560px, 100%); height: auto; aspect-ratio: 5 / 1; }
+.js .snap-canvas { display: block; }
+.snap-lines {
+  margin: 0; max-width: 22ch;
+  font: italic 900 clamp(1.7rem, 5.2vw, 3.4rem)/1.12 var(--font-display); letter-spacing: -.02em; color: var(--ink);
+}
+.snap-line { display: block; text-wrap: balance; }
+.snap-line + .snap-line { margin-top: .35em; }
+.js .snap-line { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.js .snap-scene.seen .snap-line:first-child, .js .snap-scene.snapped .snap-line { opacity: 1; transform: none; }
+
+/* ================= STORIES FROM THE BOOK ================= */
+.story-list {
+  list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.6vw, 28px); max-width: 1000px; margin-inline: auto;
+}
+.story {
+  padding: clamp(24px, 3.6vw, 38px); border-radius: 22px;
+  background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 30px 60px -44px rgba(30, 22, 18, .55);
+}
+.story-num { display: flex; align-items: center; gap: 14px; }
+.story-num strong {
+  font: italic 900 clamp(3rem, 7vw, 4.4rem)/.9 var(--font-display); color: var(--red);
+  font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.story-num span {
+  max-width: 19ch; font: 800 .98rem/1.3 var(--font-display); letter-spacing: .12em;
+  text-transform: uppercase; color: var(--gold-deep);
+}
+.story-who { margin-top: 18px; font: 700 .95rem/1.3 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.story h3 { margin-top: 6px; font: italic 900 clamp(1.3rem, 2.6vw, 1.65rem)/1.2 var(--font-display); color: var(--ink); }
+.story h3 + p { margin-top: 10px; color: var(--ink-2); }
+/* the last card stands out: thirty years, then never again */
+.story-final { background: var(--ink); border-color: var(--ink); }
+.story-final .story-num strong { color: var(--red-on-dark); }
+.story-final .story-num span { color: var(--gold-light); }
+.story-final .story-who { color: rgba(251, 244, 234, .6); }
+.story-final h3 { color: var(--paper); }
+.story-final h3 + p { color: rgba(251, 244, 234, .82); }
+
+/* ================= COST CALCULATOR ================= */
+.calc {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  max-width: 1000px; margin-inline: auto;
+  background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+  box-shadow: 0 40px 70px -46px rgba(30, 22, 18, .6);
+}
+.calc-inputs { padding: clamp(22px, 4vw, 44px); display: grid; gap: 28px; align-content: start; }
+.field { display: grid; gap: 10px; min-width: 0; }
+.field label { font: 800 .82rem/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.field-row { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
+.range-row { display: flex; align-items: center; gap: 18px; }
+/* The slider: a thick track that fills up to a big round red handle. Until the visitor first moves it,
+   a red ring pulses out from the handle (script.js gives the wrapper --p, the handle's place from 0 to 1,
+   and adds .moved after the first move). */
+.range-wrap { position: relative; flex: 1; min-width: 0; display: flex; --p: .322; }
+.range-wrap input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  flex: 1; min-width: 0; height: 56px; margin: 0; background: transparent; cursor: pointer;
+}
+.range-wrap input[type="range"]:focus { outline: none; }
+.range-wrap input[type="range"]::-webkit-slider-runnable-track {
+  height: 10px; border-radius: 999px;
+  background: linear-gradient(to right, var(--red) calc(22px + (100% - 44px) * var(--p)), rgba(30, 22, 18, .14) 0);
+}
+.range-wrap input[type="range"]::-moz-range-track { height: 10px; border-radius: 999px; background: rgba(30, 22, 18, .14); }
+.range-wrap input[type="range"]::-moz-range-progress { height: 10px; border-radius: 999px; background: var(--red); }
+.range-wrap input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+  width: 44px; height: 44px; margin-top: -17px; border-radius: 50%;
+  border: 4px solid #fff;
+  background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6 3.5 12 9 18M15 6l5.5 6L15 18' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+  box-shadow: 0 8px 18px -6px rgba(168, 15, 21, .8), 0 0 0 1px rgba(168, 15, 21, .25);
+  transition: transform .15s ease;
+}
+.range-wrap input[type="range"]::-moz-range-thumb {
+  box-sizing: border-box; width: 44px; height: 44px; border-radius: 50%;
+  border: 4px solid #fff;
+  background: var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6 3.5 12 9 18M15 6l5.5 6L15 18' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 18px no-repeat;
+  box-shadow: 0 8px 18px -6px rgba(168, 15, 21, .8), 0 0 0 1px rgba(168, 15, 21, .25);
+  transition: transform .15s ease;
+}
+.range-wrap input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.1); }
+.range-wrap input[type="range"]:active::-moz-range-thumb { transform: scale(1.1); }
+.range-wrap input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--gold); outline-offset: 2px; }
+.range-wrap input[type="range"]:focus-visible::-moz-range-thumb { outline: 3px solid var(--gold); outline-offset: 2px; }
+.js .range-wrap::after { /* the pulsing ring, drawn over the handle */
+  content: ""; position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px;
+  inset-inline-start: calc(22px + (100% - 44px) * var(--p)); margin-inline-start: -22px;
+  border: 4px solid var(--red); border-radius: 50%; opacity: 0; pointer-events: none;
+  animation: thumbRing 1.8s ease-out .6s infinite;
+}
+@keyframes thumbRing { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(2.1); } }
+.js .range-wrap.moved::after { animation: none; }
+.range-row output { min-width: 2.2ch; text-align: right; font: italic 900 2.3rem/1 var(--font-display); color: var(--red); font-variant-numeric: tabular-nums; }
+.calc input[type="number"], .calc input[type="text"], .calc select {
+  width: 100%; min-width: 0; padding: 12px 14px; font: 700 1rem/1.2 var(--font-display);
+  background: var(--paper); border: 2px solid var(--line-strong); border-radius: 12px;
+}
+.calc input[type="number"]:focus, .calc input[type="text"]:focus, .calc select:focus { outline: none; border-color: var(--red); }
+.money { display: flex; }
+.money select { width: auto; flex: 0 0 auto; border-radius: 12px 0 0 12px; border-right-width: 1px; cursor: pointer; }
+.money input { border-radius: 0 12px 12px 0 !important; border-left-width: 1px !important; }
+.calc-results {
+  padding: clamp(22px, 4vw, 44px); background: var(--ink); color: var(--paper);
+  display: grid; gap: 16px; align-content: center;
+}
+.res { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; padding-bottom: 14px; border-bottom: 1px solid rgba(251, 244, 234, .14); }
+.res-label { font: 700 .82rem/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: rgba(251, 244, 234, .7); }
+.res-val { font: italic 900 clamp(1.4rem, 3vw, 2rem)/1.1 var(--font-display); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; margin-inline-start: auto; }
+.res-big .res-val { color: var(--red-on-dark); font-size: clamp(1.9rem, 4.4vw, 2.9rem); }
+.res-note { color: rgba(251, 244, 234, .8); font-size: 1rem; }
+.res-note strong { color: var(--gold-light); font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+
+/* ================= QUESTIONS ================= */
+.q-list { list-style: none; }
+.q-list li {
+  position: relative; padding: 20px 0 20px 50px; border-bottom: 1px solid var(--line);
+  font: 800 clamp(1.1rem, 2.2vw, 1.4rem)/1.32 var(--font-display); color: var(--ink);
+}
+.q-list li:first-child { border-top: 1px solid var(--line); }
+.q-list li::before { /* one gold chain link */
+  content: ""; position: absolute; left: 2px; top: 50%;
+  width: 30px; height: 16px; border: 3.5px solid var(--gold); border-radius: 10px;
+  transform: translateY(-50%) rotate(-24deg);
+}
+.also-inside { /* "Also inside: ..." under the heading (logical properties, so it flips in Arabic) */
+  margin-top: 1.6rem; max-width: 46ch; padding-inline-start: 16px;
+  border-inline-start: 3px solid var(--gold); color: var(--ink-2); font-size: 1.04rem; line-height: 1.55;
+}
+
+/* ================= FAQ ================= */
+.faq-list details { border-bottom: 1px solid var(--line); }
+.faq-list details:first-child { border-top: 1px solid var(--line); }
+.faq-list summary {
+  list-style: none; cursor: pointer; position: relative;
+  padding: 22px 52px 22px 0;
+  font: 800 clamp(1.02rem, 2vw, 1.18rem)/1.35 var(--font-display); color: var(--ink);
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after {
+  content: "+"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--red); color: #fff; font: 700 1.3rem/1 var(--font-display);
+  transition: transform .3s ease, background-color .3s ease;
+}
+.faq-list details[open] summary::after { transform: translateY(-50%) rotate(45deg); background: var(--ink); }
+.faq-list details p { padding: 0 52px 24px 0; color: var(--ink-2); font-size: 1.08rem; }
+
+/* ================= GET THE BOOK: the last page, as a banner ================= */
+/* The picture runs edge to edge at its own shape (16:9), but never taller than the screen: then its plain top
+   and bottom are trimmed (object-fit), never its sides. Its broken cigarette fills the left 14% and the book
+   the right 23%, so the text keeps to the paper between them: physical left/right padding, on the Arabic page
+   too (the picture is not mirrored). The top of the picture fades into the page above it. */
+.band.get { padding-block: 0; }
+.get-banner {
+  position: relative; display: grid; place-items: center;
+  height: min(56.28vw, 94vh); height: min(56.28vw, 94svh); /* the picture's own shape (941 / 1672), never taller than the screen */
+  min-height: min-content; /* and always tall enough for its text */
+  padding: clamp(40px, 5vw, 84px) 23% clamp(32px, 4vw, 64px) 14%;
+}
+.get-photo {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%);
+}
+.get-text { position: relative; width: min(100%, 640px); }
+.get-text .sec-lead { max-width: 44ch; margin-inline: auto; }
+.get-text .notify { margin-inline: auto; }
+@media (max-width: 900px) {
+  /* Tablets and phones: the picture becomes a strip at its full width with the heading on it (grid row 2), the
+     label above it and the rest below. .get-text steps aside (display: contents) so its children can take those
+     rows; with no box of its own it is never revealed, so the heading's brush stroke and the label's lines just show. */
+  .band.get { padding-block: clamp(44px, 9vw, 72px) clamp(64px, 12vw, 96px); }
+  .get-banner { grid-template-columns: minmax(0, 1fr); place-items: stretch; height: auto; min-height: 0; padding: 0; }
+  .get-photo {
+    position: static; grid-area: 2 / 1; height: auto; aspect-ratio: 1672 / 941;
+    -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+    mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+  }
+  .get-text { display: contents; }
+  .get-text > * { margin-left: var(--gutter-l); margin-right: var(--gutter-r); }
+  .get-text .kicker { justify-self: center; margin-bottom: 0; }
+  .get-text h2 { grid-area: 2 / 1; z-index: 1; align-self: center; margin: 0; padding: 0 23% 0 14%; font-size: clamp(1.5rem, 6.4vw, 2.7rem); }
+  .get-text .sec-lead { margin-top: 4px; }
+  .get-text .notify { justify-self: center; width: min(520px, calc(100% - 32px)); margin-inline: auto; }
+  .js .get-text.reveal h2 .red { background-size: 100% .28em; }
+  .js .get-text.reveal .kicker::before, .js .get-text.reveal .kicker::after { transform: none; }
+}
+@media (max-width: 520px) {
+  /* The English label is too long for one line on a phone: "Coming soon" over "29% off at launch", not a stray last word */
+  .get-text .kicker-dot { display: none; }
+  .get-text .kicker-more { display: block; }
+}
+.book-format { margin-top: 12px; font: 800 .8rem/1.3 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); }
+.notify { display: flex; gap: 10px; margin-top: 26px; max-width: 520px; }
+.notify input {
+  flex: 1; min-width: 0; padding: 15px 22px; border-radius: 999px;
+  border: 2px solid var(--line-strong); background: var(--card); font: 600 1rem/1.2 var(--font-display);
+}
+.notify input:focus { outline: none; border-color: var(--red); }
+.form-msg { margin-top: 14px; min-height: 1.6em; font: 700 .98rem/1.4 var(--font-display); color: var(--ink); }
+.form-msg.err { color: var(--red); }
+/* Sign-up messages stay hidden until the Formspree script shows one (it adds data-fs-active).
+   The script injects the same rule, but this keeps them hidden if the script is blocked or slow. */
+[data-fs-error]:not([data-fs-active]), [data-fs-success]:not([data-fs-active]) { display: none; }
+
+/* ================= FOOTER ================= */
+.footer {
+  background: var(--ink); color: rgba(251, 244, 234, .78); text-align: center;
+  padding-block: 44px calc(44px + env(safe-area-inset-bottom, 0px));
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+  display: grid; gap: 6px; font-size: .95rem;
+}
+.footer-title { font: italic 900 1.35rem/1.2 var(--font-display); color: var(--paper); }
+.footer-title span { font-size: .75em; font-weight: 800; }
+.footer-title em { color: var(--red-on-dark); }
+.footer .muted { color: rgba(251, 244, 234, .55); margin-top: 6px; } /* .55: easy to read on the dark footer */
+
+/* ================= SEND IT TO A SMOKER ================= */
+.share-card {
+  max-width: 760px; margin-inline: auto;
+  padding: clamp(30px, 5vw, 56px) clamp(20px, 5vw, 56px);
+  background: var(--card); border: 1px solid var(--line); border-radius: 28px;
+  box-shadow: 0 40px 70px -50px rgba(30, 22, 18, .6);
+}
+.share-card .sec-lead { max-width: 44ch; margin-inline: auto; }
+.share-btns { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.btn-wa { background: #0b7a5c; color: #fff; box-shadow: 0 12px 26px -10px rgba(11, 122, 92, .55); }
+.btn-wa:hover { background: #075e47; }
+.btn-wa svg { width: 1.35em; height: 1.35em; }
+.share-btns .btn-line svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.share-msg { margin-top: 14px; min-height: 1.5em; font: 700 .95rem/1.4 var(--font-display); color: var(--gold-deep); overflow-wrap: anywhere; }
+
+/* ================= JOIN THE COMMUNITY (WhatsApp and Telegram channels) ================= */
+.community-card {
+  max-width: 760px; margin-inline: auto;
+  padding: clamp(30px, 5vw, 56px) clamp(20px, 5vw, 56px);
+  background: var(--ink); color: var(--paper); border-radius: 28px;
+  box-shadow: 0 40px 70px -40px rgba(30, 22, 18, .7);
+}
+.community-card .kicker { color: var(--gold-light); }
+.community-card h2 { color: var(--paper); }
+.community-card h2 .red { color: var(--red-on-dark); }
+.community-card .sec-lead { max-width: 46ch; margin-inline: auto; color: rgba(251, 244, 234, .82); }
+.btn-tg { margin-top: 28px; background: #15719c; color: #fff; box-shadow: 0 12px 26px -10px rgba(34, 158, 217, .55); } /* Telegram blue, dark enough for white text */
+.btn-tg:hover { background: #105a7c; }
+.btn-tg svg { width: 1.25em; height: 1.25em; }
+.community-btns { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; } /* the Arabic page: WhatsApp and Telegram */
+.community-btns .btn-tg { margin-top: 0; }
+.community-note { margin-top: 14px; font: 700 .85rem/1.4 var(--font-display); color: rgba(251, 244, 234, .55); }
+.footer-tg { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 26px; }
+.footer-tg a { display: inline-flex; align-items: center; min-height: 44px; gap: .45em; color: rgba(251, 244, 234, .9); font: 700 .95rem/1.4 var(--font-display); text-decoration: underline; text-underline-offset: 4px; }
+.footer-tg a:hover { color: #fff; }
+.footer-tg svg { width: 1.1em; height: 1.1em; fill: currentColor; }
+
+/* ================= READ THE FIRST PAGE ================= */
+/* The opening of the book, set like a printed page lying on two more pages */
+.page-stack { position: relative; max-width: 660px; margin-inline: auto; }
+.page-stack::before, .page-stack::after {
+  content: ""; position: absolute; inset: 0; border-radius: 6px;
+  background: #f6eddf; border: 1px solid var(--line);
+}
+.page-stack::before { transform: rotate(-2.2deg) translate(-6px, 8px); }
+.page-stack::after { transform: rotate(1.4deg) translate(5px, 4px); }
+/* The page is tall, so even a small tilt pushes the corners of the pages under it sideways:
+   on phones they tilt less, and the section trims anything that would still poke past the screen edge */
+.excerpt { overflow-x: clip; }
+@media (max-width: 760px) {
+  .page-stack::before { transform: rotate(-.7deg) translate(-3px, 7px); }
+  .page-stack::after { transform: rotate(.5deg) translate(3px, 4px); }
+}
+.book-page {
+  position: relative; z-index: 1;
+  padding: clamp(32px, 6vw, 64px) clamp(22px, 6vw, 64px) clamp(26px, 4vw, 40px);
+  background: #fffcf6; border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 40px 70px -40px rgba(30, 22, 18, .55), inset 0 0 70px rgba(201, 147, 40, .08);
+}
+.page-head { text-align: center; margin-bottom: 26px; }
+.page-chapter { font: 800 .8rem/1 var(--font-display); letter-spacing: .3em; text-transform: uppercase; color: var(--gold-deep); }
+.page-title { margin-top: 12px; font: italic 500 clamp(1.5rem, 3.4vw, 2rem)/1.2 var(--font-body); color: var(--ink); }
+.page-text p { font: 400 clamp(1.04rem, 2vw, 1.15rem)/1.8 var(--font-body); color: var(--ink); text-align: justify; hyphens: auto; }
+.page-text p + p { text-indent: 1.6em; }
+html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English only (Arabic letters must stay joined) */
+  float: left; font: 500 3.5em/.82 var(--font-body); color: var(--red); padding: .08em .1em 0 0;
+}
+.page-text .page-more { /* the next paragraph, fading out */
+  max-height: 3.6em; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 15%, transparent); mask-image: linear-gradient(#000 15%, transparent);
+}
+.page-num { margin-top: 14px; text-align: center; font: 500 .9rem/1 var(--font-body); color: var(--muted); }
+.excerpt-cta { margin-top: clamp(32px, 4vw, 46px); text-align: center; }
+.excerpt-more { margin-bottom: 14px; font: italic 500 1.12rem/1.4 var(--font-body); color: var(--ink-2); } /* "Want the rest?" above "Reserve your copy" */
+.js .page-stack.reveal { transform: perspective(1400px) translateY(46px) rotateX(9deg); transform-origin: 50% 100%; transition-duration: 1.2s; }
+.js .page-stack.reveal.in { transform: none; }
+
+/* ================= ABOUT THE AUTHOR ================= */
+.author-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: clamp(28px, 6vw, 84px); align-items: center; }
+.author-text .prose { margin-top: 22px; }
+.author-facts { list-style: none; display: grid; gap: 14px; }
+.author-facts li {
+  display: flex; align-items: center; gap: 18px; padding: 18px 22px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 24px 50px -40px rgba(30, 22, 18, .55);
+}
+.author-facts strong { /* the same width on every card, so the words beside the numbers line up */
+  flex: 0 0 auto; width: 2.3ch; text-align: center;
+  font: italic 900 clamp(2.4rem, 5vw, 3.2rem)/1 var(--font-display); color: var(--red); font-variant-numeric: tabular-nums; letter-spacing: -.02em;
+}
+.author-facts span { font: 800 .8rem/1.4 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); }
+.author-facts .fact-free { background: var(--ink); border-color: var(--ink); }
+.author-facts .fact-free strong { color: var(--red-on-dark); }
+.author-facts .fact-free span { color: var(--gold-light); }
+
+/* ================= THE BOOK CLOSES =================
+   Right after "Are you ready?": an open book that closes while you scroll, ending on its front cover.
+   The section is taller than the screen and its middle (.book-pin) holds still; script.js (drawBook) sets the
+   closing from the scroll position, with transform and opacity only. Without JavaScript, or with
+   "reduce motion", it is a normal section with the book closed. --bw is the width of the closed book. */
+.js .book-scene { height: 210vh; height: 210svh; }
+.book-pin {
+  --bw: min(230px, 41vw, calc((100svh - 340px) * .563)); /* set here so the button beside the book can use it too */
+  display: grid; justify-items: center; align-content: center; gap: clamp(22px, 4vh, 40px);
+  padding: 76px var(--gutter-r) 36px var(--gutter-l); text-align: center; overflow: hidden;
+}
+.js .book-pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.book-head { max-width: 19ch; font-size: clamp(1.6rem, 4.2vw, 2.8rem); }
+.book3d {
+  position: relative; width: calc(var(--bw) * 2); display: flex; justify-content: center; perspective: 1600px;
+}
+.book { position: relative; width: var(--bw); aspect-ratio: 941 / 1672; transform-style: preserve-3d; will-change: transform; }
+.book-pages { /* the page block, with the edges of the pages along its side */
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 2px 6px 6px 2px; background: #fffcf5;
+  box-shadow: 2px 0 0 #ece2d0, 4px 1px 0 #f6eedf, 6px 2px 0 #e6dac5, 8px 3px 0 #f3eadb, 0 34px 50px -30px rgba(30, 22, 18, .65);
+}
+.title-page { display: grid; justify-items: center; gap: .7em; padding: 12%; }
+.tp-title { font: italic 900 clamp(.95rem, calc(var(--bw) * .1), 1.45rem)/1.05 var(--font-display); color: var(--ink); }
+.tp-title em { color: var(--red); }
+.tp-rule { width: 38%; height: 2px; border-radius: 2px; background: var(--gold); }
+.tp-sub { font: italic 500 clamp(.68rem, calc(var(--bw) * .06), .92rem)/1.3 var(--font-body); color: var(--ink-2); }
+.book-cover { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
+.cover-face {
+  position: absolute; inset: 0; overflow: hidden; border-radius: 2px 6px 6px 2px;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.cover-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover-front::after { /* the crease along the spine */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 5%, rgba(255, 255, 255, .12) 7%, rgba(0, 0, 0, 0) 11%);
+}
+.cover-inside { /* the inside of the cover: red endpaper with a gold frame */
+  transform: rotateY(180deg); border-radius: 6px 2px 2px 6px;
+  background: radial-gradient(120% 90% at 50% 40%, #b3161d, #7d0d12);
+}
+.cover-inside::after { content: ""; position: absolute; inset: 8%; border: 1.5px solid rgba(242, 196, 95, .65); border-radius: 3px; }
+.book-shadow {
+  position: absolute; left: 0; right: 0; bottom: -16px; height: 24px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30, 22, 18, .32), rgba(30, 22, 18, 0)); will-change: transform, opacity;
+}
+.book-cta { margin: 0; }
+@media (min-width: 900px) { /* computers: the heading fits on one line and the button sits beside the book, so the book can be much bigger */
+  .book-pin {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "head head head" ". book cta";
+    column-gap: clamp(20px, 3vw, 48px); padding-bottom: 24px;
+    --bw: min(360px, 34vw, calc((100svh - 200px) * .563));
+  }
+  .book-head { grid-area: head; max-width: none; }
+  .book3d { grid-area: book; }
+  .book-cta { grid-area: cta; justify-self: start; align-self: center; margin-inline-start: calc(var(--bw) / -2); } /* right next to the closed book */
+}
+
+/* ================= RESERVE YOUR COPY (the pop-up, #exitOffer) =================
+   It drops down from the top of the screen, overshoots a little and settles, with a gold glow around it and a
+   glare of light that sweeps across it now and then. The cover floats on a soft halo. Closing sends it back up
+   (.closing, set by script.js, which then closes it). When and why it opens: script.js, part 11. */
+.exit-offer {
+  width: min(580px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: max(16px, env(safe-area-inset-top)) auto auto;
+  padding: 0; border: 0; border-radius: 26px; background: var(--card); color: var(--ink); overflow: auto; isolation: isolate;
+  box-shadow: 0 0 0 1.5px rgba(201, 147, 40, .55), 0 0 46px rgba(242, 196, 95, .38), 0 50px 100px -30px rgba(30, 22, 18, .6);
+}
+.exit-offer::backdrop { background: rgba(30, 22, 18, .55); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.exit-offer[open] { animation: dropIn .95s cubic-bezier(.2, .8, .2, 1) both, offerGlow 3.2s ease-in-out .95s infinite; }
+.exit-offer[open]::backdrop { animation: backdropIn .5s ease both; }
+.exit-offer.closing { animation: dropOut .42s cubic-bezier(.55, 0, .8, .4) both; }
+.exit-offer.closing::backdrop { animation: backdropIn .42s ease reverse both; }
+@keyframes dropIn {
+  0% { opacity: 0; transform: translateY(-115%) scale(.96); }
+  55% { opacity: 1; transform: translateY(16px) scale(1.01); }
+  75% { transform: translateY(-6px); }
+  90% { transform: translateY(2px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes dropOut { to { opacity: 0; transform: translateY(-115%) scale(.96); } }
+@keyframes backdropIn { from { opacity: 0; } }
+@keyframes offerGlow {
+  50% { box-shadow: 0 0 0 1.5px rgba(242, 196, 95, .9), 0 0 70px rgba(242, 196, 95, .6), 0 50px 100px -30px rgba(30, 22, 18, .6); }
+}
+.exit-glare { /* the sweep of light across the pop-up */
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; overflow: hidden;
+}
+.exit-glare::before {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: -60%; width: 45%; transform: skewX(-18deg);
+  background: linear-gradient(90deg, rgba(255, 246, 220, 0), rgba(255, 246, 220, .42), rgba(255, 246, 220, 0));
+  animation: glare 4.5s ease-in-out .9s infinite;
+}
+@keyframes glare { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+.exit-halo { /* the warm light behind the cover */
+  position: absolute; inset: -18% -22%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(242, 196, 95, .75), rgba(239, 106, 28, .25) 55%, rgba(242, 196, 95, 0));
+  animation: halo 3.2s ease-in-out infinite;
+}
+@keyframes halo { 50% { opacity: .55; transform: scale(.9); } }
+.exit-art { position: relative; display: block; isolation: isolate; animation: coverFloat 4.5s ease-in-out 1s infinite; }
+@keyframes coverFloat { 50% { translate: 0 -8px; } }
+.exit-inner { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 26px; align-items: center; padding: 38px 30px 24px; }
+.exit-cover { width: 100%; height: auto; border-radius: 4px; transform: rotate(-4deg); box-shadow: 0 24px 40px -20px rgba(30, 22, 18, .6); }
+.exit-body h2 { font-size: clamp(1.6rem, 4.6vw, 2.3rem); }
+.exit-lead { margin-top: 10px; color: var(--ink-2); }
+.exit-form { margin-top: 18px; flex-direction: column; align-items: stretch; } /* the email box above the button: room for both */
+.exit-body h2:focus { outline: none; } /* it takes the focus when the pop-up opens (no ring around it) */
+.exit-no {
+  margin-top: 4px; padding: 6px 0; border: 0; background: none; cursor: pointer;
+  color: var(--muted); font: 700 .9rem/1.3 var(--font-display); text-decoration: underline; text-underline-offset: 3px;
+}
+.exit-x {
+  position: absolute; top: 12px; inset-inline-end: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%;
+  background: rgba(30, 22, 18, .08); color: var(--ink); font: 400 1.6rem/1 var(--font-display); cursor: pointer;
+}
+.exit-x:hover { background: rgba(30, 22, 18, .16); }
+
+/* ================= CAN YOU BREAK THE CHAIN? =================
+   The author's own words on a dark band: the question in the rusty bronze of a chain, the answer glowing like
+   sparks, then four sentences that come in one after another as you scroll (.reveal, like the rest of the page). */
+.chain-scene { position: relative; background: radial-gradient(ellipse 90% 70% at 50% 28%, #24150f, #120b08 78%); }
+.chain-pin {
+  display: grid; justify-items: center; gap: clamp(40px, 7vh, 72px);
+  padding: clamp(84px, 12vw, 150px) var(--gutter-r) clamp(84px, 12vw, 150px) var(--gutter-l);
+}
+.chain-scene .chain-kicker { /* the question, big, in rusty bronze; the answer under it, hot like sparks */
+  margin: 0; color: #d0894f; font-size: clamp(1.3rem, 3.4vw, 2.5rem); letter-spacing: .07em; line-height: 1.15; gap: .55em; text-wrap: balance;
+}
+.chain-scene .chain-pin .chain-kicker::before, .chain-scene .chain-pin .chain-kicker::after { width: 1.1em; height: 3px; background: linear-gradient(90deg, #7f4322, #d0894f); }
+.chain-scene .chain-pin .chain-kicker::after { background: linear-gradient(90deg, #d0894f, #7f4322); }
+.chain-words { display: grid; justify-items: center; row-gap: .3em; }
+.chain-half, .chain-yes { display: inline-block; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.chain-half { background-image: linear-gradient(180deg, #f5d0a3 0%, #d58f55 48%, #9a5430 100%); }
+.chain-yes { background-image: linear-gradient(180deg, #fff3cf 0%, #ffc462 42%, #f0782a 100%); }
+.chain-lines { display: grid; justify-items: center; gap: clamp(1.4em, 5vh, 2.4em); }
+.chain-line { max-width: 32ch; font: italic 500 clamp(1.25rem, 3.3vw, 2rem)/1.45 var(--font-body); color: var(--paper); text-wrap: balance; }
+.chain-line .red { color: var(--red-on-dark); }
+.chain-sign { display: block; margin-top: .7em; font: italic 900 .95em/1 var(--font-display); color: var(--gold); }
+@media (min-width: 900px) { .chain-line { font-size: clamp(1.3rem, 2vw, 1.85rem); } }
+
+/* ================= SHORT SCREENS (a phone held sideways) =================
+   The opening and the closing book are sized from the height of the screen. On a screen this short they had
+   almost no room (the book shrank to a few pixels, and the title pushed the buttons off the screen), so here the
+   book sits beside its text. */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { padding-block: 64px 36px; }
+  .eyebrow { margin-bottom: .8rem; }
+  .title { font-size: clamp(2.4rem, 15vh, 4.6rem); }
+  .swoosh { width: min(300px, 60%); margin-top: .2rem; }
+  .subtitle { margin-top: .5rem; font-size: 1.05rem; }
+  .sub2 { margin-top: .3rem; max-width: 60ch; font-size: .95rem; }
+  .hero-cta { margin-top: 1rem; }
+  .hero-cta .btn { padding: .8em 1.4em; font-size: .9rem; }
+  .cta-note { margin-top: .45rem; }
+  .ready-line { font-size: clamp(1.8rem, 15vh, 3.6rem); }
+
+  .book-pin {
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "head book" "cta book";
+    column-gap: clamp(20px, 5vw, 60px); row-gap: 18px; padding-top: 68px; padding-bottom: 14px;
+    --bw: min(30vw, calc((100svh - 104px) * .563));
+  }
+  .book-head { grid-area: head; align-self: end; justify-self: center; max-width: 16ch; font-size: clamp(1.4rem, 8.4vh, 2.2rem); }
+  .book3d { grid-area: book; align-self: center; }
+  .book-cta { grid-area: cta; align-self: start; justify-self: center; margin-inline-start: 0; }
+
+  .chain-scene .chain-kicker { font-size: clamp(1.05rem, 6.4vh, 1.7rem); }
+  .chain-line { font-size: clamp(1rem, 5.2vh, 1.3rem); line-height: 1.4; }
+
+  .snap-lines { max-width: 34ch; font-size: clamp(1.3rem, 8.4vh, 2.2rem); } /* each sentence on one line, under the cigarette */
+  .hero .scroll-cue { display: none; }
+}
+
+/* ================= MOTION =================
+   Everything here moves only opacity and transform, which the browser animates without repainting,
+   so scrolling stays smooth. Each effect plays once when it comes on screen (script.js adds .in),
+   and "reduce motion" switches them all off (end of this file). */
+
+/* Reading progress: a thin line under the top bar burns down like a cigarette as you read,
+   and goes out at the end of the page. One element slides; script.js says how far. */
+.burnline { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; pointer-events: none; clip-path: inset(-8px 0); }
+.burnline i {
+  position: absolute; inset: 0; transform: translateX(-100%); will-change: transform;
+  background: linear-gradient(90deg, rgba(75, 60, 51, .12), rgba(75, 60, 51, .4) 80%, rgba(239, 106, 28, .9));
+}
+.burnline i::after { /* the ember */
+  content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+  background: radial-gradient(circle, #fff0b8 0 18%, #ffb347 34%, #ef6a1c 52%, rgba(239, 106, 28, 0) 72%);
+  animation: flicker 1.4s ease-in-out infinite alternate;
+}
+.burnline.out i::after { animation: none; opacity: 0; transition: opacity 1s ease; }
+
+/* Section labels: their small gold lines draw out from the word */
+.js .reveal .kicker::before, .js .reveal .kicker::after { transform: scaleX(0); transition: transform .8s cubic-bezier(.2, .7, .2, 1) .3s; }
+.js .reveal .kicker::before { transform-origin: 100% 50%; }
+.js .reveal .kicker::after { transform-origin: 0 50%; }
+.js .reveal.in .kicker::before, .js .reveal.in .kicker::after { transform: none; }
+
+/* Headings: a gold brush stroke sweeps under the red words */
+h2 .red {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 9.5C52 4 128 1.5 198 4c-66 1.8-130 4.2-196 5.5Z' fill='%23c99328' fill-opacity='.55'/%3E%3C/svg%3E") no-repeat 0 100% / 100% .28em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.js .reveal h2 .red { background-size: 0% .28em; transition: background-size 1.1s cubic-bezier(.6, 0, .2, 1) .55s; }
+.js .reveal.in h2 .red { background-size: 100% .28em; }
+
+/* Recovery timeline: the line draws itself, then each step comes in along it */
+.js .timeline::before { transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.8s cubic-bezier(.5, 0, .2, 1) .1s; }
+.js .timeline.drawn::before { transform: none; }
+.js .step.reveal .step-icon { transform: scale(.35); transition: transform .9s cubic-bezier(.2, 1.6, .35, 1); transition-delay: inherit; }
+.js .step.reveal.in .step-icon { transform: none; }
+.step-final .step-icon::after { /* a red ring pulses out from the last step a few times */
+  content: ""; position: absolute; inset: -2px; border-radius: 50%;
+  border: 2px solid var(--red); opacity: 0; pointer-events: none;
+}
+.step-final.in .step-icon::after { animation: ring 2.4s ease-out 1.8s 3; }
+@keyframes ring { from { opacity: .75; transform: scale(1); } to { opacity: 0; transform: scale(1.75); } }
+
+/* Lists: questions, FAQ and the author's numbers come in one after another (script.js gives each item its --i) */
+.js .q-list.reveal, .js .faq-list.reveal, .js .author-facts.reveal { transform: none; }
+.js .q-list.reveal li, .js .faq-list.reveal details, .js .author-facts.reveal li {
+  opacity: 0; transform: translateX(var(--from-x, -24px));
+  transition: opacity .7s ease, transform .9s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * 110ms + 150ms);
+}
+.js .faq-list.reveal details { transform: translateY(18px); }
+.js .q-list.reveal.in li, .js .faq-list.reveal.in details, .js .author-facts.reveal.in li { opacity: 1; transform: none; }
+.js .q-list.reveal li::before { transform: translateY(-50%) rotate(-110deg) scale(.6); transition: transform 1s cubic-bezier(.2, 1.5, .4, 1); transition-delay: inherit; }
+.js .q-list.reveal.in li::before { transform: translateY(-50%) rotate(-24deg); }
+
+/* Main buttons: a soft light passes over them now and then */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 50%; pointer-events: none;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .36) 50%, rgba(255, 255, 255, 0));
+  transform: translateX(-130%) skewX(-15deg);
+  animation: shine 6.5s ease-in-out 3.4s infinite;
+}
+@keyframes shine { 0% { transform: translateX(-130%) skewX(-15deg); } 15%, 100% { transform: translateX(260%) skewX(-15deg); } }
+
+/* "Scroll" cue at the foot of the opening screen: a small arrow that bobs gently, and fades away once you scroll
+   (script.js adds .on a moment after the title has come in, and takes it off on the first scroll) */
+.scroll-cue {
+  position: absolute; z-index: 2; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  width: 48px; height: 48px; margin-left: -24px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--ink-2);
+  transition: opacity .7s ease, color .2s ease;
+}
+.js .scroll-cue { opacity: 0; pointer-events: none; }
+.js .scroll-cue.on { opacity: .85; pointer-events: auto; }
+.js .scroll-cue:not(.on) svg { animation-play-state: paused; } /* no bobbing while it is hidden */
+.scroll-cue:hover { color: var(--red); }
+@media (max-height: 600px) { .hero .scroll-cue { display: none; } } /* short screens: the title and buttons fill it, with no room left for the arrow */
+.scroll-cue svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: cueBob 2.2s ease-in-out infinite; }
+@keyframes cueBob { 0%, 100% { transform: translateY(-4px); opacity: .55; } 50% { transform: translateY(5px); opacity: 1; } }
+
+/* FAQ: an answer slides open and fades in (the height glides in browsers that can animate it; elsewhere it just fades in) */
+.faq-list details[open] > p { animation: faqIn .45s cubic-bezier(.2, .7, .2, 1); }
+@keyframes faqIn { from { opacity: 0; transform: translateY(-8px); } }
+@supports (interpolate-size: allow-keywords) {
+  .faq-list details { interpolate-size: allow-keywords; }
+  .faq-list details::details-content { block-size: 0; overflow: clip; transition: block-size .4s cubic-bezier(.2, .7, .2, 1), content-visibility .4s allow-discrete; }
+  .faq-list details[open]::details-content { block-size: auto; }
+}
+
+/* Words come in gently, one part after another: in each section heading the small label, then the heading, then
+   the line under it; in each story card its number, who it is, the title and the story. Each part rises a little
+   and fades in (opacity and transform only). */
+.js .sec-head.reveal > *, .js .community-card.reveal > *, .js .story.reveal > * {
+  opacity: 0; transform: translateY(18px);
+  transition: opacity 1s cubic-bezier(.33, 0, .2, 1), transform 1.2s cubic-bezier(.16, 1, .3, 1);
+}
+.js .sec-head.reveal > :nth-child(2), .js .community-card.reveal > :nth-child(2), .js .story.reveal > :nth-child(2) { transition-delay: .14s; }
+.js .sec-head.reveal > :nth-child(3), .js .community-card.reveal > :nth-child(3), .js .story.reveal > :nth-child(3) { transition-delay: .28s; }
+.js .sec-head.reveal > :nth-child(4), .js .community-card.reveal > :nth-child(4), .js .story.reveal > :nth-child(4) { transition-delay: .42s; }
+.js .sec-head.reveal > :nth-child(n+5), .js .community-card.reveal > :nth-child(n+5) { transition-delay: .56s; }
+.js .sec-head.reveal.in > *, .js .community-card.reveal.in > *, .js .story.reveal.in > * { opacity: 1; transform: none; }
+
+/* Floating: once on screen, the four story cards and the WhatsApp and Telegram buttons drift gently up and down,
+   each at its own pace, so they never move together. It uses the separate "translate" property, so it adds to the
+   other movements (coming in, lifting under the mouse, pressing) instead of replacing them. */
+@keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 var(--float, -7px); } }
+.js .story.reveal.in { animation: floaty 6.4s ease-in-out 1.4s infinite; }
+.js .story-list .story.reveal.in:nth-child(2) { animation-duration: 7.2s; animation-delay: 2.1s; }
+.js .story-list .story.reveal.in:nth-child(3) { animation-duration: 6.8s; animation-delay: 2.8s; }
+.js .story-list .story.reveal.in:nth-child(4) { animation-duration: 7.6s; animation-delay: 1.8s; }
+.js .community-card.reveal.in .community-btns .btn { --float: -5px; animation: floaty 3.6s ease-in-out 1.2s infinite; }
+.js .community-card.reveal.in .community-btns .btn + .btn { animation-duration: 4.1s; animation-delay: 2.3s; }
+
+/* Computers: cards lift a little under the mouse, and questions turn red */
+@media (hover: hover) and (pointer: fine) {
+  .js .story.reveal.in:hover { transform: translateY(-6px); transition-duration: .35s; transition-delay: 0s; box-shadow: 0 40px 70px -40px rgba(30, 22, 18, .6); }
+  .story { transition: box-shadow .35s ease; }
+  .js .author-facts.reveal.in li:hover { transform: translateY(-4px); transition-duration: .3s; transition-delay: 0s; }
+  .q-list li { transition: color .25s ease; }
+  .q-list li:hover { color: var(--red); }
+  .faq-list summary { transition: color .25s ease; }
+  .faq-list summary:hover { color: var(--red); }
+}
+
+@media (min-width: 901px) {
+  .js .timeline .step:nth-child(2) { transition-delay: .3s; }
+  .js .timeline .step:nth-child(3) { transition-delay: .6s; }
+  .js .timeline .step:nth-child(4) { transition-delay: .9s; }
+  .js .timeline .step:nth-child(5) { transition-delay: 1.2s; }
+}
+@media (min-width: 761px) {
+  .js .story-list .story:nth-child(even) { transition-delay: .15s; }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 900px) {
+  .two-col { grid-template-columns: minmax(0, 1fr); }
+  .calc { grid-template-columns: minmax(0, 1fr); }
+  .author-grid { grid-template-columns: minmax(0, 1fr); }
+  /* Recovery timeline: five columns are too tight on tablets, so the steps go one under the other along a vertical line */
+  .timeline { grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 600px; margin-inline: auto; }
+  .timeline::before { top: 12px; bottom: 12px; left: 33px; right: auto; width: 3px; height: auto; background: linear-gradient(var(--gold), var(--red)); }
+  .js .timeline::before { transform: scaleY(0); transform-origin: 50% 0; }
+  .js .timeline.drawn::before { transform: none; }
+  .step { display: grid; grid-template-columns: 68px minmax(0, 1fr); column-gap: 20px; text-align: left; }
+  .step-icon { grid-row: 1 / span 3; margin: 0; }
+  .step-time { margin-top: 6px; }
+}
+@media (min-width: 521px) and (max-width: 900px) { /* tablets: the author's two numbers sit side by side */
+  .author-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .video-arrow { position: relative; inset: auto; display: block; width: 96px; margin: -16px auto 12px; transform: rotate(37deg); }
+  .story-list { grid-template-columns: minmax(0, 1fr); }
+  .notify { margin-inline: auto; }
+}
+@media (max-width: 520px) {
+  .exit-inner { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 34px 20px 20px; }
+  .exit-cover { width: 100px; }
+  .exit-art { width: 100px; }
+  .hero { padding-block: 84px 110px; }
+  .hero-cta { flex-direction: column; align-items: stretch; width: min(320px, 100%); margin-inline: auto; }
+  .cta-note { margin-bottom: 6px; }
+  .field-row { grid-template-columns: minmax(0, 1fr); }
+  .notify { flex-direction: column; }
+  .share-btns { flex-direction: column; align-items: stretch; width: min(340px, 100%); margin-inline: auto; }
+  .btn-tg, .community-btns .btn { width: min(340px, 100%); }
+  .brand { font-size: .9rem; }
+  .kicker { font-size: .82rem; letter-spacing: .14em; gap: 10px; }
+  .kicker::before, .center .kicker::after { width: 18px; }
+  .faq-list details p { padding-right: 0; }
+  .burn-hole { left: 5%; top: 12%; } /* up in the empty corner, clear of the buttons */
+  .btn:not(.btn-sm) { white-space: normal; text-align: center; line-height: 1.2; } /* a long button label wraps instead of running off the screen */
+}
+@media (max-width: 520px) and (max-height: 700px) { /* short phones: the opening fills the screen, so the burn hole moves higher, clear of the first line */
+  .burn-hole { top: 5.5%; }
+}
+@media (max-width: 400px) { /* the narrowest phones (320 to 400px wide) */
+  .eyebrow { font-size: .7rem; letter-spacing: .2em; } /* "A book about breaking free" stays on one line */
+  .story-num { gap: 10px; }
+  .res-big .res-val { font-size: 1.7rem; }
+  .btn:not(.btn-sm) { padding-inline: 1.1em; font-size: .94rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .fade-in, .js .reveal, .ready-line .w { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .js .sec-head.reveal > *, .js .community-card.reveal > *, .js .story.reveal > * { opacity: 1 !important; transform: none !important; }
+  .js .story.reveal.in, .js .community-card.reveal.in .community-btns .btn { animation: none !important; translate: none !important; }
+  .ready { height: auto; }
+  .ready-pin { position: relative; height: auto; padding-block: 18vh; }
+  .js .snap-line { opacity: 1; transform: none; }
+  .js .book-scene { height: auto; }
+  .js .book-pin { position: relative; height: auto; padding-block: 12vh; }
+  .exit-offer[open], .exit-offer.closing, .exit-offer[open]::backdrop, .exit-glare::before, .exit-halo, .exit-art { animation: none; }
+  .js .timeline::before, .js .step.reveal .step-icon, .js .q-list.reveal li, .js .faq-list.reveal details, .js .author-facts.reveal li, .js .page-stack.reveal,
+  .js .reveal .kicker::before, .js .reveal .kicker::after { opacity: 1 !important; transform: none !important; }
+  .js .q-list.reveal li::before { transform: translateY(-50%) rotate(-24deg) !important; }
+  .js .reveal h2 .red { background-size: 100% .28em !important; }
+  .btn-shine::after, .step-final .step-icon::after, .burnline i::after, .js .range-wrap::after { display: none; }
+  .video-arrow svg, .scroll-cue svg, .faq-list details[open] > p { animation: none; }
+  .js .player-wrap.reveal .video-arrow { opacity: 1; }
+}
+
+/* Sign-up messages from Formspree: the field error sits inside the form, on its own line */
+.notify { flex-wrap: wrap; }
+.notify .form-msg { flex: 0 0 100%; margin-top: 0; }
+
+/* ================= JUMPING TO A SECTION, SWITCHING LANGUAGE, OLDER PHONES ================= */
+/* A link to a section stops just below the top bar, so the section's first line is not hidden under it */
+section[id], #main { scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px)); }
+
+/* Switching language: the browser cross-fades from one page to the other (where it can) */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Older browsers (iPhones before iOS 15.4) do not know svh/dvh: the same sizes in vh, and the pop-up stays hidden
+   until it is opened. (A size held in a custom property needs its own fallback: a plain one would be dropped too.) */
+dialog:not([open]) { display: none; }
+@supports not (height: 1svh) {
+  .book-pin { --bw: min(230px, 41vw, calc((100vh - 340px) * .563)); }
+  .player-wrap { --pw: min(440px, 100%, calc(80vh * 9 / 16)); }
+  .player.tall { width: min(440px, 100%, calc(80vh * 9 / 16)); }
+  .exit-offer { max-height: calc(100vh - 32px); }
+}
+@supports not (height: 1svh) {
+  @media (min-width: 900px) {
+    .book-pin { --bw: min(360px, 34vw, calc((100vh - 200px) * .563)); }
+  }
+}
+
+/* ================= THE OPENING FILM =================
+   The first screen is a short film (script.js, "THE OPENING FILM"): a hand takes the book, opens it, and its first
+   words write themselves. While it plays, only a thin burning line (how far along it is) and "Skip" sit on it. When the
+   key sentence is written, the title and the buttons come in around the book: above and below it on a tall screen,
+   beside it on a wide one, each on a soft wash of the page's paper colour. Only opacity and transform move. */
+.film[hidden], .film-skip[hidden], .film-again[hidden], .invite[hidden], .name-box[hidden] { display: none; }
+/* until script.js has put the film in place (at most 4 seconds, see the top of the page), the title waits unseen */
+.film-wait .hero-content, .film-wait .hero .scroll-cue { visibility: hidden; }
+.film-on .hero {
+  display: block; padding: 0; overflow: hidden;
+  min-height: 0; height: 100vh; height: 100svh;
+}
+.film { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #c9a983; }
+.film video {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 2.6s cubic-bezier(.3, .1, .15, 1);
+}
+.film::before, .film::after { /* the washes behind the words */
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  opacity: 0; transition: opacity 1.3s ease;
+}
+.hero.arrived .film::before, .hero.arrived .film::after { opacity: 1; }
+.film-on .hero-content { position: relative; z-index: 2; }
+.hero.filming .hero-content .fade-in { animation: none; opacity: 0; } /* the title waits for the open book; arriving restarts its fade-in */
+.hero.filming .scroll-cue { visibility: hidden; }
+
+/* the film's burning line: how far along it is, with an ember at its tip (like the line under the top bar) */
+.film-line { position: absolute; z-index: 2; inset-inline: 0; bottom: 0; height: 3px; clip-path: inset(-8px 0); transition: opacity .8s ease; }
+.film-line i {
+  position: absolute; inset: 0; transform: translateX(-100%); will-change: transform;
+  background: linear-gradient(90deg, rgba(75, 60, 51, .1), rgba(75, 60, 51, .35) 80%, rgba(239, 106, 28, .9));
+}
+.film-line i::after {
+  content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+  background: radial-gradient(circle, #fff0b8 0 18%, #ffb347 34%, #ef6a1c 52%, rgba(239, 106, 28, 0) 72%);
+  animation: flicker 1.4s ease-in-out infinite alternate;
+}
+.hero.ended .film-line { opacity: 0; }
+
+/* "Skip" while it plays; "Watch again" once it has ended */
+.film-skip, .film-again {
+  position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: .5em;
+  min-height: 44px; padding: 0 1.1em; border-radius: 999px; cursor: pointer;
+  font: 700 .86rem/1 var(--font-display); color: var(--ink);
+  background: rgba(255, 250, 243, .72); border: 1px solid rgba(30, 22, 18, .18);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: opacity .5s ease, visibility .5s, background-color .2s ease;
+}
+.film-skip:hover, .film-again:hover { background: rgba(255, 250, 243, .95); }
+.film-skip { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(16px, env(safe-area-inset-right, 0px)); }
+.film-skip::after { content: "›"; font-size: 1.3em; line-height: 0; margin-top: -.08em; } /* in Arabic the browser shows it mirrored, pointing left */
+.hero.arrived .film-skip { opacity: 0; visibility: hidden; }
+.film-again { opacity: 0; visibility: hidden; }
+.film-again svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.hero.ended .film-again { opacity: 1; visibility: visible; }
+
+/* ----- tall screens (phones): the title above the book, the buttons below it ----- */
+@media (orientation: portrait) {
+  .film::before { inset: 0 0 auto 0; height: 44%; background: linear-gradient(to bottom, rgba(251, 244, 234, .9), rgba(251, 244, 234, .62) 46%, rgba(251, 244, 234, 0)); }
+  .film::after { inset: auto 0 0 0; height: 30%; background: linear-gradient(to top, rgba(251, 244, 234, .94), rgba(251, 244, 234, .66) 52%, rgba(251, 244, 234, 0)); }
+  .film-on .hero-content {
+    height: 100%; display: flex; flex-direction: column; align-items: center;
+    padding: calc(env(safe-area-inset-top, 0px) + 70px) var(--gutter-r) calc(env(safe-area-inset-bottom, 0px) + 16px) var(--gutter-l);
+  }
+  .film-on .hero .eyebrow { margin-bottom: .75rem; }
+  .film-on .hero .title { font-size: clamp(2.3rem, 11.6vw, 4.6rem); }
+  .film-on .hero .swoosh { width: min(250px, 62%); margin-top: .3rem; }
+  .film-on .hero .subtitle { margin-top: .4rem; font-size: clamp(1rem, 4.4vw, 1.3rem); }
+  .film-on .hero .sub2 { display: none; }
+  .film-on .hero .hero-cta {
+    margin-top: auto; width: 100%; flex-direction: row; flex-wrap: nowrap; justify-content: center; align-items: flex-start; gap: 8px;
+  }
+  .film-on .hero .hero-cta .btn { padding: .8em 1.05em; font-size: clamp(.76rem, 3.4vw, .92rem); white-space: nowrap; }
+  .film-on .hero .cta-note { margin-top: .4rem; font-size: .7rem; }
+  .film-again { top: calc(16px + env(safe-area-inset-top, 0px)); inset-inline-start: max(16px, env(safe-area-inset-left, 0px)); }
+  .film-on .hero .scroll-cue { display: none; }
+}
+
+/* ----- wide screens: the title and the buttons beside the book; the film eases over to make room ----- */
+@media (orientation: landscape) {
+  /* dense over the book's far page (its own small title would show through as a ghost of ours), then clearing */
+  .film::before { inset: 0; background: linear-gradient(90deg, rgba(251, 244, 234, .97), rgba(251, 244, 234, .96) 37%, rgba(251, 244, 234, .72) 46%, rgba(251, 244, 234, .25) 54%, rgba(251, 244, 234, 0) 62%); }
+  .film::after { display: none; }
+  .film-on .hero.arrived .film video { transform: translateX(6%) scale(1.12); }
+  .film-on .hero-content {
+    position: absolute; inset-block: 0; inset-inline-start: 0; width: min(46vw, 660px);
+    padding-inline-start: max(5vw, var(--gutter-l)); padding-inline-end: 1vw;
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: start;
+  }
+  .film-on .hero .title { align-items: flex-start; font-size: clamp(2.4rem, 5.6vw, 6.2rem); }
+  .film-on .hero .swoosh { margin-inline: 0; width: min(380px, 82%); }
+  .film-on .hero .sub2 { margin-inline: 0; }
+  .film-on .hero .hero-cta { justify-content: flex-start; }
+  .film-again { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); inset-inline-end: max(16px, env(safe-area-inset-right, 0px)); }
+}
+/* a phone held sideways: a smaller title, so it all fits the short screen */
+@media (orientation: landscape) and (max-height: 600px) {
+  .film-on .hero-content { width: min(50vw, 560px); }
+  .film-on .hero .title { font-size: clamp(1.9rem, 11vh, 3.2rem); }
+  .film-on .hero .eyebrow { margin-bottom: .5rem; }
+  .film-on .hero .sub2 { display: none; }
+  .film-on .hero .hero-cta { margin-top: .9rem; }
+}
+
+/* ================= A PERSONAL INVITATION =================
+   The greeting at the top for someone sent the page with their name, and the name box in "Know someone who smokes?" */
+.invite {
+  display: inline-flex; align-items: center; gap: .5em; margin: 0 auto 1rem; padding: .45em 1em;
+  font: italic 500 clamp(.98rem, 2.6vw, 1.12rem)/1.35 var(--font-body); color: var(--ink);
+  background: rgba(255, 250, 243, .78); border: 1px solid rgba(215, 20, 27, .25); border-radius: 999px;
+  box-shadow: 0 10px 26px -18px rgba(168, 15, 21, .55); text-wrap: balance;
+}
+.invite strong { font-style: normal; font-weight: 800; font-family: var(--font-display); color: var(--red); }
+.invite svg { flex: 0 0 auto; width: 1.05em; height: 1.05em; fill: var(--red); }
+@media (max-width: 400px) { .invite { border-radius: 18px; } }
+
+/* on a tall screen the greeting takes the place of the small line above the title, so the title still clears the book */
+@media (orientation: portrait) {
+  .film-on .hero.invited .eyebrow { display: none; }
+  .film-on .hero.invited .invite { margin-bottom: .45rem; padding: .32em .9em; font-size: clamp(.84rem, 3.6vw, 1.05rem); line-height: 1.3; }
+  .film-on .hero.invited .title { font-size: clamp(2.1rem, 10.4vw, 4.3rem); }
+}
+
+.name-box { margin: 26px auto 0; max-width: 360px; display: grid; gap: 8px; text-align: start; }
+.name-box label { font: 800 .82rem/1.2 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.name-box input {
+  width: 100%; padding: 12px 16px; font: 700 1rem/1.2 var(--font-display); color: var(--ink);
+  background: var(--paper); border: 2px solid var(--line-strong); border-radius: 12px;
+}
+.name-box input:focus { outline: none; border-color: var(--red); }
+.name-hint { min-height: 1.4em; font: italic 400 .95rem/1.4 var(--font-body); color: var(--muted); }
+.name-box + .share-btns { margin-top: 14px; }
+
+/* ================= THE RECOVERY TIMELINE, WITH REAL DATES ================= */
+.now-line {
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin: -18px auto 34px;
+  font: 800 .95rem/1.3 var(--font-display); color: var(--ink); text-align: center;
+}
+.now-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 0 rgba(215, 20, 27, .5); animation: nowPulse 1.8s ease-out infinite; }
+@keyframes nowPulse { 0% { box-shadow: 0 0 0 0 rgba(215, 20, 27, .5); } 80%, 100% { box-shadow: 0 0 0 10px rgba(215, 20, 27, 0); } }
+.step-when { margin-top: 4px; font: 800 .86rem/1.3 var(--font-display); letter-spacing: .02em; color: var(--red); }
+.step-kept { display: block; margin-top: 10px; font: 800 .9rem/1.3 var(--font-display); color: var(--gold-deep); }
+.step-kept b { font-weight: 900; color: var(--ink); font-variant-numeric: tabular-nums; }
+.step-kept:empty { display: none; }
+.timeline.dated .step h3 + p { color: var(--ink-2); } /* the description is no longer the step's last line */
+@media (max-width: 900px) { /* the vertical timeline: everything but the icon in the second column */
+  .timeline.dated .step > :not(.step-icon) { grid-column: 2; }
+  .timeline.dated .step-icon { grid-row: 1 / span 5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film video { transition: none; }
+  .film-line i::after, .now-dot { animation: none; }
+  /* nothing fades in here (see above), so while the film plays the title is simply hidden; it is back, without a fade, at the end */
+  .hero.filming .hero-content .fade-in { opacity: 0 !important; }
+}
+
+/* ================= MOTION THAT FOLLOWS THE READER (script.js, section 14; html.lively, never with reduced motion) ================= */
+
+/* The letter lights up as you read: the sentences of "Can you break the chain?" wait dimmed; the one in the
+   middle of the screen is bright (.lit). */
+.lively.js .chain-line.reveal.in { opacity: .3; transition: opacity .7s ease, transform 1.3s cubic-bezier(.16, 1, .3, 1); }
+.lively.js .chain-line.reveal.in.lit { opacity: 1; }
+
+/* Recovery fills as you scroll (the vertical timeline; html.fill-on): the line is as long as --fill says. A step
+   the line has not reached yet waits pale; reaching it lights the icon with a small pop, and the last step
+   turns red only then. */
+.fill-on.js .timeline::before { transform: scaleY(var(--fill, 0)); transition: none; }
+.fill-on .step > :not(.step-icon) { opacity: .5; transition: opacity .5s ease; }
+.fill-on .step.reached > :not(.step-icon) { opacity: 1; }
+.fill-on.js .step.reveal .step-icon { border-color: #d9cbb8; color: #b8a892; transition: border-color .4s ease, color .4s ease, background-color .4s ease, box-shadow .4s ease, transform .9s cubic-bezier(.2, 1.6, .35, 1); }
+.fill-on .step-final .step-icon { background: var(--card); box-shadow: none; }
+.fill-on.js .step.reveal.reached .step-icon { border-color: var(--gold); color: var(--gold-deep); animation: stepPop .5s cubic-bezier(.2, .7, .2, 1); }
+.fill-on.js .step-final.reveal.reached .step-icon { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 12px 26px -8px rgba(215, 20, 27, .6); }
+.fill-on .step-final .step-icon::after { animation: none; }
+.fill-on .step-final.reached .step-icon::after { animation: ring 2.4s ease-out .2s 2; }
+@keyframes stepPop { 0% { scale: 1; } 45% { scale: 1.14; } 100% { scale: 1; } }
+
+/* Totals that roll: the numbers are run by script.js; the ten-year total also swells a little each time it changes. */
+.res-val.bump { animation: totalBump .32s ease-out; transform-origin: 100% 50%; }
+html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
+@keyframes totalBump { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
+
+/* ================= THE BOOK THAT OPENS =================
+   The book, one last time, just above the footer (#gift). It floats gently; under the mouse it lifts, tilts and
+   its cover lets go a little, with a glint across it. A tap or click (.open, set by script.js) swings the cover
+   open: the book slides over so the open pages sit in the middle, and the words inside write themselves in,
+   with a few sparks of gold. Another tap closes it. Only transform and opacity move. --gw is the book's width. */
+.band.gift { overflow: hidden; padding-block: clamp(56px, 8vw, 100px) clamp(64px, 9vw, 112px); }
+.gift-book {
+  --gw: min(240px, 42vw);
+  position: relative; display: inline-grid; justify-items: center; gap: 26px;
+  padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+  perspective: 1500px; -webkit-tap-highlight-color: transparent;
+}
+.gift-book:focus-visible { outline: 3px solid var(--gold); outline-offset: 14px; border-radius: 10px; }
+.gift-3d {
+  position: relative; display: block; width: var(--gw); aspect-ratio: 941 / 1672;
+  transform-style: preserve-3d; transform: rotateY(-8deg) rotateX(3deg);
+  transition: transform .9s cubic-bezier(.2, .8, .2, 1);
+  animation: giftFloat 5.5s ease-in-out infinite;
+}
+@keyframes giftFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+.gift-pages { /* the page block, with the edges of the pages along its side */
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 2px 6px 6px 2px;
+  background: linear-gradient(90deg, #efe4d0, #fffcf5 9%, #fffcf5);
+  box-shadow: 2px 0 0 #ece2d0, 4px 1px 0 #f6eedf, 6px 2px 0 #e6dac5, 8px 3px 0 #f3eadb, 0 30px 46px -28px rgba(30, 22, 18, .6);
+}
+.gift-msg { display: grid; justify-items: center; gap: .35em; padding: 12%; text-align: center; }
+.gm-line {
+  display: block; font: italic 900 calc(var(--gw) * .12)/1.08 var(--font-display); color: var(--ink);
+  opacity: 0; translate: 0 12px; filter: blur(4px);
+  transition: opacity .5s ease, translate .6s cubic-bezier(.2, .8, .2, 1), filter .5s ease;
+}
+.gm-2 { color: var(--red); }
+.gm-rule {
+  display: block; width: 42%; height: 2px; margin-top: .7em; border-radius: 2px; background: var(--gold);
+  transform: scaleX(0); transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+}
+.gm-sign {
+  display: block; font: italic 500 calc(var(--gw) * .052)/1.3 var(--font-body); color: var(--gold-deep);
+  letter-spacing: .04em; opacity: 0; transition: opacity .6s ease;
+}
+.gift-cover {
+  position: absolute; inset: 0; display: block; transform-origin: 0 50%; transform-style: preserve-3d;
+  transition: transform 1.15s cubic-bezier(.65, .05, .25, 1);
+}
+.gift-face {
+  position: absolute; inset: 0; display: block; overflow: hidden; border-radius: 2px 6px 6px 2px;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+}
+.gift-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.gift-front::before { /* the crease along the spine */
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 5%, rgba(255, 255, 255, .12) 7%, rgba(0, 0, 0, 0) 11%);
+}
+.gift-front::after { /* the glint that crosses the cover under the mouse */
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 40%, rgba(255, 246, 220, .55) 50%, rgba(255, 255, 255, 0) 60%) no-repeat;
+  background-size: 300% 100%; background-position: 100% 0; transition: background-position 0s .9s;
+}
+.gift-inside { /* the inside of the cover: red endpaper with a gold frame */
+  transform: rotateY(180deg); border-radius: 6px 2px 2px 6px;
+  background: radial-gradient(120% 90% at 50% 40%, #b3161d, #7d0d12);
+}
+.gift-inside::after { content: ""; position: absolute; inset: 8%; border: 1.5px solid rgba(242, 196, 95, .65); border-radius: 3px; }
+.gift-shadow {
+  display: block; width: calc(var(--gw) * 1.05); height: 22px; margin-top: -14px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(30, 22, 18, .3), rgba(30, 22, 18, 0));
+  transition: transform .9s cubic-bezier(.2, .8, .2, 1), opacity .9s ease;
+  animation: giftShadow 5.5s ease-in-out infinite;
+}
+@keyframes giftShadow { 0%, 100% { scale: 1; } 50% { scale: .9; } }
+.gift-hint {
+  margin: 4px 0 0; font: 800 .78rem/1.3 var(--font-display); letter-spacing: .16em; text-transform: uppercase;
+  color: var(--gold-deep); transition: opacity .4s ease; animation: giftHint 2.6s ease-in-out infinite;
+}
+@keyframes giftHint { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* under the mouse: it lifts, turns toward you and the cover lets go a little */
+@media (hover: hover) {
+  .gift-book:hover .gift-3d { transform: rotateY(-12deg) rotateX(5deg) translateY(-12px) scale(1.03); }
+  .gift-book:hover .gift-cover { transform: rotateY(-14deg); }
+  .gift-book:hover .gift-front::after { background-position: 0 0; transition: background-position .9s ease; }
+  .gift-book:hover .gift-shadow { transform: scale(.82); opacity: .7; }
+}
+.gift-book:active .gift-3d { transform: rotateY(-10deg) rotateX(3deg) scale(.98); transition-duration: .15s; }
+
+/* open: the cover swings round and the pages slide to the middle */
+.gift-book.open .gift-3d { transform: translateX(50%) rotateX(5deg); }
+.gift-book.open .gift-cover { transform: rotateY(-168deg); }
+.gift-book.open .gift-shadow { transform: scaleX(2.05); opacity: .9; }
+.gift-book.open .gm-line { opacity: 1; translate: 0 0; filter: blur(0); }
+.gift-book.open .gm-1 { transition-delay: .65s; }
+.gift-book.open .gm-2 { transition-delay: .95s; }
+.gift-book.open .gm-rule { transform: scaleX(1); transition-delay: 1.2s; }
+.gift-book.open .gm-sign { opacity: 1; transition-delay: 1.4s; }
+.gift-book.open + .gift-hint { opacity: 0; animation: none; }
+
+/* gold sparks when it opens (script.js adds and removes them) */
+.gift-spark {
+  position: absolute; left: 50%; top: 42%; width: 7px; height: 7px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff6d8, var(--gold-light) 45%, rgba(201, 147, 40, 0) 72%);
+  animation: giftSpark 1.1s cubic-bezier(.2, .8, .3, 1) forwards;
+}
+@keyframes giftSpark {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); }
+}
+
+@media (min-width: 900px) { .gift-book { --gw: min(270px, 22vw); } }
+@media (prefers-reduced-motion: reduce) {
+  .gift-3d, .gift-shadow, .gift-hint { animation: none; }
+  .gift-3d, .gift-cover, .gift-shadow { transition-duration: .01s; }
+  .gift-book.open .gm-line, .gift-book.open .gm-rule, .gift-book.open .gm-sign { transition-delay: 0s; }
+}

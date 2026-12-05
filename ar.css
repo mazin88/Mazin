@@ -1,0 +1,177 @@
+/* Arabic edition. Loaded after styles.css on ar.html.
+   Same design as the English page, with Cairo as the text font and the layout mirrored for right-to-left reading. */
+
+/* Fonts for the Arabic page, served from this site (assets/fonts): Cairo (text and headings) and Amiri (the book's
+   first page), both under the SIL Open Font License. The browser downloads only the alphabets the page uses. */
+@font-face { font-family: "Amiri"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/amiri-400-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: "Amiri"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/amiri-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Amiri"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/amiri-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Amiri"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/amiri-700-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: "Amiri"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/amiri-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Amiri"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/amiri-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cairo"; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("assets/fonts/cairo-arabic.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }
+@font-face { font-family: "Cairo"; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("assets/fonts/cairo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cairo"; font-style: normal; font-weight: 200 1000; font-display: swap; src: url("assets/fonts/cairo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --font-display: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-body: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+/* Arabic has no italics and joins its letters, so no slanting and no letter-spacing */
+html[dir="rtl"] body { line-height: 1.95; }
+html[dir="rtl"] * {
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { line-height: 1.3; }
+html[dir="rtl"] .title {
+  font-size: clamp(3.2rem, min(13vw, 17vh), 8.4rem); /* a little smaller on short laptop screens, so the buttons stay in view */
+  line-height: 1.12;
+}
+html[dir="rtl"] .ready-line { line-height: 1.5; }
+html[dir="rtl"] .brand { font-size: 1.05rem; line-height: 1.5; }
+html[dir="rtl"] .subtitle { font-size: clamp(1.1rem, 2.8vw, 1.7rem); }
+
+/* Mirror the decorative corner and the burn hole to the other side */
+html[dir="rtl"] .burn-corner { left: 0; right: auto; transform: scaleX(-1); }
+html[dir="rtl"] .burn-hole { left: auto; right: 6%; }
+html[dir="rtl"] .skip { left: auto; right: 16px; }
+
+html[dir="rtl"] .prose .aside {
+  padding-left: 0; padding-right: 18px;
+  border-left: 0; border-right: 3px solid var(--red);
+}
+html[dir="rtl"] .q-list li { padding: 20px 50px 20px 0; }
+html[dir="rtl"] .q-list li::before { left: auto; right: 2px; }
+html[dir="rtl"] .faq-list summary { padding: 22px 0 22px 52px; }
+html[dir="rtl"] .faq-list summary::after { right: auto; left: 2px; }
+html[dir="rtl"] .faq-list details p { padding: 0 0 24px 52px; }
+
+/* Money row: the currency box sits on the right, the amount on the left */
+html[dir="rtl"] .money select { border-radius: 0 12px 12px 0; border-right-width: 1px; border-left-width: 2px; }
+html[dir="rtl"] .money input { border-radius: 12px 0 0 12px !important; border-left-width: 1px !important; border-right-width: 2px !important; }
+html[dir="rtl"] .range-row output { text-align: left; }
+/* The slider runs right to left, so its red fill starts on the right */
+html[dir="rtl"] .range-wrap input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to left, var(--red) calc(22px + (100% - 44px) * var(--p)), rgba(30, 22, 18, .14) 0);
+}
+html[dir="rtl"] .res-val { text-align: left; }
+html[dir="rtl"] .notify input { text-align: left; }
+
+/* The timeline reads right to left, so its gold-to-red line runs (and draws itself) that way too */
+html[dir="rtl"] .timeline::before { background: linear-gradient(270deg, var(--gold), var(--red)); transform-origin: 100% 50%; }
+
+/* Motion runs right to left as well: the reading line burns from the right, list items slide in from the right,
+   the gold lines of the section labels draw out from the word, and the brush stroke under red words starts on the right */
+html[dir="rtl"] { --from-x: 24px; }
+html[dir="rtl"] .burnline { transform: scaleX(-1); }
+html[dir="rtl"] .reveal .kicker::before { transform-origin: 0 50%; }
+html[dir="rtl"] .reveal .kicker::after { transform-origin: 100% 50%; }
+html[dir="rtl"] h2 .red { background-position: 100% 100%; }
+html[dir="rtl"] .video-arrow { transform: scaleX(-1); } /* the arrow sits on the video's right and points left */
+html[dir="rtl"] .snap-lines { font-size: clamp(2rem, 7vw, 3.6rem); line-height: 1.45; } /* Arabic letters need a little more size and room */
+html[dir="rtl"] .snap-canvas { transform: scaleX(-1); } /* the cigarette lies the other way: filter on the right, lit end on the left */
+@media (max-width: 760px) {
+  html[dir="rtl"] .video-arrow { transform: scaleX(-1) rotate(37deg); }
+}
+
+@media (max-width: 900px) { /* the same width as the one-column timeline in styles.css */
+  html[dir="rtl"] .timeline::before { left: auto; right: 33px; background: linear-gradient(var(--gold), var(--red)); transform-origin: 50% 0; }
+  html[dir="rtl"] .step { text-align: right; }
+}
+@media (max-width: 520px) {
+  html[dir="rtl"] .burn-hole { right: 5%; }
+}
+
+html[dir="rtl"] .sub2 { max-width: 42ch; }
+@media (max-height: 660px) { html[dir="rtl"] .hero .scroll-cue { display: none; } } /* the Arabic opening is a little taller: on short phones it leaves no room for the arrow */
+
+/* "Read the first page": set in Amiri, a book face (Naskh), like a printed Arabic page */
+html[dir="rtl"] .page-text p, html[dir="rtl"] .page-title { font-family: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif; }
+html[dir="rtl"] .page-text p { font-size: clamp(1.18rem, 2.4vw, 1.34rem); line-height: 2.05; }
+html[dir="rtl"] .page-title { font-weight: 700; }
+html[dir="rtl"] .page-stack::before { transform: rotate(2.2deg) translate(6px, 8px); }
+html[dir="rtl"] .page-stack::after { transform: rotate(-1.4deg) translate(-5px, 4px); }
+@media (max-width: 760px) {
+  html[dir="rtl"] .page-stack::before { transform: rotate(.7deg) translate(3px, 7px); }
+  html[dir="rtl"] .page-stack::after { transform: rotate(-.5deg) translate(-3px, 4px); }
+}
+
+/* The Arabic book opens the other way: its spine is on the right */
+html[dir="rtl"] .book-cover { transform-origin: 100% 50%; }
+html[dir="rtl"] .cover-face, html[dir="rtl"] .book-pages { border-radius: 6px 2px 2px 6px; }
+html[dir="rtl"] .cover-inside { border-radius: 2px 6px 6px 2px; }
+html[dir="rtl"] .book-pages { box-shadow: -2px 0 0 #ece2d0, -4px 1px 0 #f6eedf, -6px 2px 0 #e6dac5, -8px 3px 0 #f3eadb, 0 34px 50px -30px rgba(30, 22, 18, .65); }
+html[dir="rtl"] .cover-front::after { background: linear-gradient(270deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 5%, rgba(255, 255, 255, .12) 7%, rgba(0, 0, 0, 0) 11%); }
+html[dir="rtl"] .tp-title { line-height: 1.4; }
+html[dir="rtl"] .exit-cover { transform: rotate(4deg); }
+
+/* "After the last page": Arabic sentences in the page font, with room for the letters */
+html[dir="rtl"] .chain-line { font-family: var(--font-body); font-style: normal; line-height: 1.75; }
+
+/* Small labels. In English they are small capitals with wide letter-spacing; Arabic has neither, so at the same size
+   they looked much smaller. On this page they are about a third bigger. The chain question has its own size. */
+html[dir="rtl"] .eyebrow { font-size: 1.05rem; line-height: 1.4; }
+html[dir="rtl"] .lang-link { font-size: 1rem; }
+html[dir="rtl"] .kicker:not(.chain-kicker) { font-size: 1.2rem; line-height: 1.5; }
+html[dir="rtl"] .play-label { font-size: 1.15rem; }
+html[dir="rtl"] .story-num span { font-size: 1.4rem; line-height: 1.4; }
+html[dir="rtl"] .story-who { font-size: 1.2rem; line-height: 1.4; }
+html[dir="rtl"] .field label { font-size: 1.02rem; line-height: 1.4; }
+html[dir="rtl"] .res-label { font-size: 1.02rem; line-height: 1.4; }
+html[dir="rtl"] .book-format { font-size: 1.05rem; }
+html[dir="rtl"] .cta-note { font-size: 1.02rem; line-height: 1.4; }
+html[dir="rtl"] .page-chapter { font-size: .98rem; line-height: 1.4; }
+html[dir="rtl"] .author-facts span { font-size: 1.1rem; line-height: 1.4; }
+@media (max-width: 520px) {
+  html[dir="rtl"] .kicker:not(.chain-kicker) { font-size: 1.05rem; }
+}
+
+/* A phone held sideways: the Arabic title and sentences follow the short-screen sizes in styles.css */
+@media (max-height: 520px) and (orientation: landscape) {
+  html[dir="rtl"] .title { font-size: clamp(2.2rem, 13vh, 4.2rem); line-height: 1.08; } /* two lines of Arabic: a little smaller, so the buttons stay on the first screen */
+  html[dir="rtl"] .eyebrow { margin-bottom: .5rem; }
+  html[dir="rtl"] .subtitle { font-size: 1.1rem; }
+  html[dir="rtl"] .ready-line { line-height: 1.35; }
+  html[dir="rtl"] .chain-line { line-height: 1.55; }
+  html[dir="rtl"] .snap-lines { font-size: clamp(1.5rem, 9vh, 2.4rem); line-height: 1.35; }
+}
+
+/* The opening film (styles.css, "THE OPENING FILM"): the burning line runs from the right, the "Watch again" arrow
+   turns the other way, and on a wide screen the wash and the film's shift are mirrored (the title is on the right) */
+html[dir="rtl"] .film-line i { transform: translateX(100%); background: linear-gradient(270deg, rgba(75, 60, 51, .1), rgba(75, 60, 51, .35) 80%, rgba(239, 106, 28, .9)); }
+html[dir="rtl"] .film-line i::after { right: auto; left: -5px; }
+html[dir="rtl"] .film-skip, html[dir="rtl"] .film-again { font-size: .98rem; }
+html[dir="rtl"] .film-again svg { transform: scaleX(-1); }
+@media (orientation: landscape) {
+  html[dir="rtl"] .film::before { background: linear-gradient(270deg, rgba(251, 244, 234, .97), rgba(251, 244, 234, .96) 37%, rgba(251, 244, 234, .72) 46%, rgba(251, 244, 234, .25) 54%, rgba(251, 244, 234, 0) 62%); }
+  html[dir="rtl"] .film-on .hero.arrived .film video { transform: translateX(-6%) scale(1.12); }
+}
+
+/* A personal invitation and the name box: no italics or wide letter-spacing in Arabic */
+html[dir="rtl"] .invite { font-style: normal; }
+html[dir="rtl"] .name-box label { letter-spacing: 0; font-size: .95rem; }
+html[dir="rtl"] .name-hint { font-style: normal; }
+
+/* The book that opens (#gift): the Arabic book opens the other way, its spine on the right */
+html[dir="rtl"] .gift-3d { transform: rotateY(8deg) rotateX(3deg); }
+html[dir="rtl"] .gift-cover { transform-origin: 100% 50%; }
+html[dir="rtl"] .gift-face, html[dir="rtl"] .gift-pages { border-radius: 6px 2px 2px 6px; }
+html[dir="rtl"] .gift-inside { border-radius: 2px 6px 6px 2px; }
+html[dir="rtl"] .gift-pages {
+  background: linear-gradient(270deg, #efe4d0, #fffcf5 9%, #fffcf5);
+  box-shadow: -2px 0 0 #ece2d0, -4px 1px 0 #f6eedf, -6px 2px 0 #e6dac5, -8px 3px 0 #f3eadb, 0 30px 46px -28px rgba(30, 22, 18, .6);
+}
+html[dir="rtl"] .gift-front::before { background: linear-gradient(270deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 5%, rgba(255, 255, 255, .12) 7%, rgba(0, 0, 0, 0) 11%); }
+html[dir="rtl"] .gm-line { font-style: normal; font-size: calc(var(--gw) * .135); line-height: 1.3; }
+html[dir="rtl"] .gm-sign { font-family: "Amiri", serif; font-style: normal; font-size: calc(var(--gw) * .07); letter-spacing: 0; }
+html[dir="rtl"] .gift-hint { font-size: 1rem; letter-spacing: 0; }
+@media (hover: hover) {
+  html[dir="rtl"] .gift-book:hover .gift-3d { transform: rotateY(12deg) rotateX(5deg) translateY(-12px) scale(1.03); }
+  html[dir="rtl"] .gift-book:hover .gift-cover { transform: rotateY(14deg); }
+}
+html[dir="rtl"] .gift-book:active .gift-3d { transform: rotateY(10deg) rotateX(3deg) scale(.98); }
+html[dir="rtl"] .gift-book.open .gift-3d { transform: translateX(-50%) rotateX(5deg); }
+html[dir="rtl"] .gift-book.open .gift-cover { transform: rotateY(168deg); }
