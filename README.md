@@ -188,9 +188,13 @@ New ideas can be tried on the real site, on a real phone, before visitors see th
 
 For those addresses only, `script.js` also loads `preview.js` and `preview.css`; every other visitor gets the site exactly as it is. A badge in the bottom corner lists the ideas, with a link to each one, and "Leave the preview". Switching language keeps the preview on.
 
-Nothing is being tried right now, so the badge just says "No new ideas right now".
+Being tried now (since 5 December 2026), three ideas about motion. None of them runs for visitors who asked their device for less motion:
 
-The last round went live for everyone on 4 December 2026: the opening film, the personal invitation, the recovery timeline with real dates, the smoke you can touch, and sound (each is described above). Three ideas were dropped: "Meet the Master" (his whispers and a card naming him), "Days a year" in the calculator, and the picture for a WhatsApp status.
+1. **The letter lights up as you read.** In "Can you break the chain?", the sentence in the middle of the screen is bright and the others wait dimmed.
+2. **Recovery that fills as you scroll** (phones and tablets, where the timeline is vertical). The line grows with the scroll, and each step lights up when the line reaches it; the last one turns red only then.
+3. **Totals that roll.** In the calculator, the totals run to their new value instead of jumping, and the ten-year total swells a little.
+
+The round before went live for everyone on 4 December 2026: the opening film, the personal invitation, the recovery timeline with real dates, the smoke you can touch, and sound (each is described above). Three ideas were dropped: "Meet the Master" (his whispers and a card naming him), "Days a year" in the calculator, and the picture for a WhatsApp status.
 
 To try a new idea, add it to `IDEAS` in `preview.js` (where the badge takes you, and its name in both languages), with its code after the badge and its styles in `preview.css`. To switch it on for everyone, move it into `script.js`, `styles.css` (and `ar.css`) and the pages; to drop it, delete it from `preview.js` and `preview.css`.
 
