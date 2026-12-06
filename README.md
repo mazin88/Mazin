@@ -7,7 +7,7 @@ The site is in two languages. It is a plain static site (HTML, CSS and JavaScrip
 - **English:** `index.html`
 - **Arabic (right to left):** `ar.html`
 
-Each page links to the other from a small button in the top corner of the opening screen (top right in English, top left in Arabic) and from the footer. Switching language keeps your place: the other page opens at the part you were reading (both pages use the same section names, such as `#cost` or `#faq`).
+Each page links to the other from a small button in the top corner of the opening screen (top right in English, top left in Arabic) and from the footer. Switching language always opens the other page at its top.
 
 ## Files
 

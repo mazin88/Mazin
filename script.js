@@ -1542,18 +1542,11 @@
   $$('a[href="#get"]').forEach((a) => a.addEventListener("click", () => track("get-book-click")));
   $$('a[href^="https://t.me/"]').forEach((a) => a.addEventListener("click", () => track("join-telegram")));
   $$('a[href^="https://whatsapp.com/channel/"]').forEach((a) => a.addEventListener("click", () => track("join-whatsapp")));
-  // Switching language keeps your place: the other page opens at the part you are reading (both pages use the
-  // same section ids). From the opening it simply opens at the top.
+  // Switching language always opens the other page at its top, wherever you were on this one.
   $$(".lang-link").forEach((a) => a.addEventListener("click", () => {
     track("switch-language");
     const page = (a.getAttribute("href") || "").split("#")[0];
-    const line = window.innerHeight * 0.35;
-    let here = "";
-    $$("main section[id]").forEach((el) => {
-      if (el.getBoundingClientRect().top <= line) here = el.id;
-    });
-    if (here === "top" || window.scrollY < window.innerHeight * 0.5) here = "";
-    a.setAttribute("href", page + (PREVIEW ? "?preview" : "") + (here ? "#" + here : ""));
+    a.setAttribute("href", page + (PREVIEW ? "?preview" : ""));
   }));
 
   const year = $("#year");
