@@ -50,8 +50,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261206-4">
-  <link rel="stylesheet" href="ar.css?v=20261206-4">
+  <link rel="stylesheet" href="styles.css?v=20261206-5">
+  <link rel="stylesheet" href="ar.css?v=20261206-5">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- الصورة الأولى من الفيلم الافتتاحي، تُجلب مبكرًا (والفيلم نفسه يشغّله script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-ar-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -116,27 +116,45 @@
 
   <main id="main">
 
-    <!-- ============ الكتاب يُغلق ============
-         بعد «هل أنت مستعد؟» مباشرة: كتاب مفتوح يُغلق أثناء التمرير، وينتهي على غلافه الحقيقي.
-         يثبت هذا الجزء في مكانه أثناء التمرير (CSS)، ويحوّل script.js التمرير إلى إغلاق الكتاب (drawBook). -->
+    <!-- ============ الكتاب الذي ينفتح (أعلى الصفحة) ============
+         بعد «هل أنت مستعد؟» مباشرة: الكتاب نفسه الذي في آخر الصفحة. يقترب ويهمّ بالانفتاح مع التمرير، وبضغطة
+         تتقلب صفحاته حتى الرسالة. styles.css و script.js، "THE BOOK THAT OPENS". -->
     <section class="book-scene" id="bookScene" aria-labelledby="book-title">
       <div class="book-pin">
         <h2 class="book-head" id="book-title">اقرأه. ثم أطفئ <span class="red">سيجارتك الأخيرة.</span></h2>
-        <div class="book3d" aria-hidden="true">
-          <div class="book">
-            <div class="book-pages">
-              <div class="title-page">
-                <p class="tp-title">السيجارة <em>الأخيرة</em></p>
-                <span class="tp-rule"></span>
-                <p class="tp-sub">دخِّن وأنت تقرأ</p>
-              </div>
-            </div>
-            <div class="book-cover">
-              <div class="cover-face cover-front"><img src="assets/cover-ar.webp" alt="غلاف كتاب السيجارة الأخيرة" width="720" height="1279" decoding="async"></div>
-              <div class="cover-face cover-inside"></div>
-            </div>
-          </div>
-          <div class="book-shadow"></div>
+        <div class="book3d">
+          <button class="gift-book" id="topBook" type="button" aria-expanded="false">
+            <span class="sr-only gift-say">افتح الكتاب</span>
+            <span class="gift-3d">
+              <span class="gift-block" aria-hidden="true"></span>
+              <span class="gift-leaf gift-cover" aria-hidden="true">
+                <span class="gift-face gift-front"><img src="assets/book-ar.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></span>
+                <span class="gift-face gift-inside"></span>
+              </span>
+              <span class="gift-leaf gift-paper" aria-hidden="true">
+                <span class="gift-face gift-page"><span class="gp-orn">✦ ✦ ✦</span><span class="gp-h">إلى كل من قال:<br>«هذه آخر سيجارة»</span><span>…ثم أشعل غيرها.</span><span class="gp-num">١</span></span>
+                <span class="gift-face gift-page gift-back"><span>لن أطلب منك أن تتوقف الآن.</span><span><strong>دخّن وأنت تقرأ.</strong></span><span class="gp-num">٢</span></span>
+              </span>
+              <span class="gift-leaf gift-paper" aria-hidden="true">
+                <span class="gift-face gift-page"><span class="gp-h">١٣ عامًا</span><span>من المحاولات، والوعود، والبدايات الجديدة كل يوم إثنين.</span><span class="gp-num">٣</span></span>
+                <span class="gift-face gift-page gift-back"><span>لم يكن ينقصني الإرادة…</span><span>كان ينقصني <strong>الفهم</strong>.</span><span class="gp-num">٤</span></span>
+              </span>
+              <span class="gift-leaf gift-paper" aria-hidden="true">
+                <span class="gift-face gift-page"><span>العقل الذي يجلس على العرش ويمسك السلسلة…</span><span>ليس عدوّك.</span><span class="gp-num">٥</span></span>
+                <span class="gift-face gift-page gift-back"><span>إنه فقط يصدّق كذبة صغيرة،</span><span>وهذا الكتاب سيكشفها له.</span><span class="gp-num">٦</span></span>
+              </span>
+              <span class="gift-leaf gift-last">
+                <span class="gift-face gift-page gift-msg" aria-live="polite">
+                    <span class="gm-line gm-1">السيجارة الأخيرة<br>ليست التي تُطفئها…</span>
+                    <span class="gm-line gm-2">بل التي تدرك أنك<br><strong>لم تعد تحتاجها.</strong></span>
+                    <span class="gm-rule" aria-hidden="true"></span>
+                    <span class="gm-sign">أخيرًا وجدت الحل — وستجده أنت أيضًا.</span>
+                </span>
+              </span>
+            </span>
+            <span class="gift-shadow" aria-hidden="true"></span>
+          </button>
+          <p class="gift-hint" aria-hidden="true">اضغط على الكتاب</p>
         </div>
         <p class="book-cta"><a href="#get" class="btn btn-red btn-shine">كن أول من يقرؤه</a></p>
       </div>
@@ -620,6 +638,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261206-4"></script>
+  <script src="script.js?v=20261206-5"></script>
 </body>
 </html>

@@ -656,50 +656,19 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
 .author-facts .fact-free strong { color: var(--red-on-dark); }
 .author-facts .fact-free span { color: var(--gold-light); }
 
-/* ================= THE BOOK CLOSES =================
-   Right after "Are you ready?": an open book that closes while you scroll, ending on its front cover.
-   The section is taller than the screen and its middle (.book-pin) holds still; script.js (drawBook) sets the
-   closing from the scroll position, with transform and opacity only. Without JavaScript, or with
-   "reduce motion", it is a normal section with the book closed. --bw is the width of the closed book. */
-.js .book-scene { height: 210vh; height: 210svh; }
+/* ================= THE BOOK, AT THE TOP =================
+   Right after "Are you ready?": the heading, the book that opens (the same one as above the footer; see
+   "THE BOOK THAT OPENS") and the button. --bw is the width of the closed book. */
 .book-pin {
   --bw: min(230px, 41vw, calc((100svh - 340px) * .563)); /* set here so the button beside the book can use it too */
   display: grid; justify-items: center; align-content: center; gap: clamp(22px, 4vh, 40px);
   padding: 76px var(--gutter-r) 36px var(--gutter-l); text-align: center; overflow: hidden;
 }
-.js .book-pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
+.book-scene .book3d { display: grid; justify-items: center; gap: 22px; perspective: none; }
+.book-scene .gift-book { --gw: var(--bw); }
 .book-head { max-width: 19ch; font-size: clamp(1.6rem, 4.2vw, 2.8rem); }
 .book3d {
   position: relative; width: calc(var(--bw) * 2); display: flex; justify-content: center; perspective: 1600px;
-}
-.book { position: relative; width: var(--bw); aspect-ratio: 941 / 1672; transform-style: preserve-3d; will-change: transform; }
-.book-pages { /* the page block, with the edges of the pages along its side */
-  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 2px 6px 6px 2px; background: #fffcf5;
-  box-shadow: 2px 0 0 #ece2d0, 4px 1px 0 #f6eedf, 6px 2px 0 #e6dac5, 8px 3px 0 #f3eadb, 0 34px 50px -30px rgba(30, 22, 18, .65);
-}
-.title-page { display: grid; justify-items: center; gap: .7em; padding: 12%; }
-.tp-title { font: italic 900 clamp(.95rem, calc(var(--bw) * .1), 1.45rem)/1.05 var(--font-display); color: var(--ink); }
-.tp-title em { color: var(--red); }
-.tp-rule { width: 38%; height: 2px; border-radius: 2px; background: var(--gold); }
-.tp-sub { font: italic 500 clamp(.68rem, calc(var(--bw) * .06), .92rem)/1.3 var(--font-body); color: var(--ink-2); }
-.book-cover { position: absolute; inset: 0; transform-origin: 0 50%; transform-style: preserve-3d; will-change: transform; }
-.cover-face {
-  position: absolute; inset: 0; overflow: hidden; border-radius: 2px 6px 6px 2px;
-  -webkit-backface-visibility: hidden; backface-visibility: hidden;
-}
-.cover-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cover-front::after { /* the crease along the spine */
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, 0) 5%, rgba(255, 255, 255, .12) 7%, rgba(0, 0, 0, 0) 11%);
-}
-.cover-inside { /* the inside of the cover: red endpaper with a gold frame */
-  transform: rotateY(180deg); border-radius: 6px 2px 2px 6px;
-  background: radial-gradient(120% 90% at 50% 40%, #b3161d, #7d0d12);
-}
-.cover-inside::after { content: ""; position: absolute; inset: 8%; border: 1.5px solid rgba(242, 196, 95, .65); border-radius: 3px; }
-.book-shadow {
-  position: absolute; left: 0; right: 0; bottom: -16px; height: 24px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(30, 22, 18, .32), rgba(30, 22, 18, 0)); will-change: transform, opacity;
 }
 .book-cta { margin: 0; }
 @media (min-width: 900px) { /* computers: the heading fits on one line and the button sits beside the book, so the book can be much bigger */
@@ -710,7 +679,7 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
   }
   .book-head { grid-area: head; max-width: none; }
   .book3d { grid-area: book; }
-  .book-cta { grid-area: cta; justify-self: start; align-self: center; margin-inline-start: calc(var(--bw) / -2); } /* right next to the closed book */
+  .book-cta { grid-area: cta; justify-self: start; align-self: center; } /* beside the book, clear of its pages when it opens */
 }
 
 /* ================= RESERVE YOUR COPY (the pop-up, #exitOffer) =================
@@ -1023,8 +992,6 @@ h2 .red {
   .ready { height: auto; }
   .ready-pin { position: relative; height: auto; padding-block: 18vh; }
   .js .snap-line { opacity: 1; transform: none; }
-  .js .book-scene { height: auto; }
-  .js .book-pin { position: relative; height: auto; padding-block: 12vh; }
   .exit-offer[open], .exit-offer.closing, .exit-offer[open]::backdrop, .exit-glare::before, .exit-halo, .exit-art { animation: none; }
   .js .timeline::before, .js .step.reveal .step-icon, .js .q-list.reveal li, .js .faq-list.reveal details, .js .author-facts.reveal li, .js .page-stack.reveal,
   .js .reveal .kicker::before, .js .reveal .kicker::after { opacity: 1 !important; transform: none !important; }
