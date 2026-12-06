@@ -1784,13 +1784,22 @@
 
   /* =========================================================
      14. THE BOOK THAT OPENS  (#gift, just above the footer)
-         A tap or click opens the book (.open; styles.css does the movement) and the words inside write
-         themselves in: "It's easier than you think." A few sparks of gold fly out as it opens. Another tap closes it.
+         As it scrolls into view the book rises, comes closer and its cover starts to lift (--p and --sopen; styles.css
+         does the movement). Once it has arrived, on phones and tablets, the cover lifts and falls every few seconds
+         (.tease) to invite a tap. A tap or click opens it: the cover and the pages turn one after another (.flipped),
+         then the message on the last page writes itself in (.revealed) with a few sparks of gold. Another tap closes it.
      ========================================================= */
   const giftBook = $("#giftBook");
   if (giftBook) {
     const say = $(".gift-say", giftBook);
     const words = AR ? ["افتح الكتاب", "أغلق الكتاب"] : ["Open the book", "Close the book"];
+    const leaves = Array.from(giftBook.querySelectorAll(".gift-leaf"));
+    const turning = leaves.slice(0, -1);               // the cover and the pages; the last page, with the message, stays
+    const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+    const depth = () => leaves.forEach((l, i) => {     // the unturned leaves lie cover on top; the turned ones, last on top
+      l.style.setProperty("--z", (l.classList.contains("flipped") ? i + 1 : leaves.length - i) * 0.6 + "px");
+    });
+    depth();
     const sparks = () => {
       if (reduceMotion) return;
       for (let i = 0; i < 14; i++) {
@@ -1801,17 +1810,77 @@
         s.setAttribute("aria-hidden", "true");
         s.style.setProperty("--dx", Math.cos(a) * r * 1.4 + "px");
         s.style.setProperty("--dy", Math.sin(a) * r + "px");
-        s.style.animationDelay = 0.45 + Math.random() * 0.25 + "s";
+        s.style.animationDelay = Math.random() * 0.25 + "s";
         giftBook.appendChild(s);
-        setTimeout(() => s.remove(), 1900);
+        setTimeout(() => s.remove(), 1500);
       }
     };
-    giftBook.addEventListener("click", () => {
+
+    // scrolling it into view: 0 while its middle is at the bottom of the screen, 1 once it is 55% of the way up
+    let arrived = reduceMotion, ticking = false;
+    const follow = () => {
+      ticking = false;
+      if (reduceMotion || giftBook.classList.contains("open")) return;
+      const r = giftBook.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight - (r.top + r.height / 2)) / (innerHeight * 0.45)));
+      giftBook.style.setProperty("--p", (1 - Math.pow(1 - p, 3)).toFixed(3));
+      giftBook.style.setProperty("--sopen", (Math.sin(p * Math.PI) * 26 + (p >= 1 ? 5 : 0)).toFixed(1));
+      arrived = p >= 1;
+    };
+    if (!reduceMotion) {
+      addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(follow); } }, { passive: true });
+      addEventListener("resize", follow);
+      follow();
+    }
+
+    // on phones and tablets: the cover lifts and falls every few seconds while the book is on screen
+    let teaseTimer = 0;
+    const tease = () => {
+      if (!arrived || giftBook.classList.contains("open")) return;
+      giftBook.classList.add("tease");
+      setTimeout(() => giftBook.classList.remove("tease"), 700);
+    };
+    if (!reduceMotion && "IntersectionObserver" in window && !matchMedia("(hover: hover)").matches) {
+      const giftSeen = new IntersectionObserver(([e]) => {
+        clearInterval(teaseTimer);
+        if (e.isIntersecting) teaseTimer = setInterval(tease, 3200);
+      }, { threshold: 0.6 });
+      giftSeen.observe(giftBook);
+    }
+
+    let busy = false;
+    giftBook.addEventListener("click", async () => {
+      if (busy) return;
+      busy = true;
       const open = !giftBook.classList.contains("open");
-      giftBook.classList.toggle("open", open);
       giftBook.setAttribute("aria-expanded", String(open));
       if (say) say.textContent = words[open ? 1 : 0];
-      if (open) { sparks(); track("book-open"); }
+      giftBook.classList.remove("tease");
+      if (open) {
+        track("book-open");
+        giftBook.style.setProperty("--p", 1);
+        giftBook.classList.add("open");
+        await wait(300);
+        for (let i = 0; i < turning.length; i++) {
+          turning[i].classList.add("flipped");
+          depth();
+          await wait(i === 0 ? 520 : 380);               // the cover first, then the pages riffle after it
+        }
+        await wait(850);
+        giftBook.classList.add("revealed");
+        sparks();
+      } else {
+        giftBook.classList.remove("revealed");
+        for (let i = turning.length - 1; i >= 0; i--) {
+          turning[i].classList.remove("flipped");
+          depth();
+          await wait(200);
+        }
+        await wait(650);
+        giftBook.classList.remove("open");
+        follow();
+      }
+      busy = false;
     });
   }
 
