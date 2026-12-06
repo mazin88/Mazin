@@ -1,0 +1,30 @@
+/* =========================================================
+   NEW IDEAS: PREVIEW ONLY  (see preview.js)
+   Loaded by script.js only with ?preview in the address. Like the rest of the site, everything that moves
+   here moves only opacity and transform, so scrolling stays smooth.
+   Nothing is being tried out right now, so only the badge is here.
+   ========================================================= */
+
+/* ---------- The preview badge (bottom corner): what is new, with links to each idea ---------- */
+.pv-badge {
+  position: fixed; z-index: 60; inset-inline-start: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  max-width: min(320px, calc(100vw - 96px)); font: 700 .8rem/1.35 var(--font-display); color: var(--paper);
+  background: rgba(30, 22, 18, .92); border-radius: 18px; box-shadow: 0 14px 34px -14px rgba(0, 0, 0, .6);
+  transition: opacity .4s ease, visibility .4s;
+}
+.pv-badge summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; }
+.pv-badge summary::-webkit-details-marker { display: none; }
+.pv-badge summary::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--gold-light); box-shadow: 0 0 0 4px rgba(242, 196, 95, .25); }
+.pv-badge ol { margin: 0; padding: 2px 16px 10px; padding-inline-start: 34px; display: grid; gap: 2px; font-weight: 600; }
+.pv-badge li::marker { color: var(--gold-light); }
+.pv-badge a { color: var(--paper); text-decoration: none; display: block; padding: 6px 0; }
+.pv-badge a:hover { color: var(--gold-light); }
+.pv-badge .pv-leave { display: block; margin: 0 16px 12px; padding-top: 8px; border-top: 1px solid rgba(251, 244, 234, .18); color: rgba(251, 244, 234, .7); font-weight: 600; }
+html[dir="rtl"] .pv-badge { font-size: .85rem; }
+
+/* the badge steps aside while the opening is on screen (script.js sets .at-top), so it does not sit on its buttons */
+.at-top .pv-badge { opacity: 0; visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-badge { transition: none; }
+}

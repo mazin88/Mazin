@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Last Cigarette — Smoke While You Read | Quit Smoking Book</title>
+  <meta name="description" content="How nicotine enslaves you, and how to break free for good. Keep smoking while you read. No patches, no pills, no willpower war.">
+  <meta name="author" content="Mazin">
+  <link rel="canonical" href="https://breathagain.health/">
+  <meta name="theme-color" content="#fbf4ea">
+  <!-- What chat apps and social media show when someone shares the page -->
+  <meta property="og:type" content="book">
+  <meta property="og:site_name" content="The Last Cigarette">
+  <meta property="og:url" content="https://breathagain.health/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_AR">
+  <meta property="og:title" content="The Last Cigarette">
+  <meta property="og:description" content="Smoke While You Read. How nicotine enslaves you, and how to break free for good.">
+  <meta property="og:image" content="https://breathagain.health/assets/share-en.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="The Last Cigarette: the book cover and the title">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- The same page in Arabic, for Google -->
+  <link rel="alternate" hreflang="en" href="https://breathagain.health/">
+  <link rel="alternate" hreflang="ar" href="https://breathagain.health/ar.html">
+  <link rel="alternate" hreflang="x-default" href="https://breathagain.health/">
+  <!-- Book details Google can read -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "The Last Cigarette",
+    "alternateName": ["Smoke While You Read", "السيجارة الأخيرة"],
+    "author": { "@type": "Person", "name": "Mazin", "alternateName": "مازن" },
+    "description": "A book about breaking free from nicotine. Keep smoking while you read; the book tells you when the moment comes. No patches, no pills, no willpower war.",
+    "url": "https://breathagain.health/",
+    "image": "https://breathagain.health/assets/cover-en.jpg",
+    "genre": "Self-help",
+    "about": "Quitting smoking",
+    "inLanguage": "en",
+    "workExample": [
+      { "@type": "Book", "name": "The Last Cigarette", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "url": "https://breathagain.health/" },
+      { "@type": "Book", "name": "السيجارة الأخيرة", "inLanguage": "ar", "bookFormat": "https://schema.org/EBook", "url": "https://breathagain.health/ar.html" }
+    ]
+  }
+  </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/montserrat-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261206-4">
+  <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
+  <!-- The opening film's first picture, fetched early (the film itself is started by script.js) -->
+  <link rel="preload" as="image" href="assets/opening-tall-en-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
+  <link rel="preload" as="image" href="assets/opening-wide-en-start.webp" media="(orientation: landscape) and (prefers-reduced-motion: no-preference)">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Top bar: appears after the opening scenes -->
+  <nav class="topbar" id="topbar" aria-label="Main">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">The <em>Last</em> Cigarette</a>
+      <a href="#get" class="btn btn-red btn-sm">Reserve your copy</a>
+    </div>
+    <span class="burnline" aria-hidden="true"><i></i></span>
+  </nav>
+
+  <!-- ============ OPENING: smoke + title + "Are you ready?" ============ -->
+  <div class="stage" id="top">
+    <div class="stage-bg" aria-hidden="true">
+      <canvas id="smoke"></canvas>
+      <canvas id="dust"></canvas>
+      <svg class="burn-corner" id="burnCorner" viewBox="0 0 400 320" preserveAspectRatio="xMaxYMin meet"></svg>
+      <div class="burn-hole"></div>
+    </div>
+
+    <header class="hero">
+      <!-- The opening film (script.js, "THE OPENING FILM"): a hand takes the book and opens it, and its first words
+           write themselves on the page; then the title and the buttons come in around the book. data-film says where the
+           films are: {shape} is "tall" for a screen held upright, "wide" for the rest. Hidden until script.js starts it. -->
+      <div class="film" id="film" aria-hidden="true" data-film="assets/opening-{shape}-en" hidden>
+        <video muted playsinline disablepictureinpicture disableremoteplayback preload="none"></video>
+        <span class="film-line"><i></i></span>
+      </div>
+      <a class="lang-link lang-corner fade-in" style="--d:1.4s" href="ar.html" lang="ar" hreflang="ar">العربية</a>
+      <div class="hero-content" id="heroContent">
+        <!-- A personal invitation: a link sent with a first name (#for=Ahmed, see "Know someone who smokes?") greets that person here -->
+        <p class="invite fade-in" id="invite" style="--d:.05s" data-text="{name}, someone who cares about you sent you this." hidden></p>
+        <p class="eyebrow fade-in" style="--d:.15s">A book about breaking free</p>
+        <h1 class="title fade-in" style="--d:.35s">
+          <span class="t1">The <span class="t-master">Last</span></span>
+          <span class="t2">Cigarette</span>
+        </h1>
+        <svg class="swoosh fade-in" style="--d:.7s" viewBox="0 0 600 40" aria-hidden="true">
+          <path d="M40 34 C 110 12, 190 4, 270 6 C 190 10, 110 20, 40 34 Z"/>
+          <path d="M300 8 C 400 2, 500 8, 572 24 C 500 13, 400 8, 300 8 Z"/>
+        </svg>
+        <p class="subtitle fade-in" style="--d:.85s">Smoke While You Read</p>
+        <p class="sub2 fade-in" style="--d:.95s">How nicotine enslaves you… and how to break free for good.</p>
+      </div>
+      <a class="scroll-cue" id="scrollCue" href="#ready" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      <button class="film-skip" id="filmSkip" type="button" hidden>Skip</button>
+      <button class="film-again" id="filmAgain" type="button" data-play="Play the film" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/></svg><span>Watch again</span></button>
+    </header>
+
+    <section class="ready" id="ready" aria-label="Your journey starts now">
+      <div class="ready-pin">
+        <p class="ready-line" data-words>Your journey starts now.</p>
+        <p class="ready-line ready-q" data-words>Are you ready?</p>
+      </div>
+    </section>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ THE BOOK CLOSES ============
+         Right after "Are you ready?": an open book that closes while you scroll, ending on its real front cover.
+         The section holds still while you scroll through it (CSS), and script.js turns the scroll into the
+         closing (drawBook), writing only transform and opacity. -->
+    <section class="book-scene" id="bookScene" aria-labelledby="book-title">
+      <div class="book-pin">
+        <h2 class="book-head" id="book-title">Read it. Then put out <span class="red">your last cigarette.</span></h2>
+        <div class="book3d" aria-hidden="true">
+          <div class="book">
+            <div class="book-pages">
+              <div class="title-page">
+                <p class="tp-title">The <em>Last</em> Cigarette</p>
+                <span class="tp-rule"></span>
+                <p class="tp-sub">Smoke While You Read</p>
+              </div>
+            </div>
+            <div class="book-cover">
+              <div class="cover-face cover-front"><img src="assets/cover-en.webp" alt="The Last Cigarette book cover" width="720" height="1279" decoding="async"></div>
+              <div class="cover-face cover-inside"></div>
+            </div>
+          </div>
+          <div class="book-shadow"></div>
+        </div>
+        <p class="book-cta"><a href="#get" class="btn btn-red btn-shine">Be the first to read it</a></p>
+      </div>
+    </section>
+
+    <!-- ============ CAN YOU BREAK THE CHAIN? ============
+         The author's own words on a dark band: the question, its answer, then four sentences that come in one after
+         another as you scroll. (Until 4 December 2026 a film of a real chain breaking played here as you scrolled;
+         it was taken out: too heavy for phones, and it did not catch the eye.) -->
+    <section class="chain-scene" id="chainScene" aria-labelledby="chain-title">
+      <div class="chain-pin center">
+        <h2 class="kicker chain-kicker reveal" id="chain-title"><span class="chain-words"><span class="chain-q"><span class="chain-half">Can you break</span> <span class="chain-half">the chain?</span></span> <span class="chain-yes">Yes, you can!</span></span></h2>
+        <div class="chain-lines">
+          <p class="chain-line reveal">I smoked for 13 years. I know that trap from the inside.</p>
+          <p class="chain-line reveal">Read it at your own pace: a couple of days, or longer, it doesn't matter. And smoke as much as you like while you read.</p>
+          <p class="chain-line reveal">I won't make you a promise. But I'm sure of one thing: read it to the end, and you'll be ready to put out <span class="red">your last cigarette.</span></p>
+          <p class="chain-line reveal">That's why I wrote this book. I know the pain, and I know how to end it.<span class="chain-sign">— Mazin</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOLLOW THE SMOKE ============ -->
+    <section class="band journey" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <header class="sec-head center reveal">
+          <p class="kicker">Watch the video</p>
+          <h2 id="journey-title">20 seconds that could <span class="red">change your life</span></h2>
+          <p class="sec-lead">A short journey inside a smoker's lungs. Turn the sound on.</p>
+        </header>
+        <!-- A hand-drawn arrow points at the video: it fades in, then nudges gently toward it -->
+        <div class="player-wrap reveal">
+          <span class="video-arrow" aria-hidden="true">
+            <svg viewBox="0 0 160 90"><path class="va-line" d="M8 14C48 6 98 18 128 58"/><path class="va-head" d="M110 55 130 61 127 41"/></svg>
+          </span>
+          <figure class="player tall" id="journeyPlayer">
+            <video playsinline preload="none" data-poster="assets/journey-poster.webp" data-src="assets/journey-en.mp4"></video>
+            <button class="play" type="button">
+              <span class="play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="play-label">Play <span class="dur">0:19</span><span class="sr-only"> (the video, 19 seconds)</span></span>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NOT ANOTHER QUIT PLAN ============ -->
+    <section class="band different" id="different" aria-labelledby="diff-title">
+      <div class="wrap two-col">
+        <div class="reveal">
+          <p class="kicker">Not another quit plan</p>
+          <h2 id="diff-title">No patches. No pills. <span class="red">No willpower war.</span></h2>
+        </div>
+        <div class="prose reveal">
+          <p>You have been told that quitting is hard. That it hurts. That you will fight cravings for months.</p>
+          <p>This book does not fight the cigarette. It shows you who has been holding the chain all along. Once you see it, you cannot unsee it.</p>
+          <p class="aside">We won't reveal the method here. That is the book's job. But we can tell you what happens to the people who read it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHAT HAPPENS IN YOUR BODY ============ -->
+    <section class="band recovery" id="recovery" aria-labelledby="recovery-title">
+      <div class="wrap">
+        <header class="sec-head center reveal">
+          <p class="kicker">After the last cigarette</p>
+          <h2 id="recovery-title">Your body starts <span class="red">to recover</span></h2>
+          <p class="sec-lead">It begins within minutes. These times come from the World Health Organization.</p>
+        </header>
+
+        <!-- Each step also gets its date, counted from the minute the page is open, and the money kept by then (script.js,
+             "YOUR RECOVERY, WITH REAL DATES"): the wording is in data-now ... data-saved, and when each step comes in data-after. -->
+        <ol class="timeline" data-now="If you stopped right now, at {time}:" data-today="Today, {time}" data-tonight="Tonight, {time}" data-tomorrow="Tomorrow, {time}" data-day="{day}, {time}" data-range="{from} to {to}" data-saved="{amount} saved">
+          <li class="step reveal" data-after="20m">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 27C9 22 4 17.6 4 12.2 4 8.8 6.6 6 9.8 6c2.4 0 4.6 1.5 6.2 3.7C17.6 7.5 19.8 6 22.2 6 25.4 6 28 8.8 28 12.2 28 17.6 23 22 16 27Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="step-time">20 minutes</p>
+            <h3>Your heart calms down</h3>
+            <p>Your heart rate and blood pressure drop.</p>
+          </li>
+          <li class="step reveal" data-after="12h">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4.5C11 11 8.5 15.4 8.5 19a7.5 7.5 0 0 0 15 0c0-3.6-2.5-8-7.5-14.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12.6 19.6a3.6 3.6 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </span>
+            <p class="step-time">12 hours</p>
+            <h3>The toxic gas leaves your blood</h3>
+            <p>The carbon monoxide in your blood drops to normal.</p>
+          </li>
+          <li class="step reveal" data-after="2w-12w">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4v8.5M16 12.5c0 1.6-1.4 2.5-3 2.5M16 12.5c0 1.6 1.4 2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 11c-4 0-7.5 5.5-7.5 11.5 0 2.4 1.5 3.5 3.3 3.5C11 26 13 24.5 13 22ZM19 11c4 0 7.5 5.5 7.5 11.5 0 2.4-1.5 3.5-3.3 3.5C21 26 19 24.5 19 22Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="step-time">2 to 12 weeks</p>
+            <h3>Breathing gets easier</h3>
+            <p>Your circulation improves and your lungs work better.</p>
+          </li>
+          <li class="step reveal" data-after="1y">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 13h22M11 4v6M21 4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m12 19.5 3 3 5-5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="step-time">1 year</p>
+            <h3>Half the risk to your heart</h3>
+            <p>Your risk of coronary heart disease is about half that of a smoker.</p>
+          </li>
+          <li class="step step-final reveal" data-after="10y">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4.5 26 8.5v7.2c0 5.9-4.2 10.4-10 12.8-5.8-2.4-10-6.9-10-12.8V8.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m11.6 16.4 3.1 3.1 5.9-6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="step-time">10 years</p>
+            <h3>Half the risk of lung cancer</h3>
+            <p>Your risk of lung cancer falls to about half that of a smoker.</p>
+          </li>
+        </ol>
+        <p class="source-note reveal">Source: <a href="https://www.who.int/news-room/questions-and-answers/item/tobacco-health-benefits-of-smoking-cessation" target="_blank" rel="noopener">World Health Organization</a>. Times differ from person to person.</p>
+      </div>
+    </section>
+
+    <!-- ============ THE LAST CIGARETTE SNAPS ============
+         A cigarette drawn on the canvas (script.js, section 10) snaps in two, once, a moment after it comes into view. -->
+    <section class="band last snap-scene" id="snapScene" aria-labelledby="snap-title">
+      <div class="snap-wrap">
+        <canvas class="snap-canvas" width="640" height="128" aria-hidden="true"></canvas>
+        <h2 class="snap-lines" id="snap-title">
+          <span class="snap-line">A cigarette feels good for a moment.</span>
+          <span class="snap-line red">Quitting feels good for a lifetime.</span>
+        </h2>
+      </div>
+    </section>
+
+    <!-- ============ STORIES FROM THE BOOK ============ -->
+    <section class="band stories" id="stories" aria-labelledby="stories-title">
+      <div class="wrap">
+        <header class="sec-head center reveal">
+          <p class="kicker">Real stories</p>
+          <h2 id="stories-title">Four smokers. <span class="red">Four stories.</span></h2>
+          <p class="sec-lead">All real, and all told in full in the book.</p>
+        </header>
+        <ul class="story-list">
+          <li class="story reveal">
+            <p class="story-num"><strong>13</strong><span>years of smoking</span></p>
+            <p class="story-who">The author</p>
+            <h3>Then one last cigarette.</h3>
+            <p>I started at nineteen and tried to quit many times. Then one day I smoked my last cigarette, and I have not lit another one since.</p>
+          </li>
+          <li class="story reveal">
+            <p class="story-num"><strong>17</strong><span>years a smoker</span></p>
+            <p class="story-who">A colleague</p>
+            <h3>“I feel free.”</h3>
+            <p>I asked for two hours to explain the method. He offered me a whole day. We didn't need it: he stopped that same day, and two years later he was still free.</p>
+          </li>
+          <li class="story reveal">
+            <p class="story-num"><strong>5</strong><span>years without smoking</span></p>
+            <p class="story-who">A friend</p>
+            <h3>A call to say thank you.</h3>
+            <p>He smoked heavily and had given up hope of ever stopping. Then he tried the method in this book. Five years later, he called to say thank you.</p>
+          </li>
+          <li class="story story-final reveal">
+            <p class="story-num"><strong>30</strong><span>years a smoker</span></p>
+            <p class="story-who">A former smoker</p>
+            <h3>He never smoked again.</h3>
+            <p>After thirty years of smoking, he tried the method in this book. Thirty years did not make it too late.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ COST CALCULATOR ============ -->
+    <section class="band cost" id="cost" aria-labelledby="cost-title">
+      <div class="wrap">
+        <header class="sec-head center reveal">
+          <p class="kicker">Do the math</p>
+          <h2 id="cost-title">What is the Master <span class="red">costing you?</span></h2>
+          <p class="sec-lead">Move the slider. Put in what you pay for a pack.</p>
+        </header>
+
+        <div class="calc reveal">
+          <form class="calc-inputs" id="calcForm" onsubmit="return false">
+            <div class="field">
+              <label for="perDay">Cigarettes a day</label>
+              <div class="range-row">
+                <span class="range-wrap"><input type="range" id="perDay" min="1" max="60" value="20"></span>
+                <output id="perDayOut" for="perDay">20</output>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="packPrice">Price of one pack</label>
+                <div class="money">
+                  <select id="currency" aria-label="Currency">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="SAR">SAR</option>
+                    <option value="AED">AED</option>
+                    <option value="KWD">KWD</option>
+                    <option value="QAR">QAR</option>
+                    <option value="BHD">BHD</option>
+                    <option value="OMR">OMR</option>
+                    <option value="EGP">EGP</option>
+                    <option value="JOD">JOD</option>
+                    <option value="TRY">TRY</option>
+                  </select>
+                  <input type="text" id="packPrice" inputmode="decimal" autocomplete="off" spellcheck="false" value="10">
+                </div>
+              </div>
+              <div class="field">
+                <label for="perPack">Cigarettes per pack</label>
+                <input type="text" id="perPack" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="3" value="20">
+              </div>
+            </div>
+          </form>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="res"><span class="res-label">Every month</span><span class="res-val" id="rMonth">–</span></div>
+            <div class="res"><span class="res-label">Every year</span><span class="res-val" id="rYear">–</span></div>
+            <div class="res res-big"><span class="res-label">In 10 years</span><span class="res-val" id="rTen">–</span></div>
+            <p class="res-note"><strong id="rCigs">7,300</strong> cigarettes a year, every one of them lit when the Master says so.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUESTIONS THE BOOK ANSWERS ============ -->
+    <section class="band questions" id="questions" aria-labelledby="q-title">
+      <div class="wrap two-col">
+        <div class="reveal">
+          <p class="kicker">Inside the book</p>
+          <h2 id="q-title">The questions <span class="red">no one answered</span> for you</h2>
+          <p class="sec-lead left">The book answers them, one by one, in plain words.</p>
+          <p class="also-inside">Also inside: real stories from smokers who tried to quit, a simple plan for your first days and weeks, and the scientific sources behind the book.</p>
+        </div>
+        <ul class="q-list reveal">
+          <li>Why does the first cigarette of the day feel so good?</li>
+          <li>Why do you keep checking the clock for the next one?</li>
+          <li>Why does willpower fail so many smart, strong people?</li>
+          <li>Who is really in charge when you light up?</li>
+          <li>How can quitting feel easy instead of painful?</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ READ THE FIRST PAGE ============ -->
+    <section class="band excerpt" id="first-page" aria-labelledby="excerpt-title">
+      <div class="wrap">
+        <header class="sec-head center reveal">
+          <p class="kicker">From the book</p>
+          <h2 id="excerpt-title">Read the <span class="red">first page</span></h2>
+          <p class="sec-lead">This is how the book begins.</p>
+        </header>
+        <div class="page-stack reveal">
+          <article class="book-page" aria-labelledby="page-title">
+            <header class="page-head">
+              <p class="page-chapter">Introduction</p>
+              <h3 class="page-title" id="page-title">Smoke while you read</h3>
+            </header>
+            <div class="page-text">
+              <p>Yes, you heard right: I don't want you to stop smoking now. First, we need to understand why we can't leave this habit alone for a single day, or even two hours, without thinking about it…</p>
+              <p>Can you go without thinking about smoking?</p>
+              <p>A friend once called to thank me. He had just completed five years without a cigarette. He used to smoke heavily and had never once thought of quitting, because, as he told me, it was too hard: the addiction was so strong that he had given up trying.</p>
+              <p>But he stopped, after he tried the method in this book. The method is simple, but you have to read the book from beginning to end to understand it. Every chapter matters. And… don't forget to light your cigarette while you read, because you will leave it at the end of the book…</p>
+              <p>Right now, in your pocket or on the table near you, there may be a small box. It is barely worth mentioning, and yet for years you have let it run your day for you. It decides when you break off a conversation, when you get up from a meal, when you step out into the summer heat or the winter cold, just to open that box and take out something that smells good…</p>
+              <p>You know the box I mean. You may even have reached for it while reading these lines.</p>
+              <p class="page-more" aria-hidden="true">Just watch one of your favourite series: an actor takes out a pack, taps it against his hand, pulls out a cigarette and smokes it while he waits for someone…</p>
+            </div>
+            <p class="page-num" aria-hidden="true">1</p>
+          </article>
+        </div>
+        <div class="excerpt-cta reveal">
+          <p class="excerpt-more">Want the rest?</p>
+          <a href="#get" class="btn btn-red">Reserve your copy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT THE AUTHOR ============
+         No name, no year and no smoke-free count on purpose. -->
+    <section class="band author" id="author" aria-labelledby="author-title">
+      <div class="wrap author-grid">
+        <div class="author-text reveal">
+          <h2 id="author-title">About <span class="red">the author</span></h2>
+          <div class="prose">
+            <p>I was nineteen when a friend first offered me a cigarette. I said no, and no again, until one day I said yes. That yes became about a pack a day, for thirteen years.</p>
+            <p>I tried to quit many times. Each time, the fear of withdrawal brought me back: just one more cigarette, and I would try again.</p>
+            <p>Then one day I smoked my last cigarette. I wrote this book to share what changed everything for me: understanding the voice that whispers “time for a cigarette”, and knowing what to do when I hear it.</p>
+          </div>
+        </div>
+        <ul class="author-facts reveal">
+          <li><strong>19</strong><span>My age at the first cigarette</span></li>
+          <li><strong>13</strong><span>Years of smoking, about a pack a day</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ JOIN THE COMMUNITY (Telegram) ============
+         The invite link is also in the footer. If it changes in Telegram, replace it in both places. -->
+    <section class="band community" id="community" aria-labelledby="community-title">
+      <div class="wrap">
+        <div class="community-card center reveal">
+          <p class="kicker">Join the community</p>
+          <h2 id="community-title">You're not <span class="red">alone in this</span></h2>
+          <p class="sec-lead">Follow The Last Cigarette channel on WhatsApp or Telegram, whichever you use.</p>
+          <div class="community-btns">
+            <a class="btn btn-wa" href="https://whatsapp.com/channel/0029VbEE9674inorXGwgAH1q" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>
+              Follow on WhatsApp
+            </a>
+            <a class="btn btn-tg" href="https://t.me/breathagain1eng" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>
+              Follow on Telegram
+            </a>
+          </div>
+          <p class="community-note">Free to follow.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SEND IT TO A SMOKER ============
+         The WhatsApp button and the share button send this page with the message in data-share-text
+         (script.js adds the page address). The href below works even without JavaScript. -->
+    <section class="band share" id="share" aria-labelledby="share-title"
+      data-share-text="Thought of you when I saw this 🤍 “The Last Cigarette”, a book about breaking free from smoking:"
+      data-copy-label="Copy the link" data-copied="Link copied. Paste it in a message.">
+      <div class="wrap">
+        <div class="share-card center reveal">
+          <p class="kicker">Pass it on</p>
+          <h2 id="share-title">Know someone <span class="red">who smokes?</span></h2>
+          <p class="sec-lead">A father, a brother, a husband, a friend. Send them this page, and let the book do the talking.</p>
+          <!-- Optional: their first name. The link then carries it (#for=Ahmed), and the page greets them by name (script.js) -->
+          <div class="name-box" id="nameBox" data-hint="When they open it: “{greeting}”" hidden>
+            <label for="shareName">Their first name (optional)</label>
+            <input id="shareName" type="text" maxlength="30" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="e.g. Ahmed" aria-describedby="shareNameHint">
+            <p class="name-hint" id="shareNameHint"></p>
+          </div>
+          <div class="share-btns">
+            <a class="btn btn-wa" id="shareWa" href="https://wa.me/?text=Thought%20of%20you%20when%20I%20saw%20this%20%F0%9F%A4%8D%20%E2%80%9CThe%20Last%20Cigarette%E2%80%9D%2C%20a%20book%20about%20breaking%20free%20from%20smoking%3A%20https%3A%2F%2Fbreathagain.health%2F" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>
+              Send on WhatsApp
+            </a>
+            <button class="btn btn-line" id="shareMore" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>
+              <span>Share the link</span>
+            </button>
+          </div>
+          <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="band faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <header class="sec-head center reveal">
+          <p class="kicker">Questions</p>
+          <h2 id="faq-title">Before you start</h2>
+        </header>
+        <div class="faq-list reveal">
+          <details>
+            <summary>Do I have to stop smoking before I start reading?</summary>
+            <p>No. Keep smoking as usual while you read. The book tells you when the moment comes.</p>
+          </details>
+          <details>
+            <summary>How should I read the book?</summary>
+            <p>Read it once from start to finish, at your own pace. Then keep it close: it is a guide you can come back to whenever you need it.</p>
+          </details>
+          <details>
+            <summary>Do I need strong willpower?</summary>
+            <p>No. This book is not about fighting yourself or counting days. It changes how you see the cigarette.</p>
+          </details>
+          <details>
+            <summary>I have tried to quit before and failed. Is this for me?</summary>
+            <p>Yes. This book was written for people who have tried before.</p>
+          </details>
+          <details>
+            <summary>When is the book out, and how do I get 50% off?</summary>
+            <p>The book is almost ready. Leave your email at the bottom of this page, and on launch day we'll send you a code for 50% off: $14.50 instead of $29.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GET THE BOOK: the last page, as a banner ============
+         The picture (a broken cigarette and an open book, assets/last-page-*.webp) runs across the full width,
+         with the heading and the sign-up form on the empty paper in its middle. On tablets and phones the
+         picture is a strip with the heading on it, and the rest follows below it. -->
+    <section class="band get" id="get" aria-labelledby="get-title">
+      <div class="get-banner">
+        <img class="get-photo" src="assets/last-page-960.webp" srcset="assets/last-page-960.webp 960w, assets/last-page-1280.webp 1280w, assets/last-page-1672.webp 1672w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        <div class="get-text center reveal">
+          <p class="kicker"><span>Coming soon<span class="kicker-dot"> · </span><span class="kicker-more">50% off at launch</span></span></p>
+          <h2 id="get-title">Ready to <span class="red">break the chain?</span></h2>
+          <p class="sec-lead">The book is almost ready. Leave your email, and you'll get 50% off on launch day: $14.50 instead of $29.</p>
+          <p class="book-format">eBook · English and Arabic</p>
+          <form class="notify" id="notifyForm" action="https://formspree.io/f/mbgozngw" method="POST">
+            <label for="email" class="sr-only">Email address</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" data-fs-field>
+            <button type="submit" class="btn btn-red btn-shine" data-fs-submit-btn>Be the first to read it</button>
+            <p class="form-msg err" data-fs-error="email">Please enter a valid email address, like name@example.com.</p>
+          </form>
+          <p class="form-msg err" data-fs-error>Something went wrong. Please check your connection and try again.</p>
+          <p class="form-msg" data-fs-success>You're on the list. We'll email you your 50% code the day the book is out.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE BOOK THAT OPENS ============
+         The book, one last time, just above the footer. It comes closer and starts to open as you scroll to it,
+         and lifts under the mouse; a tap opens it and turns its pages to the message at the end. Another tap closes it. styles.css and script.js, "THE BOOK THAT OPENS". -->
+    <section class="band gift" id="gift" aria-label="The book">
+      <div class="wrap center">
+        <button class="gift-book" id="giftBook" type="button" aria-expanded="false">
+          <span class="sr-only gift-say">Open the book</span>
+          <span class="gift-3d">
+            <span class="gift-block" aria-hidden="true"></span>
+            <span class="gift-leaf gift-cover" aria-hidden="true">
+              <span class="gift-face gift-front"><img src="assets/book-en.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></span>
+              <span class="gift-face gift-inside"></span>
+            </span>
+            <span class="gift-leaf gift-paper" aria-hidden="true">
+              <span class="gift-face gift-page"><span class="gp-orn">✦ ✦ ✦</span><span class="gp-h">To everyone who said:<br>“This is my last one”</span><span>…then lit another.</span><span class="gp-num">1</span></span>
+              <span class="gift-face gift-page gift-back"><span>I won’t ask you to stop now.</span><span><strong>Smoke while you read.</strong></span><span class="gp-num">2</span></span>
+            </span>
+            <span class="gift-leaf gift-paper" aria-hidden="true">
+              <span class="gift-face gift-page"><span class="gp-h">13 years</span><span>of attempts, promises, and fresh starts every Monday.</span><span class="gp-num">3</span></span>
+              <span class="gift-face gift-page gift-back"><span>I never lacked willpower…</span><span>I lacked <strong>understanding</strong>.</span><span class="gp-num">4</span></span>
+            </span>
+            <span class="gift-leaf gift-paper" aria-hidden="true">
+              <span class="gift-face gift-page"><span>The mind on the throne, holding the chain…</span><span>is not your enemy.</span><span class="gp-num">5</span></span>
+              <span class="gift-face gift-page gift-back"><span>It simply believes a small lie,</span><span>and this book will expose it.</span><span class="gp-num">6</span></span>
+            </span>
+            <span class="gift-leaf gift-last">
+              <span class="gift-face gift-page gift-msg" aria-live="polite">
+                  <span class="gm-line gm-1">The last cigarette<br>isn’t the one you put out…</span>
+                  <span class="gm-line gm-2">it’s the one you realize<br><strong>you no longer need.</strong></span>
+                  <span class="gm-rule" aria-hidden="true"></span>
+                  <span class="gm-sign">I finally found the solution — and so will you.</span>
+              </span>
+            </span>
+          </span>
+          <span class="gift-shadow" aria-hidden="true"></span>
+        </button>
+        <p class="gift-hint" aria-hidden="true">Tap the book</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-title">The <em>Last</em> Cigarette</p>
+    <p>How nicotine enslaves you, and how to break free for good.</p>
+    <p class="footer-tg"><a href="https://whatsapp.com/channel/0029VbEE9674inorXGwgAH1q" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>Follow us on WhatsApp</a><a href="https://t.me/breathagain1eng" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>Follow us on Telegram</a></p>
+    <p class="muted">© <span id="year">2026</span> All rights reserved.</p>
+    <p class="muted"><a class="lang-link" href="ar.html" lang="ar" hreflang="ar">العربية</a></p>
+  </footer>
+
+  <!-- ============ RESERVE YOUR COPY (pop-up) ============
+       Drops down from the top with the launch discount: by itself once, when the visitor reaches the middle of the
+       page (never in the first seconds, while a video plays, or after a sign-up), and whenever a "Reserve your copy"
+       button is tapped, instead of jumping to the end of the page. script.js, part 11. -->
+  <dialog class="exit-offer" id="exitOffer" aria-labelledby="exit-title">
+    <form method="dialog"><button class="exit-x" type="submit" aria-label="Close">&times;</button></form>
+    <span class="exit-glare" aria-hidden="true"></span>
+    <div class="exit-inner">
+      <span class="exit-art"><span class="exit-halo" aria-hidden="true"></span><img class="exit-cover" src="assets/cover-en.webp" alt="" width="720" height="1279" loading="lazy"></span>
+      <div class="exit-body">
+        <p class="kicker">Coming soon · 50% off at launch</p>
+        <h2 id="exit-title" tabindex="-1" autofocus>Reserve <span class="red">your copy</span></h2>
+        <p class="exit-lead">The Last Cigarette is almost ready. Leave your email, and on launch day we'll send you a code for 50% off: $14.50 instead of $29.</p>
+        <form class="notify exit-form" id="exitForm" action="https://formspree.io/f/mbgozngw" method="POST">
+          <label for="exitEmail" class="sr-only">Email address</label>
+          <input id="exitEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" data-fs-field>
+          <button type="submit" class="btn btn-red" data-fs-submit-btn>Save my 50% off</button>
+          <p class="form-msg err" data-fs-error="email">Please enter a valid email address, like name@example.com.</p>
+        </form>
+        <p class="form-msg err" data-fs-error>Something went wrong. Please check your connection and try again.</p>
+        <p class="form-msg" data-fs-success>Done! We'll email you your 50% code the day the book is out.</p>
+        <form method="dialog"><button class="exit-no" type="submit">Not now</button></form>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  </script>
+  <script src="assets/formspree-ajax-1.1.5.js" defer></script>
+  <script src="script.js?v=20261206-4"></script>
+</body>
+</html>

@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>السيجارة الأخيرة — دخِّن وأنت تقرأ | كتاب للإقلاع عن التدخين</title>
+  <meta name="description" content="كيف يستعبدك النيكوتين، وكيف تتحرر منه إلى الأبد. استمر في التدخين وأنت تقرأ. لا لاصقات، لا حبوب، لا حرب إرادة.">
+  <meta name="author" content="مازن">
+  <link rel="canonical" href="https://breathagain.health/ar.html">
+  <meta name="theme-color" content="#fbf4ea">
+  <!-- ما تعرضه تطبيقات المحادثة ووسائل التواصل عند مشاركة الصفحة -->
+  <meta property="og:type" content="book">
+  <meta property="og:site_name" content="السيجارة الأخيرة">
+  <meta property="og:url" content="https://breathagain.health/ar.html">
+  <meta property="og:locale" content="ar_AR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="السيجارة الأخيرة">
+  <meta property="og:description" content="دخِّن وأنت تقرأ. كيف يستعبدك النيكوتين، وكيف تتحرر منه إلى الأبد.">
+  <meta property="og:image" content="https://breathagain.health/assets/share-ar.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="السيجارة الأخيرة: غلاف الكتاب وعنوانه">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- الصفحة نفسها بالإنجليزية، لمحرك البحث -->
+  <link rel="alternate" hreflang="ar" href="https://breathagain.health/ar.html">
+  <link rel="alternate" hreflang="en" href="https://breathagain.health/">
+  <link rel="alternate" hreflang="x-default" href="https://breathagain.health/">
+  <!-- بيانات الكتاب التي يقرؤها محرك البحث -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    "name": "السيجارة الأخيرة",
+    "alternateName": ["دخِّن وأنت تقرأ", "The Last Cigarette"],
+    "author": { "@type": "Person", "name": "مازن", "alternateName": "Mazin" },
+    "description": "كتاب عن التحرر من النيكوتين. استمر في التدخين وأنت تقرأ؛ الكتاب سيخبرك متى يحين الوقت. لا لاصقات، لا حبوب، لا حرب إرادة.",
+    "url": "https://breathagain.health/ar.html",
+    "image": "https://breathagain.health/assets/cover-ar.jpg",
+    "genre": "تطوير الذات",
+    "about": "الإقلاع عن التدخين",
+    "inLanguage": "ar",
+    "workExample": [
+      { "@type": "Book", "name": "السيجارة الأخيرة", "inLanguage": "ar", "bookFormat": "https://schema.org/EBook", "url": "https://breathagain.health/ar.html" },
+      { "@type": "Book", "name": "The Last Cigarette", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "url": "https://breathagain.health/" }
+    ]
+  }
+  </script>
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261206-4">
+  <link rel="stylesheet" href="ar.css?v=20261206-4">
+  <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
+  <!-- الصورة الأولى من الفيلم الافتتاحي، تُجلب مبكرًا (والفيلم نفسه يشغّله script.js) -->
+  <link rel="preload" as="image" href="assets/opening-tall-ar-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
+  <link rel="preload" as="image" href="assets/opening-wide-ar-start.webp" media="(orientation: landscape) and (prefers-reduced-motion: no-preference)">
+</head>
+<body>
+  <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+  <!-- شريط التنقل: يظهر بعد المشاهد الافتتاحية -->
+  <nav class="topbar" id="topbar" aria-label="القائمة الرئيسية">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">السيجارة <em>الأخيرة</em></a>
+      <a href="#get" class="btn btn-red btn-sm">احجز نسختك</a>
+    </div>
+    <span class="burnline" aria-hidden="true"><i></i></span>
+  </nav>
+
+  <!-- ============ الافتتاحية: دخان + العنوان + "هل أنت مستعد؟" ============ -->
+  <div class="stage" id="top">
+    <div class="stage-bg" aria-hidden="true">
+      <canvas id="smoke"></canvas>
+      <canvas id="dust"></canvas>
+      <svg class="burn-corner" id="burnCorner" viewBox="0 0 400 320" preserveAspectRatio="xMaxYMin meet"></svg>
+      <div class="burn-hole"></div>
+    </div>
+
+    <header class="hero">
+      <!-- الفيلم الافتتاحي (script.js، قسم THE OPENING FILM): يد تمسك الكتاب وتفتحه، وتُكتب كلماته الأولى على الصفحة؛ ثم يظهر
+           العنوان والأزرار حول الكتاب. data-film مكان الفيلمين: {shape} هي "tall" للشاشة الطولية و"wide" لغيرها. مخفي حتى يشغّله script.js. -->
+      <div class="film" id="film" aria-hidden="true" data-film="assets/opening-{shape}-ar" hidden>
+        <video muted playsinline disablepictureinpicture disableremoteplayback preload="none"></video>
+        <span class="film-line"><i></i></span>
+      </div>
+      <a class="lang-link lang-corner fade-in" style="--d:1.4s" href="./" lang="en" hreflang="en">English</a>
+      <div class="hero-content" id="heroContent">
+        <!-- دعوة شخصية: رابط أُرسل باسم (#for=أحمد، انظر «هل تعرف أحدًا يدخّن؟») يحيّي صاحبه هنا -->
+        <p class="invite fade-in" id="invite" style="--d:.05s" data-text="{name}، شخصٌ يهتمّ بك أرسل لك هذا." hidden></p>
+        <p class="eyebrow fade-in" style="--d:.15s">كتاب عن التحرر من الإدمان</p>
+        <h1 class="title fade-in" style="--d:.35s">
+          <span class="t1">السيجارة</span>
+          <span class="t2 t-master">الأخيرة</span>
+        </h1>
+        <svg class="swoosh fade-in" style="--d:.7s" viewBox="0 0 600 40" aria-hidden="true">
+          <path d="M40 34 C 110 12, 190 4, 270 6 C 190 10, 110 20, 40 34 Z"/>
+          <path d="M300 8 C 400 2, 500 8, 572 24 C 500 13, 400 8, 300 8 Z"/>
+        </svg>
+        <p class="subtitle fade-in" style="--d:.85s">دخِّن وأنت تقرأ</p>
+        <p class="sub2 fade-in" style="--d:.95s">كيف يستعبدك النيكوتين… وكيف تتحرر منه إلى الأبد.</p>
+      </div>
+      <a class="scroll-cue" id="scrollCue" href="#ready" aria-label="انزل إلى الأسفل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      <button class="film-skip" id="filmSkip" type="button" hidden>تخطَّ</button>
+      <button class="film-again" id="filmAgain" type="button" data-play="شغّل الفيلم" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/></svg><span>شاهد مرة أخرى</span></button>
+    </header>
+
+    <section class="ready" id="ready" aria-label="رحلتك تبدأ الآن">
+      <div class="ready-pin">
+        <p class="ready-line" data-words>رحلتك تبدأ الآن.</p>
+        <p class="ready-line ready-q" data-words>هل أنت مستعد؟</p>
+      </div>
+    </section>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ الكتاب يُغلق ============
+         بعد «هل أنت مستعد؟» مباشرة: كتاب مفتوح يُغلق أثناء التمرير، وينتهي على غلافه الحقيقي.
+         يثبت هذا الجزء في مكانه أثناء التمرير (CSS)، ويحوّل script.js التمرير إلى إغلاق الكتاب (drawBook). -->
+    <section class="book-scene" id="bookScene" aria-labelledby="book-title">
+      <div class="book-pin">
+        <h2 class="book-head" id="book-title">اقرأه. ثم أطفئ <span class="red">سيجارتك الأخيرة.</span></h2>
+        <div class="book3d" aria-hidden="true">
+          <div class="book">
+            <div class="book-pages">
+              <div class="title-page">
+                <p class="tp-title">السيجارة <em>الأخيرة</em></p>
+                <span class="tp-rule"></span>
+                <p class="tp-sub">دخِّن وأنت تقرأ</p>
+              </div>
+            </div>
+            <div class="book-cover">
+              <div class="cover-face cover-front"><img src="assets/cover-ar.webp" alt="غلاف كتاب السيجارة الأخيرة" width="720" height="1279" decoding="async"></div>
+              <div class="cover-face cover-inside"></div>
+            </div>
+          </div>
+          <div class="book-shadow"></div>
+        </div>
+        <p class="book-cta"><a href="#get" class="btn btn-red btn-shine">كن أول من يقرؤه</a></p>
+      </div>
+    </section>
+
+    <!-- ============ هل تستطيع كسر السلسلة؟ ============
+         كلمات المؤلف على خلفية داكنة: السؤال وجوابه، ثم أربع جمل تظهر واحدة بعد الأخرى أثناء التمرير. (حتى 4 ديسمبر 2026
+         كان هنا فيلم لسلسلة حقيقية تنكسر أثناء التمرير؛ أُزيل لأنه ثقيل على الهواتف ولم يكن لافتًا.) -->
+    <section class="chain-scene" id="chainScene" aria-labelledby="chain-title">
+      <div class="chain-pin center">
+        <h2 class="kicker chain-kicker reveal" id="chain-title"><span class="chain-words"><span class="chain-q"><span class="chain-half">هل تستطيع</span> <span class="chain-half">كسر السلسلة؟</span></span> <span class="chain-yes">نعم، تستطيع!</span></span></h2>
+        <div class="chain-lines">
+          <p class="chain-line reveal">دخّنت ثلاثة عشر عامًا. أعرف هذا الفخ من الداخل.</p>
+          <p class="chain-line reveal">اقرأه على مهلك: يومان أو أكثر، لا يهم. ودخّن كما تشاء وأنت تقرأ.</p>
+          <p class="chain-line reveal">لن أعدك بشيء. لكنني متأكد من أمر واحد: اقرأه حتى النهاية، وستكون مستعدًا لإطفاء <span class="red">سيجارتك الأخيرة.</span></p>
+          <p class="chain-line reveal">لهذا كتبت هذا الكتاب: لأنني أعرف الألم، وأعرف كيف ينتهي.<span class="chain-sign">— مازن</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ اتبع الدخان ============ -->
+    <section class="band journey" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <header class="sec-head center reveal">
+          <p class="kicker">شاهد الفيديو</p>
+          <h2 id="journey-title">20 ثانية <span class="red">قد تغيّر حياتك</span></h2>
+          <p class="sec-lead">رحلة قصيرة داخل رئتي مدخّن. فعّل الصوت.</p>
+        </header>
+        <!-- A hand-drawn arrow points at the video: it fades in, then nudges gently toward it -->
+        <div class="player-wrap reveal">
+          <span class="video-arrow" aria-hidden="true">
+            <svg viewBox="0 0 160 90"><path class="va-line" d="M8 14C48 6 98 18 128 58"/><path class="va-head" d="M110 55 130 61 127 41"/></svg>
+          </span>
+          <figure class="player tall" id="journeyPlayer">
+            <video playsinline preload="none" data-poster="assets/journey-poster.webp" data-src="assets/journey-ar.mp4"></video>
+            <button class="play" type="button">
+              <span class="play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+              <span class="play-label">شغّل الفيديو <span class="dur">0:20</span><span class="sr-only"> (20 ثانية)</span></span>
+            </button>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ليس مجرد خطة أخرى ============ -->
+    <section class="band different" id="different" aria-labelledby="diff-title">
+      <div class="wrap two-col">
+        <div class="reveal">
+          <p class="kicker">ليس مجرد خطة أخرى للإقلاع</p>
+          <h2 id="diff-title">لا لاصقات. لا حبوب. <span class="red">لا حرب إرادة.</span></h2>
+        </div>
+        <div class="prose reveal">
+          <p>قيل لك إن الإقلاع صعب، وإنه مؤلم، وإنك ستقاوم الرغبة الشديدة لشهور.</p>
+          <p>هذا الكتاب لا يحارب السيجارة. إنه يُريك من كان يمسك بالسلسلة طوال الوقت. وما إن تراه، لن تستطيع أن تتجاهله.</p>
+          <p class="aside">لن نكشف الطريقة هنا، فتلك مهمة الكتاب. لكن يمكننا أن نخبرك بما يحدث لمن يقرؤونه.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ماذا يحدث لجسمك ============ -->
+    <section class="band recovery" id="recovery" aria-labelledby="recovery-title">
+      <div class="wrap">
+        <header class="sec-head center reveal">
+          <p class="kicker">بعد السيجارة الأخيرة</p>
+          <h2 id="recovery-title">جسمك يبدأ <span class="red">بالتعافي</span></h2>
+          <p class="sec-lead">يبدأ ذلك خلال دقائق. هذه الأوقات من منظمة الصحة العالمية.</p>
+        </header>
+
+        <!-- لكل خطوة تاريخها، محسوبًا من لحظة فتح الصفحة، والمال الذي توفّره حتى ذلك اليوم (script.js، قسم
+             YOUR RECOVERY, WITH REAL DATES): الصياغة في data-now … data-saved، وموعد كل خطوة في data-after. -->
+        <ol class="timeline" data-now="لو توقفت الآن، الساعة {time}:" data-today="اليوم، {time}" data-tonight="الليلة، {time}" data-tomorrow="غدًا، {time}" data-day="{day}، {time}" data-range="من {from} إلى {to}" data-saved="وفّرت {amount}">
+          <li class="step reveal" data-after="20m">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 27C9 22 4 17.6 4 12.2 4 8.8 6.6 6 9.8 6c2.4 0 4.6 1.5 6.2 3.7C17.6 7.5 19.8 6 22.2 6 25.4 6 28 8.8 28 12.2 28 17.6 23 22 16 27Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="step-time">بعد 20 دقيقة</p>
+            <h3>قلبك يهدأ</h3>
+            <p>ينخفض معدل ضربات القلب وضغط الدم.</p>
+          </li>
+          <li class="step reveal" data-after="12h">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4.5C11 11 8.5 15.4 8.5 19a7.5 7.5 0 0 0 15 0c0-3.6-2.5-8-7.5-14.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12.6 19.6a3.6 3.6 0 0 0 3 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </span>
+            <p class="step-time">بعد 12 ساعة</p>
+            <h3>الغاز السام يغادر دمك</h3>
+            <p>يعود مستوى أول أكسيد الكربون في الدم إلى معدله الطبيعي.</p>
+          </li>
+          <li class="step reveal" data-after="2w-12w">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4v8.5M16 12.5c0 1.6-1.4 2.5-3 2.5M16 12.5c0 1.6 1.4 2.5 3 2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M13 11c-4 0-7.5 5.5-7.5 11.5 0 2.4 1.5 3.5 3.3 3.5C11 26 13 24.5 13 22ZM19 11c4 0 7.5 5.5 7.5 11.5 0 2.4-1.5 3.5-3.3 3.5C21 26 19 24.5 19 22Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="step-time">من أسبوعين إلى 12 أسبوعًا</p>
+            <h3>تتنفس بسهولة أكبر</h3>
+            <p>تتحسن الدورة الدموية ويتحسن عمل الرئتين.</p>
+          </li>
+          <li class="step reveal" data-after="1y">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 13h22M11 4v6M21 4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m12 19.5 3 3 5-5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="step-time">بعد سنة</p>
+            <h3>نصف الخطر على قلبك</h3>
+            <p>يصبح خطر الإصابة بأمراض القلب التاجية نحو نصف خطرها لدى المدخن.</p>
+          </li>
+          <li class="step step-final reveal" data-after="10y">
+            <span class="step-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 4.5 26 8.5v7.2c0 5.9-4.2 10.4-10 12.8-5.8-2.4-10-6.9-10-12.8V8.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="m11.6 16.4 3.1 3.1 5.9-6.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <p class="step-time">بعد 10 سنوات</p>
+            <h3>نصف خطر سرطان الرئة</h3>
+            <p>ينخفض خطر الإصابة بسرطان الرئة إلى نحو نصف خطره لدى المدخن.</p>
+          </li>
+        </ol>
+        <p class="source-note reveal">المصدر: <a href="https://www.who.int/news-room/questions-and-answers/item/tobacco-health-benefits-of-smoking-cessation" target="_blank" rel="noopener">منظمة الصحة العالمية</a>. وتختلف الأوقات من شخص لآخر.</p>
+      </div>
+    </section>
+
+    <!-- ============ السيجارة الأخيرة تنكسر ============
+         سيجارة مرسومة على اللوحة (script.js، القسم 10) تنكسر نصفين مرة واحدة، بعد لحظة من ظهورها. -->
+    <section class="band last snap-scene" id="snapScene" aria-labelledby="snap-title">
+      <div class="snap-wrap">
+        <canvas class="snap-canvas" width="640" height="128" aria-hidden="true"></canvas>
+        <h2 class="snap-lines" id="snap-title">
+          <span class="snap-line">السيجارة تريحك لحظة.</span>
+          <span class="snap-line red">وتركها يريحك العمر كله.</span>
+        </h2>
+      </div>
+    </section>
+
+    <!-- ============ قصص من الكتاب ============ -->
+    <section class="band stories" id="stories" aria-labelledby="stories-title">
+      <div class="wrap">
+        <header class="sec-head center reveal">
+          <p class="kicker">قصص حقيقية</p>
+          <h2 id="stories-title">أربعة مدخنين. <span class="red">أربع قصص.</span></h2>
+          <p class="sec-lead">كلها حقيقية، وكلها مروية كاملة في الكتاب.</p>
+        </header>
+        <ul class="story-list">
+          <li class="story reveal">
+            <p class="story-num"><strong>13</strong><span>عامًا من التدخين</span></p>
+            <p class="story-who">الكاتب</p>
+            <h3>ثم سيجارة أخيرة.</h3>
+            <p>بدأت في التاسعة عشرة، وحاولت الإقلاع مرات كثيرة، إلى أن دخّنت آخر سيجارة، ولم أشعل سيجارة أخرى منذ ذلك اليوم.</p>
+          </li>
+          <li class="story reveal">
+            <p class="story-num"><strong>17</strong><span>عامًا من التدخين</span></p>
+            <p class="story-who">زميل</p>
+            <h3>«أشعر أنني حر».</h3>
+            <p>طلبت منه ساعتين لأشرح له الطريقة، فقال: أعطيك يومًا كاملًا. لم نحتج إليه؛ توقف عن التدخين في اليوم نفسه، وبعد عامين كان ما زال حرًا.</p>
+          </li>
+          <li class="story reveal">
+            <p class="story-num"><strong>5</strong><span>سنوات بلا تدخين</span></p>
+            <p class="story-who">صديق</p>
+            <h3>اتصال ليقول: شكرًا.</h3>
+            <p>كان يدخن بشراهة، ويئس من محاولة التوقف. ثم جرّب الطريقة الموجودة في هذا الكتاب، وبعد خمس سنوات اتصل بي ليشكرني.</p>
+          </li>
+          <li class="story story-final reveal">
+            <p class="story-num"><strong>30</strong><span>عامًا من التدخين</span></p>
+            <p class="story-who">مدخن سابق</p>
+            <h3>ولم يدخّن بعدها أبدًا.</h3>
+            <p>بعد ثلاثين عامًا من التدخين، جرّب الطريقة الموجودة في هذا الكتاب. ثلاثون عامًا، ولم يفت الأوان.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ حاسبة التكلفة ============ -->
+    <section class="band cost" id="cost" aria-labelledby="cost-title">
+      <div class="wrap">
+        <header class="sec-head center reveal">
+          <p class="kicker">احسب التكلفة</p>
+          <h2 id="cost-title">كم يكلّفك <span class="red">السيّد؟</span></h2>
+          <p class="sec-lead">حرّك المؤشر، وأدخل سعر العلبة عندك.</p>
+        </header>
+
+        <div class="calc reveal">
+          <form class="calc-inputs" id="calcForm" onsubmit="return false">
+            <div class="field">
+              <label for="perDay">عدد السجائر يوميًا</label>
+              <div class="range-row">
+                <span class="range-wrap"><input type="range" id="perDay" min="1" max="60" value="20"></span>
+                <output id="perDayOut" for="perDay">20</output>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="packPrice">سعر العلبة</label>
+                <div class="money">
+                  <select id="currency" aria-label="العملة">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="SAR">SAR</option>
+                    <option value="AED">AED</option>
+                    <option value="KWD">KWD</option>
+                    <option value="QAR">QAR</option>
+                    <option value="BHD">BHD</option>
+                    <option value="OMR">OMR</option>
+                    <option value="EGP">EGP</option>
+                    <option value="JOD">JOD</option>
+                    <option value="TRY">TRY</option>
+                  </select>
+                  <input type="text" id="packPrice" dir="ltr" inputmode="decimal" autocomplete="off" spellcheck="false" value="10">
+                </div>
+              </div>
+              <div class="field">
+                <label for="perPack">عدد السجائر في العلبة</label>
+                <input type="text" id="perPack" dir="ltr" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="3" value="20">
+              </div>
+            </div>
+          </form>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="res"><span class="res-label">كل شهر</span><span class="res-val" id="rMonth">–</span></div>
+            <div class="res"><span class="res-label">كل سنة</span><span class="res-val" id="rYear">–</span></div>
+            <div class="res res-big"><span class="res-label">خلال 10 سنوات</span><span class="res-val" id="rTen">–</span></div>
+            <p class="res-note"><strong id="rCigs">7,300</strong> سيجارة في السنة، كل واحدة منها أُشعلت لأن السيّد أراد ذلك.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ أسئلة يجيب عنها الكتاب ============ -->
+    <section class="band questions" id="questions" aria-labelledby="q-title">
+      <div class="wrap two-col">
+        <div class="reveal">
+          <p class="kicker">داخل الكتاب</p>
+          <h2 id="q-title">الأسئلة التي <span class="red">لم يجب عنها أحد</span> لأجلك</h2>
+          <p class="sec-lead left">يجيب عنها الكتاب واحدًا تلو الآخر، بكلمات بسيطة.</p>
+          <p class="also-inside">وفي الكتاب أيضًا: قصص حقيقية لمدخنين حاولوا الإقلاع، وخطة بسيطة لأيامك وأسابيعك الأولى، والمراجع العلمية التي يستند إليها.</p>
+        </div>
+        <ul class="q-list reveal">
+          <li>لماذا تبدو أول سيجارة في الصباح ممتعة إلى هذا الحد؟</li>
+          <li>لماذا تظل تنظر إلى الساعة انتظارًا للسيجارة التالية؟</li>
+          <li>لماذا تفشل الإرادة عند كثير من الأذكياء والأقوياء؟</li>
+          <li>من هو المسيطر حقًا حين تُشعل سيجارة؟</li>
+          <li>كيف يمكن أن يصبح الإقلاع سهلًا بدلًا من أن يكون مؤلمًا؟</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ اقرأ الصفحة الأولى ============ -->
+    <section class="band excerpt" id="first-page" aria-labelledby="excerpt-title">
+      <div class="wrap">
+        <header class="sec-head center reveal">
+          <p class="kicker">من الكتاب</p>
+          <h2 id="excerpt-title">اقرأ <span class="red">الصفحة الأولى</span></h2>
+          <p class="sec-lead">هكذا يبدأ الكتاب.</p>
+        </header>
+        <div class="page-stack reveal">
+          <article class="book-page" aria-labelledby="page-title">
+            <header class="page-head">
+              <p class="page-chapter">المقدمة</p>
+              <h3 class="page-title" id="page-title">دخّن وأنت تقرأ</h3>
+            </header>
+            <div class="page-text">
+              <p>نعم، كما سمعت: لا أريدك أن تتوقف عن التدخين الآن. أولًا، يجب علينا أن نفهم لماذا لا نستطيع ترك هذه العادة ولو ليوم واحد فقط، أو ربما ساعتين، من دون التفكير فيها…</p>
+              <p>هل تستطيع ألّا تفكر في التدخين؟</p>
+              <p>أحد الأصدقاء تواصل معي ليشكرني؛ فقد أكمل خمس سنوات من دون تدخين. كان يدخّن بشراهة، ولم يفكر يومًا في ترك الدخان، لأنه، كما قال لي، من الصعب تركه؛ فإدمانه قوي جدًا، لدرجة أنه يئس من محاولة التوقف عن التدخين.</p>
+              <p>لكنه توقف بعد أن جرّب الطريقة الموجودة في هذا الكتاب. الطريقة بسيطة، ولكن يجب أن تقرأ الكتاب من البداية إلى النهاية لتفهم الطريقة؛ فكل فصل مهم. لكن… لا تنسَ أن تشعل السيجارة وأنت تقرأ، لأنك سوف تتركها في نهاية الكتاب…</p>
+              <p>في جيبك الآن، أو على الطاولة القريبة منك، ربما توجد علبة صغيرة. حجمها لا يكاد يُذكر، ومع ذلك سمحت لها سنوات طويلة بأن ترتّب يومك نيابةً عنك. تقرر متى تقطع حديثك، ومتى تنهض من مائدة الطعام، ومتى تخرج إلى حرّ الصيف أو برد الشتاء، لكي تفتح تلك العلبة وتُخرج منها شيئًا ذا رائحة جميلة…</p>
+              <p>أنت تعرف العلبة التي أتحدث عنها. وربما مددت يدك إليها وأنت تقرأ هذه الكلمات.</p>
+              <p class="page-more" aria-hidden="true">بمجرد مشاهدة أحد المسلسلات المفضلة لديك، ورؤية أحد الممثلين يُخرج علبة ثم يضربها بيده ويُخرج سيجارة يدخّنها وهو ينتظر أحد الأشخاص…</p>
+            </div>
+            <p class="page-num" aria-hidden="true">1</p>
+          </article>
+        </div>
+        <div class="excerpt-cta reveal">
+          <p class="excerpt-more">تريد البقية؟</p>
+          <a href="#get" class="btn btn-red">احجز نسختك</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ عن الكاتب ============
+         بلا اسم وبلا سنة وبلا عدد سنوات الإقلاع، عن قصد. -->
+    <section class="band author" id="author" aria-labelledby="author-title">
+      <div class="wrap author-grid">
+        <div class="author-text reveal">
+          <h2 id="author-title">عن <span class="red">الكاتب</span></h2>
+          <div class="prose">
+            <p>كنت في التاسعة عشرة عندما عرض عليّ صديق سيجارة لأول مرة. رفضت، ثم رفضت، حتى جاء يوم قلت فيه «نعم». وتحولت تلك «النعم» إلى ما يقارب علبة كاملة يوميًا، طوال ثلاثة عشر عامًا.</p>
+            <p>حاولت الإقلاع مرات عديدة، وفي كل مرة كان الخوف من الأعراض الانسحابية يعيدني: سيجارة واحدة فقط، ثم أحاول مرة أخرى.</p>
+            <p>إلى أن جاء يوم دخّنت فيه آخر سيجارة في حياتي. وكتبت هذا الكتاب لأشاركك ما غيّر كل شيء بالنسبة لي: أن أفهم ذلك الصوت الذي يهمس في أذني «حان وقت التدخين»، وأن أعرف ماذا أفعل عندما أسمعه.</p>
+          </div>
+        </div>
+        <ul class="author-facts reveal">
+          <li><strong>19</strong><span>عمري عند أول سيجارة</span></li>
+          <li><strong>13</strong><span>عامًا من التدخين، نحو علبة يوميًا</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ انضم إلى المجتمع (تيليجرام) ============
+         رابط الدعوة موجود أيضًا في أسفل الصفحة. إذا تغيّر في تيليجرام، غيّره في المكانين. -->
+    <section class="band community" id="community" aria-labelledby="community-title">
+      <div class="wrap">
+        <div class="community-card center reveal">
+          <p class="kicker">انضم إلى المجتمع</p>
+          <h2 id="community-title">لست <span class="red">وحدك</span> في هذه الرحلة</h2>
+          <p class="sec-lead">تابع قناة السيجارة الأخيرة على واتساب أو تيليجرام، أيّهما تستخدم.</p>
+          <div class="community-btns">
+            <a class="btn btn-wa" href="https://whatsapp.com/channel/0029VbEbTcRISTkFl4dkKV1n" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>
+              تابع القناة على واتساب
+            </a>
+            <a class="btn btn-tg" href="https://t.me/breathagain1ar" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>
+              تابع القناة على تيليجرام
+            </a>
+          </div>
+          <p class="community-note">المتابعة مجانية.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ أرسلها لمن تحب ============
+         زر واتساب وزر المشاركة يرسلان هذه الصفحة مع الرسالة الموجودة في data-share-text
+         (يضيف script.js عنوان الصفحة). الرابط أدناه يعمل حتى من دون JavaScript. -->
+    <section class="band share" id="share" aria-labelledby="share-title"
+      data-share-text="تذكّرتك عندما رأيت هذا 🤍 كتاب «السيجارة الأخيرة» عن التحرر من التدخين:"
+      data-copy-label="انسخ الرابط" data-copied="تم نسخ الرابط. الصقه في رسالة.">
+      <div class="wrap">
+        <div class="share-card center reveal">
+          <p class="kicker">أرسلها لمن تحب</p>
+          <h2 id="share-title">هل تعرف أحدًا <span class="red">يدخّن؟</span></h2>
+          <p class="sec-lead">أب، أخ، زوج، صديق. أرسل له هذه الصفحة، ودع الكتاب يتحدث عن نفسه.</p>
+          <!-- اختياري: اسم من سترسلها له. يحمل الرابط الاسم (#for=أحمد)، فتحيّيه الصفحة باسمه (script.js) -->
+          <div class="name-box" id="nameBox" data-hint="عندما يفتح الرابط يظهر: «{greeting}»" hidden>
+            <label for="shareName">اسم من سترسلها له (اختياري)</label>
+            <input id="shareName" type="text" maxlength="30" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="مثلًا: أحمد" aria-describedby="shareNameHint">
+            <p class="name-hint" id="shareNameHint"></p>
+          </div>
+          <div class="share-btns">
+            <a class="btn btn-wa" id="shareWa" href="https://wa.me/?text=%D8%AA%D8%B0%D9%83%D9%91%D8%B1%D8%AA%D9%83%20%D8%B9%D9%86%D8%AF%D9%85%D8%A7%20%D8%B1%D8%A3%D9%8A%D8%AA%20%D9%87%D8%B0%D8%A7%20%F0%9F%A4%8D%20%D9%83%D8%AA%D8%A7%D8%A8%20%C2%AB%D8%A7%D9%84%D8%B3%D9%8A%D8%AC%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D8%AE%D9%8A%D8%B1%D8%A9%C2%BB%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AA%D8%AD%D8%B1%D8%B1%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AA%D8%AF%D8%AE%D9%8A%D9%86%3A%20https%3A%2F%2Fbreathagain.health%2Far.html" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>
+              أرسلها عبر واتساب
+            </a>
+            <button class="btn btn-line" id="shareMore" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>
+              <span>شارك الرابط</span>
+            </button>
+          </div>
+          <p class="share-msg" id="shareMsg" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ الأسئلة الشائعة ============ -->
+    <section class="band faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <header class="sec-head center reveal">
+          <p class="kicker">أسئلة شائعة</p>
+          <h2 id="faq-title">قبل أن تبدأ</h2>
+        </header>
+        <div class="faq-list reveal">
+          <details>
+            <summary>هل يجب أن أتوقف عن التدخين قبل أن أبدأ القراءة؟</summary>
+            <p>لا. استمر في التدخين كالمعتاد أثناء القراءة. الكتاب سيخبرك متى يحين الوقت.</p>
+          </details>
+          <details>
+            <summary>كيف أقرأ الكتاب؟</summary>
+            <p>اقرأه مرة كاملة من البداية إلى النهاية، على مهلك. ثم احتفظ به قريبًا منك؛ فهو دليل تعود إليه كلما احتجت إليه.</p>
+          </details>
+          <details>
+            <summary>هل أحتاج إلى إرادة قوية؟</summary>
+            <p>لا. هذا الكتاب ليس عن محاربة نفسك أو عدّ الأيام. إنه يغيّر طريقة نظرتك إلى السيجارة.</p>
+          </details>
+          <details>
+            <summary>حاولت الإقلاع من قبل وفشلت. هل هذا الكتاب لي؟</summary>
+            <p>نعم. كُتب هذا الكتاب تحديدًا لمن جرّب الإقلاع من قبل.</p>
+          </details>
+          <details>
+            <summary>متى يصدر الكتاب، وكيف أحصل على خصم 50%؟</summary>
+            <p>الكتاب على وشك الصدور. اترك بريدك الإلكتروني في أسفل هذه الصفحة، وسنرسل لك كود خصم 50% يوم إطلاقه: <span dir="ltr">$14.50</span> بدلًا من <span dir="ltr">$29</span>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ احصل على الكتاب: الصفحة الأخيرة، كلافتة ============
+         The picture (a broken cigarette and an open book, assets/last-page-*.webp) runs across the full width,
+         with the heading and the sign-up form on the empty paper in its middle. On tablets and phones the
+         picture is a strip with the heading on it, and the rest follows below it. -->
+    <section class="band get" id="get" aria-labelledby="get-title">
+      <div class="get-banner">
+        <img class="get-photo" src="assets/last-page-960.webp" srcset="assets/last-page-960.webp 960w, assets/last-page-1280.webp 1280w, assets/last-page-1672.webp 1672w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async">
+        <div class="get-text center reveal">
+          <p class="kicker">قريبًا · خصم 50% عند الإطلاق</p>
+          <h2 id="get-title">هل أنت مستعد <span class="red">لكسر السلسلة؟</span></h2>
+          <p class="sec-lead">الكتاب على وشك الصدور. اترك بريدك الإلكتروني، وستحصل على خصم 50% يوم إطلاقه: <span dir="ltr">$14.50</span> بدلًا من <span dir="ltr">$29</span>.</p>
+          <p class="book-format">كتاب إلكتروني · بالعربية والإنجليزية</p>
+          <form class="notify" id="notifyForm" action="https://formspree.io/f/mbgozngw" method="POST">
+            <label for="email" class="sr-only">البريد الإلكتروني</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" dir="ltr" data-fs-field>
+            <button type="submit" class="btn btn-red btn-shine" data-fs-submit-btn>كن أول من يقرؤه</button>
+            <p class="form-msg err" data-fs-error="email">يرجى إدخال بريد إلكتروني صحيح، مثل name@example.com.</p>
+          </form>
+          <p class="form-msg err" data-fs-error>حدث خطأ. تحقّق من اتصالك وحاول مرة أخرى.</p>
+          <p class="form-msg" data-fs-success>أصبحت ضمن القائمة. سنرسل إليك كود خصم 50% يوم صدور الكتاب.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ الكتاب الذي ينفتح ============
+         الكتاب مرة أخيرة، فوق ذيل الصفحة مباشرة. يقترب ويهمّ بالانفتاح مع التمرير، ويرتفع تحت الفأرة؛ وبضغطة ينفتح
+         وتتقلب صفحاته حتى الرسالة الأخيرة. وضغطة أخرى تغلقه. styles.css و script.js، "THE BOOK THAT OPENS". -->
+    <section class="band gift" id="gift" aria-label="الكتاب">
+      <div class="wrap center">
+        <button class="gift-book" id="giftBook" type="button" aria-expanded="false">
+          <span class="sr-only gift-say">افتح الكتاب</span>
+          <span class="gift-3d">
+            <span class="gift-block" aria-hidden="true"></span>
+            <span class="gift-leaf gift-cover" aria-hidden="true">
+              <span class="gift-face gift-front"><img src="assets/book-ar.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></span>
+              <span class="gift-face gift-inside"></span>
+            </span>
+            <span class="gift-leaf gift-paper" aria-hidden="true">
+              <span class="gift-face gift-page"><span class="gp-orn">✦ ✦ ✦</span><span class="gp-h">إلى كل من قال:<br>«هذه آخر سيجارة»</span><span>…ثم أشعل غيرها.</span><span class="gp-num">١</span></span>
+              <span class="gift-face gift-page gift-back"><span>لن أطلب منك أن تتوقف الآن.</span><span><strong>دخّن وأنت تقرأ.</strong></span><span class="gp-num">٢</span></span>
+            </span>
+            <span class="gift-leaf gift-paper" aria-hidden="true">
+              <span class="gift-face gift-page"><span class="gp-h">١٣ عامًا</span><span>من المحاولات، والوعود، والبدايات الجديدة كل يوم إثنين.</span><span class="gp-num">٣</span></span>
+              <span class="gift-face gift-page gift-back"><span>لم يكن ينقصني الإرادة…</span><span>كان ينقصني <strong>الفهم</strong>.</span><span class="gp-num">٤</span></span>
+            </span>
+            <span class="gift-leaf gift-paper" aria-hidden="true">
+              <span class="gift-face gift-page"><span>العقل الذي يجلس على العرش ويمسك السلسلة…</span><span>ليس عدوّك.</span><span class="gp-num">٥</span></span>
+              <span class="gift-face gift-page gift-back"><span>إنه فقط يصدّق كذبة صغيرة،</span><span>وهذا الكتاب سيكشفها له.</span><span class="gp-num">٦</span></span>
+            </span>
+            <span class="gift-leaf gift-last">
+              <span class="gift-face gift-page gift-msg" aria-live="polite">
+                  <span class="gm-line gm-1">السيجارة الأخيرة<br>ليست التي تُطفئها…</span>
+                  <span class="gm-line gm-2">بل التي تدرك أنك<br><strong>لم تعد تحتاجها.</strong></span>
+                  <span class="gm-rule" aria-hidden="true"></span>
+                  <span class="gm-sign">أخيرًا وجدت الحل — وستجده أنت أيضًا.</span>
+              </span>
+            </span>
+          </span>
+          <span class="gift-shadow" aria-hidden="true"></span>
+        </button>
+        <p class="gift-hint" aria-hidden="true">اضغط على الكتاب</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer-title">السيجارة <em>الأخيرة</em></p>
+    <p>كيف يستعبدك النيكوتين، وكيف تتحرر منه إلى الأبد.</p>
+    <p class="footer-tg"><a href="https://whatsapp.com/channel/0029VbEbTcRISTkFl4dkKV1n" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>تابعنا على واتساب</a><a href="https://t.me/breathagain1ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>تابعنا على تيليجرام</a></p>
+    <p class="muted">© <span id="year">2026</span> جميع الحقوق محفوظة.</p>
+    <p class="muted"><a class="lang-link" href="./" lang="en" hreflang="en">English</a></p>
+  </footer>
+
+  <!-- ============ احجز نسختك (نافذة منبثقة) ============
+       تنزل من أعلى الشاشة بخصم الإطلاق: وحدها مرة واحدة عندما يصل الزائر إلى منتصف الصفحة (لا في الثواني الأولى،
+       ولا أثناء تشغيل الفيديو، ولا لمن سجّل بريده)، وكلما ضُغط زر «احجز نسختك» بدلًا من القفز إلى آخر الصفحة.
+       script.js، الجزء 11. -->
+  <dialog class="exit-offer" id="exitOffer" aria-labelledby="exit-title">
+    <form method="dialog"><button class="exit-x" type="submit" aria-label="إغلاق">&times;</button></form>
+    <span class="exit-glare" aria-hidden="true"></span>
+    <div class="exit-inner">
+      <span class="exit-art"><span class="exit-halo" aria-hidden="true"></span><img class="exit-cover" src="assets/cover-ar.webp" alt="" width="720" height="1279" loading="lazy"></span>
+      <div class="exit-body">
+        <p class="kicker">قريبًا · خصم 50% عند الإطلاق</p>
+        <h2 id="exit-title" tabindex="-1" autofocus>احجز <span class="red">نسختك</span></h2>
+        <p class="exit-lead">كتاب السيجارة الأخيرة على وشك الصدور. اترك بريدك الإلكتروني، وسنرسل لك كود خصم 50% يوم إطلاقه: <span dir="ltr">$14.50</span> بدلًا من <span dir="ltr">$29</span>.</p>
+        <form class="notify exit-form" id="exitForm" action="https://formspree.io/f/mbgozngw" method="POST">
+          <label for="exitEmail" class="sr-only">البريد الإلكتروني</label>
+          <input id="exitEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" dir="ltr" data-fs-field>
+          <button type="submit" class="btn btn-red" data-fs-submit-btn>احجز خصم 50%</button>
+          <p class="form-msg err" data-fs-error="email">يرجى إدخال بريد إلكتروني صحيح، مثل name@example.com.</p>
+        </form>
+        <p class="form-msg err" data-fs-error>حدث خطأ. تحقّق من اتصالك وحاول مرة أخرى.</p>
+        <p class="form-msg" data-fs-success>تم! سنرسل إليك كود خصم 50% يوم صدور الكتاب.</p>
+        <form method="dialog"><button class="exit-no" type="submit">ليس الآن</button></form>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+  </script>
+  <script src="assets/formspree-ajax-1.1.5.js" defer></script>
+  <script src="script.js?v=20261206-4"></script>
+</body>
+</html>
