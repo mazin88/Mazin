@@ -688,32 +688,6 @@
 
   const part = (p, a, b) => clamp((p - a) / (b - a), 0, 1); // how far p is from a to b (0 to 1)
 
-  // THE BOOK CLOSES: an open book that closes while its section scrolls by, ending on the front cover.
-  // "enter" is how far the section has come up the screen; "pinned" is how far you have scrolled while it holds still.
-  const bookScene = $("#bookScene");
-  const book = bookScene && {
-    el: $(".book", bookScene), cover: $(".book-cover", bookScene), shadow: $(".book-shadow", bookScene),
-    box: $(".book3d", bookScene), head: $(".book-head", bookScene), cta: $(".book-cta", bookScene)
-  };
-  const bookDir = document.documentElement.dir === "rtl" ? -1 : 1; // an Arabic book opens the other way
-  function drawBook(enter, pinned, bw) {
-    const a = smooth(part(enter, 0.2, 0.8));      // the open book comes up into view...
-    const c = smooth(part(pinned, 0.04, 0.78));   // ...and closes while the section holds still
-    const shift = (1 - c) * (bw / 2) * bookDir;   // keeps the open spread centred, then the closed book
-    const tilt = (1 - c) * 22;                    // open, it lies back a little; closed, it faces you
-    book.el.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0) rotateX(${tilt.toFixed(2)}deg)`; // (no rise while it moves with the page: it would judder on iPhones)
-    book.cover.style.transform = `rotateY(${(-180 * (1 - c) * bookDir).toFixed(2)}deg) translateZ(2px)`;
-    book.box.style.opacity = a.toFixed(3);
-    book.head.style.opacity = a.toFixed(3);
-    book.shadow.style.transform = `scaleX(${(1 - c * 0.45).toFixed(3)})`;
-    // the button comes in once the book is closed (at once for keyboard users who reach it, so it never vanishes under them)
-    const cta = book.cta.contains(document.activeElement) ? 1 : smooth(part(pinned, 0.72, 0.9));
-    book.cta.style.opacity = cta.toFixed(3);
-    book.cta.style.transform = `translateY(${((1 - cta) * 14).toFixed(1)}px)`;
-    book.cta.style.visibility = cta > 0.02 ? "visible" : "hidden";
-  }
-  if (book && reduceMotion) drawBook(1, 1, 0); // "reduce motion": the book is simply shown closed
-
   function onScroll() {
     const vh = window.innerHeight;
     const y = window.scrollY || window.pageYOffset;
@@ -725,9 +699,6 @@
     const snapRect = snap && snap.state !== "done" ? snapCanvas.getBoundingClientRect() : null;
     const snapText = snapRect ? snapCanvas.nextElementSibling.getBoundingClientRect() : null;
     const barH = snapRect && topbar ? topbar.offsetHeight : 0;
-    const bookRect = book && !reduceMotion ? bookScene.getBoundingClientRect() : null;
-    const bookOn = bookRect && bookRect.top < vh && bookRect.bottom > 0;
-    const bookW = bookOn ? book.el.offsetWidth : 0;
 
     // The title scrolls away with the page and fades into the smoke on its way out. Only its opacity is set here:
     // the phone moves it (a position set from here would trail behind the scrolling on iPhones and make it judder),
@@ -750,11 +721,6 @@
       if (topbar) topbar.classList.toggle("show", sr.bottom < 80);
     }
 
-    // The book closes while its section scrolls by
-    if (bookOn) {
-      drawBook(clamp((vh - bookRect.top) / vh, 0, 1), clamp(-bookRect.top / Math.max(1, bookRect.height - vh), 0, 1), bookW);
-    }
-
     // The last cigarette snaps, once, when it and its two sentences are on screen
     if (snapRect) followSnap(snapRect, snapText, vh, barH);
 
@@ -772,10 +738,6 @@
   window.addEventListener("touchstart", holdStill, { passive: true });
   window.addEventListener("touchmove", holdStill, { passive: true });
   window.addEventListener("touchend", () => { scrollingUntil = performance.now() + 120; }, { passive: true });
-  if (book) { // keyboard: show the button at once when it gets the focus
-    book.cta.addEventListener("focusin", () => requestAnimationFrame(onScroll));
-    book.cta.addEventListener("focusout", () => requestAnimationFrame(onScroll));
-  }
 
   let ticking = false;
   window.addEventListener("scroll", () => {
@@ -1789,8 +1751,8 @@
          (.tease) to invite a tap. A tap or click opens it: the cover and the pages turn one after another (.flipped),
          then the message on the last page writes itself in (.revealed) with a few sparks of gold. Another tap closes it.
      ========================================================= */
-  const giftBook = $("#giftBook");
-  if (giftBook) {
+  // There are two: at the top of the page (#topBook, after "Are you ready?") and just above the footer (#giftBook).
+  document.querySelectorAll(".gift-book").forEach((giftBook) => {
     const say = $(".gift-say", giftBook);
     const words = AR ? ["افتح الكتاب", "أغلق الكتاب"] : ["Open the book", "Close the book"];
     const leaves = Array.from(giftBook.querySelectorAll(".gift-leaf"));
@@ -1857,7 +1819,7 @@
       if (say) say.textContent = words[open ? 1 : 0];
       giftBook.classList.remove("tease");
       if (open) {
-        track("book-open");
+        track(giftBook.id === "topBook" ? "book-open-top" : "book-open");
         giftBook.style.setProperty("--p", 1);
         giftBook.classList.add("open");
         await wait(300);
@@ -1882,7 +1844,7 @@
       }
       busy = false;
     });
-  }
+  });
 
   /* =========================================================
      15. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
