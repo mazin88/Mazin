@@ -12,10 +12,9 @@
   const fill = (text, values) => String(text || "").replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] : m));
   // NEW IDEAS, PREVIEW ONLY: with ?preview in the address (https://breathagain.health/?preview), preview.js and
   // preview.css add the ideas being tried out (see the end of this file). Other visitors never load them.
-  // `site` is what the parts of this file (and preview.js) share: where the smoke is touched, what the calculator
-  // shows, and whether the opening film covers the smoke.
+  // `site` is what the parts of this file (and preview.js) share, such as what the calculator shows.
   const PREVIEW = /[?&]preview(?:[=&]|$)/.test(location.search);
-  const site = window.lastCigarette = { preview: PREVIEW, touch: { x: 0.5, y: 0.5, p: 0, at: 0 }, cost: null, hush: false };
+  const site = window.lastCigarette = { preview: PREVIEW, cost: null };
   const tell = (name) => { try { document.dispatchEvent(new CustomEvent("site:" + name)); } catch (e) { /* very old browser */ } };
   // Links to another part of the page glide there (CSS scroll-behavior), but only once the visitor has touched, clicked
   // or pressed a key: a visit that opens at a part of the page (ar.html#cost) jumps straight there, without flying past all the rest.
@@ -50,230 +49,9 @@
   }
 
   /* =========================================================
-     1. SLOW-MOTION SMOKE  (WebGL shader, with a 2D fallback)
+     1-2. (The slow-motion smoke and the gold dust behind the opening were taken out on 6 December 2026: drawing them
+          every frame made the page slow on phones. The opening is now plain paper, like the rest of the page.)
      ========================================================= */
-  const SMOKE_FRAG = `
-    #ifdef GL_FRAGMENT_PRECISION_HIGH
-    precision highp float;
-    #else
-    precision mediump float;
-    #endif
-    uniform vec2 uRes;
-    uniform float uTime;
-    uniform float uDensity;
-    uniform vec3 uTouch;                     /* a finger or the mouse: where (0 to 1, from the bottom left) and how strongly */
-
-    float hash(vec2 p) {
-      p = fract(p * vec2(234.34, 435.345));
-      p += dot(p, p + 34.23);
-      return fract(p.x * p.y);
-    }
-    float noise(vec2 p) {
-      vec2 i = floor(p), f = fract(p);
-      vec2 u = f * f * (3.0 - 2.0 * f);
-      return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x),
-                 mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
-    }
-    float fbm(vec2 p) {
-      float v = 0.0, a = 0.5;
-      mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
-      for (int i = 0; i < 5; i++) { v += a * noise(p); p = m * p; a *= 0.5; }
-      return v;
-    }
-    void main() {
-      vec2 uv = gl_FragCoord.xy / uRes;
-      float aspect = uRes.x / uRes.y;
-      vec2 dv = (uv - uTouch.xy) * vec2(aspect, 1.0);
-      float g = exp(-dot(dv, dv) * 7.0);                               /* 1 at the touch, fading out around it */
-      float near = g * uTouch.z;
-      float ring = g * (1.0 - g) * 4.0 * uTouch.z;                     /* the band around it, where the smoke is pushed to */
-      vec2 w = uv + (vec2(-dv.y, dv.x) * 0.9 - dv * 0.45) * near / vec2(aspect, 1.0); /* the smoke swirls round it and parts */
-      vec2 p = vec2(w.x * aspect * 1.9, w.y * 1.25);
-      float t = uTime * 0.035;                 /* slow motion */
-      p.y -= t * 1.3;                          /* smoke rises */
-      vec2 q = vec2(fbm(p + vec2(0.0, t * 0.6)), fbm(p + vec2(5.2, 1.3) - vec2(t * 0.4, 0.0)));
-      vec2 r = vec2(fbm(p + 3.4 * q + vec2(1.7, 9.2) + 0.15 * t),
-                    fbm(p + 3.4 * q + vec2(8.3, 2.8) + 0.12 * t));
-      float f = fbm(p + 2.8 * r);
-      float wisps = smoothstep(0.44, 0.98, f * 1.1 + 0.2 * r.x - 0.04);
-      float low = smoothstep(1.15, 0.0, uv.y);                       /* thicker near the bottom */
-      vec2 c = (uv - vec2(0.5, 0.56)) * vec2(1.4, 1.0);
-      float aroundTitle = smoothstep(0.10, 0.75, length(c));         /* lighter behind the title */
-      float a = wisps * (0.38 + 0.62 * low) * mix(0.4, 1.0, aroundTitle) * uDensity * 0.66 * (1.0 - 0.9 * near) * (1.0 + 0.9 * ring);
-      vec3 col = mix(vec3(0.31, 0.27, 0.25), vec3(0.6, 0.55, 0.52), f);
-      gl_FragColor = vec4(col * a, a);
-    }`;
-
-  function createGLSmoke(canvas) {
-    let gl = null;
-    try {
-      gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power" });
-    } catch (e) { gl = null; }
-    if (!gl) return null;
-
-    const compile = (type, src) => {
-      const s = gl.createShader(type);
-      gl.shaderSource(s, src);
-      gl.compileShader(s);
-      return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
-    };
-    const vs = compile(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.0,1.0);}");
-    const fs = compile(gl.FRAGMENT_SHADER, SMOKE_FRAG);
-    if (!vs || !fs) return null;
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs);
-    gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
-    gl.useProgram(prog);
-
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, "p");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    const uRes = gl.getUniformLocation(prog, "uRes");
-    const uTime = gl.getUniformLocation(prog, "uTime");
-    const uDensity = gl.getUniformLocation(prog, "uDensity");
-    const uTouch = gl.getUniformLocation(prog, "uTouch");
-    const SCALE = 0.5; // smoke is soft, so half resolution looks the same and is much lighter
-    const MAX_W = 640; // and on big screens it stays soft at this width too
-
-    return {
-      resize() {
-        const k = SCALE * Math.min(1, MAX_W / Math.max(1, canvas.clientWidth * SCALE));
-        canvas.width = Math.max(1, Math.round(canvas.clientWidth * k));
-        canvas.height = Math.max(1, Math.round(canvas.clientHeight * k));
-        gl.viewport(0, 0, canvas.width, canvas.height);
-      },
-      draw(t, density, touch) {
-        if (gl.isContextLost()) return;
-        gl.uniform2f(uRes, canvas.width, canvas.height);
-        gl.uniform1f(uTime, t);
-        gl.uniform1f(uDensity, density);
-        gl.uniform3f(uTouch, touch ? touch.x : 0.5, touch ? touch.y : 0.5, touch ? touch.s : 0);
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-      }
-    };
-  }
-
-  function create2DSmoke(canvas) {
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return { resize() {}, draw() {} };
-    const tex = document.createElement("canvas");
-    tex.width = tex.height = 256;
-    const t2 = tex.getContext("2d");
-    for (let i = 0; i < 40; i++) {
-      const a = Math.random() * Math.PI * 2, d = Math.random() * 70;
-      const x = 128 + Math.cos(a) * d, y = 128 + Math.sin(a) * d * 0.6, r = 18 + Math.random() * 46;
-      const g = t2.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, "rgba(90, 80, 74, 0.10)");
-      g.addColorStop(1, "rgba(90, 80, 74, 0)");
-      t2.fillStyle = g;
-      t2.beginPath(); t2.arc(x, y, r, 0, Math.PI * 2); t2.fill();
-    }
-    let W = 0, H = 0, puffs = [];
-    return {
-      resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        W = canvas.clientWidth; H = canvas.clientHeight;
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const n = Math.round(clamp(W / 28, 16, 46));
-        puffs = Array.from({ length: n }, () => ({
-          x: Math.random(), y0: Math.random(), s: 0.35 + Math.random() * 0.65,
-          v: 0.006 + Math.random() * 0.012, rot: Math.random() * 6.28,
-          vr: (Math.random() - 0.5) * 0.05, a: 0.3 + Math.random() * 0.5, ph: Math.random() * 6.28
-        }));
-      },
-      draw(t, density) {
-        ctx.clearRect(0, 0, W, H);
-        const big = Math.max(W, H) * 0.55;
-        for (const p of puffs) {
-          const size = p.s * big, span = H + size * 1.2;
-          const y = H + size * 0.6 - ((p.y0 + p.v * t) % 1) * span;
-          const x = p.x * W + Math.sin(t * 0.18 + p.ph) * 24;
-          const life = clamp((H + size * 0.6 - y) / (H * 0.35), 0, 1) * clamp((y + size * 0.6) / (H * 0.35), 0, 1);
-          ctx.globalAlpha = p.a * life * density;
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.rotate(p.rot + p.vr * t);
-          ctx.drawImage(tex, -size / 2, -size / 2, size, size);
-          ctx.restore();
-        }
-        ctx.globalAlpha = 1;
-      }
-    };
-  }
-
-  /* =========================================================
-     2. GOLD DUST  (a diagonal band of glitter, like the cover)
-     ========================================================= */
-  function createDust(canvas) {
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return { resize() {}, draw() {} };
-    const sprite = document.createElement("canvas");
-    sprite.width = sprite.height = 32;
-    const s2 = sprite.getContext("2d");
-    const g = s2.createRadialGradient(16, 16, 0, 16, 16, 16);
-    g.addColorStop(0, "rgba(255, 226, 150, 1)");
-    g.addColorStop(0.25, "rgba(232, 178, 64, .85)");
-    g.addColorStop(1, "rgba(201, 147, 40, 0)");
-    s2.fillStyle = g;
-    s2.fillRect(0, 0, 32, 32);
-
-    let W = 0, H = 0, parts = [];
-    const gauss = () => (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2;
-    function seed() {
-      const n = Math.round(clamp((W * H) / 7000, 70, 230));
-      parts = Array.from({ length: n }, () => {
-        const inBand = Math.random() < 0.82;
-        return {
-          inBand,
-          u0: Math.random(),
-          off: gauss() * (0.05 + Math.random() * 0.06),
-          x0: Math.random(), y0: Math.random(),
-          speed: 0.004 + Math.random() * 0.008,
-          r: 1.2 + Math.pow(Math.random(), 3) * 7,
-          a: 0.35 + Math.random() * 0.65,
-          tw: 0.5 + Math.random() * 1.6,
-          ph: Math.random() * 6.28
-        };
-      });
-    }
-    return {
-      resize() {
-        const dpr = 1; // soft glitter: sharper pixels would not show, and one pixel per point keeps the canvas light on phones
-        const nw = canvas.clientWidth, nh = canvas.clientHeight;
-        const reseed = Math.abs(nw - W) > 2 || Math.abs(nh - H) > 140 || !parts.length;
-        W = nw; H = nh;
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        if (reseed) seed();
-      },
-      draw(t, density) {
-        ctx.clearRect(0, 0, W, H);
-        for (const p of parts) {
-          let x, y;
-          if (p.inBand) {
-            const u = (p.u0 + p.speed * t) % 1;          // drift along the band
-            x = u * (W + 40) - 20;
-            y = H * (0.80 - 0.44 * u + p.off);
-          } else {
-            x = p.x0 * W;
-            y = ((p.y0 - p.speed * 0.6 * t) % 1 + 1) % 1 * H;
-          }
-          const tw = 0.5 + 0.5 * Math.sin(t * p.tw + p.ph);
-          ctx.globalAlpha = p.a * (0.35 + 0.65 * tw) * density;
-          ctx.drawImage(sprite, x - p.r, y - p.r, p.r * 2, p.r * 2);
-        }
-        ctx.globalAlpha = 1;
-      }
-    };
-  }
 
   /* =========================================================
      3. BURNT CORNER  (glowing crack, like the cover's top right)
@@ -341,11 +119,9 @@
   }
 
   /* =========================================================
-     4. OPENING STAGE: the opening film, wiring smoke, dust, scroll effects
+     4. OPENING STAGE: the opening film and the scroll effects
      ========================================================= */
   const stage = $(".stage");
-  const smokeCanvas = $("#smoke");
-  const dustCanvas = $("#dust");
   const heroContent = $("#heroContent");
   const ready = $("#ready");
   const topbar = $("#topbar");
@@ -456,7 +232,6 @@
     const filmScroll = () => {
       const y = window.scrollY || window.pageYOffset;
       if (y > 30) arrive();
-      site.hush = y < 4;                                  // the film covers the smoke: it need not be drawn
       root.classList.toggle("at-top", y < hero.offsetHeight * 0.55);
     };
     window.addEventListener("scroll", filmScroll, { passive: true });
@@ -509,96 +284,6 @@
   }
 
   buildBurnCorner($("#burnCorner"));
-  const smoke = (smokeCanvas && (createGLSmoke(smokeCanvas) || create2DSmoke(smokeCanvas))) || { resize() {}, draw() {} };
-  const dust = dustCanvas ? createDust(dustCanvas) : { resize() {}, draw() {} };
-
-  let density = 1;
-  let running = false;
-  let raf = 0;
-  let lastDraw = -1e9;
-  let scrollingUntil = 0; // while the page is being scrolled, the smoke and the dust hold still
-  const T_OFFSET = 30; // start mid-stream so the smoke is already there on load
-  const t0 = performance.now();
-
-  const touchNow = { x: 0.5, y: 0.5, s: 0 };
-  function render(now) {
-    const t = (now - t0) / 1000 + T_OFFSET;
-    // a touch (set by the finger or the mouse, below) is strongest at first and dies away over two seconds
-    const tk = site.touch.at ? clamp(1 - (now - site.touch.at) / 2000, 0, 1) : 0;
-    touchNow.x = site.touch.x; touchNow.y = site.touch.y; touchNow.s = site.touch.p * smooth(tk);
-    smoke.draw(t, 1, touchNow); // how thick the smoke is (density) is the layers' opacity, set in onScroll
-    dust.draw(t, 1);
-    lastDraw = now;
-  }
-  function loop(now) {
-    // The smoke moves in slow motion, so 30 frames a second look the same as 60 at half the work; and nothing is
-    // drawn while the page is being scrolled, so the scrolling (and what it moves) gets the whole frame on phones.
-    // site.hush: the opening film covers the whole opening, so nothing needs drawing
-    if (now >= scrollingUntil && now - lastDraw >= 28 && !site.hush) render(now);
-    if (running) raf = requestAnimationFrame(loop);
-  }
-  function setDensity(d) {
-    if (d === density) return;
-    density = d;
-    const o = d >= 1 ? "" : d.toFixed(3);
-    if (smokeCanvas) smokeCanvas.style.opacity = o;
-    if (dustCanvas) dustCanvas.style.opacity = o;
-  }
-  function startLoop() {
-    if (running) return;
-    if (reduceMotion) { render(t0); return; }
-    running = true;
-    raf = requestAnimationFrame(loop);
-  }
-  function stopLoop() { running = false; cancelAnimationFrame(raf); }
-
-  // Redraw the canvases only for a real size change. On phones and iPads the browser's toolbars slide in and out
-  // while you scroll, which fires "resize"; rebuilding both canvases each time made the opening stutter.
-  let lastW = 0, lastH = 0;
-  function resizeAll(force) {
-    const w = window.innerWidth, h = window.innerHeight;
-    if (force !== true && w === lastW && Math.abs(h - lastH) < 160) return;
-    lastW = w; lastH = h;
-    smoke.resize();
-    dust.resize();
-    if (!running) render(performance.now());
-  }
-  resizeAll(true);
-  let resizeTimer = 0;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(resizeAll, 120);
-  });
-
-  if ("IntersectionObserver" in window && stage) {
-    new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? startLoop() : stopLoop()));
-    }).observe(stage);
-  } else {
-    startLoop();
-  }
-
-  // SMOKE YOU CAN TOUCH: where a finger taps or the mouse moves over the opening, the smoke swirls away and thins out,
-  // then closes again over two seconds. Only the place and the strength are set here; the smoke's shader draws it.
-  if (stage && smokeCanvas && !reduceMotion) {
-    const poke = (e, power) => {
-      const r = smokeCanvas.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      const x = (e.clientX - r.left) / r.width;
-      const y = 1 - (e.clientY - r.top) / r.height;
-      if (x < 0 || x > 1 || y < 0 || y > 1) return;
-      site.touch.x = x; site.touch.y = y; site.touch.p = power; site.touch.at = performance.now();
-    };
-    let lastMove = 0;
-    stage.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const now = performance.now();
-      if (now - lastMove < 32) return;
-      lastMove = now;
-      poke(e, 0.85);
-    }, { passive: true });
-    stage.addEventListener("pointerdown", (e) => poke(e, 1), { passive: true });
-  }
 
   // "Your journey starts now. Are you ready?": once the message is on screen, its words come in
   // one after another by themselves (CSS transitions, see .ready-line .w). Only opacity and position
@@ -688,26 +373,42 @@
 
   const part = (p, a, b) => clamp((p - a) / (b - a), 0, 1); // how far p is from a to b (0 to 1)
 
-  // THE BOOK CLOSES: an open book that closes while its section scrolls by, ending on the front cover.
-  // "enter" is how far the section has come up the screen; "pinned" is how far you have scrolled while it holds still.
+  // THE BOOK CLOSES: it starts as a close-up of the open book, on the edge of its pages. As you scroll, the view pulls
+  // back to show the whole book while it closes; once its cover is showing it comes in again a little, stops, and then
+  // floats in the air (.hovering, a CSS animation). "enter" is how far the section has come up the screen; "pinned" is
+  // how far you have scrolled while it holds still.
   const bookScene = $("#bookScene");
   const book = bookScene && {
     el: $(".book", bookScene), cover: $(".book-cover", bookScene), shadow: $(".book-shadow", bookScene),
-    box: $(".book3d", bookScene), head: $(".book-head", bookScene), cta: $(".book-cta", bookScene)
+    box: $(".book3d", bookScene), head: $(".book-head", bookScene), cta: $(".book-cta", bookScene), hovering: false
   };
   const bookDir = document.documentElement.dir === "rtl" ? -1 : 1; // an Arabic book opens the other way
+  const CLOSE_UP = 2.6;  // how near the view starts
+  const PULLED = 0.86;   // how far it pulls back, before coming in again to its own size
   function drawBook(enter, pinned, bw) {
-    const a = smooth(part(enter, 0.2, 0.8));      // the open book comes up into view...
-    const c = smooth(part(pinned, 0.04, 0.78));   // ...and closes while the section holds still
+    const a = smooth(part(enter, 0.15, 0.6));     // the close-up comes up into view...
+    const out = smooth(part(pinned, 0, 0.6));     // ...the view pulls back...
+    const c = smooth(part(pinned, 0.14, 0.6));    // ...while the book closes...
+    const back = smooth(part(pinned, 0.62, 0.8)); // ...then comes in again a little, and stops
+    const scale = CLOSE_UP + (PULLED - CLOSE_UP) * out + (1 - PULLED) * back;
     const shift = (1 - c) * (bw / 2) * bookDir;   // keeps the open spread centred, then the closed book
+    // The close-up is on the edge of the pages (the side away from the spine): the view grows around that edge
+    const edge = (bw / 2) * bookDir;
+    const x = shift - (scale - 1) * edge * (1 - c);
     const tilt = (1 - c) * 22;                    // open, it lies back a little; closed, it faces you
-    book.el.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0) rotateX(${tilt.toFixed(2)}deg)`; // (no rise while it moves with the page: it would judder on iPhones)
+    book.el.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0) scale(${scale.toFixed(4)}) rotateX(${tilt.toFixed(2)}deg)`; // (no rise while it moves with the page: it would judder on iPhones)
     book.cover.style.transform = `rotateY(${(-180 * (1 - c) * bookDir).toFixed(2)}deg) translateZ(2px)`;
     book.box.style.opacity = a.toFixed(3);
-    book.head.style.opacity = a.toFixed(3);
+    const head = smooth(part(pinned, 0.38, 0.62)); // the heading waits until the book has room around it
+    book.head.style.opacity = head.toFixed(3);
+    book.head.style.transform = `translateY(${((1 - head) * -12).toFixed(1)}px)`;
+    book.shadow.style.opacity = smooth(part(pinned, 0.3, 0.6)).toFixed(3);
     book.shadow.style.transform = `scaleX(${(1 - c * 0.45).toFixed(3)})`;
+    // once it has stopped, it hovers (and settles back down when you scroll up again)
+    const hover = pinned >= 0.8;
+    if (hover !== book.hovering) { book.hovering = hover; book.box.classList.toggle("hovering", hover); }
     // the button comes in once the book is closed (at once for keyboard users who reach it, so it never vanishes under them)
-    const cta = book.cta.contains(document.activeElement) ? 1 : smooth(part(pinned, 0.72, 0.9));
+    const cta = book.cta.contains(document.activeElement) ? 1 : smooth(part(pinned, 0.78, 0.92));
     book.cta.style.opacity = cta.toFixed(3);
     book.cta.style.transform = `translateY(${((1 - cta) * 14).toFixed(1)}px)`;
     book.cta.style.visibility = cta > 0.02 ? "visible" : "hidden";
@@ -719,7 +420,6 @@
     const y = window.scrollY || window.pageYOffset;
     // Measure everything first, then change styles, so the browser never has to lay out the page twice
     const sr = stage ? stage.getBoundingClientRect() : null;
-    const stageH = stage ? stage.offsetHeight : 0;
     const mainTop = main ? main.getBoundingClientRect().top + y : 0;
     const pageH = document.documentElement.scrollHeight;
     const snapRect = snap && snap.state !== "done" ? snapCanvas.getBoundingClientRect() : null;
@@ -729,7 +429,7 @@
     const bookOn = bookRect && bookRect.top < vh && bookRect.bottom > 0;
     const bookW = bookOn ? book.el.offsetWidth : 0;
 
-    // The title scrolls away with the page and fades into the smoke on its way out. Only its opacity is set here:
+    // The title scrolls away with the page and fades out on its way. Only its opacity is set here:
     // the phone moves it (a position set from here would trail behind the scrolling on iPhones and make it judder),
     // and it is still fading out while "Your journey starts now" comes up, so the screen is never empty.
     if (heroContent && !reduceMotion) {
@@ -743,12 +443,8 @@
 
     if (scrollCue) scrollCue.classList.toggle("on", cueReady && y < 40);
 
-    // Smoke slowly clears as the journey starts
-    if (sr) {
-      const s = clamp(-sr.top / Math.max(1, stageH - vh), 0, 1);
-      setDensity(s < 0.5 ? 1 : 1 - smooth((s - 0.5) / 0.5) * 0.82);
-      if (topbar) topbar.classList.toggle("show", sr.bottom < 80);
-    }
+    // The top bar comes in once the opening has gone by
+    if (sr && topbar) topbar.classList.toggle("show", sr.bottom < 80);
 
     // The book closes while its section scrolls by
     if (bookOn) {
@@ -766,12 +462,6 @@
     }
   }
 
-  // On phones the scroll events start a little after the finger moves: hold the smoke and the dust still from the
-  // first touch, so the whole swipe has the phone's full attention. (After a tap they carry on at once.)
-  const holdStill = () => { scrollingUntil = Math.max(scrollingUntil, performance.now() + 700); };
-  window.addEventListener("touchstart", holdStill, { passive: true });
-  window.addEventListener("touchmove", holdStill, { passive: true });
-  window.addEventListener("touchend", () => { scrollingUntil = performance.now() + 120; }, { passive: true });
   if (book) { // keyboard: show the button at once when it gets the focus
     book.cta.addEventListener("focusin", () => requestAnimationFrame(onScroll));
     book.cta.addEventListener("focusout", () => requestAnimationFrame(onScroll));
@@ -779,7 +469,6 @@
 
   let ticking = false;
   window.addEventListener("scroll", () => {
-    scrollingUntil = performance.now() + 180; // the smoke and the dust wait until the scrolling stops
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => { ticking = false; onScroll(); });

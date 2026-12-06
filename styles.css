@@ -119,12 +119,8 @@ button, input, select { font: inherit; color: inherit; }
   margin-bottom: -100vh; margin-bottom: -100lvh;
   overflow: hidden; pointer-events: none;
 }
-.stage-bg::after { /* soft warm vignette like the cover's edges */
-  content: ""; position: absolute; inset: 0;
-  background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(150, 95, 50, .14) 100%);
-}
-#smoke, #dust { position: absolute; inset: 0; width: 100%; height: 100%; }
-#smoke, #dust { will-change: opacity; } /* the smoke clears as you scroll by fading these layers (script.js), so nothing is redrawn */
+/* (Until 6 December 2026 slow-motion smoke and gold dust were drawn here. Drawn every frame, they made the page slow
+   on phones; the opening is now the same plain paper as the book that follows.) */
 
 .burn-corner {
   position: absolute; top: 0; right: 0;
@@ -139,7 +135,7 @@ button, input, select { font: inherit; color: inherit; }
 @keyframes crawl { to { stroke-dashoffset: -260; } }
 @keyframes spark { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(-14px, -36px); } }
 
-.burn-hole { /* above the smoke: a breathing halo (::before) under the hole itself (::after) */
+.burn-hole { /* a breathing halo (::before) under the hole itself (::after) */
   position: absolute; left: 6%; top: 63%; z-index: 0;
   width: clamp(26px, 3.6vw, 44px); aspect-ratio: 1.12;
 }
@@ -661,21 +657,33 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
    The section is taller than the screen and its middle (.book-pin) holds still; script.js (drawBook) sets the
    closing from the scroll position, with transform and opacity only. Without JavaScript, or with
    "reduce motion", it is a normal section with the book closed. --bw is the width of the closed book. */
-.js .book-scene { height: 210vh; height: 210svh; }
+.js .book-scene { height: 290vh; height: 290svh; } /* a longer hold: the close-up, the pull back, the closing and the stop */
 .book-pin {
   --bw: min(230px, 41vw, calc((100svh - 340px) * .563)); /* set here so the button beside the book can use it too */
   display: grid; justify-items: center; align-content: center; gap: clamp(22px, 4vh, 40px);
   padding: 76px var(--gutter-r) 36px var(--gutter-l); text-align: center; overflow: hidden;
 }
 .js .book-pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
-.book-head { max-width: 19ch; font-size: clamp(1.6rem, 4.2vw, 2.8rem); }
+.book-head { position: relative; z-index: 1; max-width: 19ch; font-size: clamp(1.6rem, 4.2vw, 2.8rem); will-change: opacity, transform; }
 .book3d {
   position: relative; width: calc(var(--bw) * 2); display: flex; justify-content: center; perspective: 1600px;
 }
-.book { position: relative; width: var(--bw); aspect-ratio: 941 / 1672; transform-style: preserve-3d; will-change: transform; }
+.book { position: relative; width: var(--bw); aspect-ratio: 941 / 1672; transform-style: preserve-3d; will-change: transform, translate; }
+/* Closed and still, the book hovers in the air: it rises and sinks gently while its shadow on the ground breathes.
+   (translate and scale add to the transform script.js sets, so the two never fight.) */
+.book3d.hovering .book { animation: bookHover 3.8s ease-in-out infinite; }
+.book3d.hovering .book-shadow { animation: shadowHover 3.8s ease-in-out infinite; }
+@keyframes bookHover { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@keyframes shadowHover { 0%, 100% { scale: 1; } 50% { scale: .82; } }
 .book-pages { /* the page block, with the edges of the pages along its side */
-  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 2px 6px 6px 2px; background: #fffcf5;
-  box-shadow: 2px 0 0 #ece2d0, 4px 1px 0 #f6eedf, 6px 2px 0 #e6dac5, 8px 3px 0 #f3eadb, 0 34px 50px -30px rgba(30, 22, 18, .65);
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 2px 6px 6px 2px;
+  background: radial-gradient(120% 85% at 50% 32%, #fcf3e6, #f1e1c7); /* warm cream, like the cover's own paper */
+  box-shadow: 0 34px 50px -30px rgba(30, 22, 18, .65);
+}
+.book-pages::after { /* the edges of the pages, fine lines that hold up in the close-up */
+  content: ""; position: absolute; top: 2px; bottom: 1px; right: -9px; width: 9px; border-radius: 0 3px 3px 0;
+  background: repeating-linear-gradient(90deg, #f8eedc 0 .7px, #d8c4a0 .7px 1.3px);
+  box-shadow: inset -1px 0 0 rgba(120, 90, 50, .25);
 }
 .title-page { display: grid; justify-items: center; gap: .7em; padding: 12%; }
 .tp-title { font: italic 900 clamp(.95rem, calc(var(--bw) * .1), 1.45rem)/1.05 var(--font-display); color: var(--ink); }
@@ -694,12 +702,12 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
 }
 .cover-inside { /* the inside of the cover: red endpaper with a gold frame */
   transform: rotateY(180deg); border-radius: 6px 2px 2px 6px;
-  background: radial-gradient(120% 90% at 50% 40%, #b3161d, #7d0d12);
+  background: radial-gradient(120% 90% at 50% 40%, #ee5a5e, #d02c32); /* a light red, lighter than the cover */
 }
 .cover-inside::after { content: ""; position: absolute; inset: 8%; border: 1.5px solid rgba(242, 196, 95, .65); border-radius: 3px; }
 .book-shadow {
   position: absolute; left: 0; right: 0; bottom: -16px; height: 24px; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(30, 22, 18, .32), rgba(30, 22, 18, 0)); will-change: transform, opacity;
+  background: radial-gradient(closest-side, rgba(30, 22, 18, .32), rgba(30, 22, 18, 0)); will-change: transform, opacity, scale;
 }
 .book-cta { margin: 0; }
 @media (min-width: 900px) { /* computers: the heading fits on one line and the button sits beside the book, so the book can be much bigger */
@@ -1305,7 +1313,7 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
 }
 .gift-inside { /* the inside of the cover: red endpaper with a gold frame */
   transform: rotateY(180deg); border-radius: 6px 2px 2px 6px;
-  background: radial-gradient(120% 90% at 50% 40%, #b3161d, #7d0d12);
+  background: radial-gradient(120% 90% at 50% 40%, #ee5a5e, #d02c32); /* a light red, lighter than the cover */
 }
 .gift-inside::after { content: ""; position: absolute; inset: 8%; border: 1.5px solid rgba(242, 196, 95, .65); border-radius: 3px; }
 .gift-shadow {

@@ -17,7 +17,7 @@ Each page links to the other from a small button in the top corner of the openin
 | `ar.html` | Arabic page |
 | `styles.css` | Colours, fonts and layout, shared by both pages |
 | `ar.css` | Arabic font and right-to-left changes (loaded only on `ar.html`) |
-| `script.js` | Smoke and gold-dust animation, scroll effects, video player, cost calculator, sign-up form, share buttons, visitor stats (Umami). Works for both languages |
+| `script.js` | Scroll effects (the book that closes and then hovers), video player, cost calculator, sign-up form, share buttons, visitor stats (Umami). Works for both languages |
 | `assets/cover-en.webp`, `assets/cover-ar.webp` | The book cover in each language, as the page shows it: 720px wide (about 140 KB each), less than half the size of the originals and the same to the eye |
 | `assets/cover-en.jpg`, `assets/cover-ar.jpg` | The full-size covers (Google reads these, from the book details in each page). When the final covers are ready, replace these and make new `.webp` copies from them |
 | `preview.js`, `preview.css` | New ideas being tried out. They load only for addresses ending in `?preview` (see "Trying new ideas" below). Nothing is being tried right now, so they hold only the badge that says so |
@@ -69,7 +69,7 @@ The first screen is a short film, 11 to 12 seconds and silent: the book floats, 
 - While it plays, only a thin burning line (how far along it is) and "Skip" sit on it. "Skip" jumps to the open book. At the end the film holds on the open book, with "Watch again".
 - Phones held upright get the tall film; computers and phones held sideways get the wide one (it switches if the phone is turned). On the Arabic page the film is mirrored, so the book opens the Arabic way, with the Arabic cover, spine and pages.
 - With "reduce motion" on, or when a phone saving power will not start a film by itself, the page opens on the open book with its words, and a button plays the film.
-- Off screen, the film pauses, and it carries on when you come back up. While it covers the opening, the smoke behind it is not drawn.
+- Off screen, the film pauses, and it carries on when you come back up.
 - Until `script.js` has put the film in place, the title waits unseen (at most 4 seconds: the `film-wait` line at the top of each page). The film's first picture is fetched early (the `preload` lines in each page's head), so the screen is never empty.
 - The films and their first and last pictures are in `assets/` (see "Files"). Each page names its own in `data-film` on `#film` (`assets/opening-{shape}-en`, where `{shape}` becomes `wide` or `tall`). To change when the title comes in, change `ARRIVE` in `script.js` (seconds before the end).
 - When the page was sent with someone's name, a greeting sits above the title (see "Know someone who smokes?").
@@ -83,6 +83,12 @@ The man from the cover smokes, the camera follows the smoke into his lungs (a da
 - The files in `assets/` are smaller copies for the website. The full-quality versions for social media are kept outside this repository.
 
 To add another video like this, copy the `journey` section in both pages, give its `figure` a new `id`, and change `data-src` and `data-poster`. Any `.player` with a `data-src` works without changes to `script.js`. A link with `data-play-video="<that id>"` scrolls to it and plays it (no link uses this at the moment).
+
+## The book after "Are you ready?"
+
+The opening and "Your journey starts now. Are you ready?" sit on plain paper, the same as the rest of the page. (Until 6 December 2026 slow-motion smoke and gold dust were drawn behind them; drawn every frame, they made the page slow on phones.)
+
+Right after it, the book (`bookScene`, `drawBook` in `script.js`) starts as a close-up of the open book, on the edge of its pages. As you scroll, the view pulls back to show the whole book while it closes; once the cover shows it comes in again a little, stops, and then hovers in the air (`.hovering`, a CSS animation in `styles.css`). The page inside is warm cream like the cover's paper, and the inside of the cover is a light red.
 
 ## "Can you break the chain?"
 
@@ -121,8 +127,6 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
 - Three things follow the reader (`script.js`, "MOTION THAT FOLLOWS THE READER"; live since 5 December 2026). In "Can you break the chain?", the sentence in the middle of the screen is bright and the others wait dimmed. On phones and tablets the recovery timeline's line grows with the scroll, and each step lights up when the line reaches it; the last one turns red only then. In the calculator, the totals run to their new value instead of jumping. None of this runs for visitors who asked their device for less motion.
 - Animate only `opacity` and `transform` while the page scrolls. A `filter: blur()` that changes on every scroll step, or a `backdrop-filter`, makes scrolling stutter, especially on iPhones.
 - The words "Your journey starts now. Are you ready?" come in by themselves once the message is on screen (CSS transitions in `styles.css`, started by `script.js`); scrolling only decides when, not how fast. Each word keeps its own layer (`will-change`), so the big text is not redrawn the moment the words finish, which used to make it stutter, and the message holds only briefly (`.ready` is 125vh tall).
-- The smoke and gold-dust canvases are rebuilt only when the window really changes size, not each time a phone or iPad slides its toolbars in or out while scrolling.
-- The smoke and the gold dust hold still while the page is being scrolled and start again a moment after it stops (`scrollingUntil` in `script.js`); otherwise they are drawn 30 times a second, which looks the same for slow smoke at half the work. The smoke thinning out as you scroll is done by fading the two canvases (`opacity`), not by redrawing them. The gold dust is drawn at one pixel per screen point (soft glitter looks the same). On a slowed-down phone test this took the opening from about 47 to 60 frames a second while scrolling.
 - Never animate a `filter` (such as `drop-shadow`) on something that keeps moving: the browser repaints it every frame. The burn hole's breathing glow is a soft halo that fades in and out (`opacity`) instead.
 - The blurred glow of the burnt corner is its own layer, so its flicker never redraws the blur; the crawling embers and sparks are on a small layer of their own too.
 - The smoke can be touched: it parts and swirls around a finger or the mouse, then closes again over two seconds (where the smoke shows: as the opening film scrolls away, and behind "Your journey starts now"). The touch only sets where and how strongly (`site.touch` in `script.js`); the smoke's own drawing does the swirl, so it costs nothing extra.
