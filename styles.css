@@ -1369,3 +1369,23 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
   .gift-3d, .gift-leaf, .gift-shadow { transition-duration: .01s; }
   .gift-book.revealed .gm-line, .gift-book.revealed .gm-rule, .gift-book.revealed .gm-sign { transition-delay: 0s; }
 }
+
+/* ================= SIGN UP, HALFWAY DOWN (#midway) and THE CONTENTS (#contents) =================
+   Added 7 December 2026. The sign-up after the stories is the same form as at the end of the page; the contents
+   are the book's chapter titles as a numbered list. Logical properties throughout, so both flip in Arabic. */
+.band.midway { padding-block: clamp(48px, 7vw, 88px); background: var(--card); border-block: 1px solid var(--line); }
+.midway h2 { font-size: clamp(1.7rem, 4.4vw, 2.6rem); }
+.midway .sec-lead { max-width: 46ch; margin-inline: auto; }
+.midway .notify { margin-inline: auto; }
+.form-note { margin-top: 10px; font-size: .9rem; color: var(--ink-2); opacity: .85; }
+.exit-offer .form-note { margin-top: 6px; }
+.toc { list-style: none; margin-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--line); }
+.toc li { display: flex; align-items: baseline; gap: 18px; padding: 16px 4px; border-bottom: 1px solid var(--line); }
+.toc-n { flex: 0 0 2.2em; font: italic 900 1.5rem/1 var(--font-display); color: var(--red); font-variant-numeric: tabular-nums; text-align: center; }
+.toc-t { font: 800 clamp(1.02rem, 2.1vw, 1.25rem)/1.4 var(--font-display); color: var(--ink); }
+.toc-intro .toc-n { flex-basis: auto; font: 800 .78rem/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); }
+.toc-intro { flex-wrap: wrap; row-gap: 6px; }
+.footer .footer-note { max-width: 46ch; margin-inline: auto; font-size: .85rem; }
+@media (max-width: 900px) { /* on phones the lead under "Ready to break the chain?" ran to the very edges of the screen */
+  .get-text .sec-lead { padding-inline: 18px; }
+}

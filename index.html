@@ -50,7 +50,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/montserrat-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261207-2">
+  <link rel="stylesheet" href="styles.css?v=20261207-3">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- The opening film's first picture, fetched early (the film itself is started by script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-en-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -209,7 +209,7 @@
         </div>
         <div class="prose reveal">
           <p>You have been told that quitting is hard. That it hurts. That you will fight cravings for months.</p>
-          <p>This book does not fight the cigarette. It shows you who has been holding the chain all along. Once you see it, you cannot unsee it.</p>
+          <p>This book does not fight the cigarette. It shows you who has been holding the chain all along: the book calls him the Master. Once you see it, you cannot unsee it.</p>
           <p class="aside">We won't reveal the method here. That is the book's job. But we can tell you what happens to the people who read it.</p>
         </div>
       </div>
@@ -321,6 +321,24 @@
       </div>
     </section>
 
+    <!-- ============ SIGN UP, HALFWAY DOWN ============
+         The same sign-up as at the end of the page, right after the stories, for visitors who do not scroll to the end. -->
+    <section class="band midway" id="midway" aria-labelledby="mid-title">
+      <div class="wrap narrow center reveal">
+        <h2 id="mid-title">Your story could be <span class="red">the next one.</span></h2>
+        <p class="sec-lead">The book is almost ready. Leave your email, and you'll get 50% off on launch day: <span class="price-half">$14.50</span> instead of <span class="price-full">$29</span>.</p>
+        <form class="notify" id="midForm" action="https://formspree.io/f/mbgozngw" method="POST">
+          <label for="midEmail" class="sr-only">Email address</label>
+          <input id="midEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" data-fs-field>
+          <button type="submit" class="btn btn-red" data-fs-submit-btn>Reserve my copy</button>
+          <p class="form-msg err" data-fs-error="email">Please enter a valid email address, like name@example.com.</p>
+        </form>
+        <p class="form-msg err" data-fs-error>Something went wrong. Please check your connection and try again.</p>
+        <p class="form-msg" data-fs-success>You're on the list. We'll email you your 50% code the day the book is out.</p>
+        <p class="form-note">No spam. One email, on launch day.</p>
+      </div>
+    </section>
+
     <!-- ============ COST CALCULATOR ============ -->
     <section class="band cost" id="cost" aria-labelledby="cost-title">
       <div class="wrap">
@@ -399,6 +417,31 @@
           <li>Who is really in charge when you light up?</li>
           <li>How can quitting feel easy instead of painful?</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ THE CONTENTS ============
+         The chapter titles, as in the book's own table of contents. If a title changes in the book, change it here too. -->
+    <section class="band contents" id="contents" aria-labelledby="toc-title">
+      <div class="wrap narrow">
+        <header class="sec-head center reveal">
+          <p class="kicker">What's inside</p>
+          <h2 id="toc-title">Ten chapters. <span class="red">One last cigarette.</span></h2>
+          <p class="sec-lead">Read them in order. Every chapter prepares the next.</p>
+        </header>
+        <ol class="toc reveal">
+          <li class="toc-intro"><span class="toc-n">Introduction</span><span class="toc-t">Smoke while you read</span></li>
+          <li><span class="toc-n">1</span><span class="toc-t">No, it's not the nicotine… it's the fear</span></li>
+          <li><span class="toc-n">2</span><span class="toc-t">Why my earlier attempts failed</span></li>
+          <li><span class="toc-n">3</span><span class="toc-t">Know the whisper</span></li>
+          <li><span class="toc-n">4</span><span class="toc-t">The clean break</span></li>
+          <li><span class="toc-n">5</span><span class="toc-t">The twenty-one-day horizon</span></li>
+          <li><span class="toc-n">6</span><span class="toc-t">Unlink the moments</span></li>
+          <li><span class="toc-n">7</span><span class="toc-t">The cigarette does not solve the problem</span></li>
+          <li><span class="toc-n">8</span><span class="toc-t">Not one puff</span></li>
+          <li><span class="toc-n">9</span><span class="toc-t">What freedom gives back</span></li>
+          <li><span class="toc-n">10</span><span class="toc-t">Your simple plan</span></li>
+        </ol>
       </div>
     </section>
 
@@ -561,49 +604,11 @@
           </form>
           <p class="form-msg err" data-fs-error>Something went wrong. Please check your connection and try again.</p>
           <p class="form-msg" data-fs-success>You're on the list. We'll email you your 50% code the day the book is out.</p>
+          <p class="form-note">No spam. One email, on launch day.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ THE BOOK THAT OPENS ============
-         The book, one last time, just above the footer. It comes closer and starts to open as you scroll to it,
-         and lifts under the mouse; a tap opens it and turns its pages to the message at the end. Another tap closes it. styles.css and script.js, "THE BOOK THAT OPENS". -->
-    <section class="band gift" id="gift" aria-label="The book">
-      <div class="wrap center">
-        <button class="gift-book" id="giftBook" type="button" aria-expanded="false">
-          <span class="sr-only gift-say">Open the book</span>
-          <span class="gift-3d">
-            <span class="gift-block" aria-hidden="true"></span>
-            <span class="gift-leaf gift-cover" aria-hidden="true">
-              <span class="gift-face gift-front"><img src="assets/book-en.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></span>
-              <span class="gift-face gift-inside"></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span class="gp-orn">✦ ✦ ✦</span><span class="gp-h">To everyone who said:<br>“This is my last one”</span><span>…then lit another.</span><span class="gp-num">1</span></span>
-              <span class="gift-face gift-page gift-back"><span>I won’t ask you to stop now.</span><span><strong>Smoke while you read.</strong></span><span class="gp-num">2</span></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span class="gp-h">13 years</span><span>of attempts, promises, and fresh starts every Monday.</span><span class="gp-num">3</span></span>
-              <span class="gift-face gift-page gift-back"><span>I never lacked willpower…</span><span>I lacked <strong>understanding</strong>.</span><span class="gp-num">4</span></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span>The mind on the throne, holding the chain…</span><span>is not your enemy.</span><span class="gp-num">5</span></span>
-              <span class="gift-face gift-page gift-back"><span>It simply believes a small lie,</span><span>and this book will expose it.</span><span class="gp-num">6</span></span>
-            </span>
-            <span class="gift-leaf gift-last">
-              <span class="gift-face gift-page gift-msg" aria-live="polite">
-                  <span class="gm-line gm-1">The last cigarette<br>isn’t the one you put out…</span>
-                  <span class="gm-line gm-2">it’s the one you realize<br><strong>you no longer need.</strong></span>
-                  <span class="gm-rule" aria-hidden="true"></span>
-                  <span class="gm-sign">I finally found the solution — and so will you.</span>
-              </span>
-            </span>
-          </span>
-          <span class="gift-shadow" aria-hidden="true"></span>
-        </button>
-        <p class="gift-hint" aria-hidden="true">Tap the book</p>
-      </div>
-    </section>
 
   </main>
 
@@ -611,6 +616,7 @@
     <p class="footer-title">The <em>Last</em> Cigarette</p>
     <p>How nicotine enslaves you, and how to break free for good.</p>
     <p class="footer-tg"><a href="https://whatsapp.com/channel/0029VbEE9674inorXGwgAH1q" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>Follow us on WhatsApp</a><a href="https://t.me/breathagain1eng" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>Follow us on Telegram</a></p>
+    <p class="muted footer-note">This book shares one person's experience. It is not medical advice.</p>
     <p class="muted">© <span id="year">2026</span> All rights reserved.</p>
     <p class="muted"><a class="lang-link" href="ar.html" lang="ar" hreflang="ar">العربية</a></p>
   </footer>
@@ -636,6 +642,7 @@
         </form>
         <p class="form-msg err" data-fs-error>Something went wrong. Please check your connection and try again.</p>
         <p class="form-msg" data-fs-success>Done! We'll email you your 50% code the day the book is out.</p>
+        <p class="form-note">No spam. One email, on launch day.</p>
         <form method="dialog"><button class="exit-no" type="submit">Not now</button></form>
       </div>
     </div>
@@ -645,6 +652,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261207-2"></script>
+  <script src="script.js?v=20261207-3"></script>
 </body>
 </html>

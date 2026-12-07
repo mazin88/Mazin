@@ -50,8 +50,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261207-2">
-  <link rel="stylesheet" href="ar.css?v=20261206-5">
+  <link rel="stylesheet" href="styles.css?v=20261207-3">
+  <link rel="stylesheet" href="ar.css?v=20261207-3">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- الصورة الأولى من الفيلم الافتتاحي، تُجلب مبكرًا (والفيلم نفسه يشغّله script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-ar-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -208,7 +208,7 @@
         </div>
         <div class="prose reveal">
           <p>قيل لك إن الإقلاع صعب، وإنه مؤلم، وإنك ستقاوم الرغبة الشديدة لشهور.</p>
-          <p>هذا الكتاب لا يحارب السيجارة. إنه يُريك من كان يمسك بالسلسلة طوال الوقت. وما إن تراه، لن تستطيع أن تتجاهله.</p>
+          <p>هذا الكتاب لا يحارب السيجارة. إنه يُريك من كان يمسك بالسلسلة طوال الوقت: يسمّيه الكتاب «السيّد». وما إن تراه، لن تستطيع أن تتجاهله.</p>
           <p class="aside">لن نكشف الطريقة هنا، فتلك مهمة الكتاب. لكن يمكننا أن نخبرك بما يحدث لمن يقرؤونه.</p>
         </div>
       </div>
@@ -320,6 +320,24 @@
       </div>
     </section>
 
+    <!-- ============ SIGN UP, HALFWAY DOWN ============
+         The same sign-up as at the end of the page, right after the stories, for visitors who do not scroll to the end. -->
+    <section class="band midway" id="midway" aria-labelledby="mid-title">
+      <div class="wrap narrow center reveal">
+        <h2 id="mid-title">قد تكون قصتك <span class="red">هي التالية.</span></h2>
+        <p class="sec-lead">الكتاب على وشك الصدور. اترك بريدك الإلكتروني، وستحصل على خصم 50% يوم إطلاقه: <span class="price-half" dir="ltr">$14.50</span> بدلًا من <span class="price-full" dir="ltr">$29</span>.</p>
+        <form class="notify" id="midForm" action="https://formspree.io/f/mbgozngw" method="POST">
+          <label for="midEmail" class="sr-only">البريد الإلكتروني</label>
+          <input id="midEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" dir="ltr" data-fs-field>
+          <button type="submit" class="btn btn-red" data-fs-submit-btn>احجز نسختي</button>
+          <p class="form-msg err" data-fs-error="email">يرجى إدخال بريد إلكتروني صحيح، مثل name@example.com.</p>
+        </form>
+        <p class="form-msg err" data-fs-error>حدث خطأ. تحقّق من اتصالك وحاول مرة أخرى.</p>
+        <p class="form-msg" data-fs-success>أصبحت ضمن القائمة. سنرسل إليك كود خصم 50% يوم صدور الكتاب.</p>
+        <p class="form-note">بلا رسائل مزعجة. رسالة واحدة فقط، يوم الإطلاق.</p>
+      </div>
+    </section>
+
     <!-- ============ حاسبة التكلفة ============ -->
     <section class="band cost" id="cost" aria-labelledby="cost-title">
       <div class="wrap">
@@ -398,6 +416,31 @@
           <li>من هو المسيطر حقًا حين تُشعل سيجارة؟</li>
           <li>كيف يمكن أن يصبح الإقلاع سهلًا بدلًا من أن يكون مؤلمًا؟</li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ============ THE CONTENTS ============
+         The chapter titles, as in the book's own table of contents. If a title changes in the book, change it here too. -->
+    <section class="band contents" id="contents" aria-labelledby="toc-title">
+      <div class="wrap narrow">
+        <header class="sec-head center reveal">
+          <p class="kicker">محتويات الكتاب</p>
+          <h2 id="toc-title">عشرة فصول. <span class="red">وسيجارة أخيرة.</span></h2>
+          <p class="sec-lead">اقرأها بالترتيب، فكل فصل يمهّد لما بعده.</p>
+        </header>
+        <ol class="toc reveal">
+          <li class="toc-intro"><span class="toc-n">المقدمة</span><span class="toc-t">دخّن وأنت تقرأ</span></li>
+          <li><span class="toc-n">1</span><span class="toc-t">لا، ليس النيكوتين… إنه الخوف</span></li>
+          <li><span class="toc-n">2</span><span class="toc-t">لماذا فشلت محاولاتي السابقة؟</span></li>
+          <li><span class="toc-n">3</span><span class="toc-t">تعرّف على صوت الهمس</span></li>
+          <li><span class="toc-n">4</span><span class="toc-t">القطيعة الواضحة</span></li>
+          <li><span class="toc-n">5</span><span class="toc-t">أفق الواحد والعشرين يومًا</span></li>
+          <li><span class="toc-n">6</span><span class="toc-t">افصل السيجارة عن اللحظة</span></li>
+          <li><span class="toc-n">7</span><span class="toc-t">السيجارة لا تحل مشكلاتك</span></li>
+          <li><span class="toc-n">8</span><span class="toc-t">ولا نفَس واحد</span></li>
+          <li><span class="toc-n">9</span><span class="toc-t">ما الذي تستعيده عندما تتحرر؟</span></li>
+          <li><span class="toc-n">10</span><span class="toc-t">خطتك البسيطة</span></li>
+        </ol>
       </div>
     </section>
 
@@ -560,49 +603,11 @@
           </form>
           <p class="form-msg err" data-fs-error>حدث خطأ. تحقّق من اتصالك وحاول مرة أخرى.</p>
           <p class="form-msg" data-fs-success>أصبحت ضمن القائمة. سنرسل إليك كود خصم 50% يوم صدور الكتاب.</p>
+          <p class="form-note">بلا رسائل مزعجة. رسالة واحدة فقط، يوم الإطلاق.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ الكتاب الذي ينفتح ============
-         الكتاب مرة أخيرة، فوق ذيل الصفحة مباشرة. يقترب ويهمّ بالانفتاح مع التمرير، ويرتفع تحت الفأرة؛ وبضغطة ينفتح
-         وتتقلب صفحاته حتى الرسالة الأخيرة. وضغطة أخرى تغلقه. styles.css و script.js، "THE BOOK THAT OPENS". -->
-    <section class="band gift" id="gift" aria-label="الكتاب">
-      <div class="wrap center">
-        <button class="gift-book" id="giftBook" type="button" aria-expanded="false">
-          <span class="sr-only gift-say">افتح الكتاب</span>
-          <span class="gift-3d">
-            <span class="gift-block" aria-hidden="true"></span>
-            <span class="gift-leaf gift-cover" aria-hidden="true">
-              <span class="gift-face gift-front"><img src="assets/book-ar.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></span>
-              <span class="gift-face gift-inside"></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span class="gp-orn">✦ ✦ ✦</span><span class="gp-h">إلى كل من قال:<br>«هذه آخر سيجارة»</span><span>…ثم أشعل غيرها.</span><span class="gp-num">١</span></span>
-              <span class="gift-face gift-page gift-back"><span>لن أطلب منك أن تتوقف الآن.</span><span><strong>دخّن وأنت تقرأ.</strong></span><span class="gp-num">٢</span></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span class="gp-h">١٣ عامًا</span><span>من المحاولات، والوعود، والبدايات الجديدة كل يوم إثنين.</span><span class="gp-num">٣</span></span>
-              <span class="gift-face gift-page gift-back"><span>لم يكن ينقصني الإرادة…</span><span>كان ينقصني <strong>الفهم</strong>.</span><span class="gp-num">٤</span></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span>العقل الذي يجلس على العرش ويمسك السلسلة…</span><span>ليس عدوّك.</span><span class="gp-num">٥</span></span>
-              <span class="gift-face gift-page gift-back"><span>إنه فقط يصدّق كذبة صغيرة،</span><span>وهذا الكتاب سيكشفها له.</span><span class="gp-num">٦</span></span>
-            </span>
-            <span class="gift-leaf gift-last">
-              <span class="gift-face gift-page gift-msg" aria-live="polite">
-                  <span class="gm-line gm-1">السيجارة الأخيرة<br>ليست التي تُطفئها…</span>
-                  <span class="gm-line gm-2">بل التي تدرك أنك<br><strong>لم تعد تحتاجها.</strong></span>
-                  <span class="gm-rule" aria-hidden="true"></span>
-                  <span class="gm-sign">أخيرًا وجدت الحل — وستجده أنت أيضًا.</span>
-              </span>
-            </span>
-          </span>
-          <span class="gift-shadow" aria-hidden="true"></span>
-        </button>
-        <p class="gift-hint" aria-hidden="true">اضغط على الكتاب</p>
-      </div>
-    </section>
 
   </main>
 
@@ -610,6 +615,7 @@
     <p class="footer-title">السيجارة <em>الأخيرة</em></p>
     <p>كيف يستعبدك النيكوتين، وكيف تتحرر منه إلى الأبد.</p>
     <p class="footer-tg"><a href="https://whatsapp.com/channel/0029VbEbTcRISTkFl4dkKV1n" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>تابعنا على واتساب</a><a href="https://t.me/breathagain1ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>تابعنا على تيليجرام</a></p>
+    <p class="muted footer-note">هذا الكتاب تجربة شخصية، وليس بديلًا عن المشورة الطبية.</p>
     <p class="muted">© <span id="year">2026</span> جميع الحقوق محفوظة.</p>
     <p class="muted"><a class="lang-link" href="./" lang="en" hreflang="en">English</a></p>
   </footer>
@@ -635,6 +641,7 @@
         </form>
         <p class="form-msg err" data-fs-error>حدث خطأ. تحقّق من اتصالك وحاول مرة أخرى.</p>
         <p class="form-msg" data-fs-success>تم! سنرسل إليك كود خصم 50% يوم صدور الكتاب.</p>
+        <p class="form-note">بلا رسائل مزعجة. رسالة واحدة فقط، يوم الإطلاق.</p>
         <form method="dialog"><button class="exit-no" type="submit">ليس الآن</button></form>
       </div>
     </div>
@@ -644,6 +651,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261207-2"></script>
+  <script src="script.js?v=20261207-3"></script>
 </body>
 </html>

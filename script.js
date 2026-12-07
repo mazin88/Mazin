@@ -1043,6 +1043,20 @@
     }
   });
 
+  // The same sign-up, halfway down the page (#midway, after the stories)
+  if ($("#midForm")) {
+    window.formspree("initForm", {
+      formElement: "#midForm",
+      formId: "mbgozngw",
+      data: { language: document.documentElement.lang, offer: "50% off (after the stories)" },
+      onSuccess: (context) => {
+        track("midpage-signup");
+        rememberOffer("signed-up");
+        if (context && context.form) context.form.reset();
+      }
+    });
+  }
+
   /* =========================================================
      9. SEND IT TO A SMOKER
         WhatsApp opens with the message from data-share-text and this page's address.
@@ -1796,13 +1810,13 @@
   }
 
   /* =========================================================
-     14. THE BOOK THAT OPENS  (#gift, just above the footer)
+     14. THE BOOK THAT OPENS  (#topBook, after "Are you ready?")
          As it scrolls into view the book rises, comes closer and its cover starts to lift (--p and --sopen; styles.css
          does the movement). Once it has arrived, on phones and tablets, the cover lifts and falls every few seconds
          (.tease) to invite a tap. A tap or click opens it: the cover and the pages turn one after another (.flipped),
          then the message on the last page writes itself in (.revealed) with a few sparks of gold. Another tap closes it.
      ========================================================= */
-  // There are two: at the top of the page (#topBook, after "Are you ready?") and just above the footer (#giftBook).
+  // One book now, at the top of the page (#topBook); the one above the footer was removed on 7 December 2026.
   document.querySelectorAll(".gift-book").forEach((giftBook) => {
     const say = $(".gift-say", giftBook);
     const words = AR ? ["افتح الكتاب", "أغلق الكتاب"] : ["Open the book", "Close the book"];
