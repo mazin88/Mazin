@@ -356,6 +356,12 @@
                     <option value="EGP">EGP</option>
                     <option value="JOD">JOD</option>
                     <option value="TRY">TRY</option>
+                    <option value="MAD">MAD</option>
+                    <option value="DZD">DZD</option>
+                    <option value="TND">TND</option>
+                    <option value="IQD">IQD</option>
+                    <option value="CAD">CAD</option>
+                    <option value="AUD">AUD</option>
                   </select>
                   <input type="text" id="packPrice" inputmode="decimal" autocomplete="off" spellcheck="false" value="10">
                 </div>
@@ -529,7 +535,7 @@
           </details>
           <details>
             <summary>When is the book out, and how do I get 50% off?</summary>
-            <p>The book is almost ready. Leave your email at the bottom of this page, and on launch day we'll send you a code for 50% off: $14.50 instead of $29.</p>
+            <p>The book is almost ready. Leave your email at the bottom of this page, and on launch day we'll send you a code for 50% off: <span class="price-half">$14.50</span> instead of <span class="price-full">$29</span>.</p>
           </details>
         </div>
       </div>
@@ -545,7 +551,7 @@
         <div class="get-text center reveal">
           <p class="kicker"><span>Coming soon<span class="kicker-dot"> · </span><span class="kicker-more">50% off at launch</span></span></p>
           <h2 id="get-title">Ready to <span class="red">break the chain?</span></h2>
-          <p class="sec-lead">The book is almost ready. Leave your email, and you'll get 50% off on launch day: $14.50 instead of $29.</p>
+          <p class="sec-lead">The book is almost ready. Leave your email, and you'll get 50% off on launch day: <span class="price-half">$14.50</span> instead of <span class="price-full">$29</span>.</p>
           <p class="book-format">eBook · English and Arabic</p>
           <form class="notify" id="notifyForm" action="https://formspree.io/f/mbgozngw" method="POST">
             <label for="email" class="sr-only">Email address</label>
@@ -621,7 +627,7 @@
       <div class="exit-body">
         <p class="kicker">Coming soon · 50% off at launch</p>
         <h2 id="exit-title" tabindex="-1" autofocus>Reserve <span class="red">your copy</span></h2>
-        <p class="exit-lead">The Last Cigarette is almost ready. Leave your email, and on launch day we'll send you a code for 50% off: $14.50 instead of $29.</p>
+        <p class="exit-lead">The Last Cigarette is almost ready. Leave your email, and on launch day we'll send you a code for 50% off: <span class="price-half">$14.50</span> instead of <span class="price-full">$29</span>.</p>
         <form class="notify exit-form" id="exitForm" action="https://formspree.io/f/mbgozngw" method="POST">
           <label for="exitEmail" class="sr-only">Email address</label>
           <input id="exitEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" data-fs-field>
@@ -639,6 +645,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261207-1"></script>
+  <script src="script.js?v=20261207-2"></script>
 </body>
 </html>

@@ -869,6 +869,67 @@
   });
 
   /* =========================================================
+     6b. THE VISITOR'S CURRENCY
+         Where the visitor is comes from the device's time zone (a VPN does not change it), and failing that from
+         the region in its language setting (en-US, ar-OM...). Their currency is then used by the cost calculator and
+         for the book's price (.price-full and .price-half). The local prices are set by hand from the $29 price at
+         fixed exchange rates (December 2026), rounded to a tidy figure; update them here if the price changes.
+     ========================================================= */
+  const COUNTRY_BY_ZONE = {
+    "Asia/Muscat": "OM", "Asia/Dubai": "AE", "Asia/Riyadh": "SA", "Asia/Kuwait": "KW", "Asia/Qatar": "QA",
+    "Asia/Bahrain": "BH", "Africa/Cairo": "EG", "Asia/Amman": "JO", "Europe/Istanbul": "TR", "Asia/Istanbul": "TR",
+    "Africa/Casablanca": "MA", "Africa/El_Aaiun": "MA", "Africa/Algiers": "DZ", "Africa/Tunis": "TN", "Asia/Baghdad": "IQ",
+    "Europe/London": "GB", "Europe/Belfast": "GB", "Europe/Dublin": "IE",
+    "Europe/Berlin": "DE", "Europe/Paris": "FR", "Europe/Madrid": "ES", "Europe/Rome": "IT", "Europe/Amsterdam": "NL",
+    "Europe/Brussels": "BE", "Europe/Vienna": "AT", "Europe/Lisbon": "PT", "Europe/Helsinki": "FI", "Europe/Athens": "GR",
+    "Europe/Luxembourg": "LU", "Europe/Bratislava": "SK", "Europe/Ljubljana": "SI", "Europe/Tallinn": "EE",
+    "Europe/Riga": "LV", "Europe/Vilnius": "LT", "Europe/Malta": "MT", "Asia/Nicosia": "CY", "Europe/Nicosia": "CY",
+    "Europe/Zagreb": "HR", "Atlantic/Canary": "ES", "Atlantic/Madeira": "PT", "Atlantic/Azores": "PT",
+    "America/Toronto": "CA", "America/Vancouver": "CA", "America/Edmonton": "CA", "America/Winnipeg": "CA",
+    "America/Halifax": "CA", "America/Montreal": "CA", "America/Regina": "CA", "America/St_Johns": "CA",
+    "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US", "America/Los_Angeles": "US",
+    "America/Phoenix": "US", "America/Anchorage": "US", "America/Detroit": "US", "America/Boise": "US", "Pacific/Honolulu": "US"
+  };
+  const CURRENCY_BY_COUNTRY = {
+    US: "USD", GB: "GBP", SA: "SAR", AE: "AED", KW: "KWD", QA: "QAR", BH: "BHD", OM: "OMR", EG: "EGP", JO: "JOD", TR: "TRY",
+    MA: "MAD", DZ: "DZD", TN: "TND", IQ: "IQD", CA: "CAD", AU: "AUD",
+    DE: "EUR", FR: "EUR", ES: "EUR", IT: "EUR", NL: "EUR", BE: "EUR", AT: "EUR", IE: "EUR", PT: "EUR", FI: "EUR", GR: "EUR",
+    LU: "EUR", SK: "EUR", SI: "EUR", EE: "EUR", LV: "EUR", LT: "EUR", MT: "EUR", CY: "EUR", HR: "EUR"
+  };
+  // The book: the full price and the launch price (50% off) in each currency
+  const BOOK_PRICE = {
+    USD: [29, 14.5], EUR: [25, 12.5], GBP: [22, 11], SAR: [109, 54.5], AED: [107, 53.5], KWD: [9, 4.5], QAR: [106, 53],
+    BHD: [11, 5.5], OMR: [11, 5.5], EGP: [1400, 700], JOD: [21, 10.5], TRY: [1200, 600], MAD: [270, 135],
+    DZD: [3800, 1900], TND: [86, 43], IQD: [38000, 19000], CAD: [40, 20], AUD: [44, 22]
+  };
+  const LOCAL_CURRENCY = (() => {
+    let country = "";
+    try {
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      country = COUNTRY_BY_ZONE[zone]
+        || (/^Australia\//.test(zone) ? "AU" : /^America\/(Indiana|Kentucky|North_Dakota)\//.test(zone) ? "US" : "");
+    } catch (e) { /* an old browser: the language below */ }
+    if (!country) {
+      const lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+      country = (lang.split("-")[1] || "").toUpperCase();
+    }
+    return CURRENCY_BY_COUNTRY[country] || "USD";
+  })();
+  if (LOCAL_CURRENCY !== "USD" && BOOK_PRICE[LOCAL_CURRENCY]) {
+    const money = (v) => {
+      const d = v % 1 ? 2 : 0;
+      try {
+        return new Intl.NumberFormat("en", { style: "currency", currency: LOCAL_CURRENCY, minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+      } catch (e) {
+        return LOCAL_CURRENCY + " " + v.toLocaleString("en");
+      }
+    };
+    const [full, half] = BOOK_PRICE[LOCAL_CURRENCY];
+    $$(".price-full").forEach((el) => { el.textContent = money(full); el.setAttribute("dir", "ltr"); });
+    $$(".price-half").forEach((el) => { el.textContent = money(half); el.setAttribute("dir", "ltr"); });
+  }
+
+  /* =========================================================
      7. COST CALCULATOR
      ========================================================= */
   const perDay = $("#perDay");
@@ -878,15 +939,12 @@
   const currency = $("#currency");
   if (perDay && packPrice && perPack && currency) {
     // Starting guesses only; visitors type in their own price.
-    const typicalPrice = { USD: 9, EUR: 8, GBP: 15, SAR: 25, AED: 25, KWD: 1.5, QAR: 20, BHD: 2, OMR: 2, EGP: 100, JOD: 2.5, TRY: 100 };
-    const byRegion = {
-      US: "USD", GB: "GBP", SA: "SAR", AE: "AED", KW: "KWD", QA: "QAR", BH: "BHD", OM: "OMR", EG: "EGP", JO: "JOD", TR: "TRY",
-      DE: "EUR", FR: "EUR", ES: "EUR", IT: "EUR", NL: "EUR", BE: "EUR", AT: "EUR", IE: "EUR", PT: "EUR", FI: "EUR", GR: "EUR"
+    const typicalPrice = {
+      USD: 9, EUR: 8, GBP: 15, SAR: 25, AED: 25, KWD: 1.5, QAR: 20, BHD: 2, OMR: 2, EGP: 100, JOD: 2.5, TRY: 100,
+      MAD: 38, DZD: 350, TND: 9, IQD: 3000, CAD: 16, AUD: 40
     };
-    const lang = (navigator.languages && navigator.languages[0]) || navigator.language || "en-US";
-    const region = (lang.split("-")[1] || "").toUpperCase();
-    if (byRegion[region]) {
-      currency.value = byRegion[region];
+    if (typicalPrice[LOCAL_CURRENCY]) {
+      currency.value = LOCAL_CURRENCY;
       packPrice.value = typicalPrice[currency.value];
     }
     const fmt = (v) => {

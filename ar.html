@@ -355,6 +355,12 @@
                     <option value="EGP">EGP</option>
                     <option value="JOD">JOD</option>
                     <option value="TRY">TRY</option>
+                    <option value="MAD">MAD</option>
+                    <option value="DZD">DZD</option>
+                    <option value="TND">TND</option>
+                    <option value="IQD">IQD</option>
+                    <option value="CAD">CAD</option>
+                    <option value="AUD">AUD</option>
                   </select>
                   <input type="text" id="packPrice" dir="ltr" inputmode="decimal" autocomplete="off" spellcheck="false" value="10">
                 </div>
@@ -528,7 +534,7 @@
           </details>
           <details>
             <summary>متى يصدر الكتاب، وكيف أحصل على خصم 50%؟</summary>
-            <p>الكتاب على وشك الصدور. اترك بريدك الإلكتروني في أسفل هذه الصفحة، وسنرسل لك كود خصم 50% يوم إطلاقه: <span dir="ltr">$14.50</span> بدلًا من <span dir="ltr">$29</span>.</p>
+            <p>الكتاب على وشك الصدور. اترك بريدك الإلكتروني في أسفل هذه الصفحة، وسنرسل لك كود خصم 50% يوم إطلاقه: <span class="price-half" dir="ltr">$14.50</span> بدلًا من <span class="price-full" dir="ltr">$29</span>.</p>
           </details>
         </div>
       </div>
@@ -544,7 +550,7 @@
         <div class="get-text center reveal">
           <p class="kicker">قريبًا · خصم 50% عند الإطلاق</p>
           <h2 id="get-title">هل أنت مستعد <span class="red">لكسر السلسلة؟</span></h2>
-          <p class="sec-lead">الكتاب على وشك الصدور. اترك بريدك الإلكتروني، وستحصل على خصم 50% يوم إطلاقه: <span dir="ltr">$14.50</span> بدلًا من <span dir="ltr">$29</span>.</p>
+          <p class="sec-lead">الكتاب على وشك الصدور. اترك بريدك الإلكتروني، وستحصل على خصم 50% يوم إطلاقه: <span class="price-half" dir="ltr">$14.50</span> بدلًا من <span class="price-full" dir="ltr">$29</span>.</p>
           <p class="book-format">كتاب إلكتروني · بالعربية والإنجليزية</p>
           <form class="notify" id="notifyForm" action="https://formspree.io/f/mbgozngw" method="POST">
             <label for="email" class="sr-only">البريد الإلكتروني</label>
@@ -620,7 +626,7 @@
       <div class="exit-body">
         <p class="kicker">قريبًا · خصم 50% عند الإطلاق</p>
         <h2 id="exit-title" tabindex="-1" autofocus>احجز <span class="red">نسختك</span></h2>
-        <p class="exit-lead">كتاب السيجارة الأخيرة على وشك الصدور. اترك بريدك الإلكتروني، وسنرسل لك كود خصم 50% يوم إطلاقه: <span dir="ltr">$14.50</span> بدلًا من <span dir="ltr">$29</span>.</p>
+        <p class="exit-lead">كتاب السيجارة الأخيرة على وشك الصدور. اترك بريدك الإلكتروني، وسنرسل لك كود خصم 50% يوم إطلاقه: <span class="price-half" dir="ltr">$14.50</span> بدلًا من <span class="price-full" dir="ltr">$29</span>.</p>
         <form class="notify exit-form" id="exitForm" action="https://formspree.io/f/mbgozngw" method="POST">
           <label for="exitEmail" class="sr-only">البريد الإلكتروني</label>
           <input id="exitEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" dir="ltr" data-fs-field>
@@ -638,6 +644,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261207-1"></script>
+  <script src="script.js?v=20261207-2"></script>
 </body>
 </html>
