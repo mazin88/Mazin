@@ -1390,52 +1390,46 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
   .get-text .sec-lead { padding-inline: 18px; }
 }
 
-/* ================= THE FILM ROW (#reel) =================
-   Added 7 December 2026: short tall films side by side; the one in the middle plays (script.js, "6. THE FILM ROW").
-   The row scrolls sideways and stops on a film; the padding lets the first and the last reach the middle. */
-.reel { --cw: min(300px, 66vw, calc(72svh * 9 / 16)); margin-top: clamp(8px, 2vw, 20px); }
+/* ================= THE FILM RING (#reel) =================
+   7 December 2026: short tall films standing in a ring (script.js, "6. THE FILM RING"). Every film sits in the
+   middle of the stage and is moved to its place by data-pos: "0" the front, "1" and "-1" the two sides, "back"
+   behind. --cw is a film's width; --dir turns the ring the other way in Arabic (ar.css). */
+.reel { --cw: min(300px, 56vw, calc(70svh * 9 / 16)); --dir: 1; margin-top: clamp(8px, 2vw, 20px); overflow: hidden; overflow: clip; }
 .js .reel.reveal { transform: none; }
-.reel-track {
-  display: flex; gap: clamp(14px, 3vw, 28px); overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  padding: 26px calc(50% - var(--cw) / 2) 44px;
-}
-.reel-track::-webkit-scrollbar { display: none; }
+.reel-track { position: relative; height: calc(var(--cw) * 16 / 9); margin: 28px auto 46px; perspective: 1400px; }
 .reel-card {
-  position: relative; flex: 0 0 var(--cw); aspect-ratio: 9 / 16; margin: 0; scroll-snap-align: center;
+  position: absolute; top: 0; left: calc(50% - var(--cw) / 2); width: var(--cw); aspect-ratio: 9 / 16; margin: 0;
   border-radius: 22px; overflow: hidden; background: #140d0a;
   box-shadow: 0 30px 60px -34px rgba(30, 22, 18, .6), 0 0 0 1px rgba(30, 22, 18, .1);
-  transform: scale(.9); opacity: .55; transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .6s ease, box-shadow .6s ease;
+  transition: transform 1s cubic-bezier(.3, .7, .2, 1), opacity 1s ease, filter 1s ease, box-shadow 1s ease;
+  will-change: transform;
 }
-.reel-card.on { transform: none; opacity: 1; box-shadow: 0 40px 80px -36px rgba(30, 22, 18, .7), 0 0 0 1px rgba(30, 22, 18, .1), 0 0 0 4px rgba(242, 196, 95, .0); }
+.reel-card[data-pos="0"] { z-index: 3; transform: none; box-shadow: 0 44px 80px -34px rgba(30, 22, 18, .75), 0 0 0 1px rgba(30, 22, 18, .1); }
+.reel-card[data-pos="1"] { z-index: 2; transform: translateX(calc(var(--dir) * 68%)) scale(.74) rotateY(calc(var(--dir) * -22deg)); opacity: .8; filter: brightness(.7); }
+.reel-card[data-pos="-1"] { z-index: 2; transform: translateX(calc(var(--dir) * -68%)) scale(.74) rotateY(calc(var(--dir) * 22deg)); opacity: .8; filter: brightness(.7); }
+.reel-card[data-pos="back"] { z-index: 1; transform: translateY(-3%) scale(.56); opacity: 0; filter: brightness(.5); }
+@media (min-width: 900px) { /* room on each side: the film behind shows too, between the others */
+  .reel-card[data-pos="1"] { transform: translateX(calc(var(--dir) * 96%)) scale(.78) rotateY(calc(var(--dir) * -24deg)); }
+  .reel-card[data-pos="-1"] { transform: translateX(calc(var(--dir) * -96%)) scale(.78) rotateY(calc(var(--dir) * 24deg)); }
+  .reel-card[data-pos="back"] { transform: translateX(calc(var(--dir) * 178%)) scale(.6) rotateY(calc(var(--dir) * -34deg)); opacity: .45; }
+}
 .reel-card video { display: block; width: 100%; height: 100%; object-fit: cover; background: #140d0a; }
-.reel-open { position: absolute; inset: 0; border: 0; padding: 0; background: linear-gradient(transparent 62%, rgba(20, 13, 10, .6)); cursor: pointer; color: #fff; display: grid; place-items: end center; }
+.reel-open { position: absolute; inset: 0; border: 0; padding: 0; background: none; cursor: pointer; color: #fff; display: grid; place-items: end center; }
+.reel-card[data-pos="0"] .reel-open { background: linear-gradient(transparent 66%, rgba(20, 13, 10, .55)); }
 .reel-open:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; border-radius: 22px; }
 .reel-sound {
   display: inline-flex; align-items: center; gap: .5em; margin-bottom: 18px; padding: 9px 16px; border-radius: 999px;
   background: rgba(20, 13, 10, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  font: 800 .8rem/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase;
-  opacity: 0; transition: opacity .4s ease;
+  font: 800 .78rem/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  opacity: 0; transition: opacity .4s ease, background-color .3s ease;
 }
-.reel-card.on .reel-sound { opacity: 1; }
-.reel-sound svg { width: 18px; height: 18px; fill: currentColor; }
-.reel-sound .rs-wave { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-.reel-dots { display: flex; justify-content: center; gap: 10px; margin-top: -18px; }
+.reel-sound b { font-weight: inherit; }
+.reel-card[data-pos="0"] .reel-sound { opacity: 1; }
+.reel-card.loud .reel-sound { background: var(--red); }
+.reel-sound svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+.reel-sound .rs-wave { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; opacity: .45; }
+.reel-card.loud .rs-wave { opacity: 1; }
+.reel-dots { display: flex; justify-content: center; gap: 10px; margin-top: -22px; }
 .reel-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: width .4s ease, background-color .4s ease; }
 .reel-dots i.on { width: 28px; border-radius: 6px; background: var(--red); }
-/* a film on the whole screen, with sound */
-.reel-full { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: rgba(10, 6, 4, .96); opacity: 0; transition: opacity .3s ease; }
-.reel-full.open { opacity: 1; }
-.reel-full video { max-width: 100%; max-height: 100%; width: auto; height: 100%; height: 100dvh; object-fit: contain; background: #000; }
-.reel-x {
-  position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); inset-inline-end: 14px; width: 48px; height: 48px;
-  border: 0; border-radius: 50%; background: rgba(251, 244, 234, .16); color: #fff; font: 400 2rem/1 var(--font-display); cursor: pointer;
-}
-.reel-x:hover { background: rgba(251, 244, 234, .3); }
-.reel-lock, .reel-lock body { overflow: hidden; }
-@media (prefers-reduced-motion: reduce) {
-  .reel-card, .reel-full, .reel-dots i { transition: none; }
-  .reel-card .reel-sound { opacity: 1; }
-}
-.reel.fits .reel-track { justify-content: center; padding-inline: 24px; overflow-x: visible; }
-.reel.fits .reel-card { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .reel-card, .reel-dots i { transition: none; } }

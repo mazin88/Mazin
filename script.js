@@ -814,12 +814,15 @@
   }
 
   /* =========================================================
-     6. THE FILM ROW  (#reel, "A few seconds that could change your life")
-        A row of short tall films. The one in the middle plays by itself, without sound; when it ends the row
-        slides to the next one, and round again. A swipe (or a tap on a dot) chooses another. A tap on a film
-        opens it on the whole screen with sound and the usual controls; closing it brings the row back.
-        Only the film that is playing is downloaded. With "reduce motion" on, nothing plays by itself.
-        (Until 7 December 2026 one video stood here, with a play button.)
+     6. THE FILM RING  (#reel, "A few seconds that could change your life")
+        Short tall films standing in a ring. They all play, without sound; every few seconds the ring turns and
+        the next film comes to the front, the others standing back on each side and behind. A tap on a film (or
+        on a dot) brings it to the front and plays it from its start WITH sound, there on the page: the ring
+        waits. Another tap, or the film's end, turns the sound off and the ring turns again.
+        The films are downloaded when the ring comes on screen, and stop when it leaves. With "reduce motion"
+        on, nothing moves or plays by itself: a tap still plays a film with sound.
+        (7 December 2026: first one video with a play button, then a sliding row that opened films on the whole
+        screen, then this ring.)
      ========================================================= */
   const setPoster = (v) => { if (v.dataset.poster && !v.getAttribute("poster")) v.poster = v.dataset.poster; };
   const posterVideos = $$("video[data-poster]");
@@ -832,107 +835,87 @@
 
   const reel = $("#reel");
   if (reel) {
-    const rail = $(".reel-track", reel);
+    const TURN = 3500;                                   // a new film at the front this often (milliseconds)
     const cards = $$(".reel-card", reel);
     const dotsBox = $(".reel-dots", reel);
-    let active = -1, onScreen = false, full = null, settle = 0;
+    const n = cards.length;
+    let front = 0, onScreen = false, loud = -1, timer = 0;
+    const vid = (i) => $("video", cards[i]);
     const dots = cards.map((_, i) => {
       const d = document.createElement("i");
-      d.addEventListener("click", () => go(i));
+      d.addEventListener("click", () => { if (loud >= 0) quiet(); show(i); restart(); });
       dotsBox.appendChild(d);
       return d;
     });
-    const vid = (i) => $("video", cards[i]);
-    const middle = () => { // the card nearest the middle of the row
-      const r = rail.getBoundingClientRect(), mid = r.left + r.width / 2;
-      let best = 0, gap = Infinity;
-      cards.forEach((c, i) => { const cr = c.getBoundingClientRect(); const g = Math.abs(cr.left + cr.width / 2 - mid); if (g < gap) { gap = g; best = i; } });
-      return best;
+    cards.forEach((c, i) => { const b = $(".reel-sound b", c); if (b) c.dataset.off = b.textContent; });
+
+    // where each film stands: 0 the front, 1 the next one (to one side), -1 the one before (the other side), "back" the rest
+    const show = (i) => {
+      front = (i + n) % n;
+      cards.forEach((c, k) => {
+        const d = (k - front + n) % n;
+        c.dataset.pos = d === 0 ? "0" : d === 1 ? "1" : d === n - 1 ? "-1" : "back";
+      });
+      dots.forEach((d, k) => d.classList.toggle("on", k === front));
     };
-    const play = () => {
-      cards.forEach((c, i) => { if (i !== active) { const v = vid(i); if (!v.paused) v.pause(); } });
-      if (active < 0 || !onScreen || full || reduceMotion) return;
-      const v = vid(active);
+    const playAll = () => {
+      if (!onScreen || reduceMotion || document.hidden) return;
+      cards.forEach((c, i) => {
+        const v = vid(i);
+        setPoster(v);
+        if (!v.getAttribute("src")) v.src = v.dataset.src;
+        if (i !== loud) { v.muted = true; v.loop = true; }
+        if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => { /* the browser will not play by itself: the picture and the tap remain */ }); }
+      });
+    };
+    const stopAll = () => cards.forEach((c, i) => vid(i).pause());
+    const restart = () => {
+      clearInterval(timer);
+      if (onScreen && !reduceMotion && loud < 0 && n > 1) timer = setInterval(() => { if (!document.hidden) show(front + 1); }, TURN);
+    };
+    const label = (i, on) => {
+      const c = cards[i], b = $(".reel-sound b", c), s = $(".reel-sound", c);
+      c.classList.toggle("loud", on);
+      if (b && s) b.textContent = on ? (s.dataset.on || c.dataset.off) : c.dataset.off;
+    };
+    function quiet() { // sound off, and the ring turns again
+      if (loud < 0) return;
+      const i = loud, v = vid(i);
+      loud = -1;
+      v.muted = true; v.loop = true;
+      label(i, false);
+      reel.classList.remove("sound");
+      if (reduceMotion) v.pause(); else if (v.paused && onScreen) v.play().catch(() => {});
+      restart();
+    }
+    const sound = (i) => { // this film, from its start, with sound, at the front
+      if (loud >= 0) quiet();
+      const v = vid(i);
+      clearInterval(timer);
+      show(i);
       setPoster(v);
       if (!v.getAttribute("src")) v.src = v.dataset.src;
-      v.muted = true;
+      loud = i;
+      v.loop = false; v.muted = false;
+      try { v.currentTime = 0; } catch (e) { /* not loaded yet: it starts at the start anyway */ }
+      label(i, true);
+      reel.classList.add("sound");
+      track("video-play");
       const p = v.play();
-      if (p && p.catch) p.catch(() => { /* the browser will not play by itself: the picture and the tap remain */ });
+      if (p && p.catch) p.catch(() => quiet());
     };
-    const setActive = (i) => {
-      if (i === active) { play(); return; }
-      if (active >= 0) { const old = vid(active); old.pause(); try { old.currentTime = 0; } catch (e) { /* not loaded yet */ } }
-      active = i;
-      cards.forEach((c, n) => c.classList.toggle("on", n === i));
-      dots.forEach((d, n) => d.classList.toggle("on", n === i));
-      play();
-    };
-    // On a wide screen all the films fit side by side (.fits): the row does not slide, the films take turns where they stand.
-    const fits = () => reel.classList.contains("fits");
-    const measure = () => {
-      const w = cards[0].offsetWidth, gap = parseFloat(getComputedStyle(rail).columnGap) || 0;
-      reel.classList.toggle("fits", cards.length * w + (cards.length - 1) * gap <= reel.clientWidth - 48);
-    };
-    measure();
-    addEventListener("resize", () => { measure(); if (active >= 0 && !fits()) go(active); });
-    function go(i) { // slide the row so that card i is in the middle (the page itself does not move)
-      const n = (i + cards.length) % cards.length;
-      if (fits()) { setActive(n); return; }
-      const r = rail.getBoundingClientRect(), cr = cards[n].getBoundingClientRect();
-      rail.scrollBy({ left: cr.left + cr.width / 2 - (r.left + r.width / 2), behavior: reduceMotion ? "auto" : "smooth" });
-    }
-    rail.addEventListener("scroll", () => { if (fits()) return; clearTimeout(settle); settle = setTimeout(() => setActive(middle()), 140); }, { passive: true });
     cards.forEach((c, i) => {
-      vid(i).addEventListener("ended", () => { if (i === active && !full) { if (cards.length > 1) go(i + 1); else vid(i).play(); } });
-      $(".reel-open", c).addEventListener("click", () => { if (i !== active) go(i); openFull(i); });
+      $(".reel-open", c).addEventListener("click", () => { if (loud === i) quiet(); else sound(i); });
+      vid(i).addEventListener("ended", () => { if (loud === i) { quiet(); show(i + 1); } });
     });
+    show(0);
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => entries.forEach((en) => {
         onScreen = en.isIntersecting;
-        if (onScreen && active < 0) setActive(fits() ? 0 : middle()); else play();
-      }), { threshold: 0.35 }).observe(reel);
-    } else { onScreen = true; setActive(0); }
-    document.addEventListener("visibilitychange", () => { if (document.hidden) cards.forEach((c, i) => vid(i).pause()); else play(); });
-
-    // the whole screen, with sound
-    function openFull(i) {
-      if (full) return;
-      track("video-play");
-      cards.forEach((c, n) => vid(n).pause());
-      const box = document.createElement("div");
-      box.className = "reel-full";
-      box.setAttribute("role", "dialog");
-      box.setAttribute("aria-modal", "true");
-      box.setAttribute("aria-label", (reel.dataset.count || "").replace("{n}", i + 1).replace("{total}", cards.length));
-      const v = document.createElement("video");
-      v.playsInline = true; v.controls = true; v.src = vid(i).dataset.src;
-      if (vid(i).dataset.poster) v.poster = vid(i).dataset.poster;
-      const x = document.createElement("button");
-      x.type = "button"; x.className = "reel-x"; x.setAttribute("aria-label", reel.dataset.close || "Close"); x.innerHTML = "&times;";
-      box.append(v, x);
-      document.body.appendChild(box);
-      document.documentElement.classList.add("reel-lock");
-      full = box;
-      const close = () => {
-        if (!full) return;
-        v.pause(); v.removeAttribute("src"); v.load();
-        box.remove();
-        document.documentElement.classList.remove("reel-lock");
-        document.removeEventListener("keydown", onKey);
-        full = null;
-        play();
-        const b = $(".reel-open", cards[i]); if (b) b.focus({ preventScroll: true });
-      };
-      const onKey = (e) => { if (e.key === "Escape") close(); };
-      x.addEventListener("click", close);
-      box.addEventListener("click", (e) => { if (e.target === box) close(); });
-      v.addEventListener("ended", close);
-      document.addEventListener("keydown", onKey);
-      requestAnimationFrame(() => box.classList.add("open"));
-      const p = v.play();
-      if (p && p.catch) p.catch(() => { /* the controls are there to start it */ });
-      x.focus({ preventScroll: true });
-    }
+        if (onScreen) { playAll(); restart(); } else { quiet(); clearInterval(timer); stopAll(); }
+      }), { threshold: 0.25 }).observe(reel);
+    } else { onScreen = true; playAll(); restart(); }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) { quiet(); stopAll(); } else playAll(); });
   }
 
   /* =========================================================
@@ -1646,7 +1629,7 @@
       if (autoDone || performance.now() < readyAt) return;
       const page = document.documentElement.scrollHeight;
       if (window.scrollY + window.innerHeight / 2 < page / 2) return;
-      if ($(".reel-full")) return;
+      if ($(".reel.sound")) return;
       const active = document.activeElement;
       if (active && /^(INPUT|SELECT|TEXTAREA)$/.test(active.tagName)) return;
       autoDone = true;
