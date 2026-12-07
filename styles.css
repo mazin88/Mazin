@@ -509,6 +509,13 @@ h3 { font-family: var(--font-display); }
   -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%);
 }
 .get-text { position: relative; width: min(100%, 640px); }
+/* Safari on iPad drew the button now and then under the faded (masked) picture, so it blinked in and out: the
+   picture stays at the back and the text, form and button sit on their own layer above it. */
+.get-photo { z-index: 0; }
+.get-text { z-index: 1; isolation: isolate; }
+.notify .btn { position: relative; z-index: 1; -webkit-transform: translateZ(0); transform: translateZ(0); }
+.notify .btn:hover { transform: translateY(-2px) translateZ(0); }
+.notify .btn:active { transform: scale(.97) translateZ(0); }
 .get-text .sec-lead { max-width: 44ch; margin-inline: auto; }
 .get-text .notify { margin-inline: auto; }
 @media (max-width: 900px) {
