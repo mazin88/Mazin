@@ -1750,6 +1750,7 @@
     const words = AR ? ["افتح الكتاب", "أغلق الكتاب"] : ["Open the book", "Close the book"];
     const leaves = Array.from(giftBook.querySelectorAll(".gift-leaf"));
     const turning = leaves.slice(0, -1);               // the cover and the pages; the last page, with the message, stays
+    const side = getComputedStyle(giftBook).getPropertyValue("--side").trim() === "-1" ? -1 : 1;
     const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
     const depth = () => leaves.forEach((l, i) => {     // the unturned leaves lie cover on top; the turned ones, last on top
       l.style.setProperty("--z", (l.classList.contains("flipped") ? i + 1 : leaves.length - i) * 0.6 + "px");
@@ -1771,27 +1772,36 @@
       }
     };
 
-    // scrolling it into view: 0 while its middle is at the bottom of the screen, 1 once it is 55% of the way up
-    let arrived = reduceMotion, ticking = false;
-    const follow = () => {
-      ticking = false;
-      if (reduceMotion || giftBook.classList.contains("open")) return;
-      const r = giftBook.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight - (r.top + r.height / 2)) / (innerHeight * 0.45)));
+    // Scrolling it into view: 0 while its top is at the bottom of the screen, 1 once its middle is 45% of the way
+    // up. The book does not jump to the scroll: it eases toward it (TAU), so it rises and opens about three times
+    // more slowly than before, however fast the page is scrolled.
+    const TAU = 0.45;                                   // seconds; larger is slower
+    let arrived = reduceMotion, zoomed = false, shownP = null, raf = 0, last = 0;
+    const paint = (p) => {
       giftBook.style.setProperty("--p", (1 - Math.pow(1 - p, 3)).toFixed(3));
       giftBook.style.setProperty("--sopen", (Math.sin(p * Math.PI) * 26 + (p >= 1 ? 5 : 0)).toFixed(1));
-      arrived = p >= 1;
     };
-    if (!reduceMotion) {
-      addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(follow); } }, { passive: true });
-      addEventListener("resize", follow);
-      follow();
-    }
+    const step = (t) => {
+      raf = 0;
+      if (reduceMotion || zoomed) return;
+      const r = giftBook.getBoundingClientRect();
+      const target = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.55 + r.height / 2)));
+      const dt = last ? Math.min(0.1, (t - last) / 1000) : 0.016;
+      last = t;
+      if (shownP === null) shownP = target;           // on arrival at the page: where the scroll already is
+      shownP += (target - shownP) * (1 - Math.exp(-dt / TAU));
+      if (Math.abs(target - shownP) < 0.002) shownP = target;
+      paint(shownP);
+      arrived = shownP >= 1;
+      if (shownP !== target) raf = requestAnimationFrame(step);
+      else last = 0;
+    };
+    const follow = () => { if (!raf) raf = requestAnimationFrame(step); };
 
     // on phones and tablets: the cover lifts and falls every few seconds while the book is on screen
     let teaseTimer = 0;
     const tease = () => {
-      if (!arrived || giftBook.classList.contains("open")) return;
+      if (!arrived || zoomed) return;
       giftBook.classList.add("tease");
       setTimeout(() => giftBook.classList.remove("tease"), 700);
     };
@@ -1803,40 +1813,109 @@
       giftSeen.observe(giftBook);
     }
 
-    let busy = false;
-    giftBook.addEventListener("click", async () => {
-      if (busy) return;
-      busy = true;
-      const open = !giftBook.classList.contains("open");
-      giftBook.setAttribute("aria-expanded", String(open));
-      if (say) say.textContent = words[open ? 1 : 0];
-      giftBook.classList.remove("tease");
-      if (open) {
-        track(giftBook.id === "topBook" ? "book-open-top" : "book-open");
-        giftBook.style.setProperty("--p", 1);
-        giftBook.classList.add("open");
-        await wait(300);
-        for (let i = 0; i < turning.length; i++) {
-          turning[i].classList.add("flipped");
-          depth();
-          await wait(i === 0 ? 520 : 380);               // the cover first, then the pages riffle after it
-        }
-        await wait(850);
-        giftBook.classList.add("revealed");
-        sparks();
+    /* Open, one page at a time, and closed again.
+       A tap on the closed book opens it: it moves to the middle of the screen and its two pages fill 90% of it.
+       Then each tap turns one page: on the page ahead (the right one in English, the left one in Arabic) it goes
+       forward, on the other page it goes back. Forward past the message, or back past the first page, the book
+       closes. Scrolling away while it is open closes it slowly and sends it back to its place. */
+    const host = giftBook.closest("section") || giftBook.parentElement;
+    const box = $(".gift-3d", giftBook);
+    let shown = 0, busy = false, baseY = 0, revealTimer = 0;
+
+    const setShown = (n) => {
+      shown = n;
+      turning.forEach((l, i) => l.classList.toggle("flipped", i < n));
+      depth();
+      clearTimeout(revealTimer);
+      if (n === turning.length) {
+        revealTimer = setTimeout(() => { giftBook.classList.add("revealed"); sparks(); }, reduceMotion ? 0 : 850);
       } else {
         giftBook.classList.remove("revealed");
-        for (let i = turning.length - 1; i >= 0; i--) {
-          turning[i].classList.remove("flipped");
-          depth();
-          await wait(200);
-        }
-        await wait(650);
-        giftBook.classList.remove("open");
-        follow();
       }
+    };
+
+    const measureZoom = () => {
+      const gw = box.offsetWidth;
+      const r = giftBook.getBoundingClientRect();       // at rest (--p 1), so this is where it sits on the page
+      const cx = r.left + r.width / 2, cy = r.top + gw * 0.75;
+      const zs = Math.min(0.9 * innerWidth / (2 * gw), 0.9 * innerHeight / (1.5 * gw));
+      giftBook.style.setProperty("--zs", zs.toFixed(3));
+      giftBook.style.setProperty("--ox", (innerWidth / 2 - cx).toFixed(1) + "px");
+      giftBook.style.setProperty("--oy", (innerHeight / 2 - cy).toFixed(1) + "px");
+    };
+
+    const openBook = async () => {
+      busy = true;
+      zoomed = true;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
+      track(giftBook.id === "topBook" ? "book-open-top" : "book-open");
+      giftBook.setAttribute("aria-expanded", "true");
+      if (say) say.textContent = words[1];
+      giftBook.classList.remove("tease");
+      shownP = 1;
+      paint(1);
+      measureZoom();
+      host.classList.add("zoom-host");
+      giftBook.classList.add("zoom");
+      void giftBook.offsetWidth;                        // start the move from where the book is now
+      giftBook.classList.add("open");
+      baseY = scrollY;
+      await wait(650);
+      setShown(1);                                      // the cover turns: the first page
+      await wait(700);
       busy = false;
+      if (Math.abs(scrollY - baseY) > 60) closeBook();  // scrolled away while it was opening
+    };
+
+    const closeBook = async () => {
+      busy = true;
+      giftBook.setAttribute("aria-expanded", "false");
+      if (say) say.textContent = words[0];
+      giftBook.classList.add("closing");
+      clearTimeout(revealTimer);
+      giftBook.classList.remove("revealed");
+      for (let n = shown - 1; n >= 0; n--) {          // the pages turn back one by one, slowly, the cover last
+        setShown(n);
+        await wait(n ? 420 : 700);
+      }
+      await wait(500);
+      giftBook.classList.remove("open");                // it shrinks back to its place
+      await wait(1600);
+      giftBook.classList.remove("zoom", "closing");
+      host.classList.remove("zoom-host");
+      zoomed = false;
+      busy = false;
+      follow();
+    };
+
+    giftBook.addEventListener("click", (e) => {
+      if (busy) return;
+      if (!giftBook.classList.contains("open")) { openBook(); return; }
+      let forward = true;
+      if (e.detail !== 0) {                             // a tap or click (not the keyboard): which page was it on?
+        const r = box.getBoundingClientRect();
+        const spine = side > 0 ? r.left : r.right;      // the book's own box starts at the spine once it is open
+        forward = (e.clientX - spine) * side >= 0;
+      }
+      if (forward) {
+        if (shown < turning.length) setShown(shown + 1); else closeBook();
+      } else {
+        if (shown > 1) setShown(shown - 1); else closeBook();
+      }
     });
+
+    if (!reduceMotion) {
+      addEventListener("scroll", () => {
+        if (zoomed && !busy && giftBook.classList.contains("open") && Math.abs(scrollY - baseY) > 60) closeBook();
+        follow();
+      }, { passive: true });
+      addEventListener("resize", () => { if (zoomed && !busy) measureZoom(); follow(); });
+      follow();
+    } else {
+      addEventListener("scroll", () => {
+        if (zoomed && !busy && Math.abs(scrollY - baseY) > 60) closeBook();
+      }, { passive: true });
+    }
   });
 
   /* =========================================================

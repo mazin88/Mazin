@@ -660,7 +660,7 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
    Right after "Are you ready?": the heading, the book that opens (the same one as above the footer; see
    "THE BOOK THAT OPENS") and the button. --bw is the width of the closed book. */
 .book-pin {
-  --bw: min(230px, 41vw, calc((100svh - 340px) * .563)); /* set here so the button beside the book can use it too */
+  --bw: min(260px, 46vw, calc((100svh - 300px) * .6)); /* set here so the button beside the book can use it too */
   display: grid; justify-items: center; align-content: center; gap: clamp(22px, 4vh, 40px);
   padding: 76px var(--gutter-r) 36px var(--gutter-l); text-align: center; overflow: hidden;
 }
@@ -675,7 +675,7 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
   .book-pin {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "head head head" ". book cta";
     column-gap: clamp(20px, 3vw, 48px); padding-bottom: 24px;
-    --bw: min(360px, 34vw, calc((100svh - 200px) * .563));
+    --bw: min(400px, 36vw, calc((100svh - 200px) * .6));
   }
   .book-head { grid-area: head; max-width: none; }
   .book3d { grid-area: book; }
@@ -1018,14 +1018,14 @@ section[id], #main { scroll-margin-top: calc(64px + env(safe-area-inset-top, 0px
    until it is opened. (A size held in a custom property needs its own fallback: a plain one would be dropped too.) */
 dialog:not([open]) { display: none; }
 @supports not (height: 1svh) {
-  .book-pin { --bw: min(230px, 41vw, calc((100vh - 340px) * .563)); }
+  .book-pin { --bw: min(260px, 46vw, calc((100vh - 300px) * .6)); }
   .player-wrap { --pw: min(440px, 100%, calc(80vh * 9 / 16)); }
   .player.tall { width: min(440px, 100%, calc(80vh * 9 / 16)); }
   .exit-offer { max-height: calc(100vh - 32px); }
 }
 @supports not (height: 1svh) {
   @media (min-width: 900px) {
-    .book-pin { --bw: min(360px, 34vw, calc((100vh - 200px) * .563)); }
+    .book-pin { --bw: min(400px, 36vw, calc((100vh - 200px) * .6)); }
   }
 }
 
@@ -1328,6 +1328,15 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
 /* open: the book slides so the open pages sit in the middle, and the leaves turn one by one */
 .gift-book.open { --open: 0; }
 .gift-book.open .gift-3d { transform: translateX(calc(var(--side) * 50%)) rotateX(5deg); }
+/* zoomed: the open book moves to the middle of the screen and grows (or shrinks) until its two pages fill 90% of it.
+   script.js measures --ox, --oy (how far to move) and --zs (how much to grow); the origin is the middle of the book.
+   .zoom holds the slow movement while it opens and while it goes back; .zoom-host lets it out of its section. */
+.gift-book.zoom { z-index: 20; transform-origin: 50% calc(var(--gw) * .75); transition: transform 1.3s cubic-bezier(.65, 0, .35, 1), opacity .6s ease; }
+.gift-book.zoom.closing { transition-duration: 1.6s; }
+.gift-book.open.zoom { transform: translate(var(--ox, 0px), var(--oy, 0px)) scale(var(--zs, 1)); opacity: 1; }
+.gift-book.open .gift-3d { animation-play-state: paused; }
+.gift-book.closing .gift-leaf { transition-duration: 1.4s; }
+.zoom-host { overflow: visible !important; position: relative; z-index: 6; }
 .gift-book.open .gift-shadow { transform: scaleX(2.05); opacity: .9; }
 .gift-book.revealed .gm-line { opacity: 1; translate: 0 0; filter: blur(0); }
 .gift-book.revealed .gm-2 { transition-delay: .35s; }
