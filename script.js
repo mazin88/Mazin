@@ -817,8 +817,9 @@
      6. THE FILM RING  (#reel, "A few seconds that could change your life")
         Short tall films standing in a ring. They all play, without sound; every few seconds the ring turns and
         the next film comes to the front, the others standing back on each side and behind. A swipe to either
-        side turns the ring by hand. A tap on a film (or on a dot) brings it to the front and plays it from its start WITH sound, there on the page: the ring
-        waits. Another tap, or the film's end, turns the sound off and the ring turns again.
+        side turns the ring by hand. A tap on a film (or on a dot) brings it to the front and plays it from its start WITH sound, there on the page, slowly growing:
+        the ring waits. Another tap, a tap outside the film, or the film's end, turns the sound off, the film
+        goes back to its size and the ring turns again.
         The films are downloaded when the ring comes on screen, and stop when it leaves. With "reduce motion"
         on, nothing moves or plays by itself: a tap still plays a film with sound.
         (7 December 2026: first one video with a play button, then a sliding row that opened films on the whole
@@ -847,7 +848,6 @@
       dotsBox.appendChild(d);
       return d;
     });
-    cards.forEach((c, i) => { const b = $(".reel-sound b", c); if (b) c.dataset.off = b.textContent; });
 
     // where each film stands: 0 the front, 1 the next one (to one side), -1 the one before (the other side), "back" the rest
     const show = (i) => {
@@ -873,10 +873,9 @@
       clearInterval(timer);
       if (onScreen && !reduceMotion && loud < 0 && n > 1) timer = setInterval(() => { if (!document.hidden) show(front + 1); }, TURN);
     };
-    const label = (i, on) => {
-      const c = cards[i], b = $(".reel-sound b", c), s = $(".reel-sound", c);
-      c.classList.toggle("loud", on);
-      if (b && s) b.textContent = on ? (s.dataset.on || c.dataset.off) : c.dataset.off;
+    const label = (i, on) => { // .loud: the film grows and its headphones turn red (styles.css)
+      cards[i].classList.toggle("loud", on);
+      $(".reel-open", cards[i]).setAttribute("aria-pressed", on ? "true" : "false");
     };
     function quiet() { // sound off, and the ring turns again
       if (loud < 0) return;
@@ -908,6 +907,9 @@
       $(".reel-open", c).addEventListener("click", () => { if (swiped) return; if (loud === i) quiet(); else sound(i); });
       vid(i).addEventListener("ended", () => { if (loud === i) { quiet(); show(i + 1); } });
     });
+    // A tap anywhere outside the film that has the sound sends it back: sound off, its usual size, the ring turns again.
+    document.addEventListener("click", (e) => { if (loud >= 0 && !swiped && !cards[loud].contains(e.target)) quiet(); });
+
     // A swipe (or a drag with the mouse) to one side turns the ring by hand: the film on that side comes to the front.
     // Up-and-down movement stays the page's own scrolling (touch-action: pan-y on .reel-track, in styles.css).
     const stage = $(".reel-track", reel);

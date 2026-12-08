@@ -1394,9 +1394,9 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
    7 December 2026: short tall films standing in a ring (script.js, "6. THE FILM RING"). Every film sits in the
    middle of the stage and is moved to its place by data-pos: "0" the front, "1" and "-1" the two sides, "back"
    behind. --cw is a film's width; --dir turns the ring the other way in Arabic (ar.css). */
-.reel { --cw: min(300px, 56vw, calc(70svh * 9 / 16)); --dir: 1; margin-top: clamp(8px, 2vw, 20px); overflow: hidden; overflow: clip; }
+.reel { --cw: min(300px, 56vw, calc(70svh * 9 / 16)); --dir: 1; margin-top: clamp(8px, 2vw, 20px); padding-block: calc(var(--cw) * .17); overflow: hidden; overflow: clip; }
 .js .reel.reveal { transform: none; }
-.reel-track { position: relative; height: calc(var(--cw) * 16 / 9); margin: 28px auto 46px; perspective: 1400px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.reel-track { position: relative; height: calc(var(--cw) * 16 / 9); margin: 0 auto 30px; perspective: 1400px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .reel-card {
   position: absolute; top: 0; left: calc(50% - var(--cw) / 2); width: var(--cw); aspect-ratio: 9 / 16; margin: 0;
   border-radius: 22px; overflow: hidden; background: #140d0a;
@@ -1417,19 +1417,24 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
 .reel-open { position: absolute; inset: 0; border: 0; padding: 0; background: none; cursor: pointer; color: #fff; display: grid; place-items: end center; }
 .reel-card[data-pos="0"] .reel-open { background: linear-gradient(transparent 66%, rgba(20, 13, 10, .55)); }
 .reel-open:focus-visible { outline: 3px solid var(--gold); outline-offset: -6px; border-radius: 22px; }
+/* the headphones: a round button with no words; red, with a slow ring, while the sound is on */
 .reel-sound {
-  display: inline-flex; align-items: center; gap: .5em; margin-bottom: 18px; padding: 9px 16px; border-radius: 999px;
+  display: grid; place-items: center; width: 52px; height: 52px; margin-bottom: 16px; border-radius: 50%;
   background: rgba(20, 13, 10, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  font: 800 .78rem/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
-  opacity: 0; transition: opacity .4s ease, background-color .3s ease;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .5);
+  opacity: 0; transition: opacity .4s ease, background-color .4s ease, transform .4s ease;
 }
-.reel-sound b { font-weight: inherit; }
 .reel-card[data-pos="0"] .reel-sound { opacity: 1; }
-.reel-card.loud .reel-sound { background: var(--red); }
-.reel-sound svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
-.reel-sound .rs-wave { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; opacity: .45; }
-.reel-card.loud .rs-wave { opacity: 1; }
+.reel-open:hover .reel-sound { transform: scale(1.08); }
+.reel-sound svg { width: 26px; height: 26px; fill: currentColor; }
+.reel-sound .rs-band { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
+.reel-card.loud .reel-sound { background: var(--red); animation: reel-ring 1.8s ease-out infinite; }
+@keyframes reel-ring { from { box-shadow: 0 0 0 0 rgba(215, 20, 27, .55); } to { box-shadow: 0 0 0 16px rgba(215, 20, 27, 0); } }
+/* the film with the sound grows slowly, and the others stand further back */
+.reel-card.loud[data-pos="0"] { transform: scale(1.18); transition-duration: 1.6s; z-index: 4; }
+.reel.sound .reel-card:not(.loud) { opacity: .4; filter: brightness(.55); }
+.reel.sound .reel-card[data-pos="back"] { opacity: 0; }
 .reel-dots { display: flex; justify-content: center; gap: 10px; margin-top: -22px; }
 .reel-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); cursor: pointer; transition: width .4s ease, background-color .4s ease; }
 .reel-dots i.on { width: 28px; border-radius: 6px; background: var(--red); }
-@media (prefers-reduced-motion: reduce) { .reel-card, .reel-dots i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .reel-card, .reel-dots i { transition: none; } .reel-card.loud .reel-sound { animation: none; } }

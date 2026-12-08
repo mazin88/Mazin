@@ -50,8 +50,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261208-1">
-  <link rel="stylesheet" href="ar.css?v=20261208-1">
+  <link rel="stylesheet" href="styles.css?v=20261208-2">
+  <link rel="stylesheet" href="ar.css?v=20261208-2">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- الصورة الأولى من الفيلم الافتتاحي، تُجلب مبكرًا (والفيلم نفسه يشغّله script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-ar-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -185,26 +185,26 @@
         </header>
       </div>
       <!-- A ring of short films (script.js, "6. THE FILM RING"): they all play without sound and take turns at the
-           front, one every few seconds. A tap brings a film to the front with sound, there on the page; another tap
-           turns the sound off. The first <figure> starts at the front. To add a film, copy a <figure class="reel-card">
+           front, one every few seconds. A tap brings a film to the front with sound and it slowly grows, there on the page;
+           another tap, or a tap outside it, turns the sound off and it goes back. The first <figure> starts at the front. To add a film, copy a <figure class="reel-card">
            and give it its own data-src (the film) and data-poster (its first picture). -->
       <div class="reel reveal" id="reel" role="group" aria-label="مقاطع قصيرة" data-close="إغلاق" data-count="المقطع {n} من {total}">
         <div class="reel-track">
             <figure class="reel-card">
               <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-4-poster.webp" data-src="assets/reel-4.mp4"></video>
-              <button class="reel-open" type="button" aria-label="شاهد بالصوت"><span class="reel-sound" aria-hidden="true" data-on="اضغط للكتم"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="rs-wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><b>اضغط للصوت</b></span></button>
+              <button class="reel-open" type="button" aria-label="شاهد بالصوت"><span class="reel-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="rs-band" d="M4.5 14.5V12a7.5 7.5 0 0 1 15 0v2.5"/><rect x="3" y="13.2" width="4.6" height="7.3" rx="2.1"/><rect x="16.4" y="13.2" width="4.6" height="7.3" rx="2.1"/></svg></span></button>
             </figure>
             <figure class="reel-card">
               <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/journey-poster.webp" data-src="assets/journey-ar.mp4"></video>
-              <button class="reel-open" type="button" aria-label="شاهد بالصوت"><span class="reel-sound" aria-hidden="true" data-on="اضغط للكتم"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="rs-wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><b>اضغط للصوت</b></span></button>
+              <button class="reel-open" type="button" aria-label="شاهد بالصوت"><span class="reel-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="rs-band" d="M4.5 14.5V12a7.5 7.5 0 0 1 15 0v2.5"/><rect x="3" y="13.2" width="4.6" height="7.3" rx="2.1"/><rect x="16.4" y="13.2" width="4.6" height="7.3" rx="2.1"/></svg></span></button>
             </figure>
             <figure class="reel-card">
               <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-2-poster.webp" data-src="assets/reel-2.mp4"></video>
-              <button class="reel-open" type="button" aria-label="شاهد بالصوت"><span class="reel-sound" aria-hidden="true" data-on="اضغط للكتم"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="rs-wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><b>اضغط للصوت</b></span></button>
+              <button class="reel-open" type="button" aria-label="شاهد بالصوت"><span class="reel-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="rs-band" d="M4.5 14.5V12a7.5 7.5 0 0 1 15 0v2.5"/><rect x="3" y="13.2" width="4.6" height="7.3" rx="2.1"/><rect x="16.4" y="13.2" width="4.6" height="7.3" rx="2.1"/></svg></span></button>
             </figure>
             <figure class="reel-card">
               <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-3-poster.webp" data-src="assets/reel-3.mp4"></video>
-              <button class="reel-open" type="button" aria-label="شاهد بالصوت"><span class="reel-sound" aria-hidden="true" data-on="اضغط للكتم"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z"/><path class="rs-wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/></svg><b>اضغط للصوت</b></span></button>
+              <button class="reel-open" type="button" aria-label="شاهد بالصوت"><span class="reel-sound" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="rs-band" d="M4.5 14.5V12a7.5 7.5 0 0 1 15 0v2.5"/><rect x="3" y="13.2" width="4.6" height="7.3" rx="2.1"/><rect x="16.4" y="13.2" width="4.6" height="7.3" rx="2.1"/></svg></span></button>
             </figure>
         </div>
         <div class="reel-dots" aria-hidden="true"></div>
@@ -663,6 +663,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261208-1"></script>
+  <script src="script.js?v=20261208-2"></script>
 </body>
 </html>
