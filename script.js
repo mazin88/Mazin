@@ -22,6 +22,14 @@
   const glide = () => document.documentElement.classList.add("smooth-scroll");
   ["pointerdown", "touchstart", "keydown"].forEach((t) => window.addEventListener(t, glide, { once: true, passive: true, capture: true }));
 
+  // A refresh, or coming back to the page later, starts at the top again (the browser would otherwise put the visitor
+  // back where they were, in the middle of the page). A link to one part of the page (ar.html#cost) still opens there.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const toTop = () => { if (!location.hash) window.scrollTo(0, 0); };
+  toTop();
+  window.addEventListener("load", toTop, { once: true });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) toTop(); }); // back from another page or app, kept in memory
+
   /* =========================================================
      0. VISITOR STATS  (Umami Cloud, no cookies)
         Paste the site's "Website ID" from Umami between the quotes
