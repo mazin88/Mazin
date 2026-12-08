@@ -162,4 +162,3 @@ html[dir="rtl"] .toc-n { font-style: normal; }
 html[dir="rtl"] .toc-intro .toc-n { letter-spacing: 0; font-size: .95rem; }
 html[dir="rtl"] .toc-t { line-height: 1.7; }
 html[dir="rtl"] .reel { --dir: -1; } /* the ring turns the other way */
-html[dir="rtl"] .reel-sound { letter-spacing: 0; font-size: .92rem; }
