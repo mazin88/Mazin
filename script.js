@@ -34,17 +34,29 @@
   // wide screen: too big, cut off on one side, and not fitting again. When the screen is turned, the browser is told
   // once more to fit the page to the screen's width (the viewport line in the <head> is set again, for a moment with
   // "maximum-scale=1", which makes it start over), then the line is put back as it was so pinch-zoom still works.
-  const viewportMeta = $('meta[name="viewport"]');
+  let viewportMeta = $('meta[name="viewport"]');
   if (viewportMeta) {
     const asWritten = viewportMeta.getAttribute("content");
-    let refit = 0;
+    let refit = 0, again = 0;
+    const setLine = (text) => { // a new line in place of the old one: the browser reads a new line more surely than a changed one
+      const fresh = viewportMeta.cloneNode(false);
+      fresh.setAttribute("content", text);
+      viewportMeta.replaceWith(fresh);
+      viewportMeta = fresh;
+    };
     const fitAgain = () => {
-      clearTimeout(refit);
-      viewportMeta.setAttribute("content", asWritten + ", maximum-scale=1");
+      clearTimeout(refit); clearTimeout(again);
+      setLine(asWritten + ", maximum-scale=1");
       refit = setTimeout(() => {
-        viewportMeta.setAttribute("content", asWritten);
+        setLine(asWritten);
         window.dispatchEvent(new Event("resize"));   // the parts of the page that measure the screen measure it again
       }, 350);
+      // still laid out for the other way round a second later (the page narrower or wider than the screen): once more
+      again = setTimeout(() => {
+        const wide = window.matchMedia("(orientation: landscape)").matches;
+        const stuck = wide !== (window.innerWidth > window.innerHeight);
+        if (stuck) { setLine(asWritten + ", maximum-scale=1"); setTimeout(() => { setLine(asWritten); window.dispatchEvent(new Event("resize")); }, 350); }
+      }, 1200);
     };
     window.addEventListener("orientationchange", fitAgain);
     if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener("change", fitAgain);
