@@ -849,19 +849,24 @@
       return d;
     });
 
-    // where each film stands: 0 the front, 1 the next one (to one side), -1 the one before (the other side), "back" the rest
-    const show = (i) => {
+    // where each film stands: 0 the front, 1 and -1 beside it, 2 and -2 further out (seen on wide screens only), "back" the
+    // rest, out of sight. Only the films that can be seen play (and are downloaded); the others wait.
+    const wide = window.matchMedia("(min-width: 900px)");
+    const seen = (c) => { const p = c.dataset.pos; return p === "0" || p === "1" || p === "-1" || (wide.matches && (p === "2" || p === "-2")); };
+    function show(i) {
       front = (i + n) % n;
       cards.forEach((c, k) => {
         const d = (k - front + n) % n;
-        c.dataset.pos = d === 0 ? "0" : d === 1 ? "1" : d === n - 1 ? "-1" : "back";
+        c.dataset.pos = d === 0 ? "0" : d === 1 ? "1" : d === n - 1 ? "-1" : d === 2 ? "2" : (d === n - 2 && n > 4) ? "-2" : "back";
       });
       dots.forEach((d, k) => d.classList.toggle("on", k === front));
+      playAll();
     };
-    const playAll = () => {
+    function playAll() {
       if (!onScreen || reduceMotion || document.hidden) return;
       cards.forEach((c, i) => {
         const v = vid(i);
+        if (!seen(c)) { if (i !== loud && !v.paused) v.pause(); return; }
         setPoster(v);
         if (!v.getAttribute("src")) v.src = v.dataset.src;
         if (i !== loud) { v.muted = true; v.loop = true; }
