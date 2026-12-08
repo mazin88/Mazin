@@ -30,6 +30,26 @@
   window.addEventListener("load", toTop, { once: true });
   window.addEventListener("pageshow", (e) => { if (e.persisted) toTop(); }); // back from another page or app, kept in memory
 
+  // THE TABLET IS TURNED. On iPads and iPhones, turning from wide back to tall could leave the page laid out for the
+  // wide screen: too big, cut off on one side, and not fitting again. When the screen is turned, the browser is told
+  // once more to fit the page to the screen's width (the viewport line in the <head> is set again, for a moment with
+  // "maximum-scale=1", which makes it start over), then the line is put back as it was so pinch-zoom still works.
+  const viewportMeta = $('meta[name="viewport"]');
+  if (viewportMeta) {
+    const asWritten = viewportMeta.getAttribute("content");
+    let refit = 0;
+    const fitAgain = () => {
+      clearTimeout(refit);
+      viewportMeta.setAttribute("content", asWritten + ", maximum-scale=1");
+      refit = setTimeout(() => {
+        viewportMeta.setAttribute("content", asWritten);
+        window.dispatchEvent(new Event("resize"));   // the parts of the page that measure the screen measure it again
+      }, 350);
+    };
+    window.addEventListener("orientationchange", fitAgain);
+    if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener("change", fitAgain);
+  }
+
   /* =========================================================
      0. VISITOR STATS  (Umami Cloud, no cookies)
         Paste the site's "Website ID" from Umami between the quotes

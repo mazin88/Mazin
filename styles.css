@@ -54,6 +54,13 @@ body {
   background-size: 128px 128px;
   overflow-x: hidden;
 }
+/* Nothing may make the page wider than the screen, at the page's own level too. On iPads, a page that was wider
+   than the screen for a moment while the tablet was being turned stayed laid out for the wide screen after turning
+   back (8 December 2026). "clip" cuts what sticks out without turning html or body into a scrolling box, so the
+   pinned parts of the page (position: sticky) keep working. */
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
 img, svg, video, canvas { display: block; max-width: 100%; }
 a { color: inherit; }
 button, input, select { font: inherit; color: inherit; }
