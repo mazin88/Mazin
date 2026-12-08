@@ -155,7 +155,7 @@ html[dir="rtl"] .gp-h { font-family: var(--font-display); font-weight: 800; font
 html[dir="rtl"] .gm-1 { font-weight: 800; font-size: calc(var(--gw) * .09); line-height: 1.5; }
 html[dir="rtl"] .gm-2 { font-family: "Amiri", serif; font-size: calc(var(--gw) * .07); line-height: 1.7; }
 html[dir="rtl"] .gm-sign { font-family: "Amiri", serif; font-size: calc(var(--gw) * .06); }
-html[dir="rtl"] .gift-hint { font-size: 1rem; }
+html[dir="rtl"] .gift-hint { font-size: 1.2rem; font-style: normal; font-weight: 600; }
 
 /* The contents and the mid-page sign-up: no italics or wide letter-spacing in Arabic */
 html[dir="rtl"] .toc-n { font-style: normal; }

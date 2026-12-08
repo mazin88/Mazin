@@ -1951,17 +1951,18 @@
     };
     const follow = () => { if (!raf) raf = requestAnimationFrame(step); };
 
-    // on phones and tablets: the cover lifts and falls every few seconds while the book is on screen
+    // on phones and tablets: the cover opens a little by itself and settles back, slowly, every few seconds while the
+    // book is on screen (smoother since 8 December 2026: it was a quick flick)
     let teaseTimer = 0;
     const tease = () => {
       if (!arrived || zoomed) return;
-      giftBook.classList.add("tease");
-      setTimeout(() => giftBook.classList.remove("tease"), 700);
+      giftBook.classList.add("tease");                               // the cover lifts slowly, rests open a moment…
+      setTimeout(() => giftBook.classList.remove("tease"), 1900);    // …and settles back as slowly
     };
     if (!reduceMotion && "IntersectionObserver" in window && !matchMedia("(hover: hover)").matches) {
       const giftSeen = new IntersectionObserver(([e]) => {
         clearInterval(teaseTimer);
-        if (e.isIntersecting) teaseTimer = setInterval(tease, 3200);
+        if (e.isIntersecting) { teaseTimer = setInterval(tease, 4600); setTimeout(tease, 900); }
       }, { threshold: 0.6 });
       giftSeen.observe(giftBook);
     }
