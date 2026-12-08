@@ -1396,7 +1396,7 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
    behind. --cw is a film's width; --dir turns the ring the other way in Arabic (ar.css). */
 .reel { --cw: min(300px, 56vw, calc(70svh * 9 / 16)); --dir: 1; margin-top: clamp(8px, 2vw, 20px); overflow: hidden; overflow: clip; }
 .js .reel.reveal { transform: none; }
-.reel-track { position: relative; height: calc(var(--cw) * 16 / 9); margin: 28px auto 46px; perspective: 1400px; }
+.reel-track { position: relative; height: calc(var(--cw) * 16 / 9); margin: 28px auto 46px; perspective: 1400px; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .reel-card {
   position: absolute; top: 0; left: calc(50% - var(--cw) / 2); width: var(--cw); aspect-ratio: 9 / 16; margin: 0;
   border-radius: 22px; overflow: hidden; background: #140d0a;

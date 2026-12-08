@@ -816,8 +816,8 @@
   /* =========================================================
      6. THE FILM RING  (#reel, "A few seconds that could change your life")
         Short tall films standing in a ring. They all play, without sound; every few seconds the ring turns and
-        the next film comes to the front, the others standing back on each side and behind. A tap on a film (or
-        on a dot) brings it to the front and plays it from its start WITH sound, there on the page: the ring
+        the next film comes to the front, the others standing back on each side and behind. A swipe to either
+        side turns the ring by hand. A tap on a film (or on a dot) brings it to the front and plays it from its start WITH sound, there on the page: the ring
         waits. Another tap, or the film's end, turns the sound off and the ring turns again.
         The films are downloaded when the ring comes on screen, and stop when it leaves. With "reduce motion"
         on, nothing moves or plays by itself: a tap still plays a film with sound.
@@ -905,9 +905,33 @@
       if (p && p.catch) p.catch(() => quiet());
     };
     cards.forEach((c, i) => {
-      $(".reel-open", c).addEventListener("click", () => { if (loud === i) quiet(); else sound(i); });
+      $(".reel-open", c).addEventListener("click", () => { if (swiped) return; if (loud === i) quiet(); else sound(i); });
       vid(i).addEventListener("ended", () => { if (loud === i) { quiet(); show(i + 1); } });
     });
+    // A swipe (or a drag with the mouse) to one side turns the ring by hand: the film on that side comes to the front.
+    // Up-and-down movement stays the page's own scrolling (touch-action: pan-y on .reel-track, in styles.css).
+    const stage = $(".reel-track", reel);
+    const rtl = document.documentElement.dir === "rtl";
+    let sx = 0, sy = 0, down = false, swiped = false;
+    stage.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button !== 0) return; down = true; swiped = false; sx = e.clientX; sy = e.clientY; });
+    const lift = (e) => {
+      if (!down) return;
+      down = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 10 || Math.abs(dy) > 10) { // a drag, not a tap: the click that ends it must not turn the sound on
+        swiped = true;
+        setTimeout(() => { swiped = false; }, 350);
+      }
+      if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      if (loud >= 0) quiet();
+      show(front + ((dx < 0) !== rtl ? 1 : -1));   // a swipe toward the start of the line brings the next film
+      restart();
+    };
+    stage.addEventListener("pointerup", lift);
+    stage.addEventListener("pointerleave", lift);
+    stage.addEventListener("pointercancel", () => { down = false; });
+    stage.addEventListener("dragstart", (e) => e.preventDefault());
+
     show(0);
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => entries.forEach((en) => {
