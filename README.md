@@ -57,7 +57,7 @@ To view the site without hosting, download the repository as a ZIP, unzip it and
 
 The sign-up form at the bottom of both pages is connected to Formspree (form `mbgozngw`) through the `@formspree/ajax` library (a copy is kept in `assets/`, see above). Each sign-up also records the page language (`en` or `ar`).
 
-The book is not out yet, so the page tells people they are on the list and will get a 50% discount code by email on launch day (the book costs $29, so $14.50 with the code). Until then, any automatic reply should say only that ("You're on the list. Your code is coming on launch day"), not send a code. On launch day, the code goes out in one of these:
+The book is not out yet, so the page tells people they are on the list and will get a 50% discount code by email on launch day (the book costs $29.9, so $14.95 with the code). Until then, any automatic reply should say only that ("You're on the list. Your code is coming on launch day"), not send a code. On launch day, the code goes out in one of these:
 
 - **Formspree:** export the sign-ups (Formspree → the form → Submissions → Export) and email the code to everyone on the list; then change the form's automatic reply to send the code to new sign-ups.
 - **An email service** (MailerLite or Mailchimp): import the list, send the launch email, and set a welcome email for each new subscriber.
@@ -180,7 +180,7 @@ A pop-up with the **50% off** offer drops down from the top of the screen, bounc
 
 Sign-ups from the pop-up go to the same Formspree form as the main sign-up, marked `offer: 50% off (reserve pop-up)`. Everyone gets the same 50% code, so one automatic reply covers both forms. In the visitor stats it counts as `reserve-popup-shown` (by itself), `reserve-popup-button` (from a button) and `reserve-popup-signup`. Its styles are in `styles.css`, "RESERVE YOUR COPY"; it is still called `exitOffer` in the code.
 
-To change the discount or the price, search both pages for `50%`, `$29` and `$14.50` (the last question in "Before you start", the sign-up section and the pop-up), and change `offer` in `script.js`.
+To change the discount or the price, search both pages for `50%`, `$29.9` and `$14.95` (the last question in "Before you start", the sign-up section and the pop-up), and change `offer` in `script.js`.
 
 ## Trying new ideas (preview)
 
