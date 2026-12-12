@@ -1151,18 +1151,20 @@
      and errors. The language is sent with every sign-up. The discount
      code itself is emailed by Formspree's automatic reply.
      ========================================================= */
-  window.formspree("initForm", {
-    formElement: "#notifyForm",
-    formId: "mbgozngw",
-    data: { language: document.documentElement.lang },
-    // Formspree still shows the page's own thank-you message; with this callback the form is
-    // emptied here (Formspree only does that itself when there is no callback) and the sign-up is counted.
-    onSuccess: (context) => {
-      track("signup");
-      rememberOffer("signed-up");
-      if (context && context.form) context.form.reset();
-    }
-  });
+  if ($("#notifyForm")) {
+    window.formspree("initForm", {
+      formElement: "#notifyForm",
+      formId: "mbgozngw",
+      data: { language: document.documentElement.lang },
+      // Formspree still shows the page's own thank-you message; with this callback the form is
+      // emptied here (Formspree only does that itself when there is no callback) and the sign-up is counted.
+      onSuccess: (context) => {
+        track("signup");
+        rememberOffer("signed-up");
+        if (context && context.form) context.form.reset();
+      }
+    });
+  }
 
   // The same sign-up, halfway down the page (#midway, after the stories)
   if ($("#midForm")) {
