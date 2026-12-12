@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The two pages of the site, each with its other-language version, for search engines -->
+<!-- The pages of the site, each with its other-language version, for search engines -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://breathagain.health/</loc>
@@ -14,5 +14,41 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://breathagain.health/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://breathagain.health/ar.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://breathagain.health/"/>
+  </url>
+  <url>
+    <loc>https://breathagain.health/privacy.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breathagain.health/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://breathagain.health/ar-privacy.html"/>
+  </url>
+  <url>
+    <loc>https://breathagain.health/ar-privacy.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breathagain.health/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://breathagain.health/ar-privacy.html"/>
+  </url>
+  <url>
+    <loc>https://breathagain.health/terms.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breathagain.health/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://breathagain.health/ar-terms.html"/>
+  </url>
+  <url>
+    <loc>https://breathagain.health/ar-terms.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breathagain.health/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://breathagain.health/ar-terms.html"/>
+  </url>
+  <url>
+    <loc>https://breathagain.health/refunds.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breathagain.health/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://breathagain.health/ar-refunds.html"/>
+  </url>
+  <url>
+    <loc>https://breathagain.health/ar-refunds.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breathagain.health/refunds.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://breathagain.health/ar-refunds.html"/>
   </url>
 </urlset>
