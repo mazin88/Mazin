@@ -993,7 +993,7 @@
      6b. THE VISITOR'S CURRENCY
          Where the visitor is comes from the device's time zone (a VPN does not change it), and failing that from
          the region in its language setting (en-US, ar-OM...). Their currency is then used by the cost calculator and
-         for the book's price (.price-full and .price-half). The local prices are set by hand from the $29 price at
+         for the book's price (.price-full and .price-half). The local prices are set by hand from the $29.9 price at
          fixed exchange rates (December 2026), rounded to a tidy figure; update them here if the price changes.
      ========================================================= */
   const COUNTRY_BY_ZONE = {
@@ -1019,9 +1019,9 @@
   };
   // The book: the full price and the launch price (50% off) in each currency
   const BOOK_PRICE = {
-    USD: [29, 14.5], EUR: [25, 12.5], GBP: [22, 11], SAR: [109, 54.5], AED: [107, 53.5], KWD: [9, 4.5], QAR: [106, 53],
-    BHD: [11, 5.5], OMR: [11, 5.5], EGP: [1400, 700], JOD: [21, 10.5], TRY: [1200, 600], MAD: [270, 135],
-    DZD: [3800, 1900], TND: [86, 43], IQD: [38000, 19000], CAD: [40, 20], AUD: [44, 22]
+    USD: [29.9, 14.95], EUR: [26, 13], GBP: [23, 11.5], SAR: [112, 56], AED: [110, 55], KWD: [9.2, 4.6], QAR: [109, 54.5],
+    BHD: [11.2, 5.6], OMR: [11.5, 5.75], EGP: [1450, 725], JOD: [21.6, 10.8], TRY: [1240, 620], MAD: [280, 140],
+    DZD: [3900, 1950], TND: [88, 44], IQD: [39000, 19500], CAD: [41, 20.5], AUD: [45, 22.5]
   };
   const LOCAL_CURRENCY = (() => {
     let country = "";

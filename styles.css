@@ -546,7 +546,7 @@ h3 { font-family: var(--font-display); }
   .js .get-text.reveal .kicker::before, .js .get-text.reveal .kicker::after { transform: none; }
 }
 @media (max-width: 520px) {
-  /* The English label is too long for one line on a phone: "Coming soon" over "29% off at launch", not a stray last word */
+  /* The English label is too long for one line on a phone: "Coming soon" over "50% off at launch", not a stray last word */
   .get-text .kicker-dot { display: none; }
   .get-text .kicker-more { display: block; }
 }
