@@ -182,6 +182,18 @@ Sign-ups from the pop-up go to the same Formspree form as the main sign-up, mark
 
 To change the discount or the price, search both pages for `50%`, `$29.9` and `$14.95` (the last question in "Before you start", the sign-up section and the pop-up), and change `offer` in `script.js`.
 
+## Trust and ease (added 13 December 2026)
+
+Five small additions, in both languages, made by `script.js` (part 16) with styles in `styles.css` ("TRUST AND EASE"):
+
+- **Money-back guarantee:** a green "14-day money-back guarantee" badge under every Buy button (the main one, the one after the stories and the pop-up). It links to the refund policy, which promises exactly that. If the policy changes, change the badge's words in `script.js`.
+- **What you get:** a short list under the main Buy button: the full PDF in ten chapters, reads on any device, in your inbox minutes after paying, one payment with no subscription.
+- **Send your review:** after the four stories, a card asks readers who finished the book to write in. The button opens an email to support@breathagain.health. Nothing is shown on the site until real reviews come in, and only with the reader's permission.
+- **Quick menu:** a round menu button in the top bar, beside "Get your copy", jumps to Inside the book, Read the first page, the calculator, Real stories, Questions and Get the book.
+- **The other language:** a visitor whose phone is set to Arabic gets a small note on the English page offering the Arabic one (and a phone not in Arabic gets the English offer on the Arabic page). It appears once per visit, after scrolling past the opening, and fades after 12 seconds.
+
+Both pages also give Google the book's price ($14.95, in stock) and the "Before you start" questions (`application/ld+json` in the `<head>`). If the price or the questions change, change them there too.
+
 ## Trying new ideas (preview)
 
 New ideas can be tried on the real site, on a real phone, before visitors see them. They appear only when the address ends in `?preview`:
