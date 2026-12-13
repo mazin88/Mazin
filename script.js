@@ -1955,7 +1955,7 @@
          does the movement). Once it has arrived, on phones and tablets, the cover lifts and falls every few seconds
          (.tease) to invite a tap. A tap or click opens it: the cover and the pages turn one after another (.flipped),
          then the message on the last page writes itself in (.revealed) with a few sparks of gold. Another tap closes it.
-         Left alone for 3 seconds, a small hand glides in and taps it open (see "The hand that taps it open" below).
+         Left alone for 1.5 seconds, a small hand glides in and taps it open (see "The hand that taps it open" below).
      ========================================================= */
   // One book now, at the top of the page (#topBook); the one above the footer was removed on 7 December 2026.
   document.querySelectorAll(".gift-book").forEach((giftBook) => {
@@ -2120,7 +2120,7 @@
     });
 
     /* The hand that taps it open (13 December 2026; tried on ?preview first).
-       When the book has risen into place and stays on screen, untouched, for 3 seconds (no scrolling, no tap, no key),
+       When the book has risen into place and stays on screen, untouched, for 1.5 seconds (no scrolling, no tap, no key),
        a small pointing hand, like the one on a Mac, glides in from the open side of the book (the right in English, the
        left in Arabic, mirrored), rests a moment, taps the cover (it gives a little, with a soft ring of gold) and the
        book opens as if the visitor had tapped it (counted as "book-open-hand"). Once per page visit, never after the
@@ -2129,7 +2129,7 @@
     let handDone = reduceMotion || giftBook.id !== "topBook" || !("IntersectionObserver" in window);
     const stage = giftBook.closest(".book3d");
     if (!handDone && stage) {
-      const DWELL = 3000;
+      const DWELL = 1500;                                  // 1.5 seconds (3 until 13 December 2026, evening)
       let seen = false, still = performance.now(), poll = 0, run = null;
       const ready = () => shownP !== null && 1 - Math.pow(1 - shownP, 3) > 0.97;   // (all but) risen into place
       const inTheWay = () => zoomed || busy || document.hidden || document.querySelector("dialog[open], .lc-chat.lc-open");
