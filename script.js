@@ -14,7 +14,15 @@
   // preview.css add the ideas being tried out (see the end of this file). Other visitors never load them.
   // `site` is what the parts of this file (and preview.js) share: where the smoke is touched, what the calculator
   // shows, and whether the opening film covers the smoke.
-  const PREVIEW = /[?&]preview(?:[=&]|$)/.test(location.search);
+  // Once opened with ?preview, the preview stays on in this tab (sessionStorage) across reloads, links and the
+  // English/Arabic switch, until "Leave the preview" in its badge (preview.js) or the tab is closed.
+  const PREVIEW = (() => {
+    const asked = /[?&]preview(?:[=&]|$)/.test(location.search);
+    try {
+      if (asked) sessionStorage.setItem("lc-preview", "1");
+      return asked || sessionStorage.getItem("lc-preview") === "1";
+    } catch (e) { return asked; }
+  })();
   const site = window.lastCigarette = { preview: PREVIEW, touch: { x: 0.5, y: 0.5, p: 0, at: 0 }, cost: null, hush: false };
   const tell = (name) => { try { document.dispatchEvent(new CustomEvent("site:" + name)); } catch (e) { /* very old browser */ } };
   // Links to another part of the page glide there (CSS scroll-behavior), but only once the visitor has touched, clicked

@@ -58,6 +58,7 @@
   }
   const leave = make("a", "pv-leave", say("Leave the preview", "الخروج من المعاينة"));
   leave.href = location.pathname;
+  leave.addEventListener("click", () => { try { sessionStorage.removeItem("lc-preview"); } catch (e) { /* nothing kept */ } });
   badge.appendChild(leave);
   document.body.appendChild(badge);
 
