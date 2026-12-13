@@ -2079,7 +2079,8 @@
       setShown(1);                                      // the cover turns: the first page
       await wait(700);
       busy = false;
-      if (Math.abs(scrollY - baseY) > 60) closeBook();  // scrolled away while it was opening
+      if (byHand === true) baseY = scrollY;             // opened by the hand: the visitor may still be scrolling; let it stay
+      else if (Math.abs(scrollY - baseY) > 60) closeBook();  // scrolled away while it was opening
     };
 
     const closeBook = async () => {
@@ -2125,7 +2126,9 @@
        left in Arabic, mirrored), rests a moment, taps the cover (it gives a little, with a soft ring of gold) and the
        book opens as if the visitor had tapped it (counted as "book-open-hand"). Once per page visit, never after the
        visitor has opened the book, never with "reduce motion" on, never while the chat or a pop-up is open. Any scroll,
-       tap or key while it moves sends it away. styles.css, "the hand that taps the book open". */
+       tap or key while it moves sends it away. And if the visitor scrolls on, about to pass the book without opening it,
+       the hand comes at once, quicker, and taps it before the book leaves the screen (scrolling does not stop that one;
+       the open book then stays until the visitor scrolls on again). Both since the evening of 13 December 2026. styles.css, "the hand that taps the book open". */
     let handDone = reduceMotion || giftBook.id !== "topBook" || !("IntersectionObserver" in window);
     const stage = giftBook.closest(".book3d");
     if (!handDone && stage) {
@@ -2133,7 +2136,7 @@
       let seen = false, still = performance.now(), poll = 0, run = null;
       const ready = () => shownP !== null && 1 - Math.pow(1 - shownP, 3) > 0.97;   // (all but) risen into place
       const inTheWay = () => zoomed || busy || document.hidden || document.querySelector("dialog[open], .lc-chat.lc-open");
-      const touched = () => { still = performance.now(); if (run) run.cancel(); };
+      const touched = () => { still = performance.now(); if (run && !run.quick) run.cancel(); };
       ["scroll", "wheel", "touchstart", "pointerdown", "keydown"].forEach((t) => addEventListener(t, touched, { passive: true }));
 
       // white with a dark outline, like the Mac's pointing hand; the fingertip is at (14, 1.5) of 34 x 38, which is also
@@ -2153,7 +2156,7 @@
         requestAnimationFrame(f);
       });
 
-      const tap = async () => {
+      const tap = async (quick) => {
         if (inTheWay()) return;
         handOn = true;
         giftBook.classList.remove("tease");
@@ -2173,7 +2176,7 @@
           hand.style.transform = `translate(${(x - w * TIP[0]).toFixed(1)}px, ${(y - h * TIP[1]).toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${(sc * side).toFixed(3)}, ${sc.toFixed(3)})`;
         };
         put();
-        run = { cancelled: false, cancel() {
+        run = { quick: quick === true, cancelled: false, cancel() {
           if (this.cancelled) return;
           this.cancelled = true;
           handOn = false;
@@ -2181,7 +2184,7 @@
           if (hand) { hand.classList.add("gift-hand-out"); const gone = hand; setTimeout(() => gone.remove(), 400); hand = null; }
         } };
         // 1. it glides in along the curve and fades in
-        if (!await frames(1250, (k) => {
+        if (!await frames(quick === true ? 650 : 1250, (k) => {
           const e = glide(k), u = 1 - e;
           x = u * u * sx + 2 * u * e * cx + e * e * tx;
           y = u * u * sy + 2 * u * e * cy + e * e * ty;
@@ -2190,7 +2193,7 @@
           put();
         })) return;
         // 2. it rests over the cover a moment
-        await pause(260);
+        await pause(quick === true ? 110 : 260);
         if (run.cancelled || inTheWay()) { run.cancel(); return; }
         // 3. the tap: the hand presses down, the cover gives a little, a ring of gold
         hand.classList.add("gift-hand-tap");
@@ -2199,6 +2202,7 @@
         await pause(70);
         giftBook.classList.remove("hand-press");
         if (run.cancelled) return;
+        if (inTheWay()) { run.cancel(); return; }                     // the visitor opened it a moment before
         run = null;                                                   // from here on, nothing stops it: the book opens
         openBook(true);
         handOn = false;
@@ -2218,6 +2222,15 @@
         clearInterval(poll);
         if (seen && !handDone) { still = performance.now(); poll = setInterval(tick, 250); }
       }, { threshold: 0.6 }).observe(giftBook);
+      // about to pass it: scrolling down, the book's bottom edge is in the upper half of the screen and still rising
+      let lastY = scrollY;
+      addEventListener("scroll", () => {
+        const down = scrollY > lastY;
+        lastY = scrollY;
+        if (handDone || !down || shownP === null || inTheWay()) return;
+        const r = giftBook.getBoundingClientRect();
+        if (r.bottom < innerHeight * 0.55 && r.bottom > innerHeight * 0.2) { handDone = true; clearInterval(poll); tap(true); }
+      }, { passive: true });
     }
 
     if (!reduceMotion) {
