@@ -29,8 +29,8 @@ html[dir="rtl"] .pv-badge { font-size: .85rem; }
   .pv-badge { transition: none; }
 }
 
-/* the badge sits a little higher, clear of the back-to-top button */
-.pv-badge { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+/* the chat helper always sits on the right, so the badge and the back-to-top button keep to the left on both pages */
+.pv-badge { inset-inline-start: auto; left: max(12px, env(safe-area-inset-left, 0px)); }
 
 /* ---------- 1. Money-back guarantee, under each Buy button ---------- */
 .pv-guarantee {
@@ -148,7 +148,7 @@ html[dir="rtl"] .pv-cue { font-style: normal; }
 
 /* ---------- 8. Back to top ---------- */
 .pv-up {
-  position: fixed; z-index: 55; inset-inline-start: max(14px, env(safe-area-inset-left, 0px)); bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+  position: fixed; z-index: 55; left: max(14px, env(safe-area-inset-left, 0px)); bottom: calc(70px + env(safe-area-inset-bottom, 0px)); /* 70px: clear of the preview badge; 16px once it goes live */
   width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
   background: var(--card); color: var(--ink); border: 1px solid var(--line-strong);
   box-shadow: 0 12px 26px -12px rgba(30, 22, 18, .5);
