@@ -1048,6 +1048,8 @@
     const [full, half] = BOOK_PRICE[LOCAL_CURRENCY];
     $$(".price-full").forEach((el) => { el.textContent = money(full); el.setAttribute("dir", "ltr"); });
     $$(".price-half").forEach((el) => { el.textContent = money(half); el.setAttribute("dir", "ltr"); });
+    // PayPal still charges in US dollars: say so beside each Buy button
+    $$(".usd-note").forEach((el) => { el.hidden = false; });
   }
 
   /* =========================================================
