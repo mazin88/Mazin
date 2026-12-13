@@ -438,6 +438,7 @@
         <h2 id="mid-title">قد تكون قصتك <span class="red">هي التالية.</span></h2>
         <p class="sec-lead">صدر الكتاب الآن بسعر الإطلاق: <span class="price-half" dir="ltr">$14.95</span> بدلًا من <span class="price-full" dir="ltr">$29.9</span>.</p>
         <a class="btn btn-red" href="https://www.paypal.com/ncp/payment/PLB-RB5BFMND5RBS" target="_blank" rel="noopener" data-buy="ar">اشترِ الكتاب بـ <span class="price-half">$14.95</span></a>
+        <button type="button" class="btn" data-paddle-buy style="background:#1a1a2e;color:#fff;border:0;cursor:pointer;margin-top:10px">ادفع بالبطاقة — $14.95</button>
         <p class="form-note">دفع آمن عبر PayPal، ويصلك الكتاب بصيغة PDF على بريدك خلال دقائق من الدفع. <span class="usd-note" hidden>يتمّ الدفع في PayPal بالدولار الأمريكي (14.95 دولارًا)، والسعر بعملتك تقريبي.</span></p>
       </div>
     </section>
@@ -709,6 +710,7 @@
           <p class="sec-lead">صدر الكتاب الآن بسعر الإطلاق: <span class="price-half" dir="ltr">$14.95</span> بدلًا من <span class="price-full" dir="ltr">$29.9</span>.</p>
           <p class="book-format">كتاب إلكتروني · بالعربية والإنجليزية</p>
           <a class="btn btn-red btn-shine" href="https://www.paypal.com/ncp/payment/PLB-RB5BFMND5RBS" target="_blank" rel="noopener" data-buy="ar">اشترِ الآن بـ <span class="price-half">$14.95</span></a>
+        <button type="button" class="btn" data-paddle-buy style="background:#1a1a2e;color:#fff;border:0;cursor:pointer;margin-top:10px">ادفع بالبطاقة — $14.95</button>
           <p class="form-note">دفع آمن عبر PayPal، ويصلك الكتاب بصيغة PDF على بريدك خلال دقائق من الدفع. <span class="usd-note" hidden>يتمّ الدفع في PayPal بالدولار الأمريكي (14.95 دولارًا)، والسعر بعملتك تقريبي.</span></p>
         </div>
       </div>
@@ -751,6 +753,7 @@
         <h2 id="exit-title" tabindex="-1" autofocus>احصل على <span class="red">نسختك</span></h2>
         <p class="exit-lead">صدر كتاب السيجارة الأخيرة الآن بسعر الإطلاق: <span class="price-half" dir="ltr">$14.95</span> بدلًا من <span class="price-full" dir="ltr">$29.9</span>.</p>
         <a class="btn btn-red" href="https://www.paypal.com/ncp/payment/PLB-RB5BFMND5RBS" target="_blank" rel="noopener" data-buy="ar">اشترِ الآن بـ <span class="price-half">$14.95</span></a>
+        <button type="button" class="btn" data-paddle-buy style="background:#1a1a2e;color:#fff;border:0;cursor:pointer;margin-top:10px">ادفع بالبطاقة — $14.95</button>
         <p class="form-note">دفع آمن عبر PayPal، ويصلك الكتاب بصيغة PDF على بريدك خلال دقائق من الدفع. <span class="usd-note" hidden>يتمّ الدفع في PayPal بالدولار الأمريكي (14.95 دولارًا)، والسعر بعملتك تقريبي.</span></p>
         <form method="dialog"><button class="exit-no" type="submit">ليس الآن</button></form>
       </div>
@@ -763,5 +766,14 @@
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
   <script src="script.js?v=20261213-2" defer></script>
   <script src="chat-widget.js?v=20261213c" data-endpoint="https://last-one.mazin-hse.workers.dev/chat" defer></script>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  Paddle.Initialize({ token: 'live_2cc6dfa3c368bf92703d0b6c1d5' });
+  document.querySelectorAll('[data-paddle-buy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      Paddle.Checkout.open({ items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }] });
+    });
+  });
+</script>
 </body>
 </html>
