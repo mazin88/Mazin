@@ -31,8 +31,15 @@
     "@context": "https://schema.org",
     "@type": "Book",
     "name": "السيجارة الأخيرة",
-    "alternateName": ["دخِّن وأنت تقرأ", "The Last Cigarette"],
-    "author": { "@type": "Person", "name": "مازن", "alternateName": "Mazin" },
+    "alternateName": [
+      "دخِّن وأنت تقرأ",
+      "The Last Cigarette"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "مازن",
+      "alternateName": "Mazin"
+    },
     "description": "كتاب عن التحرر من النيكوتين. استمر في التدخين وأنت تقرأ؛ الكتاب سيخبرك متى يحين الوقت. لا لاصقات، لا حبوب، لا حرب إرادة.",
     "url": "https://breathagain.health/ar.html",
     "image": "https://breathagain.health/assets/cover-ar.jpg",
@@ -40,8 +47,77 @@
     "about": "الإقلاع عن التدخين",
     "inLanguage": "ar",
     "workExample": [
-      { "@type": "Book", "name": "السيجارة الأخيرة", "inLanguage": "ar", "bookFormat": "https://schema.org/EBook", "url": "https://breathagain.health/ar.html" },
-      { "@type": "Book", "name": "The Last Cigarette", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "url": "https://breathagain.health/" }
+      {
+        "@type": "Book",
+        "name": "السيجارة الأخيرة",
+        "inLanguage": "ar",
+        "bookFormat": "https://schema.org/EBook",
+        "url": "https://breathagain.health/ar.html"
+      },
+      {
+        "@type": "Book",
+        "name": "The Last Cigarette",
+        "inLanguage": "en",
+        "bookFormat": "https://schema.org/EBook",
+        "url": "https://breathagain.health/"
+      }
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "14.95",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://breathagain.health/ar.html#get"
+    }
+  }
+  </script>
+  <!-- أسئلة «قبل أن تبدأ» لمحرك البحث -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "ar",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "هل يجب أن أتوقف عن التدخين قبل أن أبدأ القراءة؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "لا. استمر في التدخين كالمعتاد أثناء القراءة. الكتاب سيخبرك متى يحين الوقت."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "كيف أقرأ الكتاب؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "اقرأه مرة كاملة من البداية إلى النهاية، على مهلك. ثم احتفظ به قريبًا منك؛ فهو دليل تعود إليه كلما احتجت إليه."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "هل أحتاج إلى إرادة قوية؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "لا. هذا الكتاب ليس عن محاربة نفسك أو عدّ الأيام. إنه يغيّر طريقة نظرتك إلى السيجارة."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "حاولت الإقلاع من قبل وفشلت. هل هذا الكتاب لي؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "نعم. كُتب هذا الكتاب تحديدًا لمن جرّب الإقلاع من قبل."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "هل صدر الكتاب، وكيف أحصل على خصم 50%؟",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "نعم، صدر الآن، وسعر الإطلاق مخفّض 50% بالفعل: $14.95 بدلًا من $29.9. ادفع عبر PayPal، ويصلك الكتاب بصيغة PDF على بريدك خلال دقائق."
+        }
+      }
     ]
   }
   </script>
@@ -50,7 +126,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261212-9">
+  <link rel="stylesheet" href="styles.css?v=20261213-2">
   <link rel="stylesheet" href="ar.css?v=20261208-8">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- الصورة الأولى من الفيلم الافتتاحي، تُجلب مبكرًا (والفيلم نفسه يشغّله script.js) -->
@@ -674,7 +750,7 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261213-1"></script>
+  <script src="script.js?v=20261213-2"></script>
   <script src="chat-widget.js?v=20261213c" data-endpoint="https://last-one.mazin-hse.workers.dev/chat" defer></script>
 </body>
 </html>

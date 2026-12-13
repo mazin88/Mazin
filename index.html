@@ -31,8 +31,15 @@
     "@context": "https://schema.org",
     "@type": "Book",
     "name": "The Last Cigarette",
-    "alternateName": ["Smoke While You Read", "السيجارة الأخيرة"],
-    "author": { "@type": "Person", "name": "Mazin", "alternateName": "مازن" },
+    "alternateName": [
+      "Smoke While You Read",
+      "السيجارة الأخيرة"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Mazin",
+      "alternateName": "مازن"
+    },
     "description": "A book about breaking free from nicotine. Keep smoking while you read; the book tells you when the moment comes. No patches, no pills, no willpower war.",
     "url": "https://breathagain.health/",
     "image": "https://breathagain.health/assets/cover-en.jpg",
@@ -40,8 +47,77 @@
     "about": "Quitting smoking",
     "inLanguage": "en",
     "workExample": [
-      { "@type": "Book", "name": "The Last Cigarette", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "url": "https://breathagain.health/" },
-      { "@type": "Book", "name": "السيجارة الأخيرة", "inLanguage": "ar", "bookFormat": "https://schema.org/EBook", "url": "https://breathagain.health/ar.html" }
+      {
+        "@type": "Book",
+        "name": "The Last Cigarette",
+        "inLanguage": "en",
+        "bookFormat": "https://schema.org/EBook",
+        "url": "https://breathagain.health/"
+      },
+      {
+        "@type": "Book",
+        "name": "السيجارة الأخيرة",
+        "inLanguage": "ar",
+        "bookFormat": "https://schema.org/EBook",
+        "url": "https://breathagain.health/ar.html"
+      }
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "14.95",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "url": "https://breathagain.health/#get"
+    }
+  }
+  </script>
+  <!-- The questions in "Before you start", for Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "en",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Do I have to stop smoking before I start reading?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Keep smoking as usual while you read. The book tells you when the moment comes."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How should I read the book?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Read it once from start to finish, at your own pace. Then keep it close: it is a guide you can come back to whenever you need it."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need strong willpower?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This book is not about fighting yourself or counting days. It changes how you see the cigarette."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "I have tried to quit before and failed. Is this for me?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. This book was written for people who have tried before."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is the book out, and how do I get 50% off?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, it is out now. The launch price is already 50% off: $14.95 instead of $29.9. Pay with PayPal, and the PDF arrives in your inbox minutes later."
+        }
+      }
     ]
   }
   </script>
@@ -50,7 +126,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/montserrat-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261212-9">
+  <link rel="stylesheet" href="styles.css?v=20261213-2">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- The opening film's first picture, fetched early (the film itself is started by script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-en-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -675,7 +751,7 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261213-1"></script>
+  <script src="script.js?v=20261213-2"></script>
   <script src="chat-widget.js?v=20261213c" data-endpoint="https://last-one.mazin-hse.workers.dev/chat" defer></script>
 </body>
 </html>
