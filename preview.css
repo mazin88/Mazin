@@ -2,7 +2,7 @@
    NEW IDEAS: PREVIEW ONLY  (see preview.js)
    Loaded by script.js only with ?preview in the address. Like the rest of the site, everything that moves
    here moves only opacity and transform, so scrolling stays smooth.
-   Being tried now: smaller pay buttons, card logos and "Secure payment" (preview.js, part 3).
+   Nothing is being tried right now.
    ========================================================= */
 
 /* ---------- The preview badge (bottom corner): what is new, with links to each idea ---------- */
@@ -28,39 +28,3 @@ html[dir="rtl"] .pv-badge { font-size: .85rem; }
 @media (prefers-reduced-motion: reduce) {
   .pv-badge { transition: none; }
 }
-
-/* ---------- 3. the pay buttons (preview.js, part 3) ---------- */
-.pv-pay { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(420px, 100%); margin: 14px auto 0; }
-.pv-btn {
-  display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 8px 6px;
-  border-radius: 10px; border: 1px solid #747775; background: #fff; cursor: pointer; text-decoration: none;
-  font: 600 16px/1 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; white-space: nowrap;
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.pv-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(30, 22, 18, .45); }
-.pv-apple { background: #000; color: #fff; border-color: #000; }
-.pv-apple svg { width: 15px; height: 15px; }
-.pv-gpay { color: #5f6368; }
-.pv-gpay svg { width: 16px; height: 16px; }
-.pv-pp { gap: 4px; }
-.pv-ppmark { width: 14px; height: 16px; }
-.pv-ppword { font: italic 800 16px/1 Verdana, Arial, sans-serif; letter-spacing: -.03em; }
-.pv-pp .pp-pay { color: #003087; }
-.pv-pp .pp-pal { color: #009cde; }
-.pv-card { grid-column: 1 / -1; gap: 10px; color: var(--ink); font: 700 15px/1 var(--font-display); }
-html[dir="rtl"] .pv-card { font-size: 16px; }
-.pv-card-logos { display: inline-flex; align-items: center; gap: 6px; }
-.pv-visa { width: 34px; height: 14px; }
-.pv-mc { width: 30px; height: 19px; }
-.pv-secure {
-  display: flex; align-items: center; justify-content: center; gap: 6px; margin: 10px auto 0;
-  font: 800 .85rem/1.2 var(--font-display); color: #0b6a50;
-}
-html[dir="rtl"] .pv-secure { font-size: .95rem; }
-.pv-secure svg { width: 15px; height: 15px; fill: currentColor; }
-@media (max-width: 900px) {
-  .get-text > .pv-pay { justify-self: center; width: min(420px, calc(100% - 32px)); margin-inline: auto; }
-  .get-text > .pv-secure { justify-self: center; }
-}
-@media (max-width: 380px) { .pv-btn { font-size: 14px; } .pv-ppword { font-size: 14px; } }
-
