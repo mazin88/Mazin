@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#fbf4ea">
   <!-- ما تعرضه تطبيقات المحادثة ووسائل التواصل عند مشاركة الصفحة -->
   <meta property="og:type" content="book">
-  <meta property="og:site_name" content="السيجارة الأخيرة">
+  <meta property="og:site_name" content="Breathe Again">
   <meta property="og:url" content="https://breathagain.health/ar.html">
   <meta property="og:locale" content="ar_AR">
   <meta property="og:locale:alternate" content="en_US">
@@ -25,6 +25,17 @@
   <link rel="alternate" hreflang="ar" href="https://breathagain.health/ar.html">
   <link rel="alternate" hreflang="en" href="https://breathagain.health/">
   <link rel="alternate" hreflang="x-default" href="https://breathagain.health/">
+  <!-- The site's own name, which Google shows above the page in its results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Breathe Again",
+    "alternateName": ["breathagain.health", "The Last Cigarette"],
+    "url": "https://breathagain.health/",
+    "inLanguage": ["en", "ar"]
+  }
+  </script>
   <!-- بيانات الكتاب التي يقرؤها محرك البحث -->
   <script type="application/ld+json">
   {
@@ -39,6 +50,7 @@
     "genre": "تطوير الذات",
     "about": "الإقلاع عن التدخين",
     "inLanguage": "ar",
+    "offers": { "@type": "Offer", "price": "14.95", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://breathagain.health/ar.html" },
     "workExample": [
       { "@type": "Book", "name": "السيجارة الأخيرة", "inLanguage": "ar", "bookFormat": "https://schema.org/EBook", "url": "https://breathagain.health/ar.html" },
       { "@type": "Book", "name": "The Last Cigarette", "inLanguage": "en", "bookFormat": "https://schema.org/EBook", "url": "https://breathagain.health/" }
@@ -663,7 +675,7 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261213-1"></script>
+  <script src="script.js?v=20261213-1" defer></script>
   <script src="chat-widget.js?v=20261213c" data-endpoint="https://last-one.mazin-hse.workers.dev/chat" defer></script>
 </body>
 </html>
