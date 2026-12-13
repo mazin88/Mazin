@@ -1955,6 +1955,7 @@
          does the movement). Once it has arrived, on phones and tablets, the cover lifts and falls every few seconds
          (.tease) to invite a tap. A tap or click opens it: the cover and the pages turn one after another (.flipped),
          then the message on the last page writes itself in (.revealed) with a few sparks of gold. Another tap closes it.
+         Left alone for 3 seconds, a small hand glides in and taps it open (see "The hand that taps it open" below).
      ========================================================= */
   // One book now, at the top of the page (#topBook); the one above the footer was removed on 7 December 2026.
   document.querySelectorAll(".gift-book").forEach((giftBook) => {
@@ -2013,8 +2014,9 @@
     // on phones and tablets: the cover opens a little by itself and settles back, slowly, every few seconds while the
     // book is on screen (smoother since 8 December 2026: it was a quick flick)
     let teaseTimer = 0;
+    let handOn = false;                                              // the hand (below) is on its way: no tease meanwhile
     const tease = () => {
-      if (!arrived || zoomed) return;
+      if (!arrived || zoomed || handOn) return;
       giftBook.classList.add("tease");                               // the cover lifts slowly, rests open a moment…
       setTimeout(() => giftBook.classList.remove("tease"), 1900);    // …and settles back as slowly
     };
@@ -2057,11 +2059,11 @@
       giftBook.style.setProperty("--oy", (innerHeight / 2 - cy).toFixed(1) + "px");
     };
 
-    const openBook = async () => {
+    const openBook = async (byHand) => {
       busy = true;
       zoomed = true;
       if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
-      track(giftBook.id === "topBook" ? "book-open-top" : "book-open");
+      track(byHand === true ? "book-open-hand" : giftBook.id === "topBook" ? "book-open-top" : "book-open");
       giftBook.setAttribute("aria-expanded", "true");
       if (say) say.textContent = words[1];
       giftBook.classList.remove("tease");
@@ -2103,7 +2105,7 @@
 
     giftBook.addEventListener("click", (e) => {
       if (busy) return;
-      if (!giftBook.classList.contains("open")) { openBook(); return; }
+      if (!giftBook.classList.contains("open")) { handDone = true; openBook(); return; }
       let forward = true;
       if (e.detail !== 0) {                             // a tap or click (not the keyboard): which page was it on?
         const r = box.getBoundingClientRect();
@@ -2116,6 +2118,107 @@
         if (shown > 1) setShown(shown - 1); else closeBook();
       }
     });
+
+    /* The hand that taps it open (13 December 2026; tried on ?preview first).
+       When the book has risen into place and stays on screen, untouched, for 3 seconds (no scrolling, no tap, no key),
+       a small pointing hand, like the one on a Mac, glides in from the open side of the book (the right in English, the
+       left in Arabic, mirrored), rests a moment, taps the cover (it gives a little, with a soft ring of gold) and the
+       book opens as if the visitor had tapped it (counted as "book-open-hand"). Once per page visit, never after the
+       visitor has opened the book, never with "reduce motion" on, never while the chat or a pop-up is open. Any scroll,
+       tap or key while it moves sends it away. styles.css, "the hand that taps the book open". */
+    let handDone = reduceMotion || giftBook.id !== "topBook" || !("IntersectionObserver" in window);
+    const stage = giftBook.closest(".book3d");
+    if (!handDone && stage) {
+      const DWELL = 3000;
+      let seen = false, still = performance.now(), poll = 0, run = null;
+      const ready = () => shownP !== null && 1 - Math.pow(1 - shownP, 3) > 0.97;   // (all but) risen into place
+      const inTheWay = () => zoomed || busy || document.hidden || document.querySelector("dialog[open], .lc-chat.lc-open");
+      const touched = () => { still = performance.now(); if (run) run.cancel(); };
+      ["scroll", "wheel", "touchstart", "pointerdown", "keydown"].forEach((t) => addEventListener(t, touched, { passive: true }));
+
+      // white with a dark outline, like the Mac's pointing hand; the fingertip is at (14, 1.5) of 34 x 38, which is also
+      // where it turns and presses from (transform-origin in styles.css), mirrored or not
+      const HAND = '<svg viewBox="0 0 34 38" aria-hidden="true" focusable="false"><path class="gift-hand-fill" d="M14 1.5c1.9 0 3.2 1.4 3.2 3.3V14.5c.5-.5 1.2-.8 2-.8 1.4 0 2.5 1 2.6 2.3.5-.6 1.3-.9 2.1-.9 1.5 0 2.6 1.1 2.6 2.6.5-.4 1.1-.6 1.8-.6 1.5 0 2.5 1.1 2.5 2.6V26c0 5.5-3.6 10-9.5 10h-3.5c-3.4 0-5.5-1.5-7.2-4.1L3.3 24.6c-.9-1.4-.6-3.1.7-4 1.2-.8 2.8-.6 3.7.6L10.8 25V4.8c0-1.9 1.4-3.3 3.2-3.3Z"/><path class="gift-hand-line" d="M17.2 14.5v6.5M21.8 16v5.5M26.5 17.7v4.8"/></svg>';
+      const TIP = [14 / 34, 1.5 / 38];
+      const glide = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;   // slow, fast, slow, like a trackpad
+      const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+      const frames = (ms, each) => new Promise((resolve) => {
+        const t0 = performance.now();
+        const f = (now) => {
+          if (run && run.cancelled) return resolve(false);
+          const k = Math.min(1, (now - t0) / ms);
+          each(k);
+          if (k < 1) requestAnimationFrame(f); else resolve(true);
+        };
+        requestAnimationFrame(f);
+      });
+
+      const tap = async () => {
+        if (inTheWay()) return;
+        handOn = true;
+        giftBook.classList.remove("tease");
+        const s = stage.getBoundingClientRect(), b = box.getBoundingClientRect();
+        let hand = document.createElement("span");
+        hand.className = "gift-hand";
+        hand.setAttribute("aria-hidden", "true");
+        hand.innerHTML = HAND + '<span class="gift-hand-ring"></span>';
+        stage.appendChild(hand);
+        const w = hand.offsetWidth, h = hand.offsetHeight;
+        const tx = b.left - s.left + b.width * (side > 0 ? .62 : .38), ty = b.top - s.top + b.height * .6;   // on the cover
+        const sx = tx + side * b.width * .78, sy = ty + b.height * .62;                                    // off its open side
+        const cx = (sx + tx) / 2 + side * b.width * .22, cy = (sy + ty) / 2 + b.height * .08;              // a gentle curve
+        let x = sx, y = sy, rot = side * -16, sc = 1, op = 0;
+        const put = () => {
+          hand.style.opacity = op.toFixed(3);
+          hand.style.transform = `translate(${(x - w * TIP[0]).toFixed(1)}px, ${(y - h * TIP[1]).toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${(sc * side).toFixed(3)}, ${sc.toFixed(3)})`;
+        };
+        put();
+        run = { cancelled: false, cancel() {
+          if (this.cancelled) return;
+          this.cancelled = true;
+          handOn = false;
+          giftBook.classList.remove("hand-press");
+          if (hand) { hand.classList.add("gift-hand-out"); const gone = hand; setTimeout(() => gone.remove(), 400); hand = null; }
+        } };
+        // 1. it glides in along the curve and fades in
+        if (!await frames(1250, (k) => {
+          const e = glide(k), u = 1 - e;
+          x = u * u * sx + 2 * u * e * cx + e * e * tx;
+          y = u * u * sy + 2 * u * e * cy + e * e * ty;
+          rot = side * (-16 + 10 * e);
+          op = Math.min(1, k / .3);
+          put();
+        })) return;
+        // 2. it rests over the cover a moment
+        await pause(260);
+        if (run.cancelled || inTheWay()) { run.cancel(); return; }
+        // 3. the tap: the hand presses down, the cover gives a little, a ring of gold
+        hand.classList.add("gift-hand-tap");
+        giftBook.classList.add("hand-press");
+        if (!await frames(150, (k) => { sc = 1 - .14 * Math.sin(k * Math.PI / 2); put(); })) return;
+        await pause(70);
+        giftBook.classList.remove("hand-press");
+        if (run.cancelled) return;
+        run = null;                                                   // from here on, nothing stops it: the book opens
+        openBook(true);
+        handOn = false;
+        await frames(170, (k) => { sc = .86 + .14 * k; put(); });
+        // 4. it lifts away as the book comes forward
+        await frames(450, (k) => { op = 1 - k; y = ty + 26 * k; x = tx + side * 18 * k; put(); });
+        hand.remove();
+      };
+
+      const tick = () => {
+        if (handDone || !seen) return;
+        if (inTheWay() || !ready()) { still = performance.now(); return; }
+        if (performance.now() - still >= DWELL) { handDone = true; clearInterval(poll); tap(); }
+      };
+      new IntersectionObserver(([e]) => {
+        seen = e.isIntersecting;
+        clearInterval(poll);
+        if (seen && !handDone) { still = performance.now(); poll = setInterval(tick, 250); }
+      }, { threshold: 0.6 }).observe(giftBook);
+    }
 
     if (!reduceMotion) {
       addEventListener("scroll", () => {
