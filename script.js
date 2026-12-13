@@ -2259,6 +2259,72 @@
   site.setupBook = setupBook;
 
   /* =========================================================
+     14b. THE LAUNCH PRICE TAG AND THE BOOK ABOVE THE PAY BUTTONS  (13 December 2026; tried on ?preview first)
+          - Wherever the page gives the price (halfway down, "Ready to break the chain?" and the "Get your copy"
+            pop-up), the sentence becomes a tag: "Launch price", a "50% off" badge, the old price struck through and
+            the launch price large and in colour. It uses the price spans that part 6 has already put in the
+            visitor's currency; every currency's launch price is exactly half, so "50% off" is true everywhere.
+          - Above the pay buttons halfway down and in "Ready to break the chain?": a copy of the book at the top,
+            brought to life by setupBook, so it rises, teases and opens on a tap the same way (no hand: the hand only
+            comes for #topBook). It is built at the top book's size and drawn smaller while closed, so it stays sharp
+            when it opens. Styles: styles.css, "THE LAUNCH PRICE TAG AND THE BOOK ABOVE THE PAY BUTTONS".
+     ========================================================= */
+  {
+    const say = (en, ar) => (AR ? ar : en);
+    const make = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    };
+    document.querySelectorAll(".sec-lead, .exit-lead").forEach((lead) => {
+      const half = lead.querySelector(".price-half"), full = lead.querySelector(".price-full");
+      if (!half || !full) return;
+      if (full.textContent.trim() === "$29.9") full.textContent = "$29.90";
+      const tag = make("div", "price-tag");
+      tag.appendChild(make("span", "pt-note", say("Launch price", "سعر الإطلاق")));
+      const off = make("span", "pt-off");
+      off.innerHTML = say("<b>50%</b> off", "خصم <b>50%</b>");
+      tag.appendChild(off);
+      const was = make("span", "pt-was");
+      was.appendChild(make("span", "sr-only", say("Usual price: ", "السعر المعتاد: ")));
+      const strike = make("s");
+      strike.appendChild(full);
+      was.appendChild(strike);
+      const now = make("span", "pt-now");
+      now.appendChild(make("span", "sr-only", say(" Launch price: ", " سعر الإطلاق: ")));
+      now.appendChild(half);
+      [was, now].forEach((e) => e.setAttribute("dir", "ltr"));
+      tag.append(was, now);
+      lead.textContent = lead.classList.contains("exit-lead")
+        ? say("The Last Cigarette is out now, at its launch price.", "صدر كتاب السيجارة الأخيرة الآن بسعر الإطلاق.")
+        : say("The book is out now, at its launch price.", "صدر الكتاب الآن بسعر الإطلاق.");
+      lead.after(tag);
+    });
+
+    const topBook = document.getElementById("topBook");
+    if (topBook) {
+      const hint = topBook.parentElement.querySelector(".gift-hint");
+      document.querySelectorAll("#midway .pay-stack, #get .pay-stack").forEach((pay) => {
+        const book = topBook.cloneNode(true);
+        book.removeAttribute("id");
+        book.className = "gift-book buy-book";
+        book.removeAttribute("style");
+        book.setAttribute("aria-expanded", "false");
+        book.querySelectorAll(".gift-hand, .gift-spark").forEach((e) => e.remove());
+        book.querySelectorAll(".gift-leaf").forEach((l) => { l.classList.remove("flipped"); l.removeAttribute("style"); });
+        const sayText = book.querySelector(".gift-say");
+        if (sayText) sayText.textContent = say("Open the book", "افتح الكتاب");
+        const stage = make("div", "book3d buy-book-stage");
+        stage.appendChild(book);
+        if (hint) stage.appendChild(hint.cloneNode(true));
+        pay.before(stage);
+        setupBook(book);
+      });
+    }
+  }
+
+  /* =========================================================
      15. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
          Loaded only with ?preview in the address, so the ideas can be tried on a real phone before they go live.
      ========================================================= */
