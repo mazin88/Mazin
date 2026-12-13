@@ -1501,7 +1501,7 @@ html[dir="rtl"] .ex-mini-title { letter-spacing: 0; font-size: .95rem; }
 @media (max-width: 359px) { .ex-menu-btn { width: 40px; height: 40px; } }
 
 .ex-lang {
-  position: fixed; z-index: 58; left: 50%; top: calc(72px + env(safe-area-inset-top, 0px));
+  position: fixed; z-index: 45; left: 50%; top: calc(72px + env(safe-area-inset-top, 0px)); /* under the top bar, so the quick menu opens over it */
   width: min(440px, calc(100vw - 24px)); display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
   padding: 12px 46px 12px 16px; border-radius: 18px; background: rgba(30, 22, 18, .95); color: var(--paper);
   box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .6);
