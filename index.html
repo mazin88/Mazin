@@ -784,7 +784,7 @@
   Paddle.Initialize({ token: 'live_2cc6dfa3c368bf92703d0b6c1d5' });
   document.querySelectorAll('[data-paddle-buy]').forEach(function (b) {
     b.addEventListener('click', function () {
-      Paddle.Checkout.open({ settings: { variant: 'one-page' }, items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }] });
+      Paddle.Checkout.open({ settings: { variant: 'one-page' }, items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }], customData: { book_lang: 'en' } });
     });
   });
 </script>
