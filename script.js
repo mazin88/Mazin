@@ -1182,6 +1182,21 @@
     });
   }
 
+  /* Free introduction sign-up, under "Read the first page". Same Formspree form,
+     marked offer: "free introduction" so these sign-ups can be told apart.
+     The download link is in the page's success message, so the PDF is
+     delivered at once without depending on an automatic reply. */
+  window.formspree("initForm", {
+    formElement: "#freeChapterForm",
+    formId: "mbgozngw",
+    data: { language: document.documentElement.lang, offer: "free introduction" },
+    onSuccess: (context) => {
+      track("free-introduction-signup");
+      rememberOffer("signed-up");
+      if (context && context.form) context.form.reset();
+    }
+  });
+
   /* =========================================================
      9. SEND IT TO A SMOKER
         WhatsApp opens with the message from data-share-text and this page's address.
