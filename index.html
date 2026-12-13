@@ -439,7 +439,8 @@
         <h2 id="mid-title">Your story could be <span class="red">the next one.</span></h2>
         <p class="sec-lead">The book is out now, at a launch price of <span class="price-half">$14.95</span> instead of <span class="price-full">$29.9</span>.</p>
         <a class="btn btn-red" href="https://www.paypal.com/ncp/payment/PLB-52FFNUSQD2GV" target="_blank" rel="noopener" data-buy="en">Buy the book for <span class="price-half">$14.95</span></a>
-        <p class="form-note">Secure checkout with PayPal. The PDF arrives in your inbox minutes after you pay. <span class="usd-note" hidden>At PayPal you pay US$14.95; the price in your currency is a close guide.</span></p>
+        <button type="button" class="btn" data-paddle-buy style="background:#1a1a2e;color:#fff;border:0;cursor:pointer;margin-top:10px">Pay by card — $14.95</button>
+        <p class="form-note">Secure checkout with PayPal or card (Apple Pay / Google Pay). The PDF arrives in your inbox minutes after you pay. <span class="usd-note" hidden>At PayPal you pay US$14.95; the price in your currency is a close guide.</span></p>
       </div>
     </section>
 
@@ -710,7 +711,8 @@
           <p class="sec-lead">The book is out now, at a launch price of <span class="price-half">$14.95</span> instead of <span class="price-full">$29.9</span>.</p>
           <p class="book-format">eBook · English and Arabic</p>
           <a class="btn btn-red btn-shine" href="https://www.paypal.com/ncp/payment/PLB-52FFNUSQD2GV" target="_blank" rel="noopener" data-buy="en">Buy now for <span class="price-half">$14.95</span></a>
-          <p class="form-note">Secure checkout with PayPal. The PDF arrives in your inbox minutes after you pay. <span class="usd-note" hidden>At PayPal you pay US$14.95; the price in your currency is a close guide.</span></p>
+        <button type="button" class="btn" data-paddle-buy style="background:#1a1a2e;color:#fff;border:0;cursor:pointer;margin-top:10px">Pay by card — $14.95</button>
+          <p class="form-note">Secure checkout with PayPal or card (Apple Pay / Google Pay). The PDF arrives in your inbox minutes after you pay. <span class="usd-note" hidden>At PayPal you pay US$14.95; the price in your currency is a close guide.</span></p>
         </div>
       </div>
     </section>
@@ -752,7 +754,8 @@
         <h2 id="exit-title" tabindex="-1" autofocus>Get <span class="red">your copy</span></h2>
         <p class="exit-lead">The Last Cigarette is out now, at a launch price of <span class="price-half">$14.95</span> instead of <span class="price-full">$29.9</span>.</p>
         <a class="btn btn-red" href="https://www.paypal.com/ncp/payment/PLB-52FFNUSQD2GV" target="_blank" rel="noopener" data-buy="en">Buy now for <span class="price-half">$14.95</span></a>
-        <p class="form-note">Secure checkout with PayPal. The PDF arrives in your inbox minutes after you pay. <span class="usd-note" hidden>At PayPal you pay US$14.95; the price in your currency is a close guide.</span></p>
+        <button type="button" class="btn" data-paddle-buy style="background:#1a1a2e;color:#fff;border:0;cursor:pointer;margin-top:10px">Pay by card — $14.95</button>
+        <p class="form-note">Secure checkout with PayPal or card (Apple Pay / Google Pay). The PDF arrives in your inbox minutes after you pay. <span class="usd-note" hidden>At PayPal you pay US$14.95; the price in your currency is a close guide.</span></p>
         <form method="dialog"><button class="exit-no" type="submit">Not now</button></form>
       </div>
     </div>
@@ -764,5 +767,14 @@
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
   <script src="script.js?v=20261213-2" defer></script>
   <script src="chat-widget.js?v=20261213c" data-endpoint="https://last-one.mazin-hse.workers.dev/chat" defer></script>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  Paddle.Initialize({ token: 'live_2cc6dfa3c368bf92703d0b6c1d5' });
+  document.querySelectorAll('[data-paddle-buy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      Paddle.Checkout.open({ items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }] });
+    });
+  });
+</script>
 </body>
 </html>

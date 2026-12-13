@@ -43,6 +43,7 @@
       <li>14-day money-back guarantee, no questions asked</li>
     </ul>
     <a class="btn" href="https://www.paypal.com/ncp/payment/PLB-52FFNUSQD2GV" target="_blank" rel="noopener">Buy the book — $14.95</a>
+    <button type="button" class="btn" data-paddle-buy style="background:#1a1a2e;border:0;cursor:pointer;margin-left:10px">Buy by card — $14.95</button>
     <p class="note">Secure checkout. Prices in USD; taxes may apply depending on your location and are shown at checkout.</p>
   </div>
 
@@ -57,5 +58,14 @@
     <a href="/ar-pricing.html">العربية</a>
   </footer>
 </div>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  Paddle.Initialize({ token: 'live_2cc6dfa3c368bf92703d0b6c1d5' });
+  document.querySelectorAll('[data-paddle-buy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      Paddle.Checkout.open({ items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }] });
+    });
+  });
+</script>
 </body>
 </html>
