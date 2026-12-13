@@ -16,7 +16,7 @@
   <meta property="og:locale:alternate" content="ar_AR">
   <meta property="og:title" content="The Last Cigarette">
   <meta property="og:description" content="Smoke While You Read. How nicotine enslaves you, and how to break free for good.">
-  <meta property="og:image" content="https://breathagain.health/assets/share-en.jpg">
+  <meta property="og:image" content="https://breathagain.health/assets/share-en.jpg?v=2">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta property="og:image:alt" content="The Last Cigarette: the book cover and the title">
@@ -50,7 +50,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/montserrat-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261213-1">
+  <link rel="stylesheet" href="styles.css?v=20261212-9">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- The opening film's first picture, fetched early (the film itself is started by script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-en-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -63,7 +63,7 @@
   <nav class="topbar" id="topbar" aria-label="Main">
     <div class="topbar-inner">
       <a href="#top" class="brand">The <em>Last</em> Cigarette</a>
-      <a href="#get" class="btn btn-red btn-sm">Reserve your copy</a>
+      <a href="#get" class="btn btn-red btn-sm">Get your copy</a>
     </div>
     <span class="burnline" aria-hidden="true"><i></i></span>
   </nav>
@@ -116,30 +116,47 @@
 
   <main id="main">
 
-    <!-- ============ THE BOOK CLOSES ============
-         Right after "Are you ready?": an open book that closes while you scroll, ending on its real front cover.
-         The section holds still while you scroll through it (CSS), and script.js turns the scroll into the
-         closing (drawBook), writing only transform and opacity. -->
+    <!-- ============ THE BOOK THAT OPENS (top of the page) ============
+         Right after "Are you ready?": the same book as at the end of the page. It comes closer and starts to open
+         as you scroll to it; a tap turns its pages to the message. styles.css and script.js, "THE BOOK THAT OPENS". -->
     <section class="book-scene" id="bookScene" aria-labelledby="book-title">
       <div class="book-pin">
         <h2 class="book-head" id="book-title">Read it. Then put out <span class="red">your last cigarette.</span></h2>
-        <div class="book3d" aria-hidden="true">
-          <div class="book">
-            <div class="book-pages">
-              <div class="title-page">
-                <p class="tp-title">The <em>Last</em> Cigarette</p>
-                <span class="tp-rule"></span>
-                <p class="tp-sub">Smoke While You Read</p>
-              </div>
-            </div>
-            <div class="book-cover">
-              <div class="cover-face cover-front"><img src="assets/cover-en.webp" alt="The Last Cigarette book cover" width="720" height="1279" decoding="async"></div>
-              <div class="cover-face cover-inside"></div>
-            </div>
-          </div>
-          <div class="book-shadow"></div>
+        <div class="book3d">
+          <button class="gift-book" id="topBook" type="button" aria-expanded="false">
+            <span class="sr-only gift-say">Open the book</span>
+            <span class="gift-3d">
+              <span class="gift-block" aria-hidden="true"></span>
+              <span class="gift-leaf gift-cover" aria-hidden="true">
+                <span class="gift-face gift-front"><img src="assets/book-en.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></span>
+                <span class="gift-face gift-inside"></span>
+              </span>
+              <span class="gift-leaf gift-paper" aria-hidden="true">
+                <span class="gift-face gift-page"><span class="gp-orn">✦ ✦ ✦</span><span class="gp-h">To everyone who said:<br>“This is my last one”</span><span>…then lit another.</span><span class="gp-num">1</span></span>
+                <span class="gift-face gift-page gift-back"><span>I won’t ask you to stop now.</span><span><strong>Smoke while you read.</strong></span><span class="gp-num">2</span></span>
+              </span>
+              <span class="gift-leaf gift-paper" aria-hidden="true">
+                <span class="gift-face gift-page"><span class="gp-h">13 years</span><span>of attempts, promises, and fresh starts every Monday.</span><span class="gp-num">3</span></span>
+                <span class="gift-face gift-page gift-back"><span>I never lacked willpower…</span><span>I lacked <strong>understanding</strong>.</span><span class="gp-num">4</span></span>
+              </span>
+              <span class="gift-leaf gift-paper" aria-hidden="true">
+                <span class="gift-face gift-page"><span>The mind on the throne, holding the chain…</span><span>is not your enemy.</span><span class="gp-num">5</span></span>
+                <span class="gift-face gift-page gift-back"><span>It simply believes a small lie,</span><span>and this book will expose it.</span><span class="gp-num">6</span></span>
+              </span>
+              <span class="gift-leaf gift-last">
+                <span class="gift-face gift-page gift-msg" aria-live="polite">
+                    <span class="gm-line gm-1">The last cigarette<br>isn’t the one you put out…</span>
+                    <span class="gm-line gm-2">it’s the one you realize<br><strong>you no longer need.</strong></span>
+                    <span class="gm-rule" aria-hidden="true"></span>
+                    <span class="gm-sign">I finally found the solution — and so will you.</span>
+                </span>
+              </span>
+            </span>
+            <span class="gift-shadow" aria-hidden="true"></span>
+          </button>
+          <p class="gift-hint" aria-hidden="true">Open me</p>
         </div>
-        <p class="book-cta"><a href="#get" class="btn btn-red btn-shine">Be the first to read it</a></p>
+        <p class="book-cta"><a href="#get" class="btn btn-red btn-shine">Get the book</a></p>
       </div>
     </section>
 
@@ -163,23 +180,47 @@
     <section class="band journey" id="journey" aria-labelledby="journey-title">
       <div class="wrap">
         <header class="sec-head center reveal">
-          <p class="kicker">Watch the video</p>
-          <h2 id="journey-title">20 seconds that could <span class="red">change your life</span></h2>
-          <p class="sec-lead">A short journey inside a smoker's lungs. Turn the sound on.</p>
+          <p class="kicker">Watch</p>
+          <h2 id="journey-title">A few seconds that could <span class="red">change your life</span></h2>
+          <p class="sec-lead">Short films from the world of the book. Tap one to watch it with sound.</p>
         </header>
-        <!-- A hand-drawn arrow points at the video: it fades in, then nudges gently toward it -->
-        <div class="player-wrap reveal">
-          <span class="video-arrow" aria-hidden="true">
-            <svg viewBox="0 0 160 90"><path class="va-line" d="M8 14C48 6 98 18 128 58"/><path class="va-head" d="M110 55 130 61 127 41"/></svg>
-          </span>
-          <figure class="player tall" id="journeyPlayer">
-            <video playsinline preload="none" data-poster="assets/journey-poster.webp" data-src="assets/journey-en.mp4"></video>
-            <button class="play" type="button">
-              <span class="play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="play-label">Play <span class="dur">0:19</span><span class="sr-only"> (the video, 19 seconds)</span></span>
-            </button>
-          </figure>
+      </div>
+      <!-- A ring of short films (script.js, "6. THE FILM RING"): they all play without sound and take turns at the
+           front, one every few seconds. A tap brings a film to the front with sound and it slowly grows, there on the page;
+           another tap, or a tap outside it, turns the sound off and it goes back. The first <figure> starts at the front. To add a film, copy a <figure class="reel-card">
+           and give it its own data-src (the film) and data-poster (its first picture). -->
+      <div class="reel reveal" id="reel" role="group" aria-label="Short films" data-close="Close" data-count="Film {n} of {total}">
+        <div class="reel-track">
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-4-poster.webp" data-src="assets/reel-4.mp4"></video>
+              <button class="reel-open" type="button" aria-label="Watch with sound"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/journey-poster.webp" data-src="assets/journey-en.mp4"></video>
+              <button class="reel-open" type="button" aria-label="Watch with sound"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-3-poster.webp" data-src="assets/reel-3.mp4"></video>
+              <button class="reel-open" type="button" aria-label="Watch with sound"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-5-poster.webp" data-src="assets/reel-5.mp4"></video>
+              <button class="reel-open" type="button" aria-label="Watch with sound"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-6-poster.webp" data-src="assets/reel-6.mp4"></video>
+              <button class="reel-open" type="button" aria-label="Watch with sound"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-7-poster.webp" data-src="assets/reel-7.mp4"></video>
+              <button class="reel-open" type="button" aria-label="Watch with sound"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-8-poster.webp" data-src="assets/reel-8.mp4"></video>
+              <button class="reel-open" type="button" aria-label="Watch with sound"></button>
+            </figure>
         </div>
+        <div class="reel-dots" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -192,7 +233,7 @@
         </div>
         <div class="prose reveal">
           <p>You have been told that quitting is hard. That it hurts. That you will fight cravings for months.</p>
-          <p>This book does not fight the cigarette. It shows you who has been holding the chain all along. Once you see it, you cannot unsee it.</p>
+          <p>This book does not fight the cigarette. It shows you who has been holding the chain all along: the book calls him the Master. Once you see it, you cannot unsee it.</p>
           <p class="aside">We won't reveal the method here. That is the book's job. But we can tell you what happens to the people who read it.</p>
         </div>
       </div>
@@ -304,6 +345,17 @@
       </div>
     </section>
 
+    <!-- ============ SIGN UP, HALFWAY DOWN ============
+         The same sign-up as at the end of the page, right after the stories, for visitors who do not scroll to the end. -->
+    <section class="band midway" id="midway" aria-labelledby="mid-title">
+      <div class="wrap narrow center reveal">
+        <h2 id="mid-title">Your story could be <span class="red">the next one.</span></h2>
+        <p class="sec-lead">The book is out now, at a launch price of <span class="price-half">$14.95</span> instead of <span class="price-full">$29.9</span>.</p>
+        <a class="btn btn-red" href="https://www.paypal.com/ncp/payment/PLB-52FFNUSQD2GV" target="_blank" rel="noopener" data-buy="en">Buy the book for <span class="price-half">$14.95</span></a>
+        <p class="form-note">Secure checkout with PayPal. The PDF arrives in your inbox minutes after you pay. <span class="usd-note" hidden>At PayPal you pay US$14.95; the price in your currency is a close guide.</span></p>
+      </div>
+    </section>
+
     <!-- ============ COST CALCULATOR ============ -->
     <section class="band cost" id="cost" aria-labelledby="cost-title">
       <div class="wrap">
@@ -339,6 +391,12 @@
                     <option value="EGP">EGP</option>
                     <option value="JOD">JOD</option>
                     <option value="TRY">TRY</option>
+                    <option value="MAD">MAD</option>
+                    <option value="DZD">DZD</option>
+                    <option value="TND">TND</option>
+                    <option value="IQD">IQD</option>
+                    <option value="CAD">CAD</option>
+                    <option value="AUD">AUD</option>
                   </select>
                   <input type="text" id="packPrice" inputmode="decimal" autocomplete="off" spellcheck="false" value="10">
                 </div>
@@ -379,6 +437,31 @@
       </div>
     </section>
 
+    <!-- ============ THE CONTENTS ============
+         The chapter titles, as in the book's own table of contents. If a title changes in the book, change it here too. -->
+    <section class="band contents" id="contents" aria-labelledby="toc-title">
+      <div class="wrap narrow">
+        <header class="sec-head center reveal">
+          <p class="kicker">What's inside</p>
+          <h2 id="toc-title">Ten chapters. <span class="red">One last cigarette.</span></h2>
+          <p class="sec-lead">Read them in order. Every chapter prepares the next.</p>
+        </header>
+        <ol class="toc reveal">
+          <li class="toc-intro"><span class="toc-n">Introduction</span><span class="toc-t">Smoke while you read</span></li>
+          <li><span class="toc-n">1</span><span class="toc-t">No, it's not the nicotine… it's the fear</span></li>
+          <li><span class="toc-n">2</span><span class="toc-t">Why my earlier attempts failed</span></li>
+          <li><span class="toc-n">3</span><span class="toc-t">Know the whisper</span></li>
+          <li><span class="toc-n">4</span><span class="toc-t">The clean break</span></li>
+          <li><span class="toc-n">5</span><span class="toc-t">The twenty-one-day horizon</span></li>
+          <li><span class="toc-n">6</span><span class="toc-t">Unlink the moments</span></li>
+          <li><span class="toc-n">7</span><span class="toc-t">The cigarette does not solve the problem</span></li>
+          <li><span class="toc-n">8</span><span class="toc-t">Not one puff</span></li>
+          <li><span class="toc-n">9</span><span class="toc-t">What freedom gives back</span></li>
+          <li><span class="toc-n">10</span><span class="toc-t">Your simple plan</span></li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ============ READ THE FIRST PAGE ============ -->
     <section class="band excerpt" id="first-page" aria-labelledby="excerpt-title">
       <div class="wrap">
@@ -406,17 +489,8 @@
           </article>
         </div>
         <div class="excerpt-cta reveal">
-          <p class="excerpt-more">Want the rest of the introduction?</p>
-          <p class="free-lead">Get the full introduction as a free PDF, and we&rsquo;ll also save you 50% on launch day: $14.50 instead of $29.</p>
-          <form class="notify free-form" id="freeChapterForm" action="https://formspree.io/f/mbgozngw" method="POST">
-            <label for="freeEmail" class="sr-only">Email address</label>
-            <input id="freeEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" data-fs-field>
-            <button type="submit" class="btn btn-red btn-shine" data-fs-submit-btn>Send me the free introduction</button>
-            <p class="form-msg err" data-fs-error="email">Please enter a valid email address, like name@example.com.</p>
-          </form>
-          <p class="form-msg err" data-fs-error>Something went wrong. Please check your connection and try again.</p>
-          <p class="form-msg" data-fs-success>You&rsquo;re in. <a href="assets/free-introduction-en.pdf" download>Download the free introduction (PDF)</a>. We&rsquo;ll email your 50% code the day the book is out.</p>
-          <p class="free-alt">Already sure? <a href="#get">Reserve your copy</a></p>
+          <p class="excerpt-more">Want the rest?</p>
+          <a href="#get" class="btn btn-red">Get your copy</a>
         </div>
       </div>
     </section>
@@ -520,8 +594,8 @@
             <p>Yes. This book was written for people who have tried before.</p>
           </details>
           <details>
-            <summary>When is the book out, and how do I get 50% off?</summary>
-            <p>The book is almost ready. Leave your email at the bottom of this page, and on launch day we'll send you a code for 50% off: $14.50 instead of $29.</p>
+            <summary>Is the book out, and how do I get 50% off?</summary>
+            <p>Yes, it is out now. The launch price is already 50% off: <span class="price-half">$14.95</span> instead of <span class="price-full">$29.9</span>. Pay with PayPal, and the PDF arrives in your inbox minutes later.</p>
           </details>
         </div>
       </div>
@@ -535,61 +609,16 @@
       <div class="get-banner">
         <img class="get-photo" src="assets/last-page-960.webp" srcset="assets/last-page-960.webp 960w, assets/last-page-1280.webp 1280w, assets/last-page-1672.webp 1672w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async">
         <div class="get-text center reveal">
-          <p class="kicker"><span>Coming soon<span class="kicker-dot"> · </span><span class="kicker-more">50% off at launch</span></span></p>
+          <p class="kicker"><span>Out now<span class="kicker-dot"> · </span><span class="kicker-more">50% off at launch</span></span></p>
           <h2 id="get-title">Ready to <span class="red">break the chain?</span></h2>
-          <p class="sec-lead">The book is almost ready. Leave your email, and you'll get 50% off on launch day: $14.50 instead of $29.</p>
+          <p class="sec-lead">The book is out now, at a launch price of <span class="price-half">$14.95</span> instead of <span class="price-full">$29.9</span>.</p>
           <p class="book-format">eBook · English and Arabic</p>
-          <form class="notify" id="notifyForm" action="https://formspree.io/f/mbgozngw" method="POST">
-            <label for="email" class="sr-only">Email address</label>
-            <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" data-fs-field>
-            <button type="submit" class="btn btn-red btn-shine" data-fs-submit-btn>Be the first to read it</button>
-            <p class="form-msg err" data-fs-error="email">Please enter a valid email address, like name@example.com.</p>
-          </form>
-          <p class="form-msg err" data-fs-error>Something went wrong. Please check your connection and try again.</p>
-          <p class="form-msg" data-fs-success>You're on the list. We'll email you your 50% code the day the book is out.</p>
+          <a class="btn btn-red btn-shine" href="https://www.paypal.com/ncp/payment/PLB-52FFNUSQD2GV" target="_blank" rel="noopener" data-buy="en">Buy now for <span class="price-half">$14.95</span></a>
+          <p class="form-note">Secure checkout with PayPal. The PDF arrives in your inbox minutes after you pay. <span class="usd-note" hidden>At PayPal you pay US$14.95; the price in your currency is a close guide.</span></p>
         </div>
       </div>
     </section>
 
-    <!-- ============ THE BOOK THAT OPENS ============
-         The book, one last time, just above the footer. It comes closer and starts to open as you scroll to it,
-         and lifts under the mouse; a tap opens it and turns its pages to the message at the end. Another tap closes it. styles.css and script.js, "THE BOOK THAT OPENS". -->
-    <section class="band gift" id="gift" aria-label="The book">
-      <div class="wrap center">
-        <button class="gift-book" id="giftBook" type="button" aria-expanded="false">
-          <span class="sr-only gift-say">Open the book</span>
-          <span class="gift-3d">
-            <span class="gift-block" aria-hidden="true"></span>
-            <span class="gift-leaf gift-cover" aria-hidden="true">
-              <span class="gift-face gift-front"><img src="assets/book-en.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></span>
-              <span class="gift-face gift-inside"></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span class="gp-orn">✦ ✦ ✦</span><span class="gp-h">To everyone who said:<br>“This is my last one”</span><span>…then lit another.</span><span class="gp-num">1</span></span>
-              <span class="gift-face gift-page gift-back"><span>I won’t ask you to stop now.</span><span><strong>Smoke while you read.</strong></span><span class="gp-num">2</span></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span class="gp-h">13 years</span><span>of attempts, promises, and fresh starts every Monday.</span><span class="gp-num">3</span></span>
-              <span class="gift-face gift-page gift-back"><span>I never lacked willpower…</span><span>I lacked <strong>understanding</strong>.</span><span class="gp-num">4</span></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span>The mind on the throne, holding the chain…</span><span>is not your enemy.</span><span class="gp-num">5</span></span>
-              <span class="gift-face gift-page gift-back"><span>It simply believes a small lie,</span><span>and this book will expose it.</span><span class="gp-num">6</span></span>
-            </span>
-            <span class="gift-leaf gift-last">
-              <span class="gift-face gift-page gift-msg" aria-live="polite">
-                  <span class="gm-line gm-1">The last cigarette<br>isn’t the one you put out…</span>
-                  <span class="gm-line gm-2">it’s the one you realize<br><strong>you no longer need.</strong></span>
-                  <span class="gm-rule" aria-hidden="true"></span>
-                  <span class="gm-sign">I finally found the solution — and so will you.</span>
-              </span>
-            </span>
-          </span>
-          <span class="gift-shadow" aria-hidden="true"></span>
-        </button>
-        <p class="gift-hint" aria-hidden="true">Tap the book</p>
-      </div>
-    </section>
 
   </main>
 
@@ -597,9 +626,15 @@
     <p class="footer-title">The <em>Last</em> Cigarette</p>
     <p>How nicotine enslaves you, and how to break free for good.</p>
     <p class="footer-tg"><a href="https://whatsapp.com/channel/0029VbEE9674inorXGwgAH1q" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>Follow us on WhatsApp</a><a href="https://t.me/breathagain1eng" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>Follow us on Telegram</a></p>
+    <p class="muted footer-note">This book shares one person's experience. It is not medical advice.</p>
     <!-- POLICIES -->
     <p class="muted">Breathe Again · Oman · Contact: <a href="mailto:support@breathagain.health">support@breathagain.health</a></p>
-    <p class="muted">Prices are in US dollars (USD). Payments are processed securely by Stripe; we never see your card details.</p>
+    <p class="pay-logos" role="img" aria-label="We accept PayPal, Visa and Mastercard">
+      <span class="pay-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg><b class="pp-word"><span class="pp-pay">Pay</span><span class="pp-pal">Pal</span></b></span>
+      <span class="pay-logo"><svg class="visa" viewBox="0 6 24 12" aria-hidden="true"><path fill="#1A1F71" d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></svg></span>
+      <span class="pay-logo"><svg class="mc" viewBox="0 0 38 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#EB001B"/><circle cx="26" cy="12" r="10" fill="#F79E1B"/><path fill="#FF5F00" d="M19 4.8a10 10 0 0 1 0 14.4a10 10 0 0 1 0-14.4z"/></svg></span>
+    </p>
+    <p class="muted">Where we can, prices are shown in your local currency as a guide. You pay in US dollars (USD) through PayPal, securely; we never see your card details.</p>
     <p class="muted"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Sale</a> · <a href="refunds.html">Refund Policy</a></p>
     <p class="muted">© <span id="year">2026</span> All rights reserved.</p>
     <p class="muted"><a class="lang-link" href="ar.html" lang="ar" hreflang="ar">العربية</a></p>
@@ -615,17 +650,11 @@
     <div class="exit-inner">
       <span class="exit-art"><span class="exit-halo" aria-hidden="true"></span><img class="exit-cover" src="assets/cover-en.webp" alt="" width="720" height="1279" loading="lazy"></span>
       <div class="exit-body">
-        <p class="kicker">Coming soon · 50% off at launch</p>
-        <h2 id="exit-title" tabindex="-1" autofocus>Reserve <span class="red">your copy</span></h2>
-        <p class="exit-lead">The Last Cigarette is almost ready. Leave your email, and on launch day we'll send you a code for 50% off: $14.50 instead of $29.</p>
-        <form class="notify exit-form" id="exitForm" action="https://formspree.io/f/mbgozngw" method="POST">
-          <label for="exitEmail" class="sr-only">Email address</label>
-          <input id="exitEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" data-fs-field>
-          <button type="submit" class="btn btn-red" data-fs-submit-btn>Save my 50% off</button>
-          <p class="form-msg err" data-fs-error="email">Please enter a valid email address, like name@example.com.</p>
-        </form>
-        <p class="form-msg err" data-fs-error>Something went wrong. Please check your connection and try again.</p>
-        <p class="form-msg" data-fs-success>Done! We'll email you your 50% code the day the book is out.</p>
+        <p class="kicker">Out now · 50% off at launch</p>
+        <h2 id="exit-title" tabindex="-1" autofocus>Get <span class="red">your copy</span></h2>
+        <p class="exit-lead">The Last Cigarette is out now, at a launch price of <span class="price-half">$14.95</span> instead of <span class="price-full">$29.9</span>.</p>
+        <a class="btn btn-red" href="https://www.paypal.com/ncp/payment/PLB-52FFNUSQD2GV" target="_blank" rel="noopener" data-buy="en">Buy now for <span class="price-half">$14.95</span></a>
+        <p class="form-note">Secure checkout with PayPal. The PDF arrives in your inbox minutes after you pay. <span class="usd-note" hidden>At PayPal you pay US$14.95; the price in your currency is a close guide.</span></p>
         <form method="dialog"><button class="exit-no" type="submit">Not now</button></form>
       </div>
     </div>
@@ -636,5 +665,6 @@
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
   <script src="script.js?v=20261213-1"></script>
+  <script src="chat-widget.js?v=20261213c" data-endpoint="https://last-one.mazin-hse.workers.dev/chat" defer></script>
 </body>
 </html>

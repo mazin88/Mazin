@@ -16,7 +16,7 @@
   <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="السيجارة الأخيرة">
   <meta property="og:description" content="دخِّن وأنت تقرأ. كيف يستعبدك النيكوتين، وكيف تتحرر منه إلى الأبد.">
-  <meta property="og:image" content="https://breathagain.health/assets/share-ar.jpg">
+  <meta property="og:image" content="https://breathagain.health/assets/share-ar.jpg?v=2">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="720">
   <meta property="og:image:alt" content="السيجارة الأخيرة: غلاف الكتاب وعنوانه">
@@ -50,8 +50,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261213-1">
-  <link rel="stylesheet" href="ar.css?v=20261213-1">
+  <link rel="stylesheet" href="styles.css?v=20261212-9">
+  <link rel="stylesheet" href="ar.css?v=20261208-8">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- الصورة الأولى من الفيلم الافتتاحي، تُجلب مبكرًا (والفيلم نفسه يشغّله script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-ar-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -64,7 +64,7 @@
   <nav class="topbar" id="topbar" aria-label="القائمة الرئيسية">
     <div class="topbar-inner">
       <a href="#top" class="brand">السيجارة <em>الأخيرة</em></a>
-      <a href="#get" class="btn btn-red btn-sm">احجز نسختك</a>
+      <a href="#get" class="btn btn-red btn-sm">احصل على نسختك</a>
     </div>
     <span class="burnline" aria-hidden="true"><i></i></span>
   </nav>
@@ -116,29 +116,47 @@
 
   <main id="main">
 
-    <!-- ============ الكتاب يُغلق ============
-         بعد «هل أنت مستعد؟» مباشرة: كتاب مفتوح يُغلق أثناء التمرير، وينتهي على غلافه الحقيقي.
-         يثبت هذا الجزء في مكانه أثناء التمرير (CSS)، ويحوّل script.js التمرير إلى إغلاق الكتاب (drawBook). -->
+    <!-- ============ الكتاب الذي ينفتح (أعلى الصفحة) ============
+         بعد «هل أنت مستعد؟» مباشرة: الكتاب نفسه الذي في آخر الصفحة. يقترب ويهمّ بالانفتاح مع التمرير، وبضغطة
+         تتقلب صفحاته حتى الرسالة. styles.css و script.js، "THE BOOK THAT OPENS". -->
     <section class="book-scene" id="bookScene" aria-labelledby="book-title">
       <div class="book-pin">
         <h2 class="book-head" id="book-title">اقرأه. ثم أطفئ <span class="red">سيجارتك الأخيرة.</span></h2>
-        <div class="book3d" aria-hidden="true">
-          <div class="book">
-            <div class="book-pages">
-              <div class="title-page">
-                <p class="tp-title">السيجارة <em>الأخيرة</em></p>
-                <span class="tp-rule"></span>
-                <p class="tp-sub">دخِّن وأنت تقرأ</p>
-              </div>
-            </div>
-            <div class="book-cover">
-              <div class="cover-face cover-front"><img src="assets/cover-ar.webp" alt="غلاف كتاب السيجارة الأخيرة" width="720" height="1279" decoding="async"></div>
-              <div class="cover-face cover-inside"></div>
-            </div>
-          </div>
-          <div class="book-shadow"></div>
+        <div class="book3d">
+          <button class="gift-book" id="topBook" type="button" aria-expanded="false">
+            <span class="sr-only gift-say">افتح الكتاب</span>
+            <span class="gift-3d">
+              <span class="gift-block" aria-hidden="true"></span>
+              <span class="gift-leaf gift-cover" aria-hidden="true">
+                <span class="gift-face gift-front"><img src="assets/book-ar.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></span>
+                <span class="gift-face gift-inside"></span>
+              </span>
+              <span class="gift-leaf gift-paper" aria-hidden="true">
+                <span class="gift-face gift-page"><span class="gp-orn">✦ ✦ ✦</span><span class="gp-h">إلى كل من قال:<br>«هذه آخر سيجارة»</span><span>…ثم أشعل غيرها.</span><span class="gp-num">١</span></span>
+                <span class="gift-face gift-page gift-back"><span>لن أطلب منك أن تتوقف الآن.</span><span><strong>دخّن وأنت تقرأ.</strong></span><span class="gp-num">٢</span></span>
+              </span>
+              <span class="gift-leaf gift-paper" aria-hidden="true">
+                <span class="gift-face gift-page"><span class="gp-h">١٣ عامًا</span><span>من المحاولات، والوعود، والبدايات الجديدة كل يوم إثنين.</span><span class="gp-num">٣</span></span>
+                <span class="gift-face gift-page gift-back"><span>لم يكن ينقصني الإرادة…</span><span>كان ينقصني <strong>الفهم</strong>.</span><span class="gp-num">٤</span></span>
+              </span>
+              <span class="gift-leaf gift-paper" aria-hidden="true">
+                <span class="gift-face gift-page"><span>العقل الذي يجلس على العرش ويمسك السلسلة…</span><span>ليس عدوّك.</span><span class="gp-num">٥</span></span>
+                <span class="gift-face gift-page gift-back"><span>إنه فقط يصدّق كذبة صغيرة،</span><span>وهذا الكتاب سيكشفها له.</span><span class="gp-num">٦</span></span>
+              </span>
+              <span class="gift-leaf gift-last">
+                <span class="gift-face gift-page gift-msg" aria-live="polite">
+                    <span class="gm-line gm-1">السيجارة الأخيرة<br>ليست التي تُطفئها…</span>
+                    <span class="gm-line gm-2">بل التي تدرك أنك<br><strong>لم تعد تحتاجها.</strong></span>
+                    <span class="gm-rule" aria-hidden="true"></span>
+                    <span class="gm-sign">أخيرًا وجدت الحل — وستجده أنت أيضًا.</span>
+                </span>
+              </span>
+            </span>
+            <span class="gift-shadow" aria-hidden="true"></span>
+          </button>
+          <p class="gift-hint" aria-hidden="true">افتح الكتاب</p>
         </div>
-        <p class="book-cta"><a href="#get" class="btn btn-red btn-shine">كن أول من يقرؤه</a></p>
+        <p class="book-cta"><a href="#get" class="btn btn-red btn-shine">احصل على الكتاب</a></p>
       </div>
     </section>
 
@@ -161,23 +179,47 @@
     <section class="band journey" id="journey" aria-labelledby="journey-title">
       <div class="wrap">
         <header class="sec-head center reveal">
-          <p class="kicker">شاهد الفيديو</p>
-          <h2 id="journey-title">20 ثانية <span class="red">قد تغيّر حياتك</span></h2>
-          <p class="sec-lead">رحلة قصيرة داخل رئتي مدخّن. فعّل الصوت.</p>
+          <p class="kicker">شاهد</p>
+          <h2 id="journey-title">ثوانٍ <span class="red">قد تغيّر حياتك</span></h2>
+          <p class="sec-lead">مقاطع قصيرة من عالم الكتاب. اضغط على أي مقطع لتشاهده بالصوت.</p>
         </header>
-        <!-- A hand-drawn arrow points at the video: it fades in, then nudges gently toward it -->
-        <div class="player-wrap reveal">
-          <span class="video-arrow" aria-hidden="true">
-            <svg viewBox="0 0 160 90"><path class="va-line" d="M8 14C48 6 98 18 128 58"/><path class="va-head" d="M110 55 130 61 127 41"/></svg>
-          </span>
-          <figure class="player tall" id="journeyPlayer">
-            <video playsinline preload="none" data-poster="assets/journey-poster.webp" data-src="assets/journey-ar.mp4"></video>
-            <button class="play" type="button">
-              <span class="play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-              <span class="play-label">شغّل الفيديو <span class="dur">0:20</span><span class="sr-only"> (20 ثانية)</span></span>
-            </button>
-          </figure>
+      </div>
+      <!-- A ring of short films (script.js, "6. THE FILM RING"): they all play without sound and take turns at the
+           front, one every few seconds. A tap brings a film to the front with sound and it slowly grows, there on the page;
+           another tap, or a tap outside it, turns the sound off and it goes back. The first <figure> starts at the front. To add a film, copy a <figure class="reel-card">
+           and give it its own data-src (the film) and data-poster (its first picture). -->
+      <div class="reel reveal" id="reel" role="group" aria-label="مقاطع قصيرة" data-close="إغلاق" data-count="المقطع {n} من {total}">
+        <div class="reel-track">
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-4-poster.webp" data-src="assets/reel-4.mp4"></video>
+              <button class="reel-open" type="button" aria-label="شاهد بالصوت"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/journey-poster.webp" data-src="assets/journey-ar.mp4"></video>
+              <button class="reel-open" type="button" aria-label="شاهد بالصوت"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-3-poster.webp" data-src="assets/reel-3.mp4"></video>
+              <button class="reel-open" type="button" aria-label="شاهد بالصوت"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-5-poster.webp" data-src="assets/reel-5.mp4"></video>
+              <button class="reel-open" type="button" aria-label="شاهد بالصوت"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-6-poster.webp" data-src="assets/reel-6.mp4"></video>
+              <button class="reel-open" type="button" aria-label="شاهد بالصوت"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-7-poster.webp" data-src="assets/reel-7.mp4"></video>
+              <button class="reel-open" type="button" aria-label="شاهد بالصوت"></button>
+            </figure>
+            <figure class="reel-card">
+              <video muted playsinline disablepictureinpicture preload="none" data-poster="assets/reel-8-poster.webp" data-src="assets/reel-8.mp4"></video>
+              <button class="reel-open" type="button" aria-label="شاهد بالصوت"></button>
+            </figure>
         </div>
+        <div class="reel-dots" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -190,7 +232,7 @@
         </div>
         <div class="prose reveal">
           <p>قيل لك إن الإقلاع صعب، وإنه مؤلم، وإنك ستقاوم الرغبة الشديدة لشهور.</p>
-          <p>هذا الكتاب لا يحارب السيجارة. إنه يُريك من كان يمسك بالسلسلة طوال الوقت. وما إن تراه، لن تستطيع أن تتجاهله.</p>
+          <p>هذا الكتاب لا يحارب السيجارة. إنه يُريك من كان يمسك بالسلسلة طوال الوقت: يسمّيه الكتاب «السيّد». وما إن تراه، لن تستطيع أن تتجاهله.</p>
           <p class="aside">لن نكشف الطريقة هنا، فتلك مهمة الكتاب. لكن يمكننا أن نخبرك بما يحدث لمن يقرؤونه.</p>
         </div>
       </div>
@@ -302,6 +344,17 @@
       </div>
     </section>
 
+    <!-- ============ SIGN UP, HALFWAY DOWN ============
+         The same sign-up as at the end of the page, right after the stories, for visitors who do not scroll to the end. -->
+    <section class="band midway" id="midway" aria-labelledby="mid-title">
+      <div class="wrap narrow center reveal">
+        <h2 id="mid-title">قد تكون قصتك <span class="red">هي التالية.</span></h2>
+        <p class="sec-lead">صدر الكتاب الآن بسعر الإطلاق: <span class="price-half" dir="ltr">$14.95</span> بدلًا من <span class="price-full" dir="ltr">$29.9</span>.</p>
+        <a class="btn btn-red" href="https://www.paypal.com/ncp/payment/PLB-RB5BFMND5RBS" target="_blank" rel="noopener" data-buy="ar">اشترِ الكتاب بـ <span class="price-half">$14.95</span></a>
+        <p class="form-note">دفع آمن عبر PayPal، ويصلك الكتاب بصيغة PDF على بريدك خلال دقائق من الدفع. <span class="usd-note" hidden>يتمّ الدفع في PayPal بالدولار الأمريكي (14.95 دولارًا)، والسعر بعملتك تقريبي.</span></p>
+      </div>
+    </section>
+
     <!-- ============ حاسبة التكلفة ============ -->
     <section class="band cost" id="cost" aria-labelledby="cost-title">
       <div class="wrap">
@@ -337,6 +390,12 @@
                     <option value="EGP">EGP</option>
                     <option value="JOD">JOD</option>
                     <option value="TRY">TRY</option>
+                    <option value="MAD">MAD</option>
+                    <option value="DZD">DZD</option>
+                    <option value="TND">TND</option>
+                    <option value="IQD">IQD</option>
+                    <option value="CAD">CAD</option>
+                    <option value="AUD">AUD</option>
                   </select>
                   <input type="text" id="packPrice" dir="ltr" inputmode="decimal" autocomplete="off" spellcheck="false" value="10">
                 </div>
@@ -377,6 +436,31 @@
       </div>
     </section>
 
+    <!-- ============ THE CONTENTS ============
+         The chapter titles, as in the book's own table of contents. If a title changes in the book, change it here too. -->
+    <section class="band contents" id="contents" aria-labelledby="toc-title">
+      <div class="wrap narrow">
+        <header class="sec-head center reveal">
+          <p class="kicker">محتويات الكتاب</p>
+          <h2 id="toc-title">عشرة فصول. <span class="red">وسيجارة أخيرة.</span></h2>
+          <p class="sec-lead">اقرأها بالترتيب، فكل فصل يمهّد لما بعده.</p>
+        </header>
+        <ol class="toc reveal">
+          <li class="toc-intro"><span class="toc-n">المقدمة</span><span class="toc-t">دخّن وأنت تقرأ</span></li>
+          <li><span class="toc-n">1</span><span class="toc-t">لا، ليس النيكوتين… إنه الخوف</span></li>
+          <li><span class="toc-n">2</span><span class="toc-t">لماذا فشلت محاولاتي السابقة؟</span></li>
+          <li><span class="toc-n">3</span><span class="toc-t">تعرّف على صوت الهمس</span></li>
+          <li><span class="toc-n">4</span><span class="toc-t">القطيعة الواضحة</span></li>
+          <li><span class="toc-n">5</span><span class="toc-t">أفق الواحد والعشرين يومًا</span></li>
+          <li><span class="toc-n">6</span><span class="toc-t">افصل السيجارة عن اللحظة</span></li>
+          <li><span class="toc-n">7</span><span class="toc-t">السيجارة لا تحل مشكلاتك</span></li>
+          <li><span class="toc-n">8</span><span class="toc-t">ولا نفَس واحد</span></li>
+          <li><span class="toc-n">9</span><span class="toc-t">ما الذي تستعيده عندما تتحرر؟</span></li>
+          <li><span class="toc-n">10</span><span class="toc-t">خطتك البسيطة</span></li>
+        </ol>
+      </div>
+    </section>
+
     <!-- ============ اقرأ الصفحة الأولى ============ -->
     <section class="band excerpt" id="first-page" aria-labelledby="excerpt-title">
       <div class="wrap">
@@ -404,17 +488,8 @@
           </article>
         </div>
         <div class="excerpt-cta reveal">
-          <p class="excerpt-more">تريد بقية المقدمة؟</p>
-          <p class="free-lead">احصل على المقدمة كاملة مجانًا بصيغة PDF، وسنحفظ لك أيضًا خصم 50% يوم الإطلاق: 14.50 دولارًا بدلًا من 29 دولارًا.</p>
-          <form class="notify free-form" id="freeChapterForm" action="https://formspree.io/f/mbgozngw" method="POST">
-            <label for="freeEmail" class="sr-only">البريد الإلكتروني</label>
-            <input id="freeEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" dir="ltr" data-fs-field>
-            <button type="submit" class="btn btn-red btn-shine" data-fs-submit-btn>أرسل لي المقدمة المجانية</button>
-            <p class="form-msg err" data-fs-error="email">يرجى إدخال بريد إلكتروني صحيح، مثل name@example.com.</p>
-          </form>
-          <p class="form-msg err" data-fs-error>حدث خطأ ما. يرجى التحقق من اتصالك والمحاولة مرة أخرى.</p>
-          <p class="form-msg" data-fs-success>تم التسجيل. <a href="assets/free-introduction-ar.pdf" download>حمّل المقدمة المجانية (PDF)</a>. وسنرسل لك رمز خصم 50% يوم صدور الكتاب.</p>
-          <p class="free-alt">متأكد من الآن؟ <a href="#get">احجز نسختك</a></p>
+          <p class="excerpt-more">تريد البقية؟</p>
+          <a href="#get" class="btn btn-red">احصل على نسختك</a>
         </div>
       </div>
     </section>
@@ -518,8 +593,8 @@
             <p>نعم. كُتب هذا الكتاب تحديدًا لمن جرّب الإقلاع من قبل.</p>
           </details>
           <details>
-            <summary>متى يصدر الكتاب، وكيف أحصل على خصم 50%؟</summary>
-            <p>الكتاب على وشك الصدور. اترك بريدك الإلكتروني في أسفل هذه الصفحة، وسنرسل لك كود خصم 50% يوم إطلاقه: <span dir="ltr">$14.50</span> بدلًا من <span dir="ltr">$29</span>.</p>
+            <summary>هل صدر الكتاب، وكيف أحصل على خصم 50%؟</summary>
+            <p>نعم، صدر الآن، وسعر الإطلاق مخفّض 50% بالفعل: <span class="price-half" dir="ltr">$14.95</span> بدلًا من <span class="price-full" dir="ltr">$29.9</span>. ادفع عبر PayPal، ويصلك الكتاب بصيغة PDF على بريدك خلال دقائق.</p>
           </details>
         </div>
       </div>
@@ -533,61 +608,16 @@
       <div class="get-banner">
         <img class="get-photo" src="assets/last-page-960.webp" srcset="assets/last-page-960.webp 960w, assets/last-page-1280.webp 1280w, assets/last-page-1672.webp 1672w" sizes="100vw" alt="" width="1672" height="941" loading="lazy" decoding="async">
         <div class="get-text center reveal">
-          <p class="kicker">قريبًا · خصم 50% عند الإطلاق</p>
+          <p class="kicker">صدر الآن · خصم 50% عند الإطلاق</p>
           <h2 id="get-title">هل أنت مستعد <span class="red">لكسر السلسلة؟</span></h2>
-          <p class="sec-lead">الكتاب على وشك الصدور. اترك بريدك الإلكتروني، وستحصل على خصم 50% يوم إطلاقه: <span dir="ltr">$14.50</span> بدلًا من <span dir="ltr">$29</span>.</p>
+          <p class="sec-lead">صدر الكتاب الآن بسعر الإطلاق: <span class="price-half" dir="ltr">$14.95</span> بدلًا من <span class="price-full" dir="ltr">$29.9</span>.</p>
           <p class="book-format">كتاب إلكتروني · بالعربية والإنجليزية</p>
-          <form class="notify" id="notifyForm" action="https://formspree.io/f/mbgozngw" method="POST">
-            <label for="email" class="sr-only">البريد الإلكتروني</label>
-            <input id="email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" dir="ltr" data-fs-field>
-            <button type="submit" class="btn btn-red btn-shine" data-fs-submit-btn>كن أول من يقرؤه</button>
-            <p class="form-msg err" data-fs-error="email">يرجى إدخال بريد إلكتروني صحيح، مثل name@example.com.</p>
-          </form>
-          <p class="form-msg err" data-fs-error>حدث خطأ. تحقّق من اتصالك وحاول مرة أخرى.</p>
-          <p class="form-msg" data-fs-success>أصبحت ضمن القائمة. سنرسل إليك كود خصم 50% يوم صدور الكتاب.</p>
+          <a class="btn btn-red btn-shine" href="https://www.paypal.com/ncp/payment/PLB-RB5BFMND5RBS" target="_blank" rel="noopener" data-buy="ar">اشترِ الآن بـ <span class="price-half">$14.95</span></a>
+          <p class="form-note">دفع آمن عبر PayPal، ويصلك الكتاب بصيغة PDF على بريدك خلال دقائق من الدفع. <span class="usd-note" hidden>يتمّ الدفع في PayPal بالدولار الأمريكي (14.95 دولارًا)، والسعر بعملتك تقريبي.</span></p>
         </div>
       </div>
     </section>
 
-    <!-- ============ الكتاب الذي ينفتح ============
-         الكتاب مرة أخيرة، فوق ذيل الصفحة مباشرة. يقترب ويهمّ بالانفتاح مع التمرير، ويرتفع تحت الفأرة؛ وبضغطة ينفتح
-         وتتقلب صفحاته حتى الرسالة الأخيرة. وضغطة أخرى تغلقه. styles.css و script.js، "THE BOOK THAT OPENS". -->
-    <section class="band gift" id="gift" aria-label="الكتاب">
-      <div class="wrap center">
-        <button class="gift-book" id="giftBook" type="button" aria-expanded="false">
-          <span class="sr-only gift-say">افتح الكتاب</span>
-          <span class="gift-3d">
-            <span class="gift-block" aria-hidden="true"></span>
-            <span class="gift-leaf gift-cover" aria-hidden="true">
-              <span class="gift-face gift-front"><img src="assets/book-ar.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></span>
-              <span class="gift-face gift-inside"></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span class="gp-orn">✦ ✦ ✦</span><span class="gp-h">إلى كل من قال:<br>«هذه آخر سيجارة»</span><span>…ثم أشعل غيرها.</span><span class="gp-num">١</span></span>
-              <span class="gift-face gift-page gift-back"><span>لن أطلب منك أن تتوقف الآن.</span><span><strong>دخّن وأنت تقرأ.</strong></span><span class="gp-num">٢</span></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span class="gp-h">١٣ عامًا</span><span>من المحاولات، والوعود، والبدايات الجديدة كل يوم إثنين.</span><span class="gp-num">٣</span></span>
-              <span class="gift-face gift-page gift-back"><span>لم يكن ينقصني الإرادة…</span><span>كان ينقصني <strong>الفهم</strong>.</span><span class="gp-num">٤</span></span>
-            </span>
-            <span class="gift-leaf gift-paper" aria-hidden="true">
-              <span class="gift-face gift-page"><span>العقل الذي يجلس على العرش ويمسك السلسلة…</span><span>ليس عدوّك.</span><span class="gp-num">٥</span></span>
-              <span class="gift-face gift-page gift-back"><span>إنه فقط يصدّق كذبة صغيرة،</span><span>وهذا الكتاب سيكشفها له.</span><span class="gp-num">٦</span></span>
-            </span>
-            <span class="gift-leaf gift-last">
-              <span class="gift-face gift-page gift-msg" aria-live="polite">
-                  <span class="gm-line gm-1">السيجارة الأخيرة<br>ليست التي تُطفئها…</span>
-                  <span class="gm-line gm-2">بل التي تدرك أنك<br><strong>لم تعد تحتاجها.</strong></span>
-                  <span class="gm-rule" aria-hidden="true"></span>
-                  <span class="gm-sign">أخيرًا وجدت الحل — وستجده أنت أيضًا.</span>
-              </span>
-            </span>
-          </span>
-          <span class="gift-shadow" aria-hidden="true"></span>
-        </button>
-        <p class="gift-hint" aria-hidden="true">اضغط على الكتاب</p>
-      </div>
-    </section>
 
   </main>
 
@@ -595,9 +625,15 @@
     <p class="footer-title">السيجارة <em>الأخيرة</em></p>
     <p>كيف يستعبدك النيكوتين، وكيف تتحرر منه إلى الأبد.</p>
     <p class="footer-tg"><a href="https://whatsapp.com/channel/0029VbEbTcRISTkFl4dkKV1n" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.27-.2-.57-.35M12.05 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41z"/></svg>تابعنا على واتساب</a><a href="https://t.me/breathagain1ar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.417 15.181l-.397 5.584c.568 0 .814-.244 1.109-.537l2.663-2.545 5.518 4.041c1.012.564 1.725.267 1.998-.931l3.622-16.972.001-.001c.321-1.496-.541-2.081-1.527-1.714l-21.29 8.151c-1.453.564-1.431 1.374-.247 1.741l5.443 1.693 12.643-7.911c.595-.394 1.136-.176.691.218z"/></svg>تابعنا على تيليجرام</a></p>
+    <p class="muted footer-note">هذا الكتاب تجربة شخصية، وليس بديلًا عن المشورة الطبية.</p>
     <!-- POLICIES -->
     <p class="muted">Breathe Again · سلطنة عُمان · للتواصل: <a href="mailto:support@breathagain.health">support@breathagain.health</a></p>
-    <p class="muted">الأسعار بالدولار الأمريكي (USD). يتمّ الدفع بأمان عبر Stripe، ولا تصل إلينا بيانات بطاقتك.</p>
+    <p class="pay-logos" role="img" aria-label="نقبل الدفع عبر PayPal وVisa وMastercard">
+      <span class="pay-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#003087" d="M15.607 4.653H8.941L6.645 19.251H1.82L4.862 0h7.995c3.754 0 6.375 2.294 6.473 5.513-.648-.478-2.105-.86-3.722-.86m6.57 5.546c0 3.41-3.01 6.853-6.958 6.853h-2.493L11.595 24H6.74l1.845-11.538h3.592c4.208 0 7.346-3.634 7.153-6.949a5.24 5.24 0 0 1 2.848 4.686M9.653 5.546h6.408c.907 0 1.942.222 2.363.541-.195 2.741-2.655 5.483-6.441 5.483H8.714Z"/></svg><b class="pp-word"><span class="pp-pay">Pay</span><span class="pp-pal">Pal</span></b></span>
+      <span class="pay-logo"><svg class="visa" viewBox="0 6 24 12" aria-hidden="true"><path fill="#1A1F71" d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></svg></span>
+      <span class="pay-logo"><svg class="mc" viewBox="0 0 38 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#EB001B"/><circle cx="26" cy="12" r="10" fill="#F79E1B"/><path fill="#FF5F00" d="M19 4.8a10 10 0 0 1 0 14.4a10 10 0 0 1 0-14.4z"/></svg></span>
+    </p>
+    <p class="muted">نعرض الأسعار بعملتك المحلية حيث أمكن، على سبيل التقريب. يتمّ الدفع بالدولار الأمريكي (USD) بأمان عبر PayPal، ولا تصل إلينا بيانات بطاقتك.</p>
     <p class="muted"><a href="ar-privacy.html">سياسة الخصوصية</a> · <a href="ar-terms.html">شروط البيع</a> · <a href="ar-refunds.html">سياسة الاسترداد</a></p>
     <p class="muted">© <span id="year">2026</span> جميع الحقوق محفوظة.</p>
     <p class="muted"><a class="lang-link" href="./" lang="en" hreflang="en">English</a></p>
@@ -613,17 +649,11 @@
     <div class="exit-inner">
       <span class="exit-art"><span class="exit-halo" aria-hidden="true"></span><img class="exit-cover" src="assets/cover-ar.webp" alt="" width="720" height="1279" loading="lazy"></span>
       <div class="exit-body">
-        <p class="kicker">قريبًا · خصم 50% عند الإطلاق</p>
-        <h2 id="exit-title" tabindex="-1" autofocus>احجز <span class="red">نسختك</span></h2>
-        <p class="exit-lead">كتاب السيجارة الأخيرة على وشك الصدور. اترك بريدك الإلكتروني، وسنرسل لك كود خصم 50% يوم إطلاقه: <span dir="ltr">$14.50</span> بدلًا من <span dir="ltr">$29</span>.</p>
-        <form class="notify exit-form" id="exitForm" action="https://formspree.io/f/mbgozngw" method="POST">
-          <label for="exitEmail" class="sr-only">البريد الإلكتروني</label>
-          <input id="exitEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" dir="ltr" data-fs-field>
-          <button type="submit" class="btn btn-red" data-fs-submit-btn>احجز خصم 50%</button>
-          <p class="form-msg err" data-fs-error="email">يرجى إدخال بريد إلكتروني صحيح، مثل name@example.com.</p>
-        </form>
-        <p class="form-msg err" data-fs-error>حدث خطأ. تحقّق من اتصالك وحاول مرة أخرى.</p>
-        <p class="form-msg" data-fs-success>تم! سنرسل إليك كود خصم 50% يوم صدور الكتاب.</p>
+        <p class="kicker">صدر الآن · خصم 50% عند الإطلاق</p>
+        <h2 id="exit-title" tabindex="-1" autofocus>احصل على <span class="red">نسختك</span></h2>
+        <p class="exit-lead">صدر كتاب السيجارة الأخيرة الآن بسعر الإطلاق: <span class="price-half" dir="ltr">$14.95</span> بدلًا من <span class="price-full" dir="ltr">$29.9</span>.</p>
+        <a class="btn btn-red" href="https://www.paypal.com/ncp/payment/PLB-RB5BFMND5RBS" target="_blank" rel="noopener" data-buy="ar">اشترِ الآن بـ <span class="price-half">$14.95</span></a>
+        <p class="form-note">دفع آمن عبر PayPal، ويصلك الكتاب بصيغة PDF على بريدك خلال دقائق من الدفع. <span class="usd-note" hidden>يتمّ الدفع في PayPal بالدولار الأمريكي (14.95 دولارًا)، والسعر بعملتك تقريبي.</span></p>
         <form method="dialog"><button class="exit-no" type="submit">ليس الآن</button></form>
       </div>
     </div>
@@ -634,5 +664,6 @@
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
   <script src="script.js?v=20261213-1"></script>
+  <script src="chat-widget.js?v=20261213c" data-endpoint="https://last-one.mazin-hse.workers.dev/chat" defer></script>
 </body>
 </html>
