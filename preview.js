@@ -8,7 +8,8 @@
       "Get your copy" pop-up), the old price is struck through, the launch price is large and in colour, with a
       "50% off" badge. Only the figures the page already gives (in the visitor's currency, as script.js part 6 sets
       them); half of the full price in every currency, so "50%" is true everywhere.
-   2. The opening book above the pay buttons, in "Ready to break the chain?": a copy of the book at the top of the
+   2. The opening book above the pay buttons, halfway down ("Your story could be the next one") and in "Ready to
+      break the chain?": a copy of the book at the top of the
       page, with the same rise, tease and opening (script.js part 14, site.setupBook), but no hand: the visitor taps it.
 
    Earlier: the hand that taps the book open was tried here and went live for everyone on 13 December 2026.
@@ -88,25 +89,27 @@
     lead.after(tag);
   });
 
-  /* ---------- 2. the opening book above the pay buttons ("Ready to break the chain?") ---------- */
+  /* ---------- 2. the opening book above the pay buttons ("Your story could be the next one" and "Ready to break the chain?") ---------- */
   const top = document.getElementById("topBook");
-  const pay = document.querySelector("#get .pay-stack");
-  if (top && pay && window.lastCigarette && window.lastCigarette.setupBook) {
-    const book = top.cloneNode(true);
-    book.removeAttribute("id");
-    book.className = "gift-book pv-buy-book";
-    book.removeAttribute("style");
-    book.setAttribute("aria-expanded", "false");
-    book.querySelectorAll(".gift-hand, .gift-spark").forEach((e) => e.remove());
-    book.querySelectorAll(".gift-leaf").forEach((l) => { l.classList.remove("flipped"); l.removeAttribute("style"); });
-    const sayText = book.querySelector(".gift-say");
-    if (sayText) sayText.textContent = say("Open the book", "افتح الكتاب");
-    const stage = make("div", "book3d pv-book-stage");
-    stage.appendChild(book);
+  const setup = window.lastCigarette && window.lastCigarette.setupBook;
+  if (top && setup) {
     const hint = top.parentElement.querySelector(".gift-hint");
-    if (hint) stage.appendChild(hint.cloneNode(true));
-    pay.before(stage);
-    window.lastCigarette.setupBook(book);
+    document.querySelectorAll("#midway .pay-stack, #get .pay-stack").forEach((pay) => {
+      const book = top.cloneNode(true);
+      book.removeAttribute("id");
+      book.className = "gift-book pv-buy-book";
+      book.removeAttribute("style");
+      book.setAttribute("aria-expanded", "false");
+      book.querySelectorAll(".gift-hand, .gift-spark").forEach((e) => e.remove());
+      book.querySelectorAll(".gift-leaf").forEach((l) => { l.classList.remove("flipped"); l.removeAttribute("style"); });
+      const sayText = book.querySelector(".gift-say");
+      if (sayText) sayText.textContent = say("Open the book", "افتح الكتاب");
+      const stage = make("div", "book3d pv-book-stage");
+      stage.appendChild(book);
+      if (hint) stage.appendChild(hint.cloneNode(true));
+      pay.before(stage);
+      setup(book);
+    });
   }
 })();
 
