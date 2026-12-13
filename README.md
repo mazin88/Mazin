@@ -7,7 +7,7 @@ The site is in two languages. It is a plain static site (HTML, CSS and JavaScrip
 - **English:** `index.html`
 - **Arabic (right to left):** `ar.html`
 
-Each page links to the other from a small button in the top corner of the opening screen (top right in English, top left in Arabic) and from the footer. Switching language keeps your place: the other page opens at the part you were reading (both pages use the same section names, such as `#cost` or `#faq`).
+Each page links to the other from a small button in the top corner of the opening screen (top right in English, top left in Arabic) and from the footer. Switching language always opens the other page at its top.
 
 ## Files
 
@@ -28,7 +28,6 @@ Each page links to the other from a small button in the top corner of the openin
 | `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
 | `assets/fonts/` | The site's fonts (Montserrat, Lora, Cairo, Amiri), kept here instead of loading them from Google Fonts. Each is split by alphabet, so a visitor downloads only the parts a page uses. Their licence (SIL Open Font License) is in `assets/fonts/LICENSE-OFL.txt` |
 | `assets/paper-grain.webp` | The faint paper texture behind the whole site: a small square (128 px) that repeats |
-| `assets/free-introduction-en.pdf`, `assets/free-introduction-ar.pdf` | The free sample in each language: cover, title page, contents, the full introduction, and a last page inviting the reader to reserve the book. Given after the free-introduction sign-up under "Read the first page" |
 | `assets/formspree-ajax-1.1.5.js` | A copy of Formspree's sign-up library (`@formspree/ajax` 1.1.5, MIT licence), so the forms do not depend on another server |
 | `favicon.ico`, `assets/favicon.svg`, `assets/apple-touch-icon.png`, `assets/icon-192.png`, `assets/icon-512.png`, `site.webmanifest` | The site's icon in the browser tab, on an iPhone home screen and on Android |
 | `404.html` | The "page not found" page (in both languages) that GitHub Pages shows for a wrong address |
@@ -58,9 +57,7 @@ To view the site without hosting, download the repository as a ZIP, unzip it and
 
 The sign-up form at the bottom of both pages is connected to Formspree (form `mbgozngw`) through the `@formspree/ajax` library (a copy is kept in `assets/`, see above). Each sign-up also records the page language (`en` or `ar`).
 
-Under "Read the first page" there is a second form offering the **free introduction** (`assets/free-introduction-en.pdf` / `assets/free-introduction-ar.pdf`). It uses the same Formspree form, marked `offer: free introduction`, and the download link appears in the success message on the page, so the PDF is delivered at once even if no automatic reply is set up. In the visitor stats it counts as `free-introduction-signup`. Anyone with the PDF link can open it, which is fine for a free sample; do not put the full book at a guessable address like this.
-
-The book is not out yet, so the page tells people they are on the list and will get a 50% discount code by email on launch day (the book costs $29, so $14.50 with the code). Until then, any automatic reply should say only that ("You're on the list. Your code is coming on launch day"), not send a code. On launch day, the code goes out in one of these:
+The book is not out yet, so the page tells people they are on the list and will get a 50% discount code by email on launch day (the book costs $29.9, so $14.95 with the code). Until then, any automatic reply should say only that ("You're on the list. Your code is coming on launch day"), not send a code. On launch day, the code goes out in one of these:
 
 - **Formspree:** export the sign-ups (Formspree → the form → Submissions → Export) and email the code to everyone on the list; then change the form's automatic reply to send the code to new sign-ups.
 - **An email service** (MailerLite or Mailchimp): import the list, send the launch email, and set a welcome email for each new subscriber.
@@ -89,13 +86,13 @@ To add another video like this, copy the `journey` section in both pages, give i
 
 ## "Can you break the chain?"
 
-Right after the book closes, a dark band holds the author's own words. At the top, the question "Can you break the chain?" in rusty bronze, and under it the answer "Yes, you can!" glowing like sparks (Arabic: «هل تستطيع كسر السلسلة؟» / «نعم، تستطيع!»). Then four sentences, which come in one after another as you scroll, like the rest of the site's text: "I smoked for 13 years…", "Read it at your own pace…", "I won't make you a promise…" and "That's why I wrote this book… — Mazin". To change the words, edit section `chainScene` in both pages.
+Right after the book, a dark band holds the author's own words. At the top, the question "Can you break the chain?" in rusty bronze, and under it the answer "Yes, you can!" glowing like sparks (Arabic: «هل تستطيع كسر السلسلة؟» / «نعم، تستطيع!»). Then four sentences, which come in one after another as you scroll, like the rest of the site's text: "I smoked for 13 years…", "Read it at your own pace…", "I won't make you a promise…" and "That's why I wrote this book… — Mazin". To change the words, edit section `chainScene` in both pages.
 
 Until 4 December 2026 a film of a real chain cracking and snapping played here as you scrolled. It was taken out because it was heavy on phones and did not catch the eye; something new may take its place later.
 
 ## "Read the first page" and "About the author"
 
-- **Read the first page** shows the opening of the book's introduction, set like a printed page (the Arabic page uses the Amiri book font). It ends with the start of the next paragraph fading out, then the free-introduction sign-up form (see "Email sign-up and the 50% discount"), with a "Reserve your copy" link under it that opens the reserve pop-up. If the opening of the book changes, update the text in both pages (section `first-page`).
+- **Read the first page** shows the opening of the book's introduction, set like a printed page (the Arabic page uses the Amiri book font). It ends with the start of the next paragraph fading out, "Want the rest?" and a red "Reserve your copy" button that opens the reserve pop-up. If the opening of the book changes, update the text in both pages (section `first-page`).
 - **About the author** is told in the author's own words, from chapter 1. On purpose, it shows no name (the heading is just "About the author") and gives no year for the last cigarette. It also shows no count of years smoke-free.
 
 ## "Know someone who smokes?"
@@ -140,7 +137,7 @@ The site is built to scroll smoothly on phones. Keep it that way when changing i
   - a gold brush stroke sweeps under the red words of each heading;
   - the last page ("Ready to break the chain?" and the sign-up form) is a banner: a picture of a broken cigarette beside an open book with a red ribbon (`assets/last-page-*.webp`, 960/1280/1672 wide) runs across the full width, its top fading into the page, with the heading and the form on the empty paper in its middle. On tablets and phones (900px and narrower) the picture is a strip with the heading on it, and the rest follows below it.
   - a hand-drawn red arrow points at the video ("20 seconds that could change your life"): it fades in, nudges gently toward the video, and fades away when the video plays. It sits beside the video on wider screens and above it on phones.
-  - right after "Are you ready?", an open book closes as you scroll and ends on its front cover, with a "Be the first to read it" button. The section holds still while it closes (`drawBook` in `script.js`). The inside of the cover is a red endpaper and the page under it is a title page; the Arabic book opens the other way, like a real Arabic book;
+  - right after "Are you ready?", the book that opens (`#topBook`, the same as the one above the footer, described below), with a "Be the first to read it" button beside it on computers and under it on phones;
   - the last cigarette snaps, once per visit: a realistic, unbranded cigarette drawn on a canvas (`createCigarette` in `script.js`, section 10) waits whole while "A cigarette feels good for a moment." comes in. About half a second after the cigarette and the room for both sentences are fully on screen, it flexes, snaps in one quick motion with the paper tearing and the tobacco showing, the lit half settles a little way off and three crumbs drop into the gap; then "Quitting feels good for a lifetime." comes in (Arabic: «السيجارة تريحك لحظة.» / «وتركها يريحك العمر كله.»). It takes about two seconds and then stays broken. Scrolled away before it bends, it waits for the next time. The drawing is made in the browser's idle moments while the section is still a screen or so away, and each frame then only moves a few ready-made pictures; once it rests, those are freed. On the Arabic page it lies the other way (filter on the right). To change the timing, edit `T` in `createCigarette`.
   - a small arrow bobs gently under the opening title, a few seconds after it comes in, and fades away as soon as you scroll (tapping it scrolls down);
   - FAQ answers slide open and fade in, instead of popping open;
@@ -168,7 +165,7 @@ Each step of the recovery timeline shows its date, counted from the minute the p
 
 ## The book that opens
 
-At the very end of each page, just above the footer, the book appears one last time (`#gift`). It floats gently; under the mouse it lifts, turns toward you, its cover lets go a little and a glint crosses it. A tap or click opens it: the cover swings round, the open book slides to the middle with a few sparks of gold, and the words inside write themselves in: "It's easier than you think." (Arabic: «الأمر أسهل مما تظن.»). Another tap closes it. The Arabic book opens the Arabic way, with its spine on the right. Each opening is counted in the visitor stats as `book-open`. Styles: `styles.css` and `ar.css`, "THE BOOK THAT OPENS"; the tap: `script.js`, part 14.
+The book that opens appears twice: right after "Are you ready?" (`#topBook`) and at the very end of each page, just above the footer (`#giftBook`), with the new cover (`assets/book-en.webp`, `assets/book-ar.webp`). As it scrolls into view it rises, comes closer and its cover starts to lift, as if it wants to open; on phones, once it has arrived, the cover lifts and falls every few seconds to invite a tap. Under the mouse it lifts, turns toward you and a glint crosses the cover. A tap or click slides it to the middle and turns the cover and three pages one after another, then the message on the last page writes itself in with a few sparks of gold: "The last cigarette isn't the one you put out… it's the one you realize you no longer need." (Arabic: «السيجارة الأخيرة ليست التي تُطفئها… بل التي تدرك أنك لم تعد تحتاجها.»). Another tap closes it. The Arabic book opens the Arabic way, with its spine on the right. Each opening is counted in the visitor stats as `book-open-top` or `book-open`. Styles: `styles.css` and `ar.css`, "THE BOOK THAT OPENS"; the movement: `script.js`, part 14.
 
 ## Sound
 
@@ -179,11 +176,11 @@ The site makes no sound of its own. The sound switch in the bottom corner, the l
 A pop-up with the **50% off** offer drops down from the top of the screen, bounces gently into place, and glows gold, with a sweep of light crossing it now and then and the cover floating on a warm halo. It closes by sliding back up (the x, "Not now", a tap outside it, or Esc).
 
 - **By itself:** once per visitor, when they reach **the middle of the page**, so they first get to enjoy the site and its animations. Never in the first 10 seconds, while a video plays, or while someone is typing. The browser remembers it, so it does not come back by itself, and anyone who has signed up never gets it by itself.
-- **From a button:** the opening screen no longer has buttons. Every other "Reserve your copy" or "Be the first to read it" button (the top bar, after the book closes, after "Read the first page") opens the pop-up instead of jumping to the end of the page. The sign-up section at the end of the page stays as it is.
+- **From a button:** the opening screen no longer has buttons. Every other "Reserve your copy" or "Be the first to read it" button (the top bar, beside the book at the top, after "Read the first page") opens the pop-up instead of jumping to the end of the page. The sign-up section at the end of the page stays as it is.
 
 Sign-ups from the pop-up go to the same Formspree form as the main sign-up, marked `offer: 50% off (reserve pop-up)`. Everyone gets the same 50% code, so one automatic reply covers both forms. In the visitor stats it counts as `reserve-popup-shown` (by itself), `reserve-popup-button` (from a button) and `reserve-popup-signup`. Its styles are in `styles.css`, "RESERVE YOUR COPY"; it is still called `exitOffer` in the code.
 
-To change the discount or the price, search both pages for `50%`, `$29` and `$14.50` (the last question in "Before you start", the sign-up section and the pop-up), and change `offer` in `script.js`.
+To change the discount or the price, search both pages for `50%`, `$29.9` and `$14.95` (the last question in "Before you start", the sign-up section and the pop-up), and change `offer` in `script.js`.
 
 ## Trying new ideas (preview)
 

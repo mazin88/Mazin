@@ -22,6 +22,46 @@
   const glide = () => document.documentElement.classList.add("smooth-scroll");
   ["pointerdown", "touchstart", "keydown"].forEach((t) => window.addEventListener(t, glide, { once: true, passive: true, capture: true }));
 
+  // A refresh, or coming back to the page later, starts at the top again (the browser would otherwise put the visitor
+  // back where they were, in the middle of the page). A link to one part of the page (ar.html#cost) still opens there.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const toTop = () => { if (!location.hash) window.scrollTo(0, 0); };
+  toTop();
+  window.addEventListener("load", toTop, { once: true });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) toTop(); }); // back from another page or app, kept in memory
+
+  // THE TABLET IS TURNED. On iPads and iPhones, turning from wide back to tall could leave the page laid out for the
+  // wide screen: too big, cut off on one side, and not fitting again. When the screen is turned, the browser is told
+  // once more to fit the page to the screen's width (the viewport line in the <head> is set again, for a moment with
+  // "maximum-scale=1", which makes it start over), then the line is put back as it was so pinch-zoom still works.
+  let viewportMeta = $('meta[name="viewport"]');
+  if (viewportMeta) {
+    const asWritten = viewportMeta.getAttribute("content");
+    let refit = 0, again = 0;
+    const setLine = (text) => { // a new line in place of the old one: the browser reads a new line more surely than a changed one
+      const fresh = viewportMeta.cloneNode(false);
+      fresh.setAttribute("content", text);
+      viewportMeta.replaceWith(fresh);
+      viewportMeta = fresh;
+    };
+    const fitAgain = () => {
+      clearTimeout(refit); clearTimeout(again);
+      setLine(asWritten + ", maximum-scale=1");
+      refit = setTimeout(() => {
+        setLine(asWritten);
+        window.dispatchEvent(new Event("resize"));   // the parts of the page that measure the screen measure it again
+      }, 350);
+      // still laid out for the other way round a second later (the page narrower or wider than the screen): once more
+      again = setTimeout(() => {
+        const wide = window.matchMedia("(orientation: landscape)").matches;
+        const stuck = wide !== (window.innerWidth > window.innerHeight);
+        if (stuck) { setLine(asWritten + ", maximum-scale=1"); setTimeout(() => { setLine(asWritten); window.dispatchEvent(new Event("resize")); }, 350); }
+      }, 1200);
+    };
+    window.addEventListener("orientationchange", fitAgain);
+    if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener("change", fitAgain);
+  }
+
   /* =========================================================
      0. VISITOR STATS  (Umami Cloud, no cookies)
         Paste the site's "Website ID" from Umami between the quotes
@@ -688,32 +728,6 @@
 
   const part = (p, a, b) => clamp((p - a) / (b - a), 0, 1); // how far p is from a to b (0 to 1)
 
-  // THE BOOK CLOSES: an open book that closes while its section scrolls by, ending on the front cover.
-  // "enter" is how far the section has come up the screen; "pinned" is how far you have scrolled while it holds still.
-  const bookScene = $("#bookScene");
-  const book = bookScene && {
-    el: $(".book", bookScene), cover: $(".book-cover", bookScene), shadow: $(".book-shadow", bookScene),
-    box: $(".book3d", bookScene), head: $(".book-head", bookScene), cta: $(".book-cta", bookScene)
-  };
-  const bookDir = document.documentElement.dir === "rtl" ? -1 : 1; // an Arabic book opens the other way
-  function drawBook(enter, pinned, bw) {
-    const a = smooth(part(enter, 0.2, 0.8));      // the open book comes up into view...
-    const c = smooth(part(pinned, 0.04, 0.78));   // ...and closes while the section holds still
-    const shift = (1 - c) * (bw / 2) * bookDir;   // keeps the open spread centred, then the closed book
-    const tilt = (1 - c) * 22;                    // open, it lies back a little; closed, it faces you
-    book.el.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0) rotateX(${tilt.toFixed(2)}deg)`; // (no rise while it moves with the page: it would judder on iPhones)
-    book.cover.style.transform = `rotateY(${(-180 * (1 - c) * bookDir).toFixed(2)}deg) translateZ(2px)`;
-    book.box.style.opacity = a.toFixed(3);
-    book.head.style.opacity = a.toFixed(3);
-    book.shadow.style.transform = `scaleX(${(1 - c * 0.45).toFixed(3)})`;
-    // the button comes in once the book is closed (at once for keyboard users who reach it, so it never vanishes under them)
-    const cta = book.cta.contains(document.activeElement) ? 1 : smooth(part(pinned, 0.72, 0.9));
-    book.cta.style.opacity = cta.toFixed(3);
-    book.cta.style.transform = `translateY(${((1 - cta) * 14).toFixed(1)}px)`;
-    book.cta.style.visibility = cta > 0.02 ? "visible" : "hidden";
-  }
-  if (book && reduceMotion) drawBook(1, 1, 0); // "reduce motion": the book is simply shown closed
-
   function onScroll() {
     const vh = window.innerHeight;
     const y = window.scrollY || window.pageYOffset;
@@ -725,9 +739,6 @@
     const snapRect = snap && snap.state !== "done" ? snapCanvas.getBoundingClientRect() : null;
     const snapText = snapRect ? snapCanvas.nextElementSibling.getBoundingClientRect() : null;
     const barH = snapRect && topbar ? topbar.offsetHeight : 0;
-    const bookRect = book && !reduceMotion ? bookScene.getBoundingClientRect() : null;
-    const bookOn = bookRect && bookRect.top < vh && bookRect.bottom > 0;
-    const bookW = bookOn ? book.el.offsetWidth : 0;
 
     // The title scrolls away with the page and fades into the smoke on its way out. Only its opacity is set here:
     // the phone moves it (a position set from here would trail behind the scrolling on iPhones and make it judder),
@@ -750,11 +761,6 @@
       if (topbar) topbar.classList.toggle("show", sr.bottom < 80);
     }
 
-    // The book closes while its section scrolls by
-    if (bookOn) {
-      drawBook(clamp((vh - bookRect.top) / vh, 0, 1), clamp(-bookRect.top / Math.max(1, bookRect.height - vh), 0, 1), bookW);
-    }
-
     // The last cigarette snaps, once, when it and its two sentences are on screen
     if (snapRect) followSnap(snapRect, snapText, vh, barH);
 
@@ -772,10 +778,6 @@
   window.addEventListener("touchstart", holdStill, { passive: true });
   window.addEventListener("touchmove", holdStill, { passive: true });
   window.addEventListener("touchend", () => { scrollingUntil = performance.now() + 120; }, { passive: true });
-  if (book) { // keyboard: show the button at once when it gets the focus
-    book.cta.addEventListener("focusin", () => requestAnimationFrame(onScroll));
-    book.cta.addEventListener("focusout", () => requestAnimationFrame(onScroll));
-  }
 
   let ticking = false;
   window.addEventListener("scroll", () => {
@@ -852,15 +854,17 @@
   }
 
   /* =========================================================
-     6. VIDEO PLAYER  ("Follow the smoke")
-        Each .player has a <video> with data-src (loaded only when someone presses play)
-        and a .play button. A link with data-play-video="<player id>" scrolls to that
-        player and starts it (no link uses this right now).
-        Starting one video pauses any other.
+     6. THE FILM RING  (#reel, "A few seconds that could change your life")
+        Short tall films standing in a ring. They all play, without sound; every few seconds the ring turns and
+        the next film comes to the front, the others standing back on each side and behind. A swipe to either
+        side turns the ring by hand. A tap on a film (or on a dot) brings it to the front and plays it from its start WITH sound, there on the page, slowly growing:
+        the ring waits. Another tap, a tap outside the film, or the film's end, turns the sound off, the film
+        goes back to its size and the ring turns again.
+        The films are downloaded when the ring comes on screen, and stop when it leaves. With "reduce motion"
+        on, nothing moves or plays by itself: a tap still plays a film with sound.
+        (7 December 2026: first one video with a play button, then a sliding row that opened films on the whole
+        screen, then this ring.)
      ========================================================= */
-  const players = $$(".player").filter((p) => $("video", p) && $(".play", p));
-  // The still picture shown before play (data-poster) loads only when its player comes near the screen,
-  // so it does not hold up the opening.
   const setPoster = (v) => { if (v.dataset.poster && !v.getAttribute("poster")) v.poster = v.dataset.poster; };
   const posterVideos = $$("video[data-poster]");
   if ("IntersectionObserver" in window) {
@@ -869,42 +873,184 @@
     }), { rootMargin: "150% 0px" });
     posterVideos.forEach((v) => posterIo.observe(v));
   } else posterVideos.forEach(setPoster);
-  const pauseOthers = (current) => players.forEach((p) => {
-    const v = $("video", p);
-    if (p !== current && !v.paused) v.pause();
-  });
 
-  players.forEach((player) => {
-    const video = $("video", player);
-    const playBtn = $(".play", player);
-
-    const start = () => {
-      setPoster(video);
-      if (!video.getAttribute("src")) video.src = video.dataset.src;
-      track("video-play");
-      pauseOthers(player);
-      video.controls = true;
-      player.classList.add("playing");
-      const p = video.play();
-      if (p && p.catch) p.catch(() => { player.classList.remove("playing"); video.controls = false; });
-    };
-    playBtn.addEventListener("click", start);
-    video.addEventListener("play", () => pauseOthers(player));
-    video.addEventListener("ended", () => {
-      player.classList.remove("playing");
-      video.controls = false;
-      video.load(); // back to the poster
+  const reel = $("#reel");
+  if (reel) {
+    const TURN = 3500;                                   // a new film at the front this often (milliseconds)
+    const cards = $$(".reel-card", reel);
+    const dotsBox = $(".reel-dots", reel);
+    const n = cards.length;
+    let front = 0, onScreen = false, loud = -1, timer = 0;
+    const vid = (i) => $("video", cards[i]);
+    const dots = cards.map((_, i) => {
+      const d = document.createElement("i");
+      d.addEventListener("click", () => { if (loud >= 0) quiet(); show(i); restart(); });
+      dotsBox.appendChild(d);
+      return d;
     });
 
-    // links elsewhere on the page that play this video (data-play-video="<player id>")
-    if (player.id) {
-      $$(`[data-play-video="${player.id}"]`).forEach((a) => a.addEventListener("click", (e) => {
-        e.preventDefault();
-        player.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-        start();
-      }));
+    // where each film stands: 0 the front, 1 and -1 beside it, 2 and -2 further out (seen on wide screens only), "back" the
+    // rest, out of sight. Only the films that can be seen play (and are downloaded); the others wait.
+    const wide = window.matchMedia("(min-width: 900px)");
+    const seen = (c) => { const p = c.dataset.pos; return p === "0" || p === "1" || p === "-1" || (wide.matches && (p === "2" || p === "-2")); };
+    function show(i) {
+      front = (i + n) % n;
+      cards.forEach((c, k) => {
+        const d = (k - front + n) % n;
+        c.dataset.pos = d === 0 ? "0" : d === 1 ? "1" : d === n - 1 ? "-1" : d === 2 ? "2" : (d === n - 2 && n > 4) ? "-2" : "back";
+      });
+      dots.forEach((d, k) => d.classList.toggle("on", k === front));
+      playAll();
+    };
+    function playAll() {
+      if (!onScreen || reduceMotion || document.hidden) return;
+      cards.forEach((c, i) => {
+        const v = vid(i);
+        if (!seen(c)) { if (i !== loud && !v.paused) v.pause(); return; }
+        setPoster(v);
+        if (!v.getAttribute("src")) v.src = v.dataset.src;
+        if (i !== loud) { v.muted = true; v.loop = true; }
+        if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => { /* the browser will not play by itself: the picture and the tap remain */ }); }
+      });
+    };
+    const stopAll = () => cards.forEach((c, i) => vid(i).pause());
+    const restart = () => {
+      clearInterval(timer);
+      if (onScreen && !reduceMotion && loud < 0 && n > 1) timer = setInterval(() => { if (!document.hidden) show(front + 1); }, TURN);
+    };
+    const label = (i, on) => { // .loud: the film grows and its headphones turn red (styles.css)
+      cards[i].classList.toggle("loud", on);
+      $(".reel-open", cards[i]).setAttribute("aria-pressed", on ? "true" : "false");
+    };
+    function quiet() { // sound off, and the ring turns again
+      if (loud < 0) return;
+      const i = loud, v = vid(i);
+      loud = -1;
+      v.muted = true; v.loop = true;
+      label(i, false);
+      reel.classList.remove("sound");
+      if (reduceMotion) v.pause(); else if (v.paused && onScreen) v.play().catch(() => {});
+      restart();
     }
-  });
+    const sound = (i) => { // this film, from its start, with sound, at the front
+      if (loud >= 0) quiet();
+      const v = vid(i);
+      clearInterval(timer);
+      show(i);
+      setPoster(v);
+      if (!v.getAttribute("src")) v.src = v.dataset.src;
+      loud = i;
+      v.loop = false; v.muted = false;
+      try { v.currentTime = 0; } catch (e) { /* not loaded yet: it starts at the start anyway */ }
+      label(i, true);
+      reel.classList.add("sound");
+      track("video-play");
+      const p = v.play();
+      if (p && p.catch) p.catch(() => quiet());
+    };
+    cards.forEach((c, i) => {
+      $(".reel-open", c).addEventListener("click", () => { if (swiped) return; if (loud === i) quiet(); else sound(i); });
+      vid(i).addEventListener("ended", () => { if (loud === i) { quiet(); show(i + 1); } });
+    });
+    // A tap anywhere outside the film that has the sound sends it back: sound off, its usual size, the ring turns again.
+    document.addEventListener("click", (e) => { if (loud >= 0 && !swiped && !cards[loud].contains(e.target)) quiet(); });
+
+    // A swipe (or a drag with the mouse) to one side turns the ring by hand: the film on that side comes to the front.
+    // Up-and-down movement stays the page's own scrolling (touch-action: pan-y on .reel-track, in styles.css).
+    const stage = $(".reel-track", reel);
+    const rtl = document.documentElement.dir === "rtl";
+    let sx = 0, sy = 0, down = false, swiped = false;
+    stage.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" && e.button !== 0) return; down = true; swiped = false; sx = e.clientX; sy = e.clientY; });
+    const lift = (e) => {
+      if (!down) return;
+      down = false;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) > 10 || Math.abs(dy) > 10) { // a drag, not a tap: the click that ends it must not turn the sound on
+        swiped = true;
+        setTimeout(() => { swiped = false; }, 350);
+      }
+      if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      if (loud >= 0) quiet();
+      show(front + ((dx < 0) !== rtl ? 1 : -1));   // a swipe toward the start of the line brings the next film
+      restart();
+    };
+    stage.addEventListener("pointerup", lift);
+    stage.addEventListener("pointerleave", lift);
+    stage.addEventListener("pointercancel", () => { down = false; });
+    stage.addEventListener("dragstart", (e) => e.preventDefault());
+
+    show(0);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => entries.forEach((en) => {
+        onScreen = en.isIntersecting;
+        if (onScreen) { playAll(); restart(); } else { quiet(); clearInterval(timer); stopAll(); }
+      }), { threshold: 0.25 }).observe(reel);
+    } else { onScreen = true; playAll(); restart(); }
+    document.addEventListener("visibilitychange", () => { if (document.hidden) { quiet(); stopAll(); } else playAll(); });
+  }
+
+  /* =========================================================
+     6b. THE VISITOR'S CURRENCY
+         Where the visitor is comes from the device's time zone (a VPN does not change it), and failing that from
+         the region in its language setting (en-US, ar-OM...). Their currency is then used by the cost calculator and
+         for the book's price (.price-full and .price-half). The local prices are set by hand from the $29.9 price at
+         fixed exchange rates (December 2026), rounded to a tidy figure; update them here if the price changes.
+     ========================================================= */
+  const COUNTRY_BY_ZONE = {
+    "Asia/Muscat": "OM", "Asia/Dubai": "AE", "Asia/Riyadh": "SA", "Asia/Kuwait": "KW", "Asia/Qatar": "QA",
+    "Asia/Bahrain": "BH", "Africa/Cairo": "EG", "Asia/Amman": "JO", "Europe/Istanbul": "TR", "Asia/Istanbul": "TR",
+    "Africa/Casablanca": "MA", "Africa/El_Aaiun": "MA", "Africa/Algiers": "DZ", "Africa/Tunis": "TN", "Asia/Baghdad": "IQ",
+    "Europe/London": "GB", "Europe/Belfast": "GB", "Europe/Dublin": "IE",
+    "Europe/Berlin": "DE", "Europe/Paris": "FR", "Europe/Madrid": "ES", "Europe/Rome": "IT", "Europe/Amsterdam": "NL",
+    "Europe/Brussels": "BE", "Europe/Vienna": "AT", "Europe/Lisbon": "PT", "Europe/Helsinki": "FI", "Europe/Athens": "GR",
+    "Europe/Luxembourg": "LU", "Europe/Bratislava": "SK", "Europe/Ljubljana": "SI", "Europe/Tallinn": "EE",
+    "Europe/Riga": "LV", "Europe/Vilnius": "LT", "Europe/Malta": "MT", "Asia/Nicosia": "CY", "Europe/Nicosia": "CY",
+    "Europe/Zagreb": "HR", "Atlantic/Canary": "ES", "Atlantic/Madeira": "PT", "Atlantic/Azores": "PT",
+    "America/Toronto": "CA", "America/Vancouver": "CA", "America/Edmonton": "CA", "America/Winnipeg": "CA",
+    "America/Halifax": "CA", "America/Montreal": "CA", "America/Regina": "CA", "America/St_Johns": "CA",
+    "America/New_York": "US", "America/Chicago": "US", "America/Denver": "US", "America/Los_Angeles": "US",
+    "America/Phoenix": "US", "America/Anchorage": "US", "America/Detroit": "US", "America/Boise": "US", "Pacific/Honolulu": "US"
+  };
+  const CURRENCY_BY_COUNTRY = {
+    US: "USD", GB: "GBP", SA: "SAR", AE: "AED", KW: "KWD", QA: "QAR", BH: "BHD", OM: "OMR", EG: "EGP", JO: "JOD", TR: "TRY",
+    MA: "MAD", DZ: "DZD", TN: "TND", IQ: "IQD", CA: "CAD", AU: "AUD",
+    DE: "EUR", FR: "EUR", ES: "EUR", IT: "EUR", NL: "EUR", BE: "EUR", AT: "EUR", IE: "EUR", PT: "EUR", FI: "EUR", GR: "EUR",
+    LU: "EUR", SK: "EUR", SI: "EUR", EE: "EUR", LV: "EUR", LT: "EUR", MT: "EUR", CY: "EUR", HR: "EUR"
+  };
+  // The book: the full price and the launch price (50% off) in each currency
+  const BOOK_PRICE = {
+    USD: [29.9, 14.95], EUR: [26, 13], GBP: [23, 11.5], SAR: [112, 56], AED: [110, 55], KWD: [9.2, 4.6], QAR: [109, 54.5],
+    BHD: [11.2, 5.6], OMR: [11.5, 5.75], EGP: [1450, 725], JOD: [21.6, 10.8], TRY: [1240, 620], MAD: [280, 140],
+    DZD: [3900, 1950], TND: [88, 44], IQD: [39000, 19500], CAD: [41, 20.5], AUD: [45, 22.5]
+  };
+  const LOCAL_CURRENCY = (() => {
+    let country = "";
+    try {
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      country = COUNTRY_BY_ZONE[zone]
+        || (/^Australia\//.test(zone) ? "AU" : /^America\/(Indiana|Kentucky|North_Dakota)\//.test(zone) ? "US" : "");
+    } catch (e) { /* an old browser: the language below */ }
+    if (!country) {
+      const lang = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+      country = (lang.split("-")[1] || "").toUpperCase();
+    }
+    return CURRENCY_BY_COUNTRY[country] || "USD";
+  })();
+  if (LOCAL_CURRENCY !== "USD" && BOOK_PRICE[LOCAL_CURRENCY]) {
+    const money = (v) => {
+      const d = v % 1 ? 2 : 0;
+      try {
+        return new Intl.NumberFormat("en", { style: "currency", currency: LOCAL_CURRENCY, minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+      } catch (e) {
+        return LOCAL_CURRENCY + " " + v.toLocaleString("en");
+      }
+    };
+    const [full, half] = BOOK_PRICE[LOCAL_CURRENCY];
+    $$(".price-full").forEach((el) => { el.textContent = money(full); el.setAttribute("dir", "ltr"); });
+    $$(".price-half").forEach((el) => { el.textContent = money(half); el.setAttribute("dir", "ltr"); });
+    // PayPal still charges in US dollars: say so beside each Buy button
+    $$(".usd-note").forEach((el) => { el.hidden = false; });
+  }
 
   /* =========================================================
      7. COST CALCULATOR
@@ -916,15 +1062,12 @@
   const currency = $("#currency");
   if (perDay && packPrice && perPack && currency) {
     // Starting guesses only; visitors type in their own price.
-    const typicalPrice = { USD: 9, EUR: 8, GBP: 15, SAR: 25, AED: 25, KWD: 1.5, QAR: 20, BHD: 2, OMR: 2, EGP: 100, JOD: 2.5, TRY: 100 };
-    const byRegion = {
-      US: "USD", GB: "GBP", SA: "SAR", AE: "AED", KW: "KWD", QA: "QAR", BH: "BHD", OM: "OMR", EG: "EGP", JO: "JOD", TR: "TRY",
-      DE: "EUR", FR: "EUR", ES: "EUR", IT: "EUR", NL: "EUR", BE: "EUR", AT: "EUR", IE: "EUR", PT: "EUR", FI: "EUR", GR: "EUR"
+    const typicalPrice = {
+      USD: 9, EUR: 8, GBP: 15, SAR: 25, AED: 25, KWD: 1.5, QAR: 20, BHD: 2, OMR: 2, EGP: 100, JOD: 2.5, TRY: 100,
+      MAD: 38, DZD: 350, TND: 9, IQD: 3000, CAD: 16, AUD: 40
     };
-    const lang = (navigator.languages && navigator.languages[0]) || navigator.language || "en-US";
-    const region = (lang.split("-")[1] || "").toUpperCase();
-    if (byRegion[region]) {
-      currency.value = byRegion[region];
+    if (typicalPrice[LOCAL_CURRENCY]) {
+      currency.value = LOCAL_CURRENCY;
       packPrice.value = typicalPrice[currency.value];
     }
     const fmt = (v) => {
@@ -1010,33 +1153,34 @@
      and errors. The language is sent with every sign-up. The discount
      code itself is emailed by Formspree's automatic reply.
      ========================================================= */
-  window.formspree("initForm", {
-    formElement: "#notifyForm",
-    formId: "mbgozngw",
-    data: { language: document.documentElement.lang },
-    // Formspree still shows the page's own thank-you message; with this callback the form is
-    // emptied here (Formspree only does that itself when there is no callback) and the sign-up is counted.
-    onSuccess: (context) => {
-      track("signup");
-      rememberOffer("signed-up");
-      if (context && context.form) context.form.reset();
-    }
-  });
+  if ($("#notifyForm")) {
+    window.formspree("initForm", {
+      formElement: "#notifyForm",
+      formId: "mbgozngw",
+      data: { language: document.documentElement.lang },
+      // Formspree still shows the page's own thank-you message; with this callback the form is
+      // emptied here (Formspree only does that itself when there is no callback) and the sign-up is counted.
+      onSuccess: (context) => {
+        track("signup");
+        rememberOffer("signed-up");
+        if (context && context.form) context.form.reset();
+      }
+    });
+  }
 
-  /* Free introduction sign-up, under "Read the first page". Same Formspree form,
-     marked offer: "free introduction" so these sign-ups can be told apart.
-     The download link is in the page's success message, so the PDF is
-     delivered at once without depending on an automatic reply. */
-  window.formspree("initForm", {
-    formElement: "#freeChapterForm",
-    formId: "mbgozngw",
-    data: { language: document.documentElement.lang, offer: "free introduction" },
-    onSuccess: (context) => {
-      track("free-introduction-signup");
-      rememberOffer("signed-up");
-      if (context && context.form) context.form.reset();
-    }
-  });
+  // The same sign-up, halfway down the page (#midway, after the stories)
+  if ($("#midForm")) {
+    window.formspree("initForm", {
+      formElement: "#midForm",
+      formId: "mbgozngw",
+      data: { language: document.documentElement.lang, offer: "50% off (after the stories)" },
+      onSuccess: (context) => {
+        track("midpage-signup");
+        rememberOffer("signed-up");
+        if (context && context.form) context.form.reset();
+      }
+    });
+  }
 
   /* =========================================================
      9. SEND IT TO A SMOKER
@@ -1560,7 +1704,7 @@
       if (autoDone || performance.now() < readyAt) return;
       const page = document.documentElement.scrollHeight;
       if (window.scrollY + window.innerHeight / 2 < page / 2) return;
-      if ($(".player.playing")) return;
+      if ($(".reel.sound")) return;
       const active = document.activeElement;
       if (active && /^(INPUT|SELECT|TEXTAREA)$/.test(active.tagName)) return;
       autoDone = true;
@@ -1595,18 +1739,11 @@
   $$('a[href="#get"]').forEach((a) => a.addEventListener("click", () => track("get-book-click")));
   $$('a[href^="https://t.me/"]').forEach((a) => a.addEventListener("click", () => track("join-telegram")));
   $$('a[href^="https://whatsapp.com/channel/"]').forEach((a) => a.addEventListener("click", () => track("join-whatsapp")));
-  // Switching language keeps your place: the other page opens at the part you are reading (both pages use the
-  // same section ids). From the opening it simply opens at the top.
+  // Switching language always opens the other page at its top, wherever you were on this one.
   $$(".lang-link").forEach((a) => a.addEventListener("click", () => {
     track("switch-language");
     const page = (a.getAttribute("href") || "").split("#")[0];
-    const line = window.innerHeight * 0.35;
-    let here = "";
-    $$("main section[id]").forEach((el) => {
-      if (el.getBoundingClientRect().top <= line) here = el.id;
-    });
-    if (here === "top" || window.scrollY < window.innerHeight * 0.5) here = "";
-    a.setAttribute("href", page + (PREVIEW ? "?preview" : "") + (here ? "#" + here : ""));
+    a.setAttribute("href", page + (PREVIEW ? "?preview" : ""));
   }));
 
   const year = $("#year");
@@ -1798,18 +1935,19 @@
   }
 
   /* =========================================================
-     14. THE BOOK THAT OPENS  (#gift, just above the footer)
+     14. THE BOOK THAT OPENS  (#topBook, after "Are you ready?")
          As it scrolls into view the book rises, comes closer and its cover starts to lift (--p and --sopen; styles.css
          does the movement). Once it has arrived, on phones and tablets, the cover lifts and falls every few seconds
          (.tease) to invite a tap. A tap or click opens it: the cover and the pages turn one after another (.flipped),
          then the message on the last page writes itself in (.revealed) with a few sparks of gold. Another tap closes it.
      ========================================================= */
-  const giftBook = $("#giftBook");
-  if (giftBook) {
+  // One book now, at the top of the page (#topBook); the one above the footer was removed on 7 December 2026.
+  document.querySelectorAll(".gift-book").forEach((giftBook) => {
     const say = $(".gift-say", giftBook);
     const words = AR ? ["افتح الكتاب", "أغلق الكتاب"] : ["Open the book", "Close the book"];
     const leaves = Array.from(giftBook.querySelectorAll(".gift-leaf"));
     const turning = leaves.slice(0, -1);               // the cover and the pages; the last page, with the message, stays
+    const side = getComputedStyle(giftBook).getPropertyValue("--side").trim() === "-1" ? -1 : 1;
     const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
     const depth = () => leaves.forEach((l, i) => {     // the unturned leaves lie cover on top; the turned ones, last on top
       l.style.setProperty("--z", (l.classList.contains("flipped") ? i + 1 : leaves.length - i) * 0.6 + "px");
@@ -1831,73 +1969,152 @@
       }
     };
 
-    // scrolling it into view: 0 while its middle is at the bottom of the screen, 1 once it is 55% of the way up
-    let arrived = reduceMotion, ticking = false;
-    const follow = () => {
-      ticking = false;
-      if (reduceMotion || giftBook.classList.contains("open")) return;
-      const r = giftBook.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight - (r.top + r.height / 2)) / (innerHeight * 0.45)));
+    // Scrolling it into view: 0 while its top is at the bottom of the screen, 1 once its middle is 45% of the way
+    // up. The book does not jump to the scroll: it eases toward it (TAU), so it rises and opens about three times
+    // more slowly than before, however fast the page is scrolled.
+    const TAU = 0.45;                                   // seconds; larger is slower
+    let arrived = reduceMotion, zoomed = false, shownP = null, raf = 0, last = 0;
+    const paint = (p) => {
       giftBook.style.setProperty("--p", (1 - Math.pow(1 - p, 3)).toFixed(3));
       giftBook.style.setProperty("--sopen", (Math.sin(p * Math.PI) * 26 + (p >= 1 ? 5 : 0)).toFixed(1));
-      arrived = p >= 1;
     };
-    if (!reduceMotion) {
-      addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(follow); } }, { passive: true });
-      addEventListener("resize", follow);
-      follow();
-    }
+    const step = (t) => {
+      raf = 0;
+      if (reduceMotion || zoomed) return;
+      const r = giftBook.getBoundingClientRect();
+      const target = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.55 + r.height / 2)));
+      const dt = last ? Math.min(0.1, (t - last) / 1000) : 0.016;
+      last = t;
+      if (shownP === null) shownP = target;           // on arrival at the page: where the scroll already is
+      shownP += (target - shownP) * (1 - Math.exp(-dt / TAU));
+      if (Math.abs(target - shownP) < 0.002) shownP = target;
+      paint(shownP);
+      arrived = shownP >= 1;
+      if (shownP !== target) raf = requestAnimationFrame(step);
+      else last = 0;
+    };
+    const follow = () => { if (!raf) raf = requestAnimationFrame(step); };
 
-    // on phones and tablets: the cover lifts and falls every few seconds while the book is on screen
+    // on phones and tablets: the cover opens a little by itself and settles back, slowly, every few seconds while the
+    // book is on screen (smoother since 8 December 2026: it was a quick flick)
     let teaseTimer = 0;
     const tease = () => {
-      if (!arrived || giftBook.classList.contains("open")) return;
-      giftBook.classList.add("tease");
-      setTimeout(() => giftBook.classList.remove("tease"), 700);
+      if (!arrived || zoomed) return;
+      giftBook.classList.add("tease");                               // the cover lifts slowly, rests open a moment…
+      setTimeout(() => giftBook.classList.remove("tease"), 1900);    // …and settles back as slowly
     };
     if (!reduceMotion && "IntersectionObserver" in window && !matchMedia("(hover: hover)").matches) {
       const giftSeen = new IntersectionObserver(([e]) => {
         clearInterval(teaseTimer);
-        if (e.isIntersecting) teaseTimer = setInterval(tease, 3200);
+        if (e.isIntersecting) { teaseTimer = setInterval(tease, 4600); setTimeout(tease, 900); }
       }, { threshold: 0.6 });
       giftSeen.observe(giftBook);
     }
 
-    let busy = false;
-    giftBook.addEventListener("click", async () => {
-      if (busy) return;
-      busy = true;
-      const open = !giftBook.classList.contains("open");
-      giftBook.setAttribute("aria-expanded", String(open));
-      if (say) say.textContent = words[open ? 1 : 0];
-      giftBook.classList.remove("tease");
-      if (open) {
-        track("book-open");
-        giftBook.style.setProperty("--p", 1);
-        giftBook.classList.add("open");
-        await wait(300);
-        for (let i = 0; i < turning.length; i++) {
-          turning[i].classList.add("flipped");
-          depth();
-          await wait(i === 0 ? 520 : 380);               // the cover first, then the pages riffle after it
-        }
-        await wait(850);
-        giftBook.classList.add("revealed");
-        sparks();
+    /* Open, one page at a time, and closed again.
+       A tap on the closed book opens it: it moves to the middle of the screen and its two pages fill 90% of it.
+       Then each tap turns one page: on the page ahead (the right one in English, the left one in Arabic) it goes
+       forward, on the other page it goes back. Forward past the message, or back past the first page, the book
+       closes. Scrolling away while it is open closes it slowly and sends it back to its place. */
+    const host = giftBook.closest("section") || giftBook.parentElement;
+    const box = $(".gift-3d", giftBook);
+    let shown = 0, busy = false, baseY = 0, revealTimer = 0;
+
+    const setShown = (n) => {
+      shown = n;
+      turning.forEach((l, i) => l.classList.toggle("flipped", i < n));
+      depth();
+      clearTimeout(revealTimer);
+      if (n === turning.length) {
+        revealTimer = setTimeout(() => { giftBook.classList.add("revealed"); sparks(); }, reduceMotion ? 0 : 850);
       } else {
         giftBook.classList.remove("revealed");
-        for (let i = turning.length - 1; i >= 0; i--) {
-          turning[i].classList.remove("flipped");
-          depth();
-          await wait(200);
-        }
-        await wait(650);
-        giftBook.classList.remove("open");
-        follow();
       }
+    };
+
+    const measureZoom = () => {
+      const gw = box.offsetWidth;
+      const r = giftBook.getBoundingClientRect();       // at rest (--p 1), so this is where it sits on the page
+      const cx = r.left + r.width / 2, cy = r.top + gw * 0.75;
+      const zs = Math.min(0.9 * innerWidth / (2 * gw), 0.9 * innerHeight / (1.5 * gw));
+      giftBook.style.setProperty("--zs", zs.toFixed(3));
+      giftBook.style.setProperty("--ox", (innerWidth / 2 - cx).toFixed(1) + "px");
+      giftBook.style.setProperty("--oy", (innerHeight / 2 - cy).toFixed(1) + "px");
+    };
+
+    const openBook = async () => {
+      busy = true;
+      zoomed = true;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; }
+      track(giftBook.id === "topBook" ? "book-open-top" : "book-open");
+      giftBook.setAttribute("aria-expanded", "true");
+      if (say) say.textContent = words[1];
+      giftBook.classList.remove("tease");
+      shownP = 1;
+      paint(1);
+      measureZoom();
+      host.classList.add("zoom-host");
+      giftBook.classList.add("zoom");
+      void giftBook.offsetWidth;                        // start the move from where the book is now
+      giftBook.classList.add("open");
+      baseY = scrollY;
+      await wait(650);
+      setShown(1);                                      // the cover turns: the first page
+      await wait(700);
       busy = false;
+      if (Math.abs(scrollY - baseY) > 60) closeBook();  // scrolled away while it was opening
+    };
+
+    const closeBook = async () => {
+      busy = true;
+      giftBook.setAttribute("aria-expanded", "false");
+      if (say) say.textContent = words[0];
+      giftBook.classList.add("closing");
+      clearTimeout(revealTimer);
+      giftBook.classList.remove("revealed");
+      for (let n = shown - 1; n >= 0; n--) {          // the pages turn back one by one, slowly, the cover last
+        setShown(n);
+        await wait(n ? 420 : 700);
+      }
+      await wait(500);
+      giftBook.classList.remove("open");                // it shrinks back to its place
+      await wait(1600);
+      giftBook.classList.remove("zoom", "closing");
+      host.classList.remove("zoom-host");
+      zoomed = false;
+      busy = false;
+      follow();
+    };
+
+    giftBook.addEventListener("click", (e) => {
+      if (busy) return;
+      if (!giftBook.classList.contains("open")) { openBook(); return; }
+      let forward = true;
+      if (e.detail !== 0) {                             // a tap or click (not the keyboard): which page was it on?
+        const r = box.getBoundingClientRect();
+        const spine = side > 0 ? r.left : r.right;      // the book's own box starts at the spine once it is open
+        forward = (e.clientX - spine) * side >= 0;
+      }
+      if (forward) {
+        if (shown < turning.length) setShown(shown + 1); else closeBook();
+      } else {
+        if (shown > 1) setShown(shown - 1); else closeBook();
+      }
     });
-  }
+
+    if (!reduceMotion) {
+      addEventListener("scroll", () => {
+        if (zoomed && !busy && giftBook.classList.contains("open") && Math.abs(scrollY - baseY) > 60) closeBook();
+        follow();
+      }, { passive: true });
+      addEventListener("resize", () => { if (zoomed && !busy) measureZoom(); follow(); });
+      follow();
+    } else {
+      addEventListener("scroll", () => {
+        if (zoomed && !busy && Math.abs(scrollY - baseY) > 60) closeBook();
+      }, { passive: true });
+    }
+  });
 
   /* =========================================================
      15. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
