@@ -2,7 +2,7 @@
    NEW IDEAS: PREVIEW ONLY  (see preview.js)
    Loaded by script.js only with ?preview in the address. Like the rest of the site, everything that moves
    here moves only opacity and transform, so scrolling stays smooth.
-   Nothing is being tried out right now, so only the badge is here.
+   Being tried now (13 December 2026): the ten features listed at the top of preview.js.
    ========================================================= */
 
 /* ---------- The preview badge (bottom corner): what is new, with links to each idea ---------- */
@@ -27,4 +27,157 @@ html[dir="rtl"] .pv-badge { font-size: .85rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .pv-badge { transition: none; }
+}
+
+/* the badge sits a little higher, clear of the back-to-top button */
+.pv-badge { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- 1. Money-back guarantee, under each Buy button ---------- */
+.pv-guarantee {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 7px 14px 7px 10px;
+  border-radius: 999px; background: rgba(11, 122, 92, .09); border: 1px solid rgba(11, 122, 92, .28);
+  font: 800 .82rem/1.2 var(--font-display); color: #0b6a50; text-decoration: none;
+}
+html[dir="rtl"] .pv-guarantee { padding: 7px 10px 7px 14px; font-size: .9rem; }
+.pv-guarantee svg { width: 18px; height: 18px; flex: 0 0 auto; fill: currentColor; }
+.pv-guarantee:hover { background: rgba(11, 122, 92, .16); }
+.exit-offer .pv-guarantee { margin-inline: auto; }
+@media (max-width: 900px) { .get-text > .pv-guarantee { justify-self: center; } }
+
+/* ---------- 2 + 3. What you get, and "Didn't get your book?" ---------- */
+.pv-get-more {
+  margin: 22px auto 0; max-width: 480px; padding: 18px 20px 16px; text-align: start;
+  background: rgba(255, 250, 243, .86); border: 1px solid var(--line); border-radius: 18px;
+  box-shadow: 0 18px 40px -30px rgba(30, 22, 18, .5);
+}
+@media (max-width: 900px) { .get-text > .pv-get-more { width: min(480px, calc(100% - 32px)); justify-self: center; margin-inline: auto; } }
+.pv-mini-title { font: 800 .78rem/1.2 var(--font-display); letter-spacing: .16em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 10px; }
+html[dir="rtl"] .pv-mini-title { letter-spacing: 0; font-size: .95rem; }
+.pv-includes { list-style: none; display: grid; gap: 8px; }
+.pv-includes li { display: flex; gap: 10px; align-items: flex-start; font: 600 .95rem/1.4 var(--font-display); color: var(--ink); }
+.pv-includes svg { width: 20px; height: 20px; flex: 0 0 auto; fill: var(--red); margin-top: 1px; }
+.pv-resend { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .9rem; line-height: 1.5; color: var(--ink-2); }
+.pv-resend a { color: var(--red); font-weight: 700; }
+
+/* ---------- 4. Self-check ---------- */
+.pv-quiz { display: grid; gap: 16px; }
+.pv-q {
+  border: 1px solid var(--line); border-radius: 20px; background: var(--card); padding: 18px 18px 16px;
+  box-shadow: 0 14px 34px -28px rgba(30, 22, 18, .45);
+}
+.pv-q legend { display: flex; gap: 12px; align-items: flex-start; float: left; width: 100%; margin-bottom: 14px; font: 800 1.04rem/1.4 var(--font-display); color: var(--ink); }
+html[dir="rtl"] .pv-q legend { float: right; font-size: 1.1rem; }
+.pv-q legend + * { clear: both; }
+.pv-qn { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--red); color: #fff; font-size: .85rem; }
+.pv-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pv-opts label { position: relative; }
+.pv-opts input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pv-opts span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px;
+  border: 2px solid var(--line-strong); background: #fff; font: 700 .92rem/1.25 var(--font-display); color: var(--ink-2);
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.pv-opts input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.pv-opts input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+.pv-opts label:hover span { border-color: var(--ink); }
+.pv-quiz-hint { min-height: 1.4em; text-align: center; font: 700 .95rem/1.4 var(--font-display); color: var(--red); }
+.pv-result {
+  text-align: center; background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+  padding: clamp(24px, 5vw, 40px); box-shadow: 0 24px 50px -34px rgba(30, 22, 18, .55); outline: none;
+}
+.pv-result.pv-show { animation: pvRise .7s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes pvRise { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+.pv-score { display: flex; justify-content: center; align-items: baseline; gap: 10px; }
+.pv-score-num { font: italic 900 clamp(3.4rem, 12vw, 5rem)/1 var(--font-display); color: var(--red); }
+.pv-score-of { font: 700 1rem/1 var(--font-display); color: var(--muted); }
+.pv-level { margin-top: 6px; font: 800 1.15rem/1.3 var(--font-display); color: var(--ink); }
+.pv-meter { margin: 16px auto 18px; max-width: 360px; height: 10px; border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+.pv-meter span { display: block; height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold), var(--ember), var(--red)); transform-origin: left; transform: scaleX(var(--pv-fill, 0)); transition: transform 1.1s cubic-bezier(.16, 1, .3, 1) .2s; }
+html[dir="rtl"] .pv-meter span { transform-origin: right; background: linear-gradient(270deg, var(--gold), var(--ember), var(--red)); }
+.pv-result-text { font-size: 1.08rem; color: var(--ink-2); max-width: 46ch; margin-inline: auto; }
+.pv-small { margin-top: 10px; font-size: .86rem; color: var(--muted); max-width: 52ch; margin-inline: auto; }
+.pv-actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+/* ---------- 5. One minute to breathe ---------- */
+.pv-circle-wrap { display: grid; justify-items: center; gap: 14px; margin: 6px 0 22px; }
+.pv-circle { position: relative; width: min(64vw, 240px); aspect-ratio: 1; display: grid; place-items: center; }
+.pv-ring, .pv-core { position: absolute; border-radius: 50%; }
+.pv-ring { inset: 0; border: 2px dashed rgba(201, 147, 40, .55); }
+.pv-core {
+  inset: 18%; background: radial-gradient(circle at 35% 30%, #fff6e2, var(--gold-light) 45%, var(--gold) 100%);
+  box-shadow: 0 0 0 10px rgba(242, 196, 95, .18), 0 20px 50px -18px rgba(201, 147, 40, .8);
+  transform: scale(.62); transition: transform 1s ease;
+}
+.pv-breathe:not(.pv-on) .pv-core { animation: pvIdle 4s ease-in-out infinite; }
+@keyframes pvIdle { 50% { transform: scale(.68); } }
+.pv-in .pv-core { transform: scale(1.18); transition: transform 4s cubic-bezier(.45, 0, .55, 1); }
+.pv-out .pv-core { transform: scale(.62); transition: transform 6s cubic-bezier(.45, 0, .55, 1); }
+.pv-on .pv-ring { animation: pvSpin 60s linear infinite; }
+@keyframes pvSpin { to { transform: rotate(360deg); } }
+.pv-cue { font: italic 900 clamp(1.4rem, 4.6vw, 1.9rem)/1.2 var(--font-display); color: var(--ink); min-height: 1.3em; }
+html[dir="rtl"] .pv-cue { font-style: normal; }
+.pv-count { font: 700 .9rem/1 var(--font-display); color: var(--muted); min-height: 1em; }
+.pv-breathe-btn { min-width: 150px; }
+
+/* ---------- 6. Real reader reviews ---------- */
+.pv-reviews {
+  margin: clamp(28px, 5vw, 44px) auto 0; max-width: 560px; text-align: center; padding: 22px 22px 24px;
+  border: 2px dashed var(--line-strong); border-radius: 22px; background: rgba(255, 250, 243, .7);
+}
+.pv-reviews-text { margin: 0 auto 16px; color: var(--ink-2); max-width: 42ch; }
+
+/* ---------- 7. Quick menu (top bar) ---------- */
+.pv-topbar-end { display: flex; align-items: center; gap: 8px; }
+.pv-menu { position: relative; }
+.pv-menu-btn {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--line-strong); background: var(--card); color: var(--ink); cursor: pointer;
+}
+.pv-menu-btn svg { width: 22px; height: 22px; fill: currentColor; }
+.pv-menu-btn[aria-expanded="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.pv-menu-list {
+  position: absolute; top: calc(100% + 10px); inset-inline-end: -60px; width: min(280px, calc(100vw - 32px));
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 8px;
+  box-shadow: 0 24px 50px -20px rgba(30, 22, 18, .45); animation: pvRise .35s cubic-bezier(.16, 1, .3, 1) both;
+}
+.pv-menu-list ul { list-style: none; display: grid; }
+.pv-menu-list a { display: block; padding: 11px 14px; border-radius: 12px; text-decoration: none; font: 700 .98rem/1.3 var(--font-display); color: var(--ink); }
+.pv-menu-list a:hover, .pv-menu-list a:focus-visible { background: var(--paper-2); }
+.pv-menu-list li:last-child a { color: var(--red); }
+@media (max-width: 359px) { .pv-menu-btn { width: 40px; height: 40px; } }
+
+/* ---------- 8. Back to top ---------- */
+.pv-up {
+  position: fixed; z-index: 55; inset-inline-start: max(14px, env(safe-area-inset-left, 0px)); bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+  width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line-strong);
+  box-shadow: 0 12px 26px -12px rgba(30, 22, 18, .5);
+  opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .35s ease, transform .35s ease, visibility .35s;
+}
+.pv-up svg { width: 22px; height: 22px; fill: currentColor; }
+.pv-up.pv-show { opacity: 1; visibility: visible; transform: none; }
+.pv-up:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- 9. Language suggestion ---------- */
+.pv-lang {
+  position: fixed; z-index: 58; left: 50%; top: calc(14px + env(safe-area-inset-top, 0px));
+  width: min(440px, calc(100vw - 24px)); display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 12px 46px 12px 16px; border-radius: 18px; background: rgba(30, 22, 18, .95); color: var(--paper);
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, .6);
+  opacity: 0; visibility: hidden; transform: translate(-50%, -20px); transition: opacity .45s ease, transform .45s cubic-bezier(.16, 1, .3, 1), visibility .45s;
+}
+.pv-lang[dir="rtl"] { padding: 12px 16px 12px 46px; font-family: "Cairo", var(--font-display); }
+.pv-lang[dir="ltr"] { font-family: "Montserrat", var(--font-display); }
+.pv-lang.pv-show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.pv-lang p { flex: 1 1 160px; font-weight: 700; font-size: .98rem; line-height: 1.35; }
+.pv-lang-x { position: absolute; top: 8px; inset-inline-end: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--paper); cursor: pointer; display: grid; place-items: center; }
+.pv-lang[dir="rtl"] .pv-lang-x { inset-inline-end: auto; left: 8px; }
+.pv-lang[dir="ltr"] .pv-lang-x { right: 8px; }
+.pv-lang-x svg { width: 18px; height: 18px; fill: currentColor; }
+.topbar.show ~ .pv-lang, .pv-lang.pv-low { top: calc(72px + env(safe-area-inset-top, 0px)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-result.pv-show, .pv-menu-list { animation: none; }
+  .pv-breathe .pv-core, .pv-on .pv-ring { animation: none !important; }
+  .pv-in .pv-core, .pv-out .pv-core, .pv-meter span, .pv-up, .pv-lang { transition: none; }
 }
