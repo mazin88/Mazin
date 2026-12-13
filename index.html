@@ -783,7 +783,17 @@
   <script src="chat-widget.js?v=20261213c" data-endpoint="https://last-one.mazin-hse.workers.dev/chat" defer></script>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
-  Paddle.Initialize({ token: 'live_2cc6dfa3c368bf92703d0b6c1d5' });
+  Paddle.Initialize({
+    token: 'live_2cc6dfa3c368bf92703d0b6c1d5',
+    // After a successful payment, tell Zapier which email to send the book to.
+    // The book only goes out when Paddle's own payment confirmation for the same transaction arrives.
+    eventCallback: function (e) {
+      if (!e || e.name !== 'checkout.completed' || !e.data) return;
+      var c = e.data.customer || {};
+      var body = new URLSearchParams({ transaction_id: e.data.transaction_id || '', email: c.email || '', name: c.name || '', lang: 'en' });
+      try { fetch('https://hooks.zapier.com/hooks/catch/29694659/WyAt6Yqp2MqkaJRJ/', { method: 'POST', mode: 'no-cors', keepalive: true, body: body }); } catch (err) {}
+    }
+  });
   document.querySelectorAll('[data-paddle-buy]').forEach(function (b) {
     b.addEventListener('click', function () {
       Paddle.Checkout.open({ settings: { variant: 'one-page' }, items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }], customData: { book_lang: 'en' } });
