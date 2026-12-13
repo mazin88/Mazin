@@ -86,7 +86,7 @@ To add another video like this, copy the `journey` section in both pages, give i
 
 ## "Can you break the chain?"
 
-Right after the book, a dark band holds the author's own words. At the top, the question "Can you break the chain?" in rusty bronze, and under it the answer "Yes, you can!" glowing like sparks (Arabic: «هل تستطيع كسر السلسلة؟» / «نعم، تستطيع!»). Then four sentences, which come in one after another as you scroll, like the rest of the site's text: "I smoked for 13 years…", "Read it at your own pace…", "I won't make you a promise…" and "That's why I wrote this book… — Mazin". To change the words, edit section `chainScene` in both pages.
+Right after the book, a dark band holds the author's own words. At the top, the question "Can you break the chain?" in rusty bronze, and under it the answer "Yes, you can!" glowing like sparks (Arabic: «هل تستطيع كسر السلسلة؟» / «نعم، تستطيع!»). Then four sentences, which come in one after another as you scroll, like the rest of the site's text: "I smoked for 13 years…", "Read it at your own pace…", "I won't make you a promise…" and "That's why I wrote this book… — The author". To change the words, edit section `chainScene` in both pages.
 
 Until 4 December 2026 a film of a real chain cracking and snapping played here as you scrolled. It was taken out because it was heavy on phones and did not catch the eye; something new may take its place later.
 
