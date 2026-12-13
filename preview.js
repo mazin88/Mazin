@@ -75,7 +75,8 @@
     };
     ["scroll", "wheel", "touchstart", "pointerdown", "keydown"].forEach((t) => addEventListener(t, touched, { passive: true }));
 
-    const arrived = () => parseFloat(book.style.getPropertyValue("--p") || "0") > 0.995;
+    // the book has (all but) finished rising into place; on a big screen it never quite reaches 1 while it sits in view
+    const arrived = () => parseFloat(book.style.getPropertyValue("--p") || "0") > 0.97;
     const busy = () => book.classList.contains("open") || book.classList.contains("zoom") || document.hidden ||
       document.querySelector("dialog[open], .lc-chat.lc-open");
 
