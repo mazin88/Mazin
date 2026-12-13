@@ -28,6 +28,7 @@ Each page links to the other from a small button in the top corner of the openin
 | `assets/share-en.jpg`, `assets/share-ar.jpg` | Picture shown when a page is shared on social media or in a chat app (`og:image`) |
 | `assets/fonts/` | The site's fonts (Montserrat, Lora, Cairo, Amiri), kept here instead of loading them from Google Fonts. Each is split by alphabet, so a visitor downloads only the parts a page uses. Their licence (SIL Open Font License) is in `assets/fonts/LICENSE-OFL.txt` |
 | `assets/paper-grain.webp` | The faint paper texture behind the whole site: a small square (128 px) that repeats |
+| `assets/free-introduction-en.pdf`, `assets/free-introduction-ar.pdf` | The free sample in each language: cover, title page, contents, the full introduction, and a last page inviting the reader to reserve the book. Given after the free-introduction sign-up under "Read the first page" |
 | `assets/formspree-ajax-1.1.5.js` | A copy of Formspree's sign-up library (`@formspree/ajax` 1.1.5, MIT licence), so the forms do not depend on another server |
 | `favicon.ico`, `assets/favicon.svg`, `assets/apple-touch-icon.png`, `assets/icon-192.png`, `assets/icon-512.png`, `site.webmanifest` | The site's icon in the browser tab, on an iPhone home screen and on Android |
 | `404.html` | The "page not found" page (in both languages) that GitHub Pages shows for a wrong address |
@@ -56,6 +57,8 @@ To view the site without hosting, download the repository as a ZIP, unzip it and
 ## Email sign-up and the 50% discount
 
 The sign-up form at the bottom of both pages is connected to Formspree (form `mbgozngw`) through the `@formspree/ajax` library (a copy is kept in `assets/`, see above). Each sign-up also records the page language (`en` or `ar`).
+
+Under "Read the first page" there is a second form offering the **free introduction** (`assets/free-introduction-en.pdf` / `assets/free-introduction-ar.pdf`). It uses the same Formspree form, marked `offer: free introduction`, and the download link appears in the success message on the page, so the PDF is delivered at once even if no automatic reply is set up. In the visitor stats it counts as `free-introduction-signup`. Anyone with the PDF link can open it, which is fine for a free sample; do not put the full book at a guessable address like this.
 
 The book is not out yet, so the page tells people they are on the list and will get a 50% discount code by email on launch day (the book costs $29, so $14.50 with the code). Until then, any automatic reply should say only that ("You're on the list. Your code is coming on launch day"), not send a code. On launch day, the code goes out in one of these:
 
@@ -92,7 +95,7 @@ Until 4 December 2026 a film of a real chain cracking and snapping played here a
 
 ## "Read the first page" and "About the author"
 
-- **Read the first page** shows the opening of the book's introduction, set like a printed page (the Arabic page uses the Amiri book font). It ends with the start of the next paragraph fading out, "Want the rest?" and a red "Reserve your copy" button that opens the reserve pop-up. If the opening of the book changes, update the text in both pages (section `first-page`).
+- **Read the first page** shows the opening of the book's introduction, set like a printed page (the Arabic page uses the Amiri book font). It ends with the start of the next paragraph fading out, then the free-introduction sign-up form (see "Email sign-up and the 50% discount"), with a "Reserve your copy" link under it that opens the reserve pop-up. If the opening of the book changes, update the text in both pages (section `first-page`).
 - **About the author** is told in the author's own words, from chapter 1. On purpose, it shows no name (the heading is just "About the author") and gives no year for the last cigarette. It also shows no count of years smoke-free.
 
 ## "Know someone who smokes?"
