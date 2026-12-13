@@ -1958,7 +1958,8 @@
          Left alone for 1.5 seconds, a small hand glides in and taps it open (see "The hand that taps it open" below).
      ========================================================= */
   // One book now, at the top of the page (#topBook); the one above the footer was removed on 7 December 2026.
-  document.querySelectorAll(".gift-book").forEach((giftBook) => {
+  // setupBook brings one book to life; site.setupBook lets preview.js bring a copy of it to life too.
+  const setupBook = (giftBook) => {
     const say = $(".gift-say", giftBook);
     const words = AR ? ["افتح الكتاب", "أغلق الكتاب"] : ["Open the book", "Close the book"];
     const leaves = Array.from(giftBook.querySelectorAll(".gift-leaf"));
@@ -2245,7 +2246,9 @@
         if (zoomed && !busy && Math.abs(scrollY - baseY) > 60) closeBook();
       }, { passive: true });
     }
-  });
+  };
+  document.querySelectorAll(".gift-book").forEach(setupBook);
+  site.setupBook = setupBook;
 
   /* =========================================================
      15. NEW IDEAS, PREVIEW ONLY  (preview.js and preview.css)
