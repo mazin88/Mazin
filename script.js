@@ -2222,14 +2222,14 @@
         clearInterval(poll);
         if (seen && !handDone) { still = performance.now(); poll = setInterval(tick, 250); }
       }, { threshold: 0.6 }).observe(giftBook);
-      // about to pass it: scrolling down, the book's bottom edge is in the upper half of the screen and still rising
+      // about to pass it: scrolling down, the book's bottom edge is in the upper half of the screen (even after a quick flick)
       let lastY = scrollY;
       addEventListener("scroll", () => {
         const down = scrollY > lastY;
         lastY = scrollY;
         if (handDone || !down || shownP === null || inTheWay()) return;
         const r = giftBook.getBoundingClientRect();
-        if (r.bottom < innerHeight * 0.55 && r.bottom > innerHeight * 0.2) { handDone = true; clearInterval(poll); tap(true); }
+        if (r.bottom < innerHeight * 0.55 && r.bottom > 0) { handDone = true; clearInterval(poll); tap(true); }
       }, { passive: true });
     }
 
