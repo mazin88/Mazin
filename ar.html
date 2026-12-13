@@ -50,8 +50,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261206-4">
-  <link rel="stylesheet" href="ar.css?v=20261206-4">
+  <link rel="stylesheet" href="styles.css?v=20261213-1">
+  <link rel="stylesheet" href="ar.css?v=20261213-1">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- الصورة الأولى من الفيلم الافتتاحي، تُجلب مبكرًا (والفيلم نفسه يشغّله script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-ar-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -404,8 +404,17 @@
           </article>
         </div>
         <div class="excerpt-cta reveal">
-          <p class="excerpt-more">تريد البقية؟</p>
-          <a href="#get" class="btn btn-red">احجز نسختك</a>
+          <p class="excerpt-more">تريد بقية المقدمة؟</p>
+          <p class="free-lead">احصل على المقدمة كاملة مجانًا بصيغة PDF، وسنحفظ لك أيضًا خصم 50% يوم الإطلاق: 14.50 دولارًا بدلًا من 29 دولارًا.</p>
+          <form class="notify free-form" id="freeChapterForm" action="https://formspree.io/f/mbgozngw" method="POST">
+            <label for="freeEmail" class="sr-only">البريد الإلكتروني</label>
+            <input id="freeEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email" dir="ltr" data-fs-field>
+            <button type="submit" class="btn btn-red btn-shine" data-fs-submit-btn>أرسل لي المقدمة المجانية</button>
+            <p class="form-msg err" data-fs-error="email">يرجى إدخال بريد إلكتروني صحيح، مثل name@example.com.</p>
+          </form>
+          <p class="form-msg err" data-fs-error>حدث خطأ ما. يرجى التحقق من اتصالك والمحاولة مرة أخرى.</p>
+          <p class="form-msg" data-fs-success>تم التسجيل. <a href="assets/free-introduction-ar.pdf" download>حمّل المقدمة المجانية (PDF)</a>. وسنرسل لك رمز خصم 50% يوم صدور الكتاب.</p>
+          <p class="free-alt">متأكد من الآن؟ <a href="#get">احجز نسختك</a></p>
         </div>
       </div>
     </section>
@@ -624,6 +633,6 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261206-4"></script>
+  <script src="script.js?v=20261213-1"></script>
 </body>
 </html>

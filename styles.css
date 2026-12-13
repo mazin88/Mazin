@@ -634,7 +634,11 @@ html[dir="ltr"] .page-text p:first-child::first-letter { /* a drop cap, English 
 }
 .page-num { margin-top: 14px; text-align: center; font: 500 .9rem/1 var(--font-body); color: var(--muted); }
 .excerpt-cta { margin-top: clamp(32px, 4vw, 46px); text-align: center; }
-.excerpt-more { margin-bottom: 14px; font: italic 500 1.12rem/1.4 var(--font-body); color: var(--ink-2); } /* "Want the rest?" above "Reserve your copy" */
+.excerpt-more { margin-bottom: 14px; font: italic 500 1.12rem/1.4 var(--font-body); color: var(--ink-2); } /* "Want the rest of the introduction?" above the free-PDF form */
+.free-lead { max-width: 560px; margin-inline: auto; color: var(--ink-2); }
+.free-form { margin-inline: auto; text-align: start; }
+.free-alt { margin-top: 16px; color: var(--ink-2); }
+.free-alt a, .excerpt-cta .form-msg a { color: var(--red); font-weight: 700; }
 .js .page-stack.reveal { transform: perspective(1400px) translateY(46px) rotateX(9deg); transform-origin: 50% 100%; transition-duration: 1.2s; }
 .js .page-stack.reveal.in { transform: none; }
 
