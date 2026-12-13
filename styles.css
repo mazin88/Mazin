@@ -1463,12 +1463,14 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
 .reel-dots i.on { width: 28px; border-radius: 6px; background: var(--red); }
 @media (prefers-reduced-motion: reduce) { .reel-card, .reel-dots i { transition: none; } }
 
-/* Payment logos in the footer (PayPal, Visa, Mastercard) */
+/* Payment logos in the footer (PayPal, Visa, Mastercard, Apple Pay, Google Pay) */
 .pay-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 4px; direction: ltr; }
 .pay-logo { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 34px; min-width: 64px; padding: 0 12px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
 .pay-logo svg { height: 20px; width: auto; }
 .pay-logo svg.visa { height: 16px; width: 32px; }
 .pay-logo svg.mc { height: 22px; width: 35px; }
+.pay-logo svg.applepay { height: 22px; width: 34px; }
+.pay-logo svg.gpay { height: 18px; width: 39px; }
 .pp-word { font: italic 800 15px/1 Verdana, Arial, sans-serif; letter-spacing: -.02em; }
 .pp-pay { color: #003087; }
 .pp-pal { color: #009cde; }
