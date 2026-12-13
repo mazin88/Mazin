@@ -71,7 +71,7 @@
         reserve-popup-shown (by itself, at the middle), reserve-popup-button (from a button),
         reserve-popup-signup, book-open.
      ========================================================= */
-  const STATS_WEBSITE_ID = "a7cb5ea3-334a-40bd-b715-496cd27fce0c";
+  const STATS_WEBSITE_ID = ""; // off on this preview-only branch
   if (STATS_WEBSITE_ID && /^https?:$/.test(location.protocol)) {
     const s = document.createElement("script");
     s.defer = true;
