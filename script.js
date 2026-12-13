@@ -2045,6 +2045,14 @@
     const host = giftBook.closest("section") || giftBook.parentElement;
     const box = $(".gift-3d", giftBook);
     let shown = 0, busy = false, baseY = 0, revealTimer = 0;
+    // On ?preview for now (13 December 2026): the open book stays where it opened on the screen while the page still
+    // moves under it (a flick, or the scroll that brought the hand), instead of sliding away with the page. `translate`
+    // is not part of the zoom's slow transition, so it follows the scroll at once; it eases back as the book closes.
+    let pinY = 0;
+    const PIN = PREVIEW;
+    const pin = () => {
+      if (PIN && zoomed && giftBook.classList.contains("open")) giftBook.style.translate = "0 " + (scrollY - pinY).toFixed(1) + "px";
+    };
 
     const setShown = (n) => {
       shown = n;
@@ -2059,6 +2067,8 @@
     };
 
     const measureZoom = () => {
+      giftBook.style.translate = "";
+      pinY = scrollY;
       const gw = box.offsetWidth;
       const r = giftBook.getBoundingClientRect();       // at rest (--p 1), so this is where it sits on the page
       const cx = r.left + r.width / 2, cy = r.top + gw * 0.75;
@@ -2104,6 +2114,7 @@
         await wait(n ? 420 : 700);
       }
       await wait(500);
+      giftBook.style.translate = "";                    // (pinned on ?preview: it eases back with the page)
       giftBook.classList.remove("open");                // it shrinks back to its place
       await wait(1600);
       giftBook.classList.remove("zoom", "closing");
@@ -2244,6 +2255,7 @@
 
     if (!reduceMotion) {
       addEventListener("scroll", () => {
+        pin();
         if (zoomed && !busy && giftBook.classList.contains("open") && Math.abs(scrollY - baseY) > 60) closeBook();
         follow();
       }, { passive: true });
@@ -2251,6 +2263,7 @@
       follow();
     } else {
       addEventListener("scroll", () => {
+        pin();
         if (zoomed && !busy && Math.abs(scrollY - baseY) > 60) closeBook();
       }, { passive: true });
     }

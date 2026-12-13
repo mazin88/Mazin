@@ -1350,7 +1350,7 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
    script.js measures --ox, --oy (how far to move) and --zs (how much to grow); the origin is the middle of the book.
    .zoom holds the slow movement while it opens and while it goes back; .zoom-host lets it out of its section. */
 .gift-book.zoom { z-index: 20; transform-origin: 50% calc(var(--gw) * .75); transition: transform 1.3s cubic-bezier(.65, 0, .35, 1), opacity .6s ease; }
-.gift-book.zoom.closing { transition-duration: 1.6s; }
+.gift-book.zoom.closing { transition: transform 1.6s cubic-bezier(.65, 0, .35, 1), opacity 1.6s ease, translate 1.6s cubic-bezier(.65, 0, .35, 1); }
 .gift-book.open.zoom { transform: translate(var(--ox, 0px), var(--oy, 0px)) scale(var(--zs, 1)); opacity: 1; }
 .gift-book.open .gift-3d { animation-play-state: paused; }
 .gift-book.closing .gift-leaf { transition-duration: 1.4s; }
@@ -1597,8 +1597,6 @@ html[dir="rtl"] .pt-off { transform: rotate(4deg); text-transform: none; letter-
   margin-top: calc(var(--gw) * -.75 * (1 - var(--s)));
   margin-bottom: calc((var(--gw) * -.75 - 34px) * (1 - var(--s)));
 }
-.buy-book.zoom { transition: transform 1.3s cubic-bezier(.65, 0, .35, 1), opacity .6s ease; }
-.buy-book.zoom.closing { transition-duration: 1.6s; }
 .buy-book .gift-front img { -webkit-backface-visibility: hidden; backface-visibility: hidden; } /* Safari could show it through the page */
 .buy-book-stage .gift-hint { margin: 0; font-size: 1.05rem; }
 @media (min-width: 900px) { .buy-book { --gw: 380px; --s: .5; } }

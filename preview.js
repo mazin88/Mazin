@@ -30,7 +30,8 @@
   // The ideas being tried out: [where the badge takes you, its name]. None right now.
   // For example: ["#recovery", say("Your recovery, with real dates", "تعافيك بتواريخ حقيقية")]
   const IDEAS = [
-    ["#get", say("Smaller pay buttons, card logos, secure payment", "أزرار دفع أصغر، شعارات البطاقات، دفع آمن")]
+    ["#get", say("Smaller pay buttons, card logos, secure payment", "أزرار دفع أصغر، شعارات البطاقات، دفع آمن")],
+    ["#bookScene", say("The open book stays in place while the page moves", "الكتاب المفتوح يبقى في مكانه أثناء تحرك الصفحة")]
   ];
 
   /* ---------- the badge: what is new, with a link to each idea ---------- */
