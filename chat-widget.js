@@ -371,7 +371,13 @@
   });
 
   // The launcher slides in once the page has settled, then nudges once to draw the eye.
-  setTimeout(function () { wrap.classList.add("lc-ready"); }, 1200);
+  // ...but not while the page's opening film plays, so the bot never covers its Skip button.
+  var waitedFilm = 0;
+  function showWhenFree() {
+    if (document.querySelector(".hero.filming") && waitedFilm < 40) { waitedFilm++; return setTimeout(showWhenFree, 500); }
+    setTimeout(function () { wrap.classList.add("lc-ready"); calmUntil = Date.now() + GRACE; clearTimeout(tuckTimer); tuckTimer = setTimeout(tuck, TUCK_AFTER); }, waitedFilm ? 600 : 900);
+  }
+  setTimeout(showWhenFree, 300);
   setTimeout(function () {
     if (!wrap.classList.contains("lc-open") && !wrap.classList.contains("lc-seen")) {
       wrap.classList.add("lc-nudge");
