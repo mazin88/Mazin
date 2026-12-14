@@ -29,7 +29,7 @@
 
   // The ideas being tried out: [where the badge takes you, its name]. None right now.
   // For example: ["#recovery", say("Your recovery, with real dates", "تعافيك بتواريخ حقيقية")]
-  const IDEAS = [];
+  const IDEAS = [["#topBook", say("No hand: the book opens only on a tap", "بلا يد: الكتاب يفتح فقط عند لمسه")]];
 
   /* ---------- the badge: what is new, with a link to each idea ---------- */
   const badge = make("details", "pv-badge");
