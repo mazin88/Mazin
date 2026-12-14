@@ -2372,8 +2372,8 @@
       pp.innerHTML = PP;
       pp.dir = "ltr";   // the P mark stays before the word on the Arabic page too
       card.classList.add("pv-btn", "pv-card");
-      card.setAttribute("aria-label", say("Pay by credit or debit card", "ادفع ببطاقة ائتمانية أو مدينة"));
-      card.innerHTML = '<span class="pv-card-text">' + say("Credit / debit card", "بطاقة ائتمانية أو مدينة") + '</span><span class="pv-card-logos">' + VISA + MC + "</span>";
+      card.setAttribute("aria-label", say("Pay by credit or debit card", "ادفع ببطاقة ائتمانية أو بطاقة خصم"));
+      card.innerHTML = '<span class="pv-card-logos">' + VISA + MC + "</span>";   // the two logos only, no words (14 December 2026); the label above is for screen readers
       stack.append(apple, gpay, pp, card);
       const secure = make("p", "pv-secure");
       secure.innerHTML = LOCK + "<span>" + say("Secure payment", "دفع آمن") + "</span>";
@@ -2493,7 +2493,8 @@
 
   // the other language, offered once per visit
   const phoneLang = ((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
-  const wantsOther = AR ? phoneLang !== "" && !phoneLang.startsWith("ar") : phoneLang.startsWith("ar");
+  // (14 December 2026: no longer on the Arabic page; only the English page offers Arabic, to a phone set to Arabic)
+  const wantsOther = !AR && phoneLang.startsWith("ar");
   let seen = false;
   try { seen = sessionStorage.getItem("ex-lang-offer") === "1"; } catch (e) { /* private mode */ }
   const other = $("a.lang-link");

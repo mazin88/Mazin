@@ -1280,6 +1280,14 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
 .gift-back, .gift-inside { transform: rotateY(180deg); }
+/* 14 December 2026: on iPhones the turned cover showed its own picture, mirrored, instead of the red inside (Safari
+   did not hide the back of the faces). So each face is now also switched by hand as its leaf passes edge-on, 36% of
+   the way through the turn (--half): the front goes out, the back comes in. No longer left to backface-visibility. */
+.gift-face { transition: visibility 0s linear var(--half, .42s); }
+.gift-back, .gift-inside { visibility: hidden; -webkit-backface-visibility: visible; backface-visibility: visible; }
+.gift-leaf.flipped > .gift-face { visibility: hidden; }
+.gift-leaf.flipped > .gift-back, .gift-leaf.flipped > .gift-inside { visibility: visible; }
+.gift-book.closing .gift-face { --half: .5s; }
 .gift-front img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .gift-front::before { /* the crease along the spine */
   content: ""; position: absolute; inset: 0; z-index: 1;
@@ -1400,6 +1408,7 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
 @media (prefers-reduced-motion: reduce) {
   .gift-3d, .gift-shadow, .gift-hint { animation: none; }
   .gift-3d, .gift-leaf, .gift-shadow { transition-duration: .01s; }
+  .gift-face { --half: 0s; }
   .gift-book.revealed .gm-line, .gift-book.revealed .gm-rule, .gift-book.revealed .gm-sign { transition-delay: 0s; }
   .gift-hand { display: none; }
 }
@@ -1628,7 +1637,9 @@ html[dir="rtl"] .pt-off { transform: rotate(4deg); text-transform: none; letter-
 .pv-pp .pp-pal { color: #009cde; }
 .pv-card { grid-column: 1 / -1; gap: 10px; color: var(--ink); font: 700 15px/1 var(--font-display); }
 html[dir="rtl"] .pv-card { font-size: 16px; }
-.pv-card-logos { display: inline-flex; align-items: center; gap: 6px; }
+.pv-card-logos { display: inline-flex; align-items: center; gap: 14px; }
+.pv-card .pv-visa { width: 48px; height: 20px; }   /* the logos alone on the card button, so a little larger */
+.pv-card .pv-mc { width: 40px; height: 25px; }
 .pv-visa { width: 34px; height: 14px; }
 .pv-mc { width: 30px; height: 19px; }
 .pv-secure {
