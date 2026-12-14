@@ -1382,35 +1382,12 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1); }
 }
 
-/* the hand that taps the book open (script.js, "The hand that taps it open"; only transform and opacity move) */
-.gift-hand {
-  position: absolute; left: 0; top: 0; z-index: 25; width: clamp(40px, calc(var(--bw, 260px) * .17), 58px); aspect-ratio: 34 / 38;
-  pointer-events: none; opacity: 0; will-change: transform, opacity; transform-origin: 41% 4%;
-  filter: drop-shadow(0 7px 9px rgba(30, 22, 18, .28)) drop-shadow(0 1px 1px rgba(30, 22, 18, .25));
-}
-.gift-hand svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.gift-hand-fill { fill: #fff; stroke: #1e1612; stroke-width: 1.7; stroke-linejoin: round; }
-.gift-hand-line { fill: none; stroke: #1e1612; stroke-width: 1.3; stroke-linecap: round; }
-.gift-hand-out { transition: opacity .35s ease; opacity: 0 !important; }
-.gift-hand-ring { /* the soft gold ring where the fingertip touches */
-  position: absolute; left: 41%; top: 4%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%;
-  border: 2px solid rgba(242, 196, 95, .95); background: radial-gradient(closest-side, rgba(255, 255, 255, .55), rgba(242, 196, 95, .15));
-  opacity: 0; transform: scale(.2);
-}
-.gift-hand-tap .gift-hand-ring { animation: giftHandRing .7s cubic-bezier(.2, .8, .2, 1) forwards; }
-@keyframes giftHandRing { 0% { opacity: .95; transform: scale(.2); } 100% { opacity: 0; transform: scale(1.6); } }
-@media (prefers-reduced-motion: no-preference) { /* the cover gives a little under the tap */
-  .gift-book .gift-3d { transition: transform .9s cubic-bezier(.2, .8, .2, 1), scale .18s ease; }
-  .gift-book.hand-press .gift-3d { scale: .975; transition: transform .9s cubic-bezier(.2, .8, .2, 1), scale .12s ease; }
-}
-
 @media (min-width: 900px) { .gift-book { --gw: min(270px, 22vw); } }
 @media (prefers-reduced-motion: reduce) {
   .gift-3d, .gift-shadow, .gift-hint { animation: none; }
   .gift-3d, .gift-leaf, .gift-shadow { transition-duration: .01s; }
   .gift-face { --half: 0s; }
   .gift-book.revealed .gm-line, .gift-book.revealed .gm-rule, .gift-book.revealed .gm-sign { transition-delay: 0s; }
-  .gift-hand { display: none; }
 }
 
 /* ================= SIGN UP, HALFWAY DOWN (#midway) and THE CONTENTS (#contents) =================
