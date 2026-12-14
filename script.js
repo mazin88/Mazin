@@ -2149,8 +2149,7 @@
        tap or key while it moves sends it away. And if the visitor scrolls on, about to pass the book without opening it,
        the hand comes at once, quicker, and taps it before the book leaves the screen (scrolling does not stop that one;
        the open book then stays until the visitor scrolls on again). Both since the evening of 13 December 2026. styles.css, "the hand that taps the book open". */
-    // On ?preview (14 December 2026): no hand, the book opens only on a tap. To go live, the hand is removed.
-    let handDone = PREVIEW || reduceMotion || giftBook.id !== "topBook" || !("IntersectionObserver" in window);
+    let handDone = reduceMotion || giftBook.id !== "topBook" || !("IntersectionObserver" in window);
     const stage = giftBook.closest(".book3d");
     if (!handDone && stage) {
       const DWELL = 1500;                                  // 1.5 seconds (3 until 13 December 2026, evening)
