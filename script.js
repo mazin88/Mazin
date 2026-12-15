@@ -803,7 +803,7 @@
      5. REVEAL ON SCROLL + NUMBERS THAT COUNT UP
         Each .reveal block gets .in once it is on screen (the CSS does the rest).
         The recovery timeline gets .drawn, so its line draws itself.
-        The big numbers in the stories count up from zero, and the cost
+        The big numbers in the stories count up from zero (quick at first, slow for the last few), and the cost
         calculator counts up to its totals the first time it appears.
      ========================================================= */
   const animate = "IntersectionObserver" in window && !reduceMotion;
@@ -830,14 +830,41 @@
     el.style.minWidth = el.dataset.to.length + "ch"; // keep the final width, so nothing shifts while it counts
     el.textContent = "0";
   });
+  // The count: the first numbers go by quickly, then the last four slow right down, each one landing with a soft beat.
+  // The times are worked out once; the page is only touched when the number really changes (never on every frame).
+  const SLOW_STEPS = [300, 430, 600, 820]; // the waits before the last four numbers, in ms
   const countUp = (el) => {
     const to = Number(el.dataset.to);
-    const start = performance.now();
-    const ms = 900 + Math.min(700, to * 25);
+    if (!(to > 0)) return;
+    const slow = SLOW_STEPS.slice(-Math.min(to, SLOW_STEPS.length));
+    const quick = to - slow.length;
+    const quickStep = quick ? Math.min(95, 760 / quick) : 0;
+    const at = []; // at[i]: when the number i + 1 appears
+    let t = 0;
+    for (let n = 1; n <= to; n++) {
+      t += n <= quick ? quickStep : slow[n - quick - 1];
+      at.push(t);
+    }
+    const card = el.closest(".reveal");
+    const wait = 550 + (card ? (parseFloat(getComputedStyle(card).transitionDelay) || 0) * 1000 : 0); // the card arrives first
+    const start = performance.now() + wait;
+    let shown = 0;
     const tick = (now) => {
-      const k = clamp((now - start) / ms, 0, 1);
-      el.textContent = String(Math.round(to * easeOut(k)));
-      if (k < 1) requestAnimationFrame(tick);
+      const passed = now - start;
+      let n = shown;
+      while (n < to && at[n] <= passed) n++;
+      if (n !== shown) {
+        shown = n;
+        el.textContent = String(n);
+        if (n > quick && el.animate) {
+          const last = n === to;
+          el.animate(
+            [{ transform: "translateY(.16em) scale(" + (last ? 1.2 : 1.1) + ")", opacity: .55 }, { transform: "none", opacity: 1 }],
+            { duration: last ? 900 : 420, easing: "cubic-bezier(.16, 1, .3, 1)" }
+          );
+        }
+      }
+      if (shown < to) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
   };
