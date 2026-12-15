@@ -32,8 +32,7 @@
       hide: "Hide the chat helper",
       peek: "Show the chat helper",
       thinking: "Typing…",
-      error: "Sorry, something went wrong. Please try again, or reach us on WhatsApp or Telegram.",
-      note: "Not medical advice. For health questions, ask a doctor."
+      error: "Sorry, something went wrong. Please try again, or reach us on WhatsApp or Telegram."
     },
     ar: {
       open: "اسألني عن الكتاب",
@@ -52,8 +51,7 @@
       hide: "إخفاء مساعد المحادثة",
       peek: "إظهار مساعد المحادثة",
       thinking: "يكتب…",
-      error: "عذرًا، حدث خطأ. حاول مرة أخرى، أو تواصل معنا عبر واتساب أو تيليجرام.",
-      note: "ليست نصيحة طبية. لأسئلة الصحة، استشر طبيبًا."
+      error: "عذرًا، حدث خطأ. حاول مرة أخرى، أو تواصل معنا عبر واتساب أو تيليجرام."
     }
   }[lang];
 
@@ -164,7 +162,7 @@
     ".lc-in:focus{outline:none;border-color:var(--lc-gold);box-shadow:0 0 0 3px rgba(201,147,40,.22)}" +
     ".lc-send{border:0;border-radius:12px;padding:0 16px;background:var(--lc-red);color:#fff;font:700 .9rem var(--font-display,Arial,sans-serif);cursor:pointer;transition:background-color .2s,transform .15s}" +
     ".lc-send:hover{background:var(--lc-red-deep)}.lc-send:active{transform:scale(.96)}.lc-send:disabled{opacity:.5;cursor:default;transform:none}" +
-    ".lc-note{margin:0;padding:0 12px 8px;font-size:.7rem;color:var(--lc-muted);background:var(--lc-card)}" +
+    ".lc-note{margin:0;padding:0 12px 8px;font-size:.7rem;color:var(--lc-muted);background:var(--lc-card)}.lc-note:empty{display:none}" +
     ".lc-left{font-weight:700;color:var(--lc-red-deep)}" +
     ".lc-cta{align-self:flex-start;display:inline-block;margin-top:2px;padding:10px 16px;border-radius:999px;background:var(--lc-red);color:#fff!important;text-decoration:none;font:700 .9rem var(--font-display,Arial,sans-serif);animation:lcIn .4s var(--lc-ease) .3s both;transition:background-color .2s,transform .2s}" +
     ".lc-cta:hover{background:var(--lc-red-deep);transform:translateY(-1px)}" +
@@ -215,10 +213,9 @@
     if (left > 0 && left <= 2) {
       var b = document.createElement("span");
       b.className = "lc-left";
-      b.textContent = (left === 1 ? T.leftOne : T.left.replace("{n}", left)) + " · ";
+      b.textContent = (left === 1 ? T.leftOne : T.left.replace("{n}", left));
       note.appendChild(b);
     }
-    note.appendChild(document.createTextNode(T.note));
   }
   // After the last question: a closing line, a button to the sign-up form, and the box locked.
   function finish(animate, closingShown) {
