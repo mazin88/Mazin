@@ -507,8 +507,10 @@ h3 { font-family: var(--font-display); }
 .band.get { padding-block: 0; }
 .get-banner {
   position: relative; display: grid; place-items: center;
-  height: min(56.28vw, 94vh); height: min(56.28vw, 94svh); /* the picture's own shape (941 / 1672), never taller than the screen */
-  min-height: min-content; /* and always tall enough for its text */
+  /* at least the picture's own shape (941 / 1672, never taller than the screen), and as tall as its text needs:
+     the price tag, the book, the pay buttons and "What you get" all stay inside, with the footer below them.
+     (Safari ignored min-height: min-content on a fixed height, so the book ran over the footer on an iPad.) */
+  height: auto; min-height: min(56.28vw, 94vh); min-height: min(56.28vw, 94svh);
   padding: clamp(40px, 5vw, 84px) 23% clamp(32px, 4vw, 64px) 14%;
 }
 .get-photo {
