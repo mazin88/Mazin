@@ -142,6 +142,15 @@
   <!-- The opening film's first picture, fetched early (the film itself is started by script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-en-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
   <link rel="preload" as="image" href="assets/opening-wide-en-start.webp" media="(orientation: landscape) and (prefers-reduced-motion: no-preference)">
+<style>
+.story{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s ease}
+.story:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 22px 44px rgba(122,16,32,.18)}
+.story .story-num strong{display:inline-block;transition:transform .45s ease}
+.story:hover .story-num strong{transform:scale(1.12) rotate(-2deg)}
+@keyframes story-glow{0%,100%{box-shadow:0 0 0 rgba(232,200,122,0)}50%{box-shadow:0 0 28px rgba(232,200,122,.45)}}
+.story-final{animation:story-glow 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.story,.story .story-num strong{transition:none}.story-final{animation:none}.story:hover{transform:none}}
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -401,7 +410,7 @@
         <header class="sec-head center reveal">
           <p class="kicker">Real stories</p>
           <h2 id="stories-title">Four smokers. <span class="red">Four stories.</span></h2>
-          <p class="sec-lead">All real, and all told in full in the book.</p>
+          <p class="sec-lead">All real. Their stories are told in the book.</p>
         </header>
         <ul class="story-list">
           <li class="story reveal">
@@ -412,21 +421,21 @@
           </li>
           <li class="story reveal">
             <p class="story-num"><strong>17</strong><span>years a smoker</span></p>
-            <p class="story-who">A colleague</p>
+            <p class="story-who">Ahmed, 45</p>
             <h3>“I feel free.”</h3>
             <p>I asked for two hours to explain the method. He offered me a whole day. We didn't need it: he stopped that same day, and two years later he was still free.</p>
           </li>
           <li class="story reveal">
-            <p class="story-num"><strong>5</strong><span>years without smoking</span></p>
-            <p class="story-who">A friend</p>
-            <h3>A call to say thank you.</h3>
-            <p>He smoked heavily and had given up hope of ever stopping. Then he tried the method in this book. Five years later, he called to say thank you.</p>
+            <p class="story-num"><strong>20</strong><span>years of smoking</span></p>
+            <p class="story-who">Richard, 47</p>
+            <h3>Almost a year free — then “just one.”</h3>
+            <p>Richard stayed smoke-free for almost a year. Then he tried just one cigarette, and the Master took him back. His story is in the book, so yours ends differently.</p>
           </li>
           <li class="story story-final reveal">
-            <p class="story-num"><strong>30</strong><span>years a smoker</span></p>
-            <p class="story-who">A former smoker</p>
-            <h3>He never smoked again.</h3>
-            <p>After thirty years of smoking, he tried the method in this book. Thirty years did not make it too late.</p>
+            <p class="story-num"><strong>10</strong><span>years of smoking</span></p>
+            <p class="story-who">Ali, 30</p>
+            <h3>Now he is free.</h3>
+            <p>Ali smoked for ten years. Then he made one decision — and today he is free.</p>
           </li>
         </ul>
       </div>
