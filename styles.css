@@ -1405,12 +1405,10 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
 .toc-t { font: 800 clamp(1.02rem, 2.1vw, 1.25rem)/1.4 var(--font-display); color: var(--ink); }
 .toc-intro .toc-n { flex-basis: auto; font: 800 .78rem/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); }
 .toc-intro { flex-wrap: wrap; row-gap: 6px; }
-/* Back to the top (15 December 2026): a red circle with an arrow in the footer's right corner, on both pages. It sits
-   just above the spot where the chat bot rests, so the two never overlap. It floats gently, a soft ring spreads from
-   it, and its arrow keeps rising. script.js glides the page up; without JavaScript the link still jumps to the top. */
-.footer { position: relative; }
+/* Back to the top (15 December 2026): a red circle with an arrow, centred at the end of the footer on both
+   pages. It floats gently, a soft ring spreads from it, and its arrow keeps rising. script.js glides the page up; without JavaScript the link still jumps to the top. */
 .to-top {
-  position: absolute; right: max(18px, env(safe-area-inset-right, 0px)); bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  position: relative; justify-self: center; margin-top: 26px; margin-bottom: 6px;
   display: grid; place-items: center; width: 48px; height: 48px;
   border-radius: 50%; background: var(--red); color: #fff;
   box-shadow: 0 14px 28px -10px rgba(215, 20, 27, .75); transition: background .2s, scale .2s;
