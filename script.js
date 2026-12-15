@@ -2401,4 +2401,10 @@
     };
     addEventListener("scroll", show, { passive: true });
   }
+
+  // BACK TO THE TOP (15 December 2026): the red pill at the end of the footer glides the page up to its start.
+  document.querySelectorAll("[data-to-top]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }));
 })();
