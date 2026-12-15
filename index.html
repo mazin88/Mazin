@@ -137,7 +137,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/montserrat-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261215-1">
+  <link rel="stylesheet" href="styles.css?v=20261215-2">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- The opening film's first picture, fetched early (the film itself is started by script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-en-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -770,8 +770,8 @@
     <p class="muted"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Sale</a> · <a href="refunds.html">Refund Policy</a></p>
     <p class="muted">© <span id="year">2026</span> All rights reserved.</p>
     <p class="muted"><a class="lang-link" href="ar.html" lang="ar" hreflang="ar">العربية</a></p>
-    <!-- Back to the top: a red pill that floats gently, its arrow rising (styles.css ".to-top"; script.js glides the page up) -->
-    <p class="to-top-row"><a class="to-top" href="#" data-to-top><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg><span>Top</span></a></p>
+    <!-- Back to the top: a red circle with an arrow in the footer's right corner; it floats gently and its arrow rises (styles.css ".to-top"; script.js glides the page up) -->
+    <a class="to-top" href="#" data-to-top aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></a>
   </footer>
 
   <!-- ============ RESERVE YOUR COPY (pop-up) ============

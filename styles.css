@@ -1405,19 +1405,19 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
 .toc-t { font: 800 clamp(1.02rem, 2.1vw, 1.25rem)/1.4 var(--font-display); color: var(--ink); }
 .toc-intro .toc-n { flex-basis: auto; font: 800 .78rem/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); }
 .toc-intro { flex-wrap: wrap; row-gap: 6px; }
-/* Back to the top (15 December 2026): a red pill at the end of the footer. It floats gently, a soft ring spreads from
+/* Back to the top (15 December 2026): a red circle with an arrow in the footer's right corner, on both pages. It sits
+   just above the spot where the chat bot rests, so the two never overlap. It floats gently, a soft ring spreads from
    it, and its arrow keeps rising. script.js glides the page up; without JavaScript the link still jumps to the top. */
-.to-top-row { margin-top: 26px; padding-bottom: 6px; }
+.footer { position: relative; }
 .to-top {
-  position: relative; display: inline-flex; align-items: center; gap: .5em; min-height: 48px; padding: 0 22px 0 18px;
-  border-radius: 999px; background: var(--red); color: #fff; text-decoration: none;
-  font: 800 .95rem/1 var(--font-display); letter-spacing: .08em; text-transform: uppercase;
+  position: absolute; right: max(18px, env(safe-area-inset-right, 0px)); bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border-radius: 50%; background: var(--red); color: #fff;
   box-shadow: 0 14px 28px -10px rgba(215, 20, 27, .75); transition: background .2s, scale .2s;
 }
-[dir="rtl"] .to-top { padding: 0 18px 0 22px; letter-spacing: 0; }
 .to-top:hover { background: var(--red-deep); }
-.to-top:active { scale: .95; }
-.to-top svg { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.to-top:active { scale: .92; }
+.to-top svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .to-top::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--red-on-dark); opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
   .to-top { animation: toTopFloat 3s ease-in-out infinite; }
@@ -1426,7 +1426,7 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
 }
 @keyframes toTopFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 @keyframes toTopArrow { 0%, 100% { translate: 0 2px; } 50% { translate: 0 -3px; } }
-@keyframes toTopRing { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.25, 1.6); } }
+@keyframes toTopRing { 0% { opacity: .7; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.4); } }
 @media (max-width: 900px) { /* on phones the lead under "Ready to break the chain?" ran to the very edges of the screen */
   .get-text .sec-lead { padding-inline: 18px; }
 }
