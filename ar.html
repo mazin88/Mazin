@@ -143,20 +143,6 @@
   <!-- الصورة الأولى من الفيلم الافتتاحي، تُجلب مبكرًا (والفيلم نفسه يشغّله script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-ar-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
   <link rel="preload" as="image" href="assets/opening-wide-ar-start.webp" media="(orientation: landscape) and (prefers-reduced-motion: no-preference)">
-<style>
-#sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(255,252,246,.97);backdrop-filter:blur(8px);border-top:1px solid rgba(0,0,0,.12);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s ease}
-#sticky-buy.show{transform:translateY(0)}
-#sticky-buy .sb-row{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:560px;margin:auto}
-#sticky-buy .sb-price{font-weight:800;font-size:19px;color:#1a1a2e}
-#sticky-buy .sb-old{color:#888;text-decoration:line-through;font-size:13px;margin-inline-start:5px}
-#sticky-buy .sb-sub{font-size:12px;color:#666}
-#sticky-buy .sb-trust{text-align:center;color:#777;font-size:12px;margin-top:7px}
-@keyframes sb-glow{0%,100%{box-shadow:0 0 6px rgba(232,200,122,.45),0 0 18px rgba(192,57,43,.25)}50%{box-shadow:0 0 14px rgba(232,200,122,.95),0 0 34px rgba(192,57,43,.55)}}
-@keyframes sb-shine{0%{transform:translateX(-140%) skewX(-18deg)}60%,100%{transform:translateX(280%) skewX(-18deg)}}
-#sticky-buy .sb-apple{position:relative;overflow:hidden;background:#000;color:#fff;border:1px solid rgba(232,200,122,.7);border-radius:12px;padding:13px 26px;font-size:17px;font-weight:700;cursor:pointer;animation:sb-glow 2.2s ease-in-out infinite}
-#sticky-buy .sb-apple::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:sb-shine 2.8s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){#sticky-buy .sb-apple,#sticky-buy .sb-apple::after{animation:none}}
-</style>
 </head>
 <body>
   <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -445,18 +431,6 @@
       </div>
     </section>
 
-    <section class="band testimonials" id="testimonials" aria-labelledby="t-title">
-      <div class="wrap narrow center reveal">
-        <p class="kicker">أناس حقيقيون</p>
-        <h2 id="t-title">قرار واحد. <span class="red">حرية حقيقية.</span></h2>
-        <div style="display:grid;gap:14px;margin-top:22px;text-align:right">
-          <blockquote style="margin:0;padding:20px;border-radius:16px;background:rgba(192,57,43,.06);border:1px solid rgba(192,57,43,.18)"><p style="font-size:20px;line-height:1.6;margin:0">«أشعر أنني حر.»</p><footer style="margin-top:10px;opacity:.75">— أحمد، ٤٥ عامًا · دخّن ١٧ عامًا · بلا تدخين منذ عامين بعد محادثة واحدة</footer></blockquote>
-          <blockquote style="margin:0;padding:20px;border-radius:16px;background:rgba(192,57,43,.06);border:1px solid rgba(192,57,43,.18)"><p style="font-size:20px;line-height:1.6;margin:0">«دخّنت علبة يوميًا لمدة ١٣ عامًا. في مارس ٢٠٢٣ دخّنت سيجارتي الأخيرة — وكتبت الكتاب الذي تمنيت أن يعطيني إياه أحد.»</p><footer style="margin-top:10px;opacity:.75">— مازن، المؤلف · بلا تدخين منذ ٢٠٢٣</footer></blockquote>
-          <blockquote style="margin:0;padding:20px;border-radius:16px;background:rgba(192,57,43,.06);border:1px solid rgba(192,57,43,.18)"><p style="font-size:20px;line-height:1.6;margin:0">بقي ريتشارد بلا تدخين قرابة عام — ثم جرّب «واحدة فقط». قصته في الكتاب، لتنتهي قصتك بشكل مختلف.</p><footer style="margin-top:10px;opacity:.75">— من الفصل الأول · الأسماء مغيّرة، والقصص حقيقية</footer></blockquote>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ SIGN UP, HALFWAY DOWN ============
          The same sign-up as at the end of the page, right after the stories, for visitors who do not scroll to the end. -->
     <section class="band midway" id="midway" aria-labelledby="mid-title">
@@ -723,22 +697,6 @@
             <summary>هل صدر الكتاب، وكيف أحصل على خصم 50%؟</summary>
             <p>نعم، صدر الآن، وسعر الإطلاق مخفّض 50% بالفعل: <span class="price-half" dir="ltr">$14.95</span> بدلًا من <span class="price-full" dir="ltr">$29.90</span>. ادفع عبر PayPal، ويصلك الكتاب بصيغة PDF على بريدك خلال دقائق.</p>
           </details>
-          <details>
-            <summary>ماذا لو لم ينجح معي؟</summary>
-            <p>أنت مشمول بضمان استرداد المال خلال ١٤ يومًا، دون أي أسئلة. اقرأه، وإذا لم يناسبك، راسلنا لاسترداد كامل.</p>
-          </details>
-          <details>
-            <summary>كيف أستلم الكتاب؟</summary>
-            <p>فورًا عبر البريد الإلكتروني بصيغة PDF — بالنسختين العربية والإنجليزية، وهو لك للاحتفاظ به دائمًا وقراءته على هاتفك أو جهازك اللوحي أو حاسوبك.</p>
-          </details>
-          <details>
-            <summary>هل هذه نصيحة طبية؟</summary>
-            <p>لا. هذه تجربة مدخّن سابق وطريقته، وليست نصيحة طبية. إذا احتجت دعمًا طبيًا للإقلاع، تحدّث إلى مختص صحي.</p>
-          </details>
-          <details>
-            <summary>هل يمكنني الدفع بـ Apple Pay أو Google Pay؟</summary>
-            <p>نعم. يظهر Apple Pay على أجهزة آبل، وGoogle Pay على أندرويد/كروم، وتعمل البطاقة وPayPal في كل مكان.</p>
-          </details>
 
         </div>
       </div>
@@ -841,14 +799,6 @@
       Paddle.Checkout.open({ settings: { variant: 'one-page' }, items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }], customData: { book_lang: 'ar' } });
     });
   });
-</script>
-<div id="sticky-buy" aria-hidden="true"><div class="sb-row"><div><span class="sb-price">$14.95</span><span class="sb-old">$29.90</span><div class="sb-sub">PDF بالعربية والإنجليزية</div></div><button type="button" class="sb-apple" data-paddle-buy aria-label="Buy with Apple Pay"><svg width="16" height="16" viewBox="0 0 384 512" fill="#fff" aria-hidden="true" style="vertical-align:-2px"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-43.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 21.8-27.8 38.3-27.8 61.9 26.1 2 49.9-11.4 71.7-24.3z"/></svg> Pay</button></div><div class="sb-trust">ضمان ١٤ يومًا · PDF فوري · دفع آمن</div></div>
-<script>
-(function(){var bar=document.getElementById('sticky-buy');var stacks=document.querySelectorAll('.pay-stack');
-function upd(){var hide=false;stacks.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)hide=true;});
-var show=scrollY>500&&!hide;bar.classList.toggle('show',show);bar.setAttribute('aria-hidden',show?'false':'true');}
-bar.querySelector('.sb-apple').addEventListener('click',function(){if(window.Paddle)Paddle.Checkout.open({settings:{variant:'one-page'},items:[{priceId:'pri_01m9qtsf0jv0884pyesmav9kg2',quantity:1}]});});
-addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
 </script>
 </body>
 </html>
