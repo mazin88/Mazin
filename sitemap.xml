@@ -149,4 +149,18 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://breathagain.health/ar-pricing.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://breathagain.health/pricing.html"/>
   </url>
+  <url>
+    <loc>https://breathagain.health/quit-smoking-in-january.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breathagain.health/quit-smoking-in-january.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://breathagain.health/ar-quit-smoking-in-january.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://breathagain.health/quit-smoking-in-january.html"/>
+  </url>
+  <url>
+    <loc>https://breathagain.health/ar-quit-smoking-in-january.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://breathagain.health/quit-smoking-in-january.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://breathagain.health/ar-quit-smoking-in-january.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://breathagain.health/quit-smoking-in-january.html"/>
+  </url>
 </urlset>
