@@ -1702,8 +1702,11 @@
            The sign-up at the end of the page stays as it is.
          Its sign-ups go to the same Formspree form, marked with the offer.
      ========================================================= */
+  // OFF since 30 December 2026 (Mazin: "take this pop-up offline for now, we'll see later"). Set to false to bring it back.
+  // While off, it never opens by itself, and the "Get your copy" buttons jump to the pay section (#get) as plain links.
+  const POPUP_OFF = true;
   const exitOffer = $("#exitOffer");
-  if (exitOffer && typeof exitOffer.showModal === "function") {
+  if (!POPUP_OFF && exitOffer && typeof exitOffer.showModal === "function") {
     const readyAt = performance.now() + 10000;
     const openOffer = (why) => {
       if (exitOffer.open) return;
