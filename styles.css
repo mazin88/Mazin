@@ -1630,3 +1630,14 @@ html[dir="rtl"] .pv-secure { font-size: .95rem; }
   .get-text > .pv-secure { justify-self: center; }
 }
 @media (max-width: 380px) { .pv-btn { font-size: 14px; } .pv-ppword { font-size: 14px; } }
+/* the optional first name above the pay buttons (30 December 2026) */
+.pv-name { display: flex; flex-direction: column; gap: 6px; width: min(420px, 100%); margin: 14px auto 0; text-align: start; }
+.pv-name-label { font: 700 .9rem/1.3 var(--font-display); color: var(--ink); }
+.pv-opt { font-weight: 400; color: #8a7d72; }
+.pv-name-input {
+  min-height: 44px; padding: 8px 12px; border: 1px solid #cdbfae; border-radius: 10px; background: #fff;
+  font-family: inherit; font-size: 16px; line-height: 1.2; color: var(--ink);
+}
+.pv-name-input:focus { outline: 2px solid #d7141b; outline-offset: 1px; border-color: transparent; }
+.pv-name + .pv-pay { margin-top: 10px; }
+@media (max-width: 900px) { .get-text > .pv-name { justify-self: center; width: min(420px, calc(100% - 32px)); margin-inline: auto; } }
