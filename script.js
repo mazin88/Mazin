@@ -2263,7 +2263,20 @@
       const secure = make("p", "pv-secure");
       secure.innerHTML = LOCK + "<span>" + say("Secure payment", "دفع آمن") + "</span>";
       stack.after(secure);
+      // An optional first name (30 December 2026), so the email with the book can greet the buyer by name when
+      // Apple Pay, Google Pay or the card checkout passes none. Left empty, the email simply says "Thank you."
+      const nameBox = make("label", "pv-name");
+      nameBox.innerHTML = '<span class="pv-name-label">' + say("Your first name", "اسمك الأول") +
+        ' <span class="pv-opt">' + say("(optional)", "(اختياري)") + "</span></span>" +
+        '<input type="text" class="pv-name-input" autocomplete="given-name" maxlength="30" dir="auto" spellcheck="false">';
+      stack.before(nameBox);
     });
+    // every pay area's name box holds the same name; the Paddle code in the page reads window.baBuyerName
+    const nameInputs = Array.from(document.querySelectorAll(".pv-name-input"));
+    nameInputs.forEach((input) => input.addEventListener("input", () => {
+      window.baBuyerName = cleanName(input.value);
+      nameInputs.forEach((other) => { if (other !== input) other.value = input.value; });
+    }));
   }
 
   /* =========================================================

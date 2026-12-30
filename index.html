@@ -145,7 +145,7 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/montserrat-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261214-2">
+  <link rel="stylesheet" href="styles.css?v=20261230-1">
   <script>document.documentElement.classList.add("js", "film-wait"); setTimeout(function () { document.documentElement.classList.remove("film-wait"); }, 4000);</script>
   <!-- The opening film's first picture, fetched early (the film itself is started by script.js) -->
   <link rel="preload" as="image" href="assets/opening-tall-en-start.webp" media="(orientation: portrait) and (prefers-reduced-motion: no-preference)">
@@ -810,7 +810,7 @@
     window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
   </script>
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
-  <script src="script.js?v=20261214-2" defer></script>
+  <script src="script.js?v=20261230-1" defer></script>
   <script src="chat-widget.js?v=20261215a" data-endpoint="https://last-one.mazin-hse.workers.dev/chat" defer></script>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
@@ -821,13 +821,13 @@
     eventCallback: function (e) {
       if (!e || e.name !== 'checkout.completed' || !e.data) return;
       var c = e.data.customer || {};
-      var body = new URLSearchParams({ transaction_id: e.data.transaction_id || '', email: c.email || '', name: c.name || '', lang: 'en' });
+      var body = new URLSearchParams({ transaction_id: e.data.transaction_id || '', email: c.email || '', name: window.baBuyerName || c.name || '', lang: 'en' });
       try { fetch('https://hooks.zapier.com/hooks/catch/29694659/WyAt6Yqp2MqkaJRJ/', { method: 'POST', mode: 'no-cors', keepalive: true, body: body }); } catch (err) {}
     }
   });
   document.querySelectorAll('[data-paddle-buy]').forEach(function (b) {
     b.addEventListener('click', function () {
-      Paddle.Checkout.open({ settings: { variant: 'one-page' }, items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }], customData: { book_lang: 'en' } });
+      Paddle.Checkout.open({ settings: { variant: 'one-page' }, items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }], customData: { book_lang: 'en', buyer_name: window.baBuyerName || '' } });
     });
   });
 </script>
