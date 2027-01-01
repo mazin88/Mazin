@@ -31,6 +31,7 @@ Each page links to the other from a small button in the top corner of the openin
 | `assets/formspree-ajax-1.1.5.js` | A copy of Formspree's sign-up library (`@formspree/ajax` 1.1.5, MIT licence), so the forms do not depend on another server |
 | `favicon.ico`, `assets/favicon.svg`, `assets/apple-touch-icon.png`, `assets/icon-192.png`, `assets/icon-512.png`, `site.webmanifest` | The site's icon in the browser tab, on an iPhone home screen and on Android |
 | `404.html` | The "page not found" page (in both languages) that GitHub Pages shows for a wrong address |
+| `assets/book-en-360.webp`, `-540.webp` (and `book-ar-…`) | Smaller copies of the book cover for phones and small screens. If you change `book-en.webp` or `book-ar.webp`, make these again too |
 | `sitemap.xml` | The list of pages for search engines, with each page's other-language version |
 | `robots.txt` | Tells search engines they may read the site |
 | `CNAME` | The site's own web address, `breathagain.health` (GitHub Pages reads it; keep only the address in it) |

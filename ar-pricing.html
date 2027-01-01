@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>السعر — السيجارة الأخيرة | Breathe Again</title>
-<meta name="description" content="سعر كتاب السيجارة الأخيرة: دفعة واحدة 14.95 دولاراً (سعر الإطلاق، خصم 50% من 29.90 دولاراً). النسختان العربية والإنجليزية PDF، تصلك بالبريد الإلكتروني. ضمان استرداد خلال 14 يوماً.">
+<meta name="description" content="سعر كتاب السيجارة الأخيرة: دفعة واحدة بسعر الإطلاق، وخصم 50%. النسختان العربية والإنجليزية PDF تصلك بالبريد الإلكتروني، مع ضمان استرداد خلال 14 يوماً.">
 <link rel="canonical" href="https://breathagain.health/ar-pricing.html">
 <link rel="alternate" hreflang="en" href="https://breathagain.health/pricing.html">
 <link rel="alternate" hreflang="ar" href="https://breathagain.health/ar-pricing.html">
@@ -62,10 +62,13 @@
     <a href="/pricing.html">English</a>
   </footer>
 </div>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
 <script>
   // the optional first name typed above the pay buttons (letters only, 30 at most)
   function buyerName() { var i = document.getElementById('buyerName'); return i ? i.value.normalize('NFC').replace(/[^\p{L}\p{M}\s'’.-]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 30) : ''; }
+  // paddle.js loads without holding up the page; a Buy tap before it is ready opens as soon as it is
+  var paddleReady = false, paddleWaiting = null;
+  document.addEventListener('DOMContentLoaded', function () {
   Paddle.Initialize({
     token: 'live_2cc6dfa3c368bf92703d0b6c1d5',
     // After a successful payment, tell Zapier which email to send the book to.
@@ -77,9 +80,13 @@
       try { fetch('https://hooks.zapier.com/hooks/catch/29694659/WyAt6Yqp2MqkaJRJ/', { method: 'POST', mode: 'no-cors', keepalive: true, body: body }); } catch (err) {}
     }
   });
+  paddleReady = true;
+  if (paddleWaiting) { paddleWaiting(); paddleWaiting = null; }
+  });
   document.querySelectorAll('[data-paddle-buy]').forEach(function (b) {
     b.addEventListener('click', function () {
-      Paddle.Checkout.open({ settings: { variant: 'one-page' }, items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }], customData: { book_lang: 'ar', buyer_name: buyerName() } });
+      var open = function () { Paddle.Checkout.open({ settings: { variant: 'one-page' }, items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }], customData: { book_lang: 'ar', buyer_name: buyerName() } }); };
+      if (paddleReady) open(); else paddleWaiting = open;
     });
   });
 </script>
