@@ -232,7 +232,7 @@
             <span class="gift-3d">
               <span class="gift-block" aria-hidden="true"></span>
               <span class="gift-leaf gift-cover" aria-hidden="true">
-                <span class="gift-face gift-front"><img src="assets/book-ar.webp" alt="" width="720" height="1080" loading="lazy" decoding="async"></span>
+                <span class="gift-face gift-front"><img src="assets/book-ar.webp" srcset="assets/book-ar-360.webp 360w, assets/book-ar-540.webp 540w, assets/book-ar.webp 720w" sizes="(max-width: 700px) 180px, 400px" alt="غلاف كتاب السيجارة الأخيرة: دخّن وأنت تقرأ" width="720" height="1080" loading="lazy" decoding="async"></span>
                 <span class="gift-face gift-inside"></span>
               </span>
               <span class="gift-leaf gift-paper" aria-hidden="true">
@@ -775,7 +775,7 @@
     <p class="muted"><a href="ar-why-willpower-fails-quit-smoking.html">لماذا تفشل قوة الإرادة؟</a> · <a href="ar-quit-smoking-without-patches-or-pills.html">الإقلاع بدون لاصقات أو علكة النيكوتين</a> · <a href="ar-just-one-cigarette-after-quitting.html">سيجارة واحدة فقط؟</a></p>
     <p class="muted"><a href="ar-how-long-do-cigarette-cravings-last.html">كم تدوم الرغبة؟</a> · <a href="ar-quit-smoking-timeline-after-last-cigarette.html">الجدول الزمني للإقلاع</a> · <a href="ar-why-first-cigarette-of-the-day.html">لماذا تبدو أول سيجارة رائعة؟</a> · <a href="ar-quit-smoking-in-january.html">الإقلاع عن التدخين في يناير</a> · <a href="ar-quit-smoking-in-ramadan.html">التوقف عن التدخين في رمضان</a></p>
     <p class="muted"><a href="ar-quit-smoking-withdrawal-symptoms-first-week.html">أعراض ترك التدخين في الأسبوع الأول</a> · <a href="ar-weight-gain-after-quitting-smoking.html">هل يزيد الوزن بعد ترك التدخين؟</a> · <a href="ar-how-to-help-someone-quit-smoking.html">كيف تساعد من تحب على ترك التدخين؟</a></p>
-    <p class="muted"><a href="ar-privacy.html">سياسة الخصوصية</a> · <a href="ar-terms.html">شروط البيع</a> · <a href="ar-refunds.html">سياسة الاسترداد</a></p>
+    <p class="muted"><a href="ar-privacy.html">سياسة الخصوصية</a> · <a href="ar-terms.html">شروط البيع</a> · <a href="ar-pricing.html">السعر</a> · <a href="ar-refunds.html">سياسة الاسترداد</a></p>
     <p class="muted">© <span id="year">2026</span> جميع الحقوق محفوظة.</p>
     <p class="muted"><a class="lang-link" href="./" lang="en" hreflang="en">English</a></p>
   </footer>
@@ -788,7 +788,7 @@
     <form method="dialog"><button class="exit-x" type="submit" aria-label="إغلاق">&times;</button></form>
     <span class="exit-glare" aria-hidden="true"></span>
     <div class="exit-inner">
-      <span class="exit-art"><span class="exit-halo" aria-hidden="true"></span><img class="exit-cover" src="assets/cover-ar.webp" alt="" width="720" height="1279" loading="lazy"></span>
+      <span class="exit-art"><span class="exit-halo" aria-hidden="true"></span><img class="exit-cover" src="assets/cover-ar.webp" alt="غلاف كتاب السيجارة الأخيرة: دخّن وأنت تقرأ" width="720" height="1279" loading="lazy"></span>
       <div class="exit-body">
         <p class="kicker">صدر الآن · خصم 50% عند الإطلاق</p>
         <h2 id="exit-title" tabindex="-1" autofocus>احصل على <span class="red">نسختك</span></h2>
@@ -812,8 +812,11 @@
   <script src="assets/formspree-ajax-1.1.5.js" defer></script>
   <script src="script.js?v=20261230-2" defer></script>
   <script src="chat-widget.js?v=20261215a" data-endpoint="https://last-one.mazin-hse.workers.dev/chat" defer></script>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js" defer></script>
 <script>
+  // paddle.js loads without holding up the page; a Buy tap before it is ready opens as soon as it is
+  var paddleReady = false, paddleWaiting = null;
+  document.addEventListener('DOMContentLoaded', function () {
   Paddle.Initialize({
     token: 'live_2cc6dfa3c368bf92703d0b6c1d5',
     // After a successful payment, tell Zapier which email to send the book to.
@@ -825,9 +828,13 @@
       try { fetch('https://hooks.zapier.com/hooks/catch/29694659/WyAt6Yqp2MqkaJRJ/', { method: 'POST', mode: 'no-cors', keepalive: true, body: body }); } catch (err) {}
     }
   });
+  paddleReady = true;
+  if (paddleWaiting) { paddleWaiting(); paddleWaiting = null; }
+  });
   document.querySelectorAll('[data-paddle-buy]').forEach(function (b) {
     b.addEventListener('click', function () {
-      Paddle.Checkout.open({ settings: { variant: 'one-page' }, items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }], customData: { book_lang: 'ar', buyer_name: window.baBuyerName || '' } });
+      var open = function () { Paddle.Checkout.open({ settings: { variant: 'one-page' }, items: [{ priceId: 'pri_01m9qtsf0jv0884pyesmav9kg2', quantity: 1 }], customData: { book_lang: 'ar', buyer_name: window.baBuyerName || '' } }); };
+      if (paddleReady) open(); else paddleWaiting = open;
     });
   });
 </script>
