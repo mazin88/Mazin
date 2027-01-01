@@ -2337,7 +2337,7 @@
   const getText = $("#get .get-text");
   if (getText) {
     const items = [
-      say("The full ebook (PDF), ten chapters", "الكتاب كاملًا بصيغة PDF، في عشرة فصول"),
+      say("The full ebook (PDF), eight chapters", "الكتاب كاملًا بصيغة PDF، في ثمانية فصول"),
       say("Reads on any phone, tablet or computer", "يُقرأ على أي هاتف أو جهاز لوحي أو حاسوب"),
       say("In your inbox minutes after you pay", "يصل إلى بريدك بعد الدفع بدقائق"),
       say("One payment, no subscription", "دفعة واحدة، بلا اشتراك")
