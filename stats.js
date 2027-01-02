@@ -1,6 +1,6 @@
 /* Visitor stats for every page (Umami Cloud, no cookies). See "Visitor stats" in README.md.
    The home pages already load Umami from script.js; there this file only adds the moments below.
-   Counted by name: buy-apple-pay, buy-google-pay, buy-card, buy-paypal, free-introduction-click
+   Counted by name: buy-apple-pay, buy-google-pay, buy-card, free-introduction-click
    (purchase-completed is sent by the checkout code in the four pages that sell the book). */
 (function () {
   "use strict";
@@ -22,8 +22,6 @@
     if (t.hasAttribute("data-paddle-buy")) {
       var label = t.getAttribute("aria-label") || "";
       track(/apple/i.test(label) ? "buy-apple-pay" : /google/i.test(label) ? "buy-google-pay" : "buy-card");
-    } else if (/paypal\.com\/ncp\/payment/.test(t.href)) {
-      track("buy-paypal");
     } else if (/#first-page$/.test(t.href)) {
       track("free-introduction-click");
     }

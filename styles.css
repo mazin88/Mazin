@@ -1449,7 +1449,7 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
 .reel-dots i.on { width: 28px; border-radius: 6px; background: var(--red); }
 @media (prefers-reduced-motion: reduce) { .reel-card, .reel-dots i { transition: none; } }
 
-/* Payment logos in the footer (PayPal, Visa, Mastercard, Apple Pay, Google Pay) */
+/* Payment logos in the footer (Visa, Mastercard, Apple Pay, Google Pay) */
 .pay-logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px 0 4px; direction: ltr; }
 .pay-logo { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 34px; min-width: 64px; padding: 0 12px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
 .pay-logo svg { height: 20px; width: auto; }
@@ -1457,9 +1457,6 @@ html[dir="rtl"] .res-val.bump { transform-origin: 0 50%; }
 .pay-logo svg.mc { height: 22px; width: 35px; }
 .pay-logo svg.applepay { height: 22px; width: 34px; }
 .pay-logo svg.gpay { height: 18px; width: 39px; }
-.pp-word { font: italic 800 15px/1 Verdana, Arial, sans-serif; letter-spacing: -.02em; }
-.pp-pay { color: #003087; }
-.pp-pal { color: #009cde; }
 
 /* ================= TRUST AND EASE: guarantee, what you get, reviews, quick menu, language offer (script.js, part 16) ================= */
 .ex-guarantee {
@@ -1595,23 +1592,18 @@ html[dir="rtl"] .pt-off { transform: rotate(4deg); text-transform: none; letter-
 /* =========================================================
    THE PAY BUTTONS (script.js part 14c): one small row, a card button with its logos, "Secure payment"
    ========================================================= */
-.pv-pay { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(420px, 100%); margin: 14px auto 0; }
+.pv-pay { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: min(420px, 100%); margin: 14px auto 0; }
 .pv-btn {
-  display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 8px 6px;
-  border-radius: 10px; border: 1px solid #747775; background: #fff; cursor: pointer; text-decoration: none;
-  font: 600 16px/1 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; white-space: nowrap;
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 50px; padding: 8px 6px;
+  border-radius: 12px; border: 1px solid #747775; background: #fff; cursor: pointer; text-decoration: none;
+  font: 600 18px/1 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; white-space: nowrap;
   transition: transform .15s ease, box-shadow .15s ease;
 }
 .pv-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(30, 22, 18, .45); }
 .pv-apple { background: #000; color: #fff; border-color: #000; }
-.pv-apple svg { width: 15px; height: 15px; }
+.pv-apple svg { width: 18px; height: 18px; }
 .pv-gpay { color: #5f6368; }
-.pv-gpay svg { width: 16px; height: 16px; }
-.pv-pp { gap: 4px; }
-.pv-ppmark { width: 14px; height: 16px; }
-.pv-ppword { font: italic 800 16px/1 Verdana, Arial, sans-serif; letter-spacing: -.03em; }
-.pv-pp .pp-pay { color: #003087; }
-.pv-pp .pp-pal { color: #009cde; }
+.pv-gpay svg { width: 18px; height: 18px; }
 .pv-card { grid-column: 1 / -1; gap: 10px; color: var(--ink); font: 700 15px/1 var(--font-display); }
 html[dir="rtl"] .pv-card { font-size: 16px; }
 .pv-card-logos { display: inline-flex; align-items: center; gap: 14px; }
@@ -1629,7 +1621,7 @@ html[dir="rtl"] .pv-secure { font-size: .95rem; }
   .get-text > .pv-pay { justify-self: center; width: min(420px, calc(100% - 32px)); margin-inline: auto; }
   .get-text > .pv-secure { justify-self: center; }
 }
-@media (max-width: 380px) { .pv-btn { font-size: 14px; } .pv-ppword { font-size: 14px; } }
+@media (max-width: 380px) { .pv-btn { font-size: 16px; } }
 /* the optional first name above the pay buttons (30 December 2026) */
 .pv-name { display: flex; flex-direction: column; gap: 6px; width: min(420px, 100%); margin: 14px auto 0; text-align: start; }
 .pv-name-label { font: 700 .9rem/1.3 var(--font-display); color: var(--ink); }
