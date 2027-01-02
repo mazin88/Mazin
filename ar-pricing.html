@@ -74,6 +74,7 @@
     eventCallback: function (e) {
       if (!e || e.name !== 'checkout.completed' || !e.data) return;
       try { window.umami.track('purchase-completed'); } catch (err) {}
+      try { if (window.baAdSale) window.baAdSale(e.data); } catch (err) {}
     }
   });
   paddleReady = true;
@@ -86,6 +87,6 @@
     });
   });
 </script>
-<script src="/stats.js?v=20270102-2" defer></script>
+<script src="/stats.js?v=20270102-3" defer></script>
 </body>
 </html>

@@ -214,7 +214,9 @@ To try a new idea, add it to `IDEAS` in `preview.js` (where the badge takes you,
 
 The site counts visits, countries and a few moments (video plays, WhatsApp and link shares, taps on the WhatsApp and Telegram channel links, sign-ups, clicks on "Reserve your copy" and the other buttons that lead to the sign-up, language switches) with [Umami Cloud](https://cloud.umami.is), which uses no cookies. The stats are on: open <https://cloud.umami.is> and choose the website to see them. Both pages share one Website ID, so English and Arabic visits show together (the page address tells them apart). The part of an address after `#` is never sent.
 
-`stats.js`, loaded at the end of every page, brings the same stats to the articles, pricing and policy pages, and counts taps on the buy buttons (`buy-card`, `buy-apple-pay`, `buy-google-pay`), taps on links to the free introduction (`free-introduction-click`) and finished Paddle payments (`purchase-completed`). PayPal payments finish on PayPal's own page, so only the tap is counted.
+`stats.js`, loaded at the end of every page, brings the same stats to the articles, pricing and policy pages, and counts taps on the buy buttons (`buy-card`, `buy-apple-pay`, `buy-google-pay`), taps on links to the free introduction (`free-introduction-click`) and finished Paddle payments (`purchase-completed`).
+
+`stats.js` also counts book sales for Google Ads (the "Book sale" conversion). Google's tag loads only for visitors who tapped one of the Google ads (`gclid`, `gbraid` or `wbraid` in the address, remembered for 90 days), with personalised ads off; on a finished payment `baAdSale` sends Google the amount and the order number. To stop it, delete the last block of `stats.js`.
 
 The Website ID is set in `script.js`, in `STATS_WEBSITE_ID` at the top (it is not a secret; it is visible in the page). To use another Umami website, paste its ID between those quotes and in `stats.js`. Nothing else changes. To switch the stats off, leave the quotes empty and remove the `stats.js` line from the pages.
 
